@@ -325,9 +325,8 @@ control of the weights \(I_q(2g_a)\) in \eqref{eq:coulomb} as
 A second route is available if a reference theory can be evaluated
 on the six \emph{fixed} rectangles. Convergence of the three defects
 at fixed \(M\) to values strictly below \(\delta_0\) suffices.
-Equivalently it suffices to compare the six full log traces modulo
-a common area term with errors tending to zero. No rate on growing
-rectangles is required on this route.
+For example, one can compare the six full log traces modulo
+a common area term with errors tending to zero at that fixed size.
 
 \section{The free fermion trace at \texorpdfstring{\(\beta=4\pi\)}{beta = 4 pi}}
 \label{sec:dirac}
@@ -428,8 +427,9 @@ the linear part of \(Z_{\rm pr}-1\) has absolute value at most
 \(H_*\), and its nonlinear remainder is at most \(e^{H_*}H_*^2\).
 At \(t\ge11\) the Bessel upper bound above gives \(H_*<2.2\,10^{-4}\)
 on the nonsquares. At \(t\ge22\) the bound \eqref{eq:shell} gives
-\(H_*<1.26\,10^{-7}\) on any of the shapes. Applying the latter to the square
-and to every double gives \(\max_u |D_{\rm pr}(T_u(M))|<8.85\,10^{-4}\)
+\(H_*<1.26\,10^{-7}\) on any of the shapes. Applying the latter to
+the square and to every double gives
+\(\max_u |D_{\rm pr}(T_u(M))|<8.85\,10^{-4}\)
 for \(|\mu|M\ge22\). For the rectangle \(T(2M,M/2)\) at
 \(|\mu|M=20\), the two shortest images contribute
 \(8tK_1(t)/\pi\) with positive sign to the linear part, with \(t=10\).
@@ -817,14 +817,14 @@ test in Section~\ref{sec:dirac} uses the full trace at nonzero activity.
 \section{What would prove a neighborhood of the free fermion point}
 \label{sec:next}
 
-Fix \(z\ne0\) and \(M=40/(A|z|)\). There are two separate finite-volume
-questions at this scale. The first is an endpoint comparison, for example
+Fix \(z\ne0\) and \(M=40/(A|z|)\). An endpoint comparison at this
+scale would, for example, follow from
 \begin{equation}
  \lim_{a\downarrow0}D_{a,4\pi,z}(T_u(M))=D_{\rm pr}(T_u(M);Az)
                        \qquad(u\in\U).                       \label{eq:endpoint}
 \end{equation}
-The second is stability under changing \(\beta\) with the cutoff removed.
-The following gives quantitative tolerances for both.
+Stability under changing \(\beta\) with the cutoff removed would
+then give the following conclusion.
 
 \begin{corollary}
 \label{cor:neighborhood}
@@ -846,6 +846,34 @@ and Theorem~\ref{th:fixed} apply. Even \eqref{eq:endpoint} can be
 weakened to an endpoint comparison with error less than
 \(\gamma_0/3\) in each defect.
 \end{proof}
+
+The unresolved finite-volume quantity can be isolated exactly.
+For each fixed cutoff define
+\[
+ I_{a,\beta}(T)=[z^2]\log Z_{a,\beta,z}(T),\qquad
+ \Phi_{a,\beta,T}(z)=
+ \frac{Z_{a,\beta,z}(T)}{Z_{a,\beta,0}(T)}e^{-z^2 I_{a,\beta}(T)} .
+\]
+The bracket denotes the Taylor coefficient. This even entire function
+is positive for real \(z\) and starts with \(1+O(z^4)\). With
+\(c_{2,a}=4I_{a,\beta}(T)-I_{a,\beta}(2T)\) there is the identity
+\begin{equation}
+ D_{a,\beta,z}(T)=D_{a,\beta,0}(T)+z^2 c_{2,a}
+              +4\log\Phi_{a,\beta,T}(z)-\log\Phi_{a,\beta,2T}(z).
+                                                               \label{eq:remainder}
+\end{equation}
+The first two terms have locally uniform limits in \(\beta\), namely
+\(3\log Z_{\rm G}(T;P_\beta)\) and \(z^2 c_2(\beta,T)\).
+The free limit follows from \eqref{eq:free} since doubling preserves
+the aspect ratio and its oscillator factor is independent of \(\beta\).
+Thus it suffices to control the last difference at the one value of
+\(z\) on the three pairs of tori and to match its value at \(4\pi\).
+Controlling the six functions separately would also suffice if their
+limits are continuous and positive at real \(z\) and the endpoint
+matches. BW, Theorem~5.1, proves convergence and entire dependence on
+the activity after a quadratic subtraction for compactly supported
+interactions in the plane. Its geometry and zero-mode prescription
+enter the comparison with \(\Phi_{a,\beta,T}\).
 
 Alternatively one can work entirely with the cutoff defects. An
 explicit sufficient estimate, together with \eqref{eq:endpoint}, is
@@ -872,13 +900,14 @@ each extensive expectation separately loses the cancellation.
 Proposition~\ref{pr:quadratic} controls this difference through
 order \(z^2\), with the zeroth order given by \eqref{eq:free}.
 
-At fixed \(M=40/(A|z|)\), \(zM\) has magnitude \(40/A\) at
-\(\beta=4\pi\), independently of how small \(|z|\) is. Thus a Taylor
-coefficient at zero activity cannot by itself decide the test at this
-size. Collision power counting explains which extensions of the
-calculation are needed. For a cluster of \(N\ge2\) unit charges of
-total charge \(Q\), the radial scaling degree \emph{including the
-relative integration volume} is
+At \(\beta=4\pi\) the quadratic term in \eqref{eq:remainder} is
+\(-2(\log 2)\mu^2\vol/\pi\). On the reference square it is about
+\(-706\), independently of how small \(|z|\) is, since \(|\mu|M=40\).
+The higher orders are essential even to recover the nonnegativity
+of the trace defect. For a cluster of \(N\ge2\) unit charges of total
+charge \(Q\), a simultaneous contraction of all relative positions
+by \(\lambda\) scales its leading integrand times volume by the
+power of \(\lambda\) with exponent
 \[
        2(N-1)+d_\beta(Q^2-N).
 \]
@@ -889,9 +918,10 @@ and \(N\ge4\) for the other neutral clusters. A proof of
 pair collisions, with uniform control sufficient for summation at the
 fixed activity. BW prove a plane correlation correspondence. BMW's
 twists around insertion points describe fractional correlations in
-the plane. Neither identity fixes the absolute finite-torus trace.
+the plane. The absolute finite-torus trace is an additional object.
 Related constructions control a finite-support Coleman correspondence
-\cite{BFM}, a massive finite-volume torus field \cite{Pel}, and
+\cite{BFM}, weak-activity ultraviolet stability with an infrared
+cutoff \cite{DH}, a massive finite-volume torus field \cite{Pel}, and
 ultraviolet renormalization on bounded convex domains \cite{BRV}.
 Matching the regulator, the global winding sum and the common bulk
 normalization in \eqref{eq:endpoint} remains necessary here.
@@ -949,10 +979,20 @@ require suitable reference estimates beyond that neighborhood.
   \emph{Elliptic determinant evaluations and the Macdonald identities
   for affine root systems},
   \href{https://arxiv.org/abs/math/0505213}{arXiv:math/0505213}.
+\bibitem{Yang} W.-S. Yang,
+  \emph{Debye screening for two-dimensional Coulomb systems at high
+  temperatures}, J. Statist. Phys. \textbf{49} (1987), 1--32.
+  \href{https://doi.org/10.1007/BF01009952}{doi:10.1007/BF01009952}.
+\bibitem{DL} L. D'Alimonte and P. Lammers,
+  \emph{Free energy analyticity of the disordered XY model and Debye
+  screening in the 2D Coulomb gas},
+  \href{https://arxiv.org/abs/2603.28734}{arXiv:2603.28734}.
 \bibitem{BFM} G. Benfatto, P. Falco and V. Mastropietro,
   \emph{Massless sine-Gordon and massive Thirring models:
   proof of Coleman's equivalence},
   \href{https://arxiv.org/abs/0711.5010}{arXiv:0711.5010}.
+\bibitem{DH} J. Dimock and T. R. Hurd, \emph{Sine-Gordon revisited},
+  \href{https://arxiv.org/abs/math-ph/9907017}{arXiv:math-ph/9907017}.
 \bibitem{Pel} J. Pelai\v c, \emph{The subcritical finite-volume massive
   sine-Gordon model},
   \href{https://arxiv.org/abs/2508.13778}{arXiv:2508.13778}.
