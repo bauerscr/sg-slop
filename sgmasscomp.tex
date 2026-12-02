@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A continuum sine-Gordon mass gap near the free fermion point}}
+\hypersetup{pdftitle={Continuum sine-Gordon mass gaps at small frequency and near the free fermion point}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\E}{\mathbb E}
@@ -18,7 +18,8 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
-\title{A continuum sine-Gordon mass gap near the free fermion point}
+\title{Continuum sine-Gordon mass gaps at small frequency\\
+       and near the free fermion point}
 \author{}
 \date{}
 \begin{document}
@@ -26,15 +27,17 @@
 
 \begin{abstract}
 We prove a mass gap for the symmetric mixing continuum sine-Gordon
-field in a two-sided neighborhood of \(\beta=4\pi\). Three periodic
-partition-function inequalities at one physical length give a gap
-uniform in the lattice spacing. At \(4\pi\) we identify their limits
-with defects of a parity-projected Dirac determinant. A short-distance
-expansion controls the neutral-pair subtraction and proves continuity
-in \(\beta\) at fixed nonzero activity. A comparison in an interior
-square identifies the resulting plane law on mean-zero tests with the
-Bauerschmidt--Webb limit. We recover the real field and its
-Osterwalder--Schrader gap from the infrared behavior of this law.
+field for sufficiently small \(\beta>0\) and in a two-sided
+neighborhood of \(\beta=4\pi\). Three periodic partition-function
+inequalities at one physical length suffice. At \(4\pi\) the
+limiting defects equal those of a parity-projected Dirac determinant.
+As \(\beta\downarrow0\) at activity \(1/(2\beta)\) they converge
+to the defects of a real Gaussian field of mass one, and the vacuum
+gap tends to one. The finite-size criterion applies throughout
+\(0<\beta<6\pi\). On the full interval \(0<\beta<8\pi\) we obtain
+the plane law modulo constants in the Bauerschmidt--Webb order of
+limits. The infrared estimate needed for a gap throughout this
+interval remains open here.
 \end{abstract}
 
 \section{The field and the partition function}
@@ -72,6 +75,10 @@ mixing real vacuum is at least
 \((4\pi e^{-\gamma/2}\log 2/40)|z|^{1/y_\beta}\).
 The width is determined by the continuity condition in
 Corollary~\ref{cor:neighborhood}.
+At small positive \(\beta\), Theorem~\ref{th:smallgap} gives
+\(m_{\rm SG}(\beta,z)\sim(2\beta|z|)^{1/y_\beta}\).
+Section~\ref{sec:full} treats the full subcritical plane law and the
+remaining question of bounding the scale at which the three traces pass.
 
 The test uses the \emph{full periodic trace} on a flat torus
 \(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
@@ -1969,8 +1976,8 @@ of covariance \((-\Delta+1)^{-1}\).
 For \(0<d\le1/4\) the unweighted neutral pair has rooted norm
 \(O(\ell_t^{2-2d})\), by the integral of \(r^{1-2d}\) at short
 distance. Thus the interacting trace after removal of the free
-lattice bulk term has an ordinary limit \(\mathcal Z_\beta(T)\):
-in \eqref{eq:split} the reference massless trace is
+lattice bulk term has an ordinary limit \(\mathcal Z_\beta(T)\).
+In \eqref{eq:split} the reference massless trace is
 \(Z_{\rm G}(T;P_\beta)\), and the short potential can be integrated
 without a scalar subtraction. This follows also from
 Proposition~\ref{pr:entire}, since \(I_a(1)\) converges for \(d<1\).
@@ -2314,14 +2321,20 @@ as needed, \eqref{eq:iteration} gives passing lengths in
 \(E(\beta_*,M_*)\le\delta_0\). One more doubling gives strictness
 since \(64\delta_0^2<\delta_0\). For this last step the
 one-step estimate also passes to a limiting equality at the
-threshold: its derivation is valid in a neighborhood of \(\delta_0\),
+threshold because its derivation is valid in a neighborhood of \(\delta_0\),
 where \(3\Delta<1/4\) and \(2\Delta+4\Delta^2\le3\Delta\).
 \end{proof}
 
 Thus a boundary point of \(\mathcal G\) inside \((0,6\pi)\) can
 only be approached from within it with the first passing lengths
-escaping every bounded interval. Pointwise continuity of fixed
-rectangles gives no bound on these lengths. The lattice screening
+escaping every bounded interval. At the endpoint zero we can see such
+divergence explicitly. At unit activity every passing \(M\) satisfies
+\(M\ge(\log 2)/m_{\rm SG}(\beta,1)\) by Corollary~\ref{cor:sixcriterion},
+whereas the small-frequency proof supplies the passing length
+\(40(2\beta)^{-1/y_\beta}\). By \eqref{eq:smallmass} these have the
+same order as \(\beta\downarrow0\). For interior endpoints pointwise
+continuity of fixed rectangles gives no bound on the lengths.
+The lattice screening
 theorem of D'Alimonte--Lammers concerns the Villain weights
 \cite[Theorem~2.4 and Section~14]{DL}. Our gas in \eqref{eq:coulomb}
 has the additional cutoff-dependent factors \(I_{q_x}(2g_a)\).
