@@ -6280,8 +6280,8 @@ upper limit of \(-r^{-1}\log R(r)\) is at most
                        +n_{\beta,z}(1-\cos v)\right)ds
              =8\sqrt{n_{\beta,z}/\beta}.
 \]
-Here \(v=2\pi F\) ranges over smooth increasing profiles from zero
-to \(2\pi\) constant on the tails, allowing nondecreasing profiles.
+Here \(v=2\pi F\) ranges over smooth nondecreasing profiles from zero
+to \(2\pi\) constant on the tails.
 Completing the square gives the lower bound on the infimum.
 The profile \(4\arctan\exp(s\sqrt{\beta n_{\beta,z}})\) gives
 equality after approximation by profiles constant on the tails.
@@ -6370,6 +6370,7 @@ For \(e=(e_1+e_2)/\sqrt2\) and \(r>2b\) it satisfies
  -\lim_{r\to\infty}\frac1r\log D^e(r)&=m_{\rm SG}(\beta,z).
  \label{eq:magneticdipolemass}
 \end{align}
+In particular \(D^{(e_1+e_2)/\sqrt2}(r)=o(r^{-4})\).
 For pairs parallel or perpendicular to the separation the two
 responses instead have the respective asymptotics
 \[
@@ -6442,7 +6443,7 @@ The resulting linear variable is \(J_e(\bar f_h)\) with
 The Fourier transform of the angle kernel gives
 \(\|\nabla k_{e,g}\|_2\le2\pi\|g\|_2\), so
 \eqref{eq:chargedipolemgf} bounds the further error in \(L^2\)
-by \(C_\beta\|\bar f_h-f\|_2=O_f(h)/\sqrt\beta\).
+by \(C_\beta\|\bar f_h-f\|_2=O_{\beta,f}(h)\).
 In particular the linear and finite difference variables have
 uniformly bounded second moments. Cauchy--Schwarz transfers the
 two error estimates to their products, uniformly in \(r\).
@@ -6480,6 +6481,8 @@ of positive \(\sigma\)-measure and use the large-distance Bessel
 asymptotic at its upper endpoint. Such intervals reach arbitrarily
 close to \(\inf\operatorname{supp}\sigma\). Now
 Theorem~\ref{th:main-susceptibility}(ii) proves \eqref{eq:magneticdipolemass}.
+The same mixture is \(o(r^{-4})\) by dominated convergence, using
+boundedness of \(v^4K_0(v)\) and \(\int s^{-1}\sigma(ds)<\infty\).
 
 For the individual axial components, radial smearing preserves
 \(\partial_i^2G_0\) at \(r e_1\) for \(r>2b\) by the harmonic
@@ -6489,11 +6492,21 @@ Estimate \eqref{eq:massmix} bounds the smeared Hessian of \(C\)
 by \(O_{\beta,z,f}(r^{-4})\). The two axial asymptotics follow.
 \end{proof}
 
-At unit activity it would now suffice to bound the \(45^\circ\)
-response by \(C{\cal R}(A_{0,re_1})^\alpha\) for large \(r\),
-with any \(\alpha>0\) depending on \(\beta\).
-Proposition~\ref{pr:vortexpair} and \eqref{eq:magneticdipolemass}
-would give \(m_{\rm SG}(\beta,1)\ge\alpha c_\beta\).
+At unit activity let \(\alpha_\beta\) be the supremum of all
+\(\alpha\ge0\) for which the \(45^\circ\) response satisfies
+\(D^e(r)\le C{\cal R}(A_{0,re_1})^\alpha\) for all sufficiently
+large \(r\), with a finite \(C\).
+Taking logarithmic rates in \eqref{eq:planemagneticrate} and
+\eqref{eq:magneticdipolemass} gives
+\[
+          \alpha_\beta=\frac{m_{\rm SG}(\beta,1)}
+                              {m_{\rm mag}(\beta,1)} .
+\]
+Indeed every exponent strictly below the ratio works and every
+exponent strictly above it fails. By dilation, any positive
+exponent at unit activity would prove a vacuum gap at all
+\(z\ne0\) for that \(\beta\). The identity \eqref{eq:selfdualpair}
+gives \(\alpha_{2\pi}=1\).
 The axial asymptotics rule out such a bound in absolute value
 for either axial response separately. In both four-point ratios
 of \eqref{eq:magneticdipoles} each disk of insertions contains
@@ -6587,8 +6600,8 @@ only pairs with both endpoints inside. For every phase \(A\) the
 Poisson factor in \({\cal R}_Q(A)\) is the exponential of the
 integral of \(\cos(A(a)-A(a+v))-1\) against this restricted
 intensity, by symmetry of the endpoints. It lies in \((0,1]\)
-and decreases as the square grows. The superposed gas inherits the
-single-pair magnetic upper bound with the same exponential rate bound.
+and decreases as the square grows. The superposed gas therefore
+satisfies \({\cal R}(A_{xy})\le C_{\beta_0} e^{-c_{\beta_0}|x-y|}\).
 
 On compact charge tests the added covariance converges by dominated
 convergence, since the intensity of endpoints in a compact set is finite.
