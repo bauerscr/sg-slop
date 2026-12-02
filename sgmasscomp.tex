@@ -6196,6 +6196,144 @@ the decay rate in \eqref{eq:chargecylrate} gives no bound on the energies
 of even neutral excitations, all of which have zero vacuum matrix element
 with this insertion.
 
+\subsection{The inverse correlation length of a magnetic pair on the plane}
+\label{sec:planemagneticrate}
+
+\begin{proposition}[Plane magnetic mass]
+\label{pr:planemagneticrate}
+Let \(0<\beta<4\pi\), \(z\ne0\), and let \(n_{\beta,z}\) be the total
+particle intensity of Corollary~\ref{cor:pressureintensity}. The
+plane ratio \(R(r)={\cal R}(A_{0,ir})\) of
+Proposition~\ref{pr:vortexpair} is positive for every \(r>0\).
+Its inverse correlation length exists and satisfies
+\begin{equation}
+  0<c_\beta |z|^{1/y_\beta}
+  \le m_{\rm mag}(\beta,z):=-\lim_{r\to\infty}\frac1r\log R(r)
+  \le 8\sqrt{n_{\beta,z}/\beta}.
+  \label{eq:planemagneticrate}
+\end{equation}
+\end{proposition}
+\begin{proof}
+We use spatial coordinate \(s\) and time \(\tau\). A real lift of
+the pair phase, up to an overall sign, is
+\[
+ A_r(s,\tau)=\int_0^r\frac{s}{s^2+(\tau-v)^2}\,dv .
+\]
+It has jump \(2\pi\) from left to right across the segment. Fix a
+nonnegative smooth compactly supported probability density \(\eta\)
+on the spatial line and set
+\(b_r(s,\tau)=2\pi e_1\eta(s){\bf1}_{(0,r)}(\tau)\).
+With \(G_0(u)=-(2\pi)^{-1}\log|u|\),
+\(g_r=-G_0*\operatorname{div}b_r=\eta*_s A_r\) and
+\(\nabla g_r=P_L b_r\), where \(P_L\) is the orthogonal projection
+onto gradients in \(L^2(\R^2;\R^2)\).
+
+First we bound the cost of the pair. Translating the angular
+Gaussian by a real \(g\) and applying Jensen under the untwisted
+interacting measure gives
+\begin{equation}
+ -\log{\cal R}_Q(A)\le
+     \frac{\|\nabla g\|_2^2}{2\beta}
+        + n_{\beta,z}\int_Q(1-\cos(A-g))\,dx .
+ \label{eq:magnetictrial}
+\end{equation}
+Indeed the linear Cameron--Martin term and the sine insertion both
+have mean zero by height reflection. The expected local cosine
+times its interaction coefficient is the unsigned intensity
+measure, which is dominated by \(n_{\beta,z}\,dx\) in the stable
+limit by the proof of Proposition~\ref{pr:chargespectrum}.
+This argument can first be made at a cutoff with a smooth compact
+shift, and passed to the fixed-support limit by the stable charge
+expansion. Cutoffs of \(g_r\) converge in the Dirichlet norm and
+agree on \(Q\) for large cutoff radius. Smooth approximations on
+\(Q\) give the same bound by bounded convergence for the phases.
+
+Put \(F(s)=\int_{-\infty}^s\eta(a)\,da\) and
+\(B(s)=2\pi({\bf1}_{\{s>0\}}-F(s))\). For \(r\ge2\),
+\[
+ A_r-g_r=B(s){\bf1}_{(0,r)}(\tau)+E_r,\qquad
+             \|E_r\|_2=O_\eta(\sqrt{1+\log r}).
+\]
+To see this, write \(A_r-g_r\) as the \(\eta(a)\)-average of
+horizontal increments \(A_r(s,\tau)-A_r(s-a,\tau)\). The jumps
+give the displayed \(B\). On fixed disks about the endpoints the
+remainder is bounded. Outside disks of radius
+\(2+\sup\{|a|:a\in\operatorname{supp}\eta\}\) the segments avoid
+the unit endpoint disks. There the ordinary angle gradient has
+squared integral \(O(1+\log r)\). Its magnitude is
+\(r/(|u||u-ir|)\), bounded by twice the inverse distance to the
+nearer endpoint and by \(O(r/|u|^2)\) for \(|u|>2r\).
+Integration along the segments gives the claimed \(L^2\) bound.
+The same decomposition gives a finite norm at each fixed \(r>0\).
+Taylor's bound for the cosine and Cauchy--Schwarz, using
+\(\|\sin(B{\bf1}_{(0,r)})\|_2=O_\eta(\sqrt r)\), now give
+\[
+ \int_{\R^2}(1-\cos(A_r-g_r))\,dx
+       = r\int_{\R}(1-\cos(2\pi F(s)))\,ds+o_\eta(r).
+\]
+Taking \(g=g_r\) in \eqref{eq:magnetictrial} proves positivity
+uniformly in \(Q\) at each fixed \(r\). Since
+\(\|\nabla g_r\|_2^2\le\|b_r\|_2^2=4\pi^2 r\|\eta\|_2^2\), the
+upper limit of \(-r^{-1}\log R(r)\) is at most
+\[
+ \inf_v\int_{\R}\left(\frac{|v'|^2}{2\beta}
+                       +n_{\beta,z}(1-\cos v)\right)ds
+             =8\sqrt{n_{\beta,z}/\beta}.
+\]
+Here \(v=2\pi F\) ranges over smooth increasing profiles from zero
+to \(2\pi\) constant on the tails, allowing nondecreasing profiles.
+Completing the square gives the lower bound on the infimum.
+The profile \(4\arctan\exp(s\sqrt{\beta n_{\beta,z}})\) gives
+equality after approximation by profiles constant on the tails.
+
+To prove existence of the rate, take
+\(\eta_\epsilon(s)=\epsilon^{-1}\eta(s/\epsilon)\) in \(b_t\).
+For \(t>0\) the real functional
+\[
+ V^\epsilon_t=
+ \exp\big(\langle\nabla\theta,b_t\rangle/\beta-
+                         \|b_t\|_2^2/(2\beta)\big)
+\]
+is supported in the positive time half-plane. Approximation of
+the time indicator by smooth interior cutoffs is valid in \(L^2\)
+of the field measure by Gaussian domination on the mean-zero tests
+\(-\operatorname{div} b_t\). On a reflection-symmetric interaction
+square the matrix of expectations of \(V^\epsilon_t\) times the
+time reflection of \(V^\epsilon_u\) is positive semidefinite by
+the lattice reflection positivity used in Theorem~\ref{th:stableloc}.
+The combined vector \(b\) has time interval \((-u,t)\), and the
+disjoint half-intervals make its squared norm additive.
+Completing the Gaussian square in the neutral expansion gives each
+matrix entry as
+\[
+  \exp\big(-\|(I-P_L)b\|_2^2/(2\beta)\big)\,
+       {\cal R}_Q(-G_0*\operatorname{div}b).
+\]
+The projected squared norm equals
+\((\operatorname{curl}b,G_0*\operatorname{curl}b)\), by Fourier
+transformation. The curl consists of the two opposite endpoint
+densities \(2\pi\eta_\epsilon\) at times \(-u,t\). Hence for
+\(r=t+u\) the norm equals
+\[
+  8\pi^2\iint \eta_\epsilon(a)\eta_\epsilon(a')
+       [G_0(a-a',0)-G_0(a-a',r)]\,da\,da'
+  =4\pi\log(r/\epsilon)+c_\eta+o(1).
+\]
+At fixed \(Q\) the smoothed phase tends almost everywhere modulo
+\(2\pi\) to the pair phase. Bounded convergence in its absolute
+charge expansion passes the ratio to the limit. Multiply the
+matrix by \(\epsilon^{-2\pi/\beta}e^{c_\eta/(2\beta)}\), let
+\(\epsilon\downarrow0\), and exhaust the plane by symmetric squares.
+Translation invariance gives a positive semidefinite Hankel kernel
+\(H(t+u)\) with \(H(r)=r^{-2\pi/\beta}R(r)\).
+Its two-by-two minors give midpoint convexity of \(\log H\).
+Positivity and \(H(r)\le r^{-2\pi/\beta}\) give local upper
+boundedness, hence convexity. The secant slopes from any fixed
+positive argument therefore have a limit at infinity. The power
+of \(r\) drops out of the exponential rate, and the trial bound and
+Proposition~\ref{pr:vortexpair} give \eqref{eq:planemagneticrate}.
+\end{proof}
+
 \subsection{The neutral mass from two magnetic dipoles}
 \label{sec:magneticdipoles}
 
