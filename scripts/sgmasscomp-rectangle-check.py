@@ -197,7 +197,7 @@ def main():
         bound, error = rectangle_node(Box(j) / 128, exponent, bands)
         print(j, round(bound, 8), "layer error", round(error, 8), flush=True)
         nodes[j] = bound
-    assert max(nodes.values()) < Decimal(".154")
+    assert max(nodes.values()) < Decimal(".153052")
 
     worst = Decimal(0)
     for j in range(32, 48):
@@ -208,7 +208,7 @@ def main():
     threshold = (1 + (Box(2)/5).sqrt()).log() * 21 / 64
     print("Maximum rectangle excess", worst)
     print("Strict passing threshold", threshold.lo)
-    assert worst < Decimal(".155") < threshold.lo
+    assert worst < Decimal(".153889") < Decimal(".155") < threshold.lo
 
 
 if __name__ == "__main__":
