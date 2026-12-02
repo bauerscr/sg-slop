@@ -4453,6 +4453,199 @@ lower bound in
 \end{equation}
 \end{proof}
 
+\subsection{Magnetic decay across the first collapse threshold}
+\label{sec:magacross}
+
+\begin{proposition}
+\label{pr:magacross}
+For \(0<\beta<6\pi\), \(z\ne0\) and \(x\ne y\), the iterated
+expectation in \eqref{eq:vortexpair} exists in \([0,1]\).
+There is an \(\eta_{\rm mag}>0\) for which the exponential bound
+in \eqref{eq:vortexpair} holds also for
+\(4\pi\le\beta<4\pi+\eta_{\rm mag}\).
+\end{proposition}
+\begin{proof}
+Write \(d=\beta/(4\pi)\). First consider a fixed interaction square
+\(Q\) and a phase with \(U=e^{iA}\in W^{1,1}_{\rm loc}(\R^2)\),
+\(|U|=1\). This includes \(A_{xy}\), since off the two endpoints
+\[
+ |\nabla e^{iA_{xy}(p)}|\le |p-x|^{-1}+|p-y|^{-1}.
+\]
+The unit-modulus function is single-valued, and the boundary integrals
+over small circles about the endpoints vanish in the weak derivative.
+Apply the fixed-support heat expansion of Lemma~\ref{lem:short} and
+the proof of Proposition~\ref{pr:ident} to the two conjugate profiles
+\(\mathbf1_QU,\mathbf1_Q\overline U\). In the short-field logarithms
+of both partition functions subtract the same unshifted neutral scalar
+\(z^2 J_\varepsilon(\mathbf1_Q)\) at a fixed sufficiently small heat
+time \(t\), using the same Gaussian mass in numerator and denominator.
+For the extra scalar in the numerator the absolute spatial integral
+at pair displacement \(r\) is bounded by
+\[
+ \int_{Q\cap(Q-r)}|U(p+r)\overline{U(p)}-1|\,dp
+     \le |r|\int_{Q+B(0,1)}|\nabla U|\,dp \qquad (|r|\le1).
+\]
+The first absolute moment of the short neutral kernel is finite
+uniformly at the cutoffs for \(d<3/2\), with vanishing contribution
+from \(|r|<\delta\) as \(\delta\downarrow0\), by Lemma~\ref{lem:short}.
+The other neutral remainder contains the difference of the smooth
+long field and has the gradient bound from Proposition~\ref{pr:entire}.
+The regular kernels use only \(|U|\le1\). Thus the twice-normalized
+integrals each converge to expectations of exponentials of finite
+real variables and are strictly positive. Here the normalization is
+the Gaussian probability normalization followed by subtraction of
+the common scalar. The short bounds are uniform as the Gaussian
+mass decreases to zero. At fixed \(t,Q\) the long increments converge
+and their common angle becomes uniform as in Proposition~\ref{pr:ident}.
+This gives the BW order of limits and also permits using the massless
+reference with uniform angle before the heat cutoff is removed at
+fixed \(Q\).
+
+At finite cutoff the charge expansion bounds the phase ratio by one
+for positive activity, and the pinning argument of
+Lemma~\ref{lem:phasetwist} makes it nonincreasing under enlargement
+of \(Q\). Both inequalities pass to the fixed-support ratios just
+constructed. A shift of the uniform angle by \(\pi\) covers negative
+activity. Monotonicity then gives the asserted plane limit.
+
+For the decay estimate choose a right neighborhood of \(4\pi\) in
+which the three unit-activity reference defects have a strict margin
+by Corollary~\ref{cor:periodicproof}, shrinking it so that
+\(\beta/(4\pi)<9/8\) there. For each target \(\beta\) from \(4\pi\)
+up to the open right endpoint choose \(\beta'>\beta\) still in this
+neighborhood, and put \(d'=\beta'/(4\pi)\). We construct the cell
+comparison used in Proposition~\ref{pr:vortexpair} at these parameters.
+
+Choose the smooth nonnegative core profile \(v\le1\) of that proof
+inside the disk of radius \(1/4\) in unit cell coordinates. The
+Dirichlet-energy proof of Lemma~\ref{lem:stablecells} uses just
+\(\beta<\beta'\). On a compact neighborhood \(K\) of the core in
+the cell interior, we can further enlarge its comparison covariance.
+Indeed, take the mean-zero angular GFF at frequency \(\beta\) on a
+fixed larger torus, with an independent Gaussian constant of variance
+one, and call its covariance \(C_0\). The covariance of \(\eta_B\)
+minus \(C_0\) is smooth on \(K\times K\) by the interior Green
+function formula in that lemma. Extend this difference to a smooth
+symmetric kernel \(H\) on the larger torus by cutoffs equal to one
+on \(K\). For \(k=8\) the operator
+\((1-\Delta)^{k/2}H(1-\Delta)^{k/2}\) is bounded. Taking \(L\)
+larger than its norm gives \(S=L(1-\Delta)^{-k}\ge H\).
+Use independent cell fields with covariance \(C_0+S\) on the cores.
+The comparison for the ratio follows at finite cutoff by first
+decreasing the target activity to the core profile, then comparing
+the Gaussian insertion coordinates on the cores. The auxiliary
+pinning coordinate in Lemma~\ref{lem:phasetwist} is unchanged by
+this enlargement.
+
+For this comparison one may truncate the massless heat mollifier
+at a fixed distance smaller than the core collar and restore its
+unit integral, on both sides. The discarded test has integral zero
+and exponentially small \(\dot H^{-1}\) norm, by the heat-tail
+estimate in the proof of Theorem~\ref{th:stableloc}. On the cell
+torus the same estimate follows by Fourier series. At fixed support
+the cutoff integrands and their Lipschitz factors cost at most
+\(O(\varepsilon^{-d}e^{C_Q\varepsilon^{-d}})\), whereas the
+Gaussian error is \(O(e^{-c/\varepsilon^2})\). Thus one can use the
+ordinary heat mollifier to compute the limits. The constant coarse
+angle on each retained core factors out before removing this
+truncation.
+
+Let \(b\) be the cell side and \(\lambda=z_b b^{2-d}\) the activity
+in unit coordinates. For a fixed coarse angle \(s\) denote the
+one-cell weight, after subtracting its short neutral scalar
+\(\lambda^2J_\varepsilon(v)\) in unit coordinates, by \(w_\lambda(s)\)
+in the cutoff limit. To verify the limit, use the short torus heat
+kernel of Lemma~\ref{lem:short} with the profiles \(v e^{\pm is}\).
+The independent Gaussian constant allows the short kernel to include
+its constant mode for small \(t\). The remaining long covariance is
+positive and smooth up to the independent \(S\)-field, whose
+\(C^1\) norm has exponential moments of every linear order by the
+Fourier series. The neutral scalar is independent of \(s\).
+The regular series and the weighted neutral remainder therefore
+converge as in Proposition~\ref{pr:entire}, uniformly in \(s\) on
+a fixed complex \(\lambda\)-disk about zero. The resulting weight
+is real, even and positive for small real \(\lambda\), with
+\(w_0=1\). Its Fourier coefficients are nonnegative for \(\lambda>0\):
+at finite cutoff every coefficient is a sum of positive Gaussian
+charge weights times the same positive scalar. The one-charge
+coefficient \(c\) is positive, since it is the integral against \(v\)
+of the positive finite limit of the heat-normalized Gaussian vertex
+mean. At second order the total charges are only \(0,2,-2\).
+Consequently, for real constants \(a_0,a_2\),
+\begin{equation}
+ \log w_\lambda(s)=2c\lambda\cos s+
+       \lambda^2(a_0+a_2\cos(2s))+O(\lambda^3)               \label{eq:magcellharm}
+\end{equation}
+uniformly in \(s\). The scalar used in defining \(w_\lambda\)
+cancels from all phase ratios on the retained cores.
+
+Let \(g=g_b'\asymp b^{2-d'}\) be the calibrated coupling at
+\((\beta',1)\) and set \(\lambda_b=g/c\).
+In a fixed reference torus, the constant \(a_0\lambda_b^2\) per
+site cancels in the defect, and the total cubic error is
+\(O_T(b^{-2}g^3)=o(1)\). For the second harmonic put
+\(h_b=a_2\lambda_b^2\) and interpolate the site log weight as
+\(2g\cos s+\tau h_b\cos(2s)\), \(0\le\tau\le1\).
+Around each site \(i\) condition outside a square of radius
+\(n=\lfloor b^{-1/4}\rfloor\) in lattice units and fix the windings.
+This square fits inside a lifted patch of every reference torus.
+The conditional free angular variance at \(i\) is at least
+\((\beta'/8)\log n-O_{\beta'}(1)\). In fact every unit flow from
+the center to the boundary crosses each of the disjoint concentric
+edge cuts of sizes \(8j+4\), \(0\le j<n\). Cauchy--Schwarz on the
+cuts bounds the unit-conductance resistance below by
+\(\sum_{j<n}(8j+4)^{-1}\), and the Dirichlet covariance is
+\(\beta'\) times this resistance. The conditional free second
+harmonic is consequently bounded in absolute value by
+\(C n^{-\beta'/4}\), uniformly in the conditional mean.
+The oscillation of the interaction in the square is \(O(gn^2)=o(1)\).
+Comparing its conditional density with the free density therefore
+gives
+\[
+ \sup_{i,\tau}|\langle\cos(2s_i)\rangle_\tau|
+    \le C(n^{-2}+gn^2)
+    \le C(b^{1/2}+b^{3/2-d'}).
+\]
+Here \(\beta'\ge4\pi\). Integrating the log-trace derivative in
+\(\tau\) bounds the second-harmonic error by
+\[
+ C_T b^{-2}g^2(b^{1/2}+b^{3/2-d'})
+    =O_T(b^{5/2-2d'}+b^{7/2-3d'})=o(1).
+\]
+This proves convergence of the differences of defects to zero on
+the three reference rectangles. Fix one sufficiently small admissible
+\(b\) for which the auxiliary weight \(w_{\lambda_b}\) passes all
+three tests, and put \(z_b=\lambda_b b^{d-2}>0\).
+
+We spell out the inputs to the remaining comparison. The modified
+phase \(A_2\) in \eqref{eq:vortexenergy} differs from \(A_{xy}\)
+by a single-valued smooth function and is constant on each retained
+core. Gaussian translation gives \eqref{eq:phasecm} also for these
+fixed-support limits. For a smooth compact shift \(g_0\), translating
+the underlying field translates its heat smoothing by the smoothed
+\(g_0\). Replacing this by \(g_0\) changes the cutoff log integral
+by \(O_Q(\varepsilon^{2-d}\|\Delta g_0\|_\infty)\). The cutoff at
+infinity in \eqref{eq:vortexenergy} handles the noncompact shift.
+The core ratio for \(A_2\) is exactly the coarse ratio with translated
+weights \(w_{\lambda_b}(s+a_B)\).
+At this fixed mesh, positive Fourier coefficients give the Gaussian
+shift bound, boundedness of \(\log w_{\lambda_b}\) gives the strip
+bound, and support monotonicity of coarse Fourier observables follows
+by the positive-cosine comparison before integrating the cell fields.
+The positive transfer and the three strict margins supply the
+reflected-tile bound. These are precisely the inputs used after
+\eqref{eq:stablecost} and in Proposition~\ref{pr:vortexpair} to
+identify the coarse phase ratio with its periodic plane limit.
+Restricting to zero winding on the large auxiliary square and
+inserting the seam gives the same product
+\(\operatorname{Tr}(J_k^{N-r'}J_{k+1}^{r'})\) as there.
+The transfer estimate supplies \(C e^{-cbr'}\) and
+\eqref{eq:vortexenergy} costs only a polynomial in \(2+r'\),
+where \(r'=|x-y|/b+O(1)\). This yields exponential decay at \(z_b\).
+The change of scale of \eqref{eq:bw} gives the stated factor
+\(|z|^{1/(2-d)}\) at every nonzero activity.
+\end{proof}
+
 \appendix
 \section{The full subcritical interval}
 \label{sec:full}
