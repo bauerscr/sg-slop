@@ -170,8 +170,10 @@ On periodic cylinders of sufficiently large circumference \(S\),
 every sector of nonzero spatial winding lies at least
 \(c_\beta|z|^{1/y_\beta}\) above the vacuum. The sector of zero
 spatial winding has a positive transfer gap \(\gamma_0(S)\) at
-each fixed \(S\). A sufficient estimate at the intervening
-frequencies is \(\liminf_{S\to\infty}S\gamma_0(S)\ge3+\pi/3\).
+each fixed \(S\). Below \(4\pi\), the single-square test is equivalent
+to \(\liminf_{S\to\infty}S\gamma_0(S)\ge3+\pi/3\). A passing square
+of side \(M\) gives \(\gamma_0(S)\ge1/(8M)\) for every \(S\ge64M\)
+by Theorem~\ref{th:scaledneutral}.
 
 For distinct \(x,y\in\mathbb C\simeq\R^2\), the phase
 \(A_{xy}(u)=\arg((u-x)/(u-y))\) modulo \(2\pi\) has winding \(+1\)
@@ -4120,8 +4122,8 @@ for \(t>0\) and equals two at \(t=1\).
 Throughout \(0<\beta<4\pi\) the finite-size criterion and the
 signed-charge representation give two ways to prove a plane gap.
 We derive bounds on the square trace and the energies of individual
-winding sectors, and a sufficient lower bound on the neutral
-cylinder energy at large circumference.
+winding sectors, and characterize the square test by the neutral
+cylinder gap at large circumference.
 
 \subsection{A positive charge test for the target traces}
 \label{sec:positivecharges}
@@ -5134,24 +5136,23 @@ the upper bound at this value. Equality would imply \(Sg(S)\to0\).
 
 \subsection{A finite-size condition on the neutral cylinder energy}
 
-\begin{theorem}[A sufficient lower bound on the neutral cylinder energy]
+\begin{theorem}[The square test and the large-circumference neutral gap]
 \label{th:scaledneutral}
 Let \(\gamma_0(S)\) be the difference between the two lowest
 energies at zero spatial winding in Proposition~\ref{pr:neutralcylinder}.
-For \(0<\beta<4\pi\) and \(z\ne0\), a sufficient condition for a
-square to pass \eqref{eq:onesquare}, and hence for \(m_{\rm SG}(\beta,z)>0\),
-is
+For \(0<\beta<4\pi\) and \(z\ne0\), a square passes
+\eqref{eq:onesquare} if and only if
 \begin{equation}
      \liminf_{S\to\infty} S\,\gamma_0(S)>
            3+\frac{\pi}{3}-\pi^2 y^2 J_\beta .
                                                         \label{eq:scaledneutral}
 \end{equation}
+If a square of side \(M\) passes, then
+\(\gamma_0(S)\ge1/(8M)\) for every \(S\ge64M\).
+If every square fails, then for any fixed \(S_0>0\),
+\(\gamma_0(S)=O_{\beta,z,S_0}((1+\log(S/S_0))/S)\) as \(S\to\infty\).
 In particular \(\liminf_{S\to\infty}S\gamma_0(S)\ge3+\pi/3\)
-suffices, since \(J_\beta>0\). If every square fails the strict test,
-then for every
-\(\epsilon>0\) there are arbitrarily large \(S\) with a neutral
-excitation of energy at most
-\((3+\pi/3-\pi^2y^2J_\beta+\epsilon)/S\) above the vacuum.
+suffices for a passing square and a positive plane gap, since \(J_\beta>0\).
 \end{theorem}
 \begin{proof}
 Write \(E_j(S)\) for the energies of the full trace in increasing
@@ -5240,13 +5241,49 @@ The polynomial is nonnegative on \([-\kappa,0]\) and strictly
 positive for \(x\ge c-\kappa>3+\kappa\). This contradicts the
 nonzero excitation part. The plane conclusion follows from
 Theorem~\ref{th:main-trace}.
+
+Conversely, suppose a square of side \(M\) passes. For
+\(B=2^k64M\), \(k\ge0\), the proof of Theorem~\ref{th:onesquare} gives
+\(D(B)\le64^{-1}e^{-B/(8M)}\) after taking the cutoff limit.
+Summing \eqref{eq:pressuredefects} at \(B\) gives
+\(E(B)\le192^{-1}e^{-B/(8M)}\).
+To compare different circumferences, take any \(0<R\le S\). By
+rotation, \(Z(T(R,S))\) is the sum of the \(S/R\)-th powers of
+the eigenvalues of the time-\(R\) transfer at width \(R\).
+This sum is at most \(Z(T(R,R))^{S/R}\). Since \(f(S)\ge p_{\beta,z}S\),
+\[
+ \log(1+e^{-R\gamma_0(S)})\le\tau(R,S)
+ \le L(R,S)-p_{\beta,z}RS\le (S/R)E(R).
+\]
+The first inequality retains the neutral vacuum and its first excitation.
+For \(S\ge64M\), choose \(B\le S<2B\) as above and put \(R=B\).
+The right side is at most \(96^{-1}e^{-B/(8M)}\).
+Using \(e^u-1\le2u\) for \(0\le u\le1\) gives
+\(e^{-B\gamma_0(S)}\le48^{-1}e^{-B/(8M)}\), as claimed.
+
+Finally suppose every square fails. The directional test at \((S/2,S)\)
+then gives \(s_S(1/2)\ge c_0=\sqrt{5/4}-1\), as above.
+Write \(\Gamma(S)=E_1(S)-E_0(S)\) for the gap of the full trace.
+Taking \(R=S/4\) in the rectangle bound gives
+\[
+ c_0\le s_S(1/2)\le e^{-S\Gamma(S)/4}s_S(1/4)
+              \le \exp\{4E(S/4)-S\Gamma(S)/4\}.
+\]
+By \eqref{eq:logsquareexcess}, \(E(S/4)\le E(S_0)+(\pi/3)\log(S/(4S_0))\)
+for \(S\ge4S_0\). Thus \(\Gamma(S)\to0\) with the asserted upper bound.
+Theorem~\ref{th:windinggap} separates all nonzero winding sectors from the
+vacuum by a fixed positive energy for large \(S\), so
+\(\Gamma(S)=\gamma_0(S)\) for all sufficiently large \(S\).
 \end{proof}
 
 The use of odd derivatives under inversion has a precedent in
 finite-size spectral bounds for conformal field theory
 \cite{Hellerman}. Here the inversion identity follows from rotation
-after averaging the circumference. Estimate~\eqref{eq:scaledneutral}
-still has to be proved at the intervening couplings.
+after averaging the circumference. To deduce \eqref{eq:scaledneutral}
+from a positive gap in the BW plane vacuum, it now suffices to find
+a sequence \(S_j\to\infty\) along which \(\gamma_0(S_j)\) stays bounded
+away from zero. This comparison remains open even at \(\beta=2\pi\),
+where Theorem~\ref{th:selfdualheight} gives a positive plane mass.
 
 \paragraph{Canonical coefficients on the square.}
 The logarithmic bound also controls the large-particle asymptotics
