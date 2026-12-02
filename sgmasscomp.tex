@@ -412,6 +412,33 @@ sum two. Consequently \(|Z_{\rm pr}-1|\le2(e^{h(t)}-1)\) and
 Use this bound four times on \(T\) and once on \(2T\).
 \end{proof}
 
+One can also certify passage at \(|\mu|M=22\), and failure at \(20\).
+Let \(H_*\) be the positive sum bounding \(|H_\xi|\) in
+\eqref{eq:bessel}, with the character replaced by one.
+For the two nonsquare shapes the longer period is at least twice the
+shorter one. Retaining the two shortest images gives
+\[
+ H_*\le \frac{8t}{\pi}K_1(t)+B(t),\qquad
+ B(t)=\frac{t e^{-2t}}{\pi}\left(24+\frac{64}{1-e^{-t}}\right).
+\]
+Here \(B(t)\) bounds the six other images in the first shell and
+all shells \(j\ge2\). The signed spin average of each image character
+is \(1\) if both image indices are even and \(-1\) otherwise. Thus
+the linear part of \(Z_{\rm pr}-1\) has absolute value at most
+\(H_*\), and its nonlinear remainder is at most \(e^{H_*}H_*^2\).
+At \(t\ge11\) the Bessel upper bound above gives \(H_*<2.2\,10^{-4}\)
+on the nonsquares. At \(t\ge22\) the bound \eqref{eq:shell} gives
+\(H_*<1.26\,10^{-7}\) on any of the shapes. Applying the latter to the square
+and to every double gives \(\max_u |D_{\rm pr}(T_u(M))|<8.85\,10^{-4}\)
+for \(|\mu|M\ge22\). For the rectangle \(T(2M,M/2)\) at
+\(|\mu|M=20\), the two shortest images contribute
+\(8tK_1(t)/\pi\) with positive sign to the linear part, with \(t=10\).
+Using \(K_1(t)\ge e^{-t}\sqrt{\pi/(2t)}\) from the same integral,
+the linear lower bound \(8tK_1(t)/\pi-B(t)\), and the remainder
+bound gives \(\log Z_{\rm pr}(T)>4.55\,10^{-4}\).
+Equation~\eqref{eq:shell} on \(2T\) then yields
+\(D_{\rm pr}(T)>1.8\,10^{-3}>\delta_0\).
+
 The following values of \(D_{\rm pr}\) show the size of the three
 effects. The proof of \eqref{eq:margin} uses no numerical determinant.
 \begin{center}
@@ -431,8 +458,7 @@ For reproduction one may sum \eqref{eq:bessel} over
 \((64/\pi)t e^{-17t}/(1-e^{-t})\). Small differences can be retained
 by summing \(F_\xi-1=\operatorname{expm1}(H_\xi)\) and evaluating
 \(\log Z_{\rm pr}=\operatorname{log1p}(Z_{\rm pr}-1)\).
-An independent evaluation uses the Fock product at fixed
-\(\xi_1\):
+An independent evaluation uses the Fock product at fixed \(\xi_1\),
 \begin{align*}
  E_{\xi_1}^{\rm vac}(S)&=\frac{2|\mu|}{\pi}
     \sum_{l\ge1}\frac{\cos(2\pi l\xi_1)}{l}K_1(lS|\mu|),\\
@@ -481,7 +507,7 @@ The thermal factors tend to
 \(wb_j\gtrsim\min(j,w-j)\). This proves \eqref{eq:free}, including
 the common-mode trace and the normalization of the winding sum.
 
-\subsection{Separated charge coefficients at \(4\pi\)}
+\subsection{Separated charge coefficients at the free fermion point}
 
 Use the Jacobi functions with periods \(1,\tau\),
 \[
@@ -522,7 +548,8 @@ The mean-zero periodic Green function of \(-\Delta\) is
                +\frac{(\Im(x/S))^2}{2t}+c_T .
 \]
 The theta quasi-periods, logarithmic singularity and
-\(-\Delta G_T=\delta_0-1/\vol\) determine it up to \(c_T\).
+\(-\Delta G_T=\delta_{\{0\}}-1/\vol\) determine it up to \(c_T\),
+where \(\delta_{\{0\}}\) denotes the Dirac measure at the origin.
 At the diagonal its heat regularization
 \(G_{T,\varepsilon}=e^{\varepsilon^2\Delta}G_T\) is
 \(-(\log\varepsilon+\log b_*)/(2\pi)+c_T+o(1)\).
@@ -679,10 +706,10 @@ an integrable bound \(C|r|^{2-2d_\beta}\) on the disk. Its
 \(\beta\)-derivative costs at most \(C(1+|\log|r||)\).
 This proves convergence to the common point-separation answer.
 
-Here are details for the nearest-neighbor cutoff. Use physical
-arguments in \(G_{a,T}(r)=G_{n,w}(r/a,0)\), writing the periodic
-inverse Laplacian as a kernel. The exact coefficient uses the
-Riemann sum \(a^2\sum_r\) and pair kernel
+For the nearest-neighbor cutoff let \(G_{a,T}\) denote the periodic
+inverse Laplacian in physical coordinates, so that
+\(G_{a,T}(r)=G_{n,w}(r/a,0)\). The coefficient uses the Riemann sum
+\(a^2\sum_r\) and the pair kernel
 \begin{equation}
  \left(\frac{g_a}{za^2}\right)^2
  e^{-\beta(G_{a,T}(0)-G_{a,T}(r))} W_{\beta,T}(r),            \label{eq:latpair}
@@ -762,6 +789,30 @@ Their innermost contributions are therefore uniformly summable on
 every compact \(\beta\)-interval below \(8\pi\). Passing to the
 Riemann integral proves the lattice assertion.
 \end{proof}
+
+For a numerical test on both sides, the table gives
+\(c_2(\beta,T)/\vol\) at \(M=1\) from \eqref{eq:c2}. Subtracting
+\(B_\beta|r|^{-2d_\beta}\) on the centered rectangle and integrating
+this power explicitly along each radius gives a regular two-dimensional
+quadrature. The angular integral splits at the ray through the corner.
+Using 64 and 100 Gauss--Legendre nodes per variable gave the same
+displayed digits.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(\beta/\pi\)& \(T(1,1)\)& \(T(1/2,1)\)& \(T(2,1/2)\)\\
+\midrule
+3.9 & \(-37.39545\) & \(-36.66055\) & \(-36.83504\)\\
+4.0 & \(-39.12404\) & \(-39.12404\) & \(-39.12404\)\\
+4.1 & \(-41.02237\) & \(-41.80529\) & \(-41.56356\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+As a separate check, evaluating \eqref{eq:latpair} by the discrete
+Fourier transform of \(1/\lambda_a\) with its zero mode omitted and
+\(m_*=1\) gives all nine entries within \(0.00052\) at \(a=1/512\).
+The table measures the response at zero activity. The threshold
+test in Section~\ref{sec:dirac} uses the full trace at nonzero activity.
 
 \section{What would prove a neighborhood of the free fermion point}
 \label{sec:next}
