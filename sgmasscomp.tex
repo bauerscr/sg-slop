@@ -2617,7 +2617,16 @@ mixed cutoffs identifies the calibrated mollified vertices with the
 heat vertices in \eqref{eq:bw}. One can pin the massless Gaussian
 by a smooth unit-average test outside that support and then adjoin
 the uniform phase. The regular part of its covariance is smooth
-on the support. The preceding moment bound gives uniform
+on the support. For the heat mollifier one may first truncate its
+displacement on a fixed collar and renormalize it to mass one.
+The discarded difference has integral zero, and its free field
+variance is \(O(e^{-c_Q/\varepsilon^2})\). Indeed its first absolute
+moment and \(L^2\) norm are exponentially small, which bounds its
+\(\dot H^{-1}\) norm by splitting at \(|p|=1\). The error in the
+finite-support tilted integrals still tends to zero, since
+the cutoff density is bounded by \(e^{C_Q\varepsilon^{-d_\beta}}\).
+The compactly supported displacement argument now applies to
+both regularizations. The preceding moment bound gives uniform
 integrability for the real-exponential tilt, including with a
 smeared mean-zero height squared by Gaussian moments and
 Hölder's inequality. It applies also to bounded profiles by a
