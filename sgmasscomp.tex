@@ -3877,6 +3877,147 @@ At \(\beta=2\pi\), \eqref{eq:free} and Poisson summation give
 \eqref{eq:zerowindingtest} already occurs with a periodic real
 Gaussian fluctuation and a single common angle.
 
+\subsection{An integer Gaussian sum for the zero-winding test}
+\label{sec:integergap}
+
+Fix \(0<\beta<4\pi\) and use the calibrated positive activity
+\(g=g_a(\beta,|z|)\) in \eqref{eq:tuning}. On a fixed square torus
+\(T=T(M,M)\) write \(N=M/a\), \(V=N^2\), and let \(L\) be the
+positive unscaled nearest-neighbor Laplacian on its vertices.
+At small mesh put \(t=2\log(1/g)\), \(u=t/\beta\), \(A=I+uL\).
+For a fixed vertex \(o\) define the ordinary integer Gaussian sum
+\[
+ H_a(T)=\sum_{\substack{n\in\mathbb Z^{V}\\ n_o=0}}
+       \exp\!\left[-\frac{(2\pi)^2}{2\beta}(n,LA^{-1}n)\right],
+\]
+with the counting inner product. The root selects one member of
+each common-integer-shift class.
+
+\begin{proposition}[Integer-height square test]
+\label{pr:integergap}
+With these conventions,
+\begin{equation}
+ D^{(0,0)}(M)=\lim_{a\downarrow0}
+          \log\frac{H_a(T)^4}{H_a(2T)}.                      \label{eq:intdefect}
+\end{equation}
+Both sums in the ratio use the same \(a\) and \(t\). If at a given
+\(\beta,z\)
+\begin{equation}
+ \limsup_{M\to\infty}\lim_{a\downarrow0}
+          \frac{H_a(2T)}{H_a(T)^4}>\frac45,                 \label{eq:intsquare}
+\end{equation}
+then \(m_{\rm SG}(\beta,z)>0\). This inequality is equivalent to
+the existence of a square passing Theorem~\ref{th:onesquare}.
+In both formulas one may truncate the integer interaction to graph
+distance \(\lceil(\log(1/a))^3\rceil\) by \eqref{eq:inttruncate}
+below.
+\end{proposition}
+\begin{proof}
+In angular coordinates replace the single-site weight by
+\[
+ W_g(s)=\sum_{j\in\mathbb Z}g^{j^2}e^{ijs}
+       =\sqrt{\frac{2\pi}{t}}\sum_{n\in\mathbb Z}
+                           e^{-(s-2\pi n)^2/(2t)} .
+\]
+The second identity is Poisson summation. Uniformly in \(s\),
+\(\log W_g(s)=2g\cos s+O(g^2)\). The resulting error in the
+log integral on \(T\) is \(O(Vg^2)=O_{T,\beta,z}(a^{2-2d_\beta})\).
+Expand the Gaussian sum at every site and unfold the common angular
+coordinate by fixing \(n_o=0\). In winding \((0,0)\), the angular
+heights now range over \(\R^V\). Completing the square for
+\[
+ \frac{1}{2\beta}(\theta,L\theta)
+                  +\frac1{2t}\|\theta-2\pi n\|^2
+\]
+gives conditional mean \(2\pi A^{-1}n\), covariance \(tA^{-1}\),
+and the exponent in \(H_a\). The measure per original site is
+\(d\theta/\sqrt{2\pi\beta}\). Thus the replaced integral is exactly
+\((2\pi/\beta)^{V/2}(\det A)^{-1/2}H_a(T)\).
+
+Write \(L=4(I-P)\) for simple random walk and put
+\(\rho=4u/(1+4u)\). Expanding the logarithm gives
+\[
+ V^{-1}\log\det A
+   =\log(1+4u)-\sum_{j\ge1}\frac{\rho^j}{j}P_T^j(o,o).
+\]
+For \(j<N\) the return probability equals the one in \(\mathbb Z^2\).
+Replacing all probabilities by the plane probabilities therefore
+changes the log determinant by at most \(V\rho^N/(1-\rho)\).
+The plane expression is a bulk term. In particular at fixed \(M\)
+the absolute error in replacing the cutoff zero-winding defect by
+the logarithm in \eqref{eq:intdefect} is bounded by
+\[
+ C V\bigl[g^2+(1+4u)\rho^N\bigr]=o(1),
+\]
+since \(u=O_{\beta,z}(\log(1/a))\). This proves \eqref{eq:intdefect}.
+The comparison of the full and zero-winding defects following
+Theorem~\ref{th:windinggap} now gives \eqref{eq:intsquare}, including
+the converse for a passing square.
+
+For the truncation replace \(LA^{-1}\) by
+\begin{equation}
+ K_r=\frac{1-\rho}{u}\sum_{j=1}^r\rho^j(I-P^j).
+                                                               \label{eq:inttruncate}
+\end{equation}
+Each summand is the quadratic form of a ferromagnetic interaction
+of range at most \(j\). The infinite sum is \(LA^{-1}\).
+For \(-1\le x\le1\) one has \(0\le1-x^j\le j(1-x)\). Comparing
+the omitted tail to the \(j=1\) term gives
+\[
+ K_r\le LA^{-1}\le(1+\delta_r)K_r,\qquad
+ \delta_r=\rho^r\left(\frac{r+1}{1-\rho}
+                       +\frac{\rho}{(1-\rho)^2}\right).
+\]
+For a positive definite precision \(B\) in \(V-1\) coordinates,
+Poisson summation shows that
+\(\sum_n e^{-(1+\delta)(n,Bn)/2}\ge
+ (1+\delta)^{-(V-1)/2}\sum_n e^{-(n,Bn)/2}\) for \(\delta\ge0\),
+since the dual Gaussian sum increases. Apply this on the rooted
+coordinates. The change in \(\log H_a(T)\) is between zero and
+\((V-1)\log(1+\delta_r)/2\) when the tail is removed.
+For the stated \(r\), \(\rho^r\le e^{-c_{\beta,z}(\log(1/a))^2}\),
+so the error tends to zero on both tori.
+\end{proof}
+
+The integer variables also carry the continuum height covariance
+on mean-zero tests. To see this in the BW order of limits, take
+the massless lattice plane with the interaction restricted to a
+fixed \(Q\), as in Proposition~\ref{pr:ident}. Use \(W_g\) on
+the interacting sites and, given a real representative \(\theta\),
+draw their integers independently with probabilities proportional to
+\(e^{-(\theta_i-2\pi n_i)^2/(2t)}\). For any smooth test \(f\)
+supported in the interior of \(Q\), take cell-integral weights
+\(f_{a,i}\) and write \(n_a(f)=\sum_i f_{a,i}n_i\). Differentiating
+the one-site sum gives
+\[
+ \E(2\pi n_i-\theta_i\mid\theta)=t(\log W_g)'(\theta_i),
+ \qquad
+ \operatorname{Var}(2\pi n_i\mid\theta)
+           =t+t^2(\log W_g)''(\theta_i).
+\]
+Both log derivatives are \(O(g)\) uniformly by the Fourier series.
+Conditional independence then yields
+\[
+ \E|2\pi n_a(f)-\theta_a(f)|^2
+ \le C\big[(t+t^2g)a^2\|f\|_2^2+t^2g^2\|f\|_1^2\big]\to0 .
+\]
+For mean-zero tests the individual smeared heights are independent
+of the choice of common representative. The bounded density ratio
+between the original and replaced fixed-support measures lies
+between \(e^{-C|Q|a^{-2}g^2}\) and \(e^{C|Q|a^{-2}g^2}\) on
+enlarging \(C\) to include the normalization. Gaussian domination
+\eqref{eq:subg} on these tests gives convergence of their second
+moments under the replacement. Hence for real compact mean-zero
+\(f,h\),
+\[
+ \beta\operatorname{Cov}_{\beta,z}(\varphi(f),\varphi(h))
+   =(2\pi)^2\lim_{Q\uparrow\R^2}\lim_{a\downarrow0}
+       \operatorname{Cov}_{W_g,Q}\big(n_a(f),n_a(h)\big).
+\]
+The remaining estimate in \eqref{eq:intsquare} concerns interacting
+integer heights. The interaction in \eqref{eq:inttruncate} has
+vanishing physical range but increasing range in lattice units.
+
 \section{The mass gap at the self-dual radius}
 
 At \(\beta=2\pi\) the signed-charge covariance of
