@@ -7322,6 +7322,97 @@ still summable at dyadic sizes. The required control at growing
 cumulant orders, or another estimate proving \(\sum_j r_j=\infty\),
 remains open.
 
+\subsection{Testing the candidate radius \texorpdfstring{\(2\pi\)}{2 pi} for the three rectangles}
+\label{sec:etaprobe}
+
+The upper endpoint of the range of Corollary~\ref{cor:sixcriterion}
+limits \(\eta_{\rm rect}\) to \(2\pi\). To test whether that value
+is attained, take \(d=\beta/(4\pi)\), \(z=1\), and \(M_*=40/A\)
+as in Proposition~\ref{pr:etaradius}. Define an explicit reference
+function from the integrable particle spectrum and the contribution
+of one particle winding once around either axis. In the conformal
+normalization of \cite[Eqs.~(5)--(11)]{Rut}, the coupling at BW unit
+activity is \(b_*^d\), by the two-point coefficient in
+\eqref{eq:pairope}. With \(h=d/2\) and \(\xi=d/(2-d)\),
+Zamolodchikov's mass formula \cite{ZamMass} gives the reference masses
+\[
+ m_s=\frac{2\Gamma(\xi/2)}{\sqrt\pi\,\Gamma((1+\xi)/2)}
+       \left[\frac{\pi b_*^d\Gamma(1-h)}{\Gamma(h)}\right]^{1/(2-d)},
+ \qquad m_j=2m_s\sin(\pi j\xi/2),\quad 1\le j<1/\xi .
+\]
+Count \(m_s\) twice for soliton and antisoliton and each \(m_j\) once.
+The one-particle momentum integral along a circle of length \(R\)
+is \(\int_\R e^{-R\sqrt{p^2+m^2}}dp/(2\pi)=mK_1(mR)/\pi\).
+Define
+\[
+ B_d(R,S)=\sum_m\frac{m}{\pi}
+               \big[S K_1(mR)+R K_1(mS)\big],\qquad
+ D^{(1)}_d(T)=4B_d(R,S)-B_d(2R,2S).
+\]
+These formulas define \(D^{(1)}\) independently of any identification
+of an integrable regularization with the BW field.
+
+Throughout \(1/2\le d\le3/2\) all three reference defects are
+strictly below \(5.71\,10^{-4}\). Here are details of the enclosure.
+Divide this interval into \(2048\) equal closed intervals. On each,
+interval evaluation of the formula gives \(m_s>5.5\). For each log
+gamma factor shift its argument \(x\) to \(v=x+8\) by recurrence.
+Enclose the correction to
+\((v-1/2)\log v-v+\tfrac12\log(2\pi)\) between
+\(1/(12v)-1/(360v^3)\) and \(1/(12v)\) by the signed Stirling
+remainder. Since \(\xi\ge1/3\), the first breather, when present,
+has mass at least \(m_s\), and the second at least \(\sqrt3 m_s>9.5\).
+These exhaust the breather list here. The function \(mK_1(ma)\)
+decreases with \(m\). Use
+\[
+ K_1(x)\le k(x):=e^{-x}\sqrt{\pi/(2x)}(1+3/(8x)),
+\]
+by \(\sqrt{1+v/2}\le1+v/4\) in
+\(K_1(x)=x\int_1^\infty e^{-xu}\sqrt{u^2-1}\,du\) with \(v=u-1\).
+The shorter side is at least \(M_*/2\) and at most \(M_*\), and
+the longer side lies between \(M_*\) and \(2M_*\). With
+\(b(m)=4mM_*[2k(mM_*/2)+k(mM_*)]/\pi\), the sum is therefore
+bounded by \(3b(5.5)+b(9.5)<5.71\,10^{-4}\). In particular, proving
+the following one-sided error bound would give the optimal value
+\(\eta_{\rm rect}=2\pi\):
+\[
+ \sup_{\substack{1/2\le d<3/2\\u\in\U}}
+ \left[D_{4\pi d,1}(T_u(M_*))-D^{(1)}_d(T_u(M_*))\right]
+ \le 4.0\,10^{-4}.
+\]
+
+A numerical comparison uses the cylinder vacuum scaling function
+\(Y(m_sS)\) from the Destri--de Vega integral equation
+\cite[Eqs.~(19)--(22)]{Rut}, with angular parameter \(\pi(1-d/2)\).
+For \(R/S=4\), the contribution of the cylinder vacuum to the defect
+in that description is \(-16Y(m_sS)+4Y(2m_sS)\). The values below
+use \(R=2M_*,\ S=M_*/2\).
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\(\beta/\pi\)& \(D^{(1)}_d(T)\)& cylinder vacuum contribution\\
+\midrule
+1.76 & \(1.11316\,10^{-3}\) & \(1.11313\,10^{-3}\)\\
+1.80 & \(9.57891\,10^{-4}\) & \(9.57872\,10^{-4}\)\\
+2    & \(5.42102\,10^{-4}\) & \(5.42098\,10^{-4}\)\\
+3    & \(9.48153\,10^{-5}\) & \(9.48152\,10^{-5}\)\\
+4    & \(1.19849\,10^{-7}\) & \(1.19849\,10^{-7}\)\\
+5    & \(5.78978\,10^{-22}\)& \(5.78978\,10^{-22}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two numerical crossings of \(2^{-10}\) on this rectangle occur
+at \(\beta/\pi=1.7946953\) and \(1.7946897\), respectively.
+Both lie below the left endpoint \(2\pi\) needed for the candidate
+radius. The file \texttt{sgmasscomp-eta-check.py} reproduces the
+interval enclosure and the two numerical calculations, including a
+refinement of the rapidity grid and a check against the free fermion
+series. The cylinder calculation retains only the ground-state
+energy. In a spectral representation
+\(\log Z(R,S)=-R E_0(S)+\tau(R,S)\), the excited states contribute
+\(4\tau(R,S)-\tau(2R,2S)\) to the defect. Controlling the full BW
+torus remainder uniformly in \(d\) remains open.
+
 \subsection{A boundary divergence at the second threshold}
 
 There is a separate ultraviolet problem with the sharp square in
@@ -7446,5 +7537,12 @@ across the additional ultraviolet subtractions.
   \emph{Another derivation of a sum rule for the two-dimensional
   two-component plasma}, Physica A \textbf{279} (2000), 260--267.
   \href{https://arxiv.org/abs/cond-mat/9909261}{arXiv:cond-mat/9909261}.
+\bibitem{ZamMass} Al. B. Zamolodchikov,
+  \emph{Mass scale in the sine-Gordon model and its reductions},
+  Internat. J. Modern Phys. A \textbf{10} (1995), 1125--1150.
+  \href{https://doi.org/10.1142/S0217751X9500053X}{doi:10.1142/S0217751X9500053X}.
+\bibitem{Rut} S. B. Rutkevich, \emph{On the ground-state energy of the
+  finite sine-Gordon ring},
+  \href{https://arxiv.org/abs/2007.06489}{arXiv:2007.06489}.
 \end{thebibliography}
 \end{document}
