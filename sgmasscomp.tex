@@ -1764,6 +1764,192 @@ Since \(K\le(v/n)I\), \(F_s=\exp\int_T f_s\) satisfies
 \(\E F_s(b+\sqrt{1-s}\,X)\) on \(0\le s\le1\) gives the result.
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{th:pihalf}]
+Set \(d=1/8,\ z=5,\ c=\beta/(4\pi^2)=1/(8\pi)\), and let
+\(\eta=\eta(i)\). Lemma~\ref{lem:squaregausslower} gives
+\(L_{\pi/2,5}(2)\ge4p_{\rm G}\), where
+\[
+ p_{\rm G}^{15}=(15/8)^{15}\pi\,5^{16}e^\gamma,\qquad
+ p_{\rm G}>11.706 .
+\]
+It remains to bound \(L_{\pi/2,5}(1)\) from above.
+
+\emph{The free square and its vertex normalization.}
+By \eqref{eq:free} and Poisson summation the free square trace is
+\[
+ G=2\eta^{-2}\left(\sum_{j\in\Z}e^{-4\pi j^2}\right)^2<3.389 .
+\]
+Condition on winding \(w\in\Z^2\) and on the uniform common angle
+\(u\). The angle is \(u+2\pi w\cdot t\) plus a mean-zero Gaussian
+field. Its Fourier variances at heat cutoff \(\varepsilon\) are
+\(g_p^\varepsilon=g_p e^{-4\pi^2\varepsilon^2|p|^2}\), where
+\(g_p=c/|p|^2\) for \(0\ne p\in\Z^2\). The uncut single-vertex
+factor with the common angle fixed is
+\begin{equation}
+ W=\lim_{\varepsilon\downarrow0}\varepsilon^{-d}
+       e^{-\sum_{p\ne0}g_p^\varepsilon/2}
+   =(4\pi e^{-\gamma/2}\eta^2)^d .                         \label{eq:pihalfvertex}
+\end{equation}
+For the constant in this identity, put \(q_0=e^{-2\pi}\) and
+\[
+ \Theta(\zeta)=2e^{-\pi/6}\sin(\pi\zeta)
+   \prod_{j\ge1}(1-q_0^j e^{2\pi i\zeta})(1-q_0^j e^{-2\pi i\zeta}).
+\]
+The mean-zero square Green function is
+\(-\log|\Theta(\zeta)|/(2\pi)+(\Im\zeta)^2/2\).
+Indeed the product gives periodicity of this expression, a single
+logarithmic pole modulo the periods, and horizontal mean
+\(\int_0^1\log|\Theta(x+iv)|\,dx=\pi v-\pi/6\) for \(0<v<1\).
+Thus the Green function has zero area mean and solves
+\(-\Delta G_T=\delta_0-1\). Since \(|\Theta'(0)|=2\pi\eta^2\),
+its regular part at zero is \(-\log(2\pi\eta^2)/(2\pi)\). A planar
+heat step of time \(\varepsilon^2\) has mean log radius
+\(\log\varepsilon+\log2-\gamma/2\). Applying this heat step to the
+Green function proves \eqref{eq:pihalfvertex}.
+
+\emph{Removing the high Fourier modes.}
+Add an independent constant angular Gaussian of variance
+\(g_0^\varepsilon=g_0=c\). Averaging \(u\) absorbs this addition
+exactly by Haar invariance. Starting at zero, accumulate independent
+Gaussian covariances with eigenvalues \(\min(s,g_p^\varepsilon)\),
+including \(p=0\). Their derivative at almost every \(s\) is the
+orthogonal projection \(\Pi_s\) onto \(g_p^\varepsilon>s\).
+Its constant diagonal \(N_\varepsilon(s)\) is its rank. Stop at
+\(q=c/1024\), and set
+\[
+ A_\varepsilon(s)=10\varepsilon^{-d}
+        \exp\left[-\tfrac12\sum_p\min(s,g_p^\varepsilon)\right].
+\]
+After this integration the conditional weight at any remaining
+background angle \(b\) is at most
+\[
+ \exp\left\{A_\varepsilon(q)\int_T\cos b
+                   +\tfrac12\int_0^q A_\varepsilon(s)^2\,ds\right\}.
+\]
+In fact use the Hessian identity in Lemma~\ref{lem:pihalfband} with
+\(f=A_\varepsilon(s)\cos\). The diagonal term is accounted for by
+\(2A_\varepsilon'=-N_\varepsilon A_\varepsilon\), and
+\(\langle\sin b,\Pi_s\sin b\rangle\le\int_T\sin^2 b\le1\).
+The displayed expression with \(q\) replaced by \(s\) is therefore
+a supersolution for the Gaussian integration up to \(s\).
+This comparison follows on a finite Fourier truncation by convolution
+with the remaining covariance from \(s\) to \(q\). At fixed
+\(\varepsilon\) the truncated fields converge in mean square and
+the initial weight is bounded by \(\exp(10\varepsilon^{-d})\), so
+the truncation can be removed.
+
+By \eqref{eq:pihalfvertex} the limiting amplitude is
+\[
+ A=\lim_{\varepsilon\downarrow0}A_\varepsilon(q)
+   =10 W\exp\left\{\tfrac12\left[\sum_{p\ne0}(g_p-q)_+-q\right]\right\}
+   <18.900 .
+\]
+Covering each lattice point counted by \(N_\varepsilon(s)\) by its
+unit square gives \(N_\varepsilon(s)\le
+\pi(\sqrt{c/s}+1/\sqrt2)^2\) for \(0<s\le q\).
+Since \(A_\varepsilon(s)^2/A_\varepsilon(q)^2
+=\exp\int_s^q N_\varepsilon(t)\,dt\) and \(\pi c=d\), the additive
+error in the log weight satisfies
+\begin{equation}
+ \limsup_{\varepsilon\downarrow0}\tfrac12\int_0^q A_\varepsilon(s)^2\,ds
+ \le\frac{A^2 q}{2(1-d)}
+       \exp\big(2\pi\sqrt{2cq}+\pi q/2\big)<0.0081 .         \label{eq:pihalftail}
+\end{equation}
+The remaining covariance has eigenvalues \((g_p^\varepsilon-q)_+\).
+Only the fixed set \(\{p:g_p>q\}\) can contribute. Its Gaussian
+integral thus passes to the limit with eigenvalues \((g_p-q)_+\);
+bounded convergence also applies to the averages in \(u,w\), by the
+uniform bound on the conditional weight just obtained.
+
+\emph{Integrating the remaining modes.}
+Take
+\[
+ (\ell_0,\ldots,\ell_9)=(1,2,21/4,9,20,35,83,132,350,1024),
+ \qquad s_i=c/\ell_i,\qquad n_i=5\cdot2^{i-1}\quad(1\le i\le9).
+\]
+For \(i=9,8,\ldots,1\), integrate a covariance with eigenvalues
+\(k_{i,p}=(\min(g_p,s_{i-1})-s_i)_+\), including \(p=0\).
+These sum to the remaining covariance. Each has operator norm
+\(h_i=s_{i-1}-s_i\) and constant diagonal \(v_i=\sum_p k_{i,p}\).
+The finite sums give \(n_i h_i\le v_i\) and the componentwise lower
+bounds \(v_i\ge\underline v_i\), where
+\[
+ 10^6(\underline v_1,\ldots,\underline v_9)=
+ (99471,123345,68525,100682,70010,107904,58074,121881,134177).
+\]
+For example these sums can be evaluated by taking the multiplicity
+of each \(r=\max(1,j^2+k^2)\) for \(-32\le j,k\le32\) and summing
+\(c(\min(1/r,1/\ell_{i-1})-1/\ell_i)_+\) with that multiplicity.
+Starting with \(F_9=P_{v_9}\exp[(A/n_9)\cos]\), define
+\(F_i=P_{v_i}(F_{i+1}^2)\) down to \(i=1\).
+Lemma~\ref{lem:pihalfband} applies at each step since \(n_ih_i\le v_i\);
+the square comes from \(n_{i+1}/n_i=2\). At fixed winding the final
+bound has the angle dependence \(\exp\int_T 5\log F_1(u+2\pi w\cdot t)\).
+By Jensen this is at most \(\int_T F_1(u+2\pi w\cdot t)^5\,dt\).
+Integrating \(u\) gives the same answer for every \(w\). Restoring
+the free trace and \eqref{eq:pihalftail} yields
+\begin{equation}
+ L_{\pi/2,5}(1)\le\log G+0.0081+
+           \log\int_0^{2\pi}F_1(u)^5\,\frac{du}{2\pi}.      \label{eq:pihalfupper}
+\end{equation}
+
+\emph{A finite upper bound for the angle integral.}
+All Fourier coefficients here are nonnegative. They remain so under
+heat convolution and products. Group them by their indices modulo
+\(64\), so that the mass in class zero bounds the desired constant
+coefficient. Products give cyclic convolutions of the class masses.
+In class \(r=0,\ldots,63\) heat convolution multiplies its mass by
+at most \(\exp(-v_i\min(r,64-r)^2/2)\). Increasing \(A\) in the
+initial exponential increases each Fourier coefficient by its power
+series. The following integer recurrence specifies the upper bound.
+
+Put \(B=10^{16}\) and \(a=18.900/1280\). Start with
+\[
+ b_r=1+\left\lceil B\sum_{j=0}^8\frac{(a/2)^j}{j!}
+             \sum_{\substack{0\le k\le j\\2k-j\equiv r\;(\mathrm{mod}\,64)}}
+                     {j\choose k}\right\rceil .
+\]
+The omitted Taylor mass in all classes together is at most
+\(a^9/(9!(1-a/10))<1/B\). For integer vectors let
+\((b*e)_r=\lceil B^{-1}\sum_{k=0}^{63}b_k e_{r-k\bmod64}\rceil\).
+For \(i=9,\ldots,1\) put \(t_r=\underline v_i\min(r,64-r)^2/2\)
+and replace each \(b_r\) by
+\(\lceil b_r/(\sum_{j=0}^{16}t_r^j/j!)\rceil\). If \(i>1\), then
+replace \(b\) by \(b*b\). Every rounding is upwards. The final
+bound, in units of \(1/B\), is
+\[
+ \big[((b*b)*(b*b))*b\big]_0=373887114943563586619
+                    <37389 B .
+\]
+All scalar enclosures above follow from \(3.1415926<\pi<3.1415927\),
+\(0.57721<\gamma<0.57722\) and \(0.76822<\eta<0.76823\). For the
+last enclosure it suffices to retain the first three factors of
+the eta product and bound the remaining product below by
+\(1-q_0^4/(1-q_0)\). The companion
+\texttt{sgmasscomp-pihalf-check.py} verifies these enclosures, the
+finite sums and the recurrence using rational arithmetic.
+
+Combining the two square bounds gives
+\[
+ D_{\pi/2,5}(T(1,1))
+ <4\big[\log(3.389\cdot37389)+0.0081-11.706\big]
+ <0.208<\log(5/4).
+\]
+At unit side and activity \(5\), Theorem~\ref{th:onesquare},
+Lemma~\ref{lem:integrableinputs} and Corollary~\ref{cor:periodiclift}
+give the BW real vacuum and the lower bound \(1/8\). The fixed-square
+traces at sides \(1,2\) are continuous in \(\beta\) near \(\pi/2\):
+in Lemma~\ref{lem:smallshort} choose \(d_+<1\) uniformly there.
+Each short kernel is continuous by dominated convergence in its
+recursion, the series is uniformly summable, and the smooth long
+field and the Gaussian winding weights vary continuously.
+The strict inequality therefore persists. Finally
+\eqref{eq:gapscaling} rescales the bound from \(5\) to every
+\(z\ne0\); the passing square has side \((5/|z|)^{1/y_\beta}\).
+At \(\pi/2\) one has \(1/y_\beta=8/15\). This finishes the proof of
+Theorem~\ref{th:main-smallgap}.
+\end{proof}
+
 \part{Mass gap near the free fermion point $\beta \in [4\pi-\eta,4\pi+\eta]$}
 \section{A bosonic calculation across \texorpdfstring{\(4\pi\)}{4 pi}}
 \label{sec:cross}
