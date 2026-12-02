@@ -4719,6 +4719,149 @@ bound for real \(f\). Subtracting the limiting diagonal term
 \(n_{\rm ch}\|f\|_2^2\) proves the last assertion.
 \end{proof}
 
+\begin{proposition}[A pressure deficit and the second moment of the particle density]
+\label{pr:densitymoment}
+Fix \(0<\beta<4\pi\), put \(d=\beta/(4\pi)\), \(y=2-d\),
+\(r=2/y\), and set \(m_\alpha=r p_{\beta,1}\alpha^{r-1}\) for
+\(\alpha>0\). For the profiles in \eqref{eq:profilepressure},
+define \(K_\alpha(w)=(2b_*^{2d}|w|^{-2d}-m_\alpha^2)_+\). Then
+\begin{equation}
+ p_{\beta,1}\int h^r-F[h]\ge
+ \frac12\int_{h(x)>0}\!\dd x\int_{\R^2}\!
+ K_{h(x)}(x-u)\big(h(x)-h(u)\big)_+^2\dd u .
+ \label{eq:profiledeficit}
+\end{equation}
+Write \(n_{\rm ch}\delta_0(du)+C_{{\rm n},z}(u)\dd u\) for
+the covariance measure of the \emph{total} particle density at
+\(z\ne0\), with the one-particle coefficient in \eqref{eq:chargecontact}.
+Its off-diagonal density is nonnegative. The moment
+\(J_\beta=\int_{\R^2}|u|^2 C_{{\rm n},z}(u)\dd u\) is independent
+of \(|z|\) and satisfies
+\begin{equation}
+ 0<J_\beta\le\frac{1}{3\pi y^2},\qquad
+ \limsup_{S\to\infty} S\big(f(S)-p_{\beta,z}S\big)
+ \le \frac{\pi}{6}-\frac{\pi^2 y^2}{2}J_\beta<\frac{\pi}{6}.
+ \label{eq:densitymomentcasimir}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let \(V\) denote the sum of the two BW vertices, so \(F'[k]\) is
+its one-point measure at profile \(k\). Write \(M_k(x)\),
+\(R_k(x,u)\) and \(C_k(x,u)=R_k(x,u)-M_k(x)M_k(u)\) for the
+one-point, raw two-point and truncated two-point densities of these
+insertions. On bounded supports the stable series can be differentiated
+twice against bounded tests. Indeed the differentiated series are
+dominated by the series at a larger constant activity on a square
+containing all supports. Their terms are integrals of locally
+integrable densities, giving \(F''[k](\dd x,\dd u)=C_k(x,u)\dd x\dd u\).
+At a Gaussian cutoff, Ginibre's inequality gives \(C_k\ge0\).
+It also gives monotonicity of \(M_k\) and \(R_k\) in the profile,
+since the product of two cosines is a positive sum of cosines of
+linear tests. These inequalities pass to the densities by integration
+against nonnegative tests and the stable limits. Increasing compact
+supports to the plane at constant activity \(\alpha\) gives
+\(M_\alpha=m_\alpha\) by Corollary~\ref{cor:pressureintensity}.
+The raw two-point measures have locally finite increasing limits
+by the local particle count estimate in the proof of \eqref{eq:chargecontact}.
+For \(0\le k\le\alpha\), the free opposite-charge pair contributes
+\(2b_*^{2d}|x-u|^{-2d}\) to \(R_0\). Consequently
+\(C_k(x,u)\ge K_\alpha(x-u)\). In particular
+\(C_{{\rm n},1}(u)=C_1(0,u)\ge K_1(u)\) in the translation-invariant
+density notation.
+
+Put \(k=h\wedge\alpha\). Interpolate from \(k\) to \(\alpha\mathbf1_Q\)
+on a square \(Q\) containing the support of \(h\) by
+\(l_s=k+s(\alpha\mathbf1_Q-k)\), \(0\le s\le1\).
+For bounded nonnegative tests the fundamental theorem of calculus gives
+\[
+ M_{\alpha\mathbf1_Q}(x)-M_k(x)
+ =\int_0^1\!\dd s\int_Q (\alpha-h(u))_+ C_{l_s}(x,u)\dd u .
+\]
+Integrate on \(\{h(x)>\alpha\}\) and in \(\alpha\). As \(Q\uparrow\R^2\),
+the left side tends to \(p_{\beta,1}\int h^r-F[h]\) by monotone
+convergence for the first term and the chain rule for \(F[h\wedge\alpha]\)
+for the second. The stable expansion justifies the latter rule for
+almost every \(\alpha\). The lower bound \(C_{l_s}\ge K_\alpha\)
+and \(K_\alpha\ge K_{h(x)}\) on this integration region give
+\eqref{eq:profiledeficit} after the \(\alpha\)-integration.
+
+For the full moment retain the interpolating covariance. Set
+\(a_S=S/(2\pi)\), \(A=\{a_S<|x|<a_S e^{R/a_S}\}\) and take
+the annular profile \(h(x)=|z|(a_S/|x|)^y\mathbf1_A(x)\) of
+Proposition~\ref{pr:conformalpressure}. Retain anchors \(x\) at
+logarithmic radial distance at least one from both ends of \(A\).
+Write \(H=h(x)\), \(\ell=H^{-1/y}\), \(e=x/|x|\),
+\(\epsilon=1/(a_S|z|^{1/y})\). For \(u=x+\ell v\) with \(v\)
+in a fixed ball and \(\epsilon\) small, \(h(u)/H=|e+\epsilon v|^{-y}\).
+Set \(\alpha=H(1-\epsilon t)\) and restrict first to bounded \(t\ge0\).
+In coordinates \(x+\ell v\) the profile becomes
+\(\widetilde l_s(v)=H^{-1}l_s(x+\ell v)\), and the original
+two-insertion density is \(\ell^{-2d}\) times its rescaled density.
+Both rules follow by changing the integration variables in the neutral expansion, including its two
+marked insertions. Equivalently a one-insertion test acquires the
+factor \(\ell^{2-d}\) under this change. With the Jacobians and
+the two activity factors the resulting weight per anchor is
+\(H^r\epsilon^2\), times
+\[
+ \epsilon^{-1}(1-\epsilon t-|e+\epsilon v|^{-y})_+
+ \,C_{\widetilde l_s}(0,v)\dd t\dd v .
+\]
+For fixed bounded \(v,t\), the first factor tends uniformly to
+\((y e\cdot v-t)_+\).
+
+Fix \(K>2\) and \(0<\delta<1/2\). For small enough \(\epsilon\), each
+rescaled profile is at most one and at least \(1-\delta\) on
+\(B_{K+2}(0)\), uniformly in the retained anchors and in \(s\).
+The comparison only uses \(Q\) containing the annulus. Average
+comparison profiles \(q\mathbf1_{B_L(b)}\) over independent uniform
+\(b\in B_1(0)\), \(K<L<K+1\) and \(1-2\delta<q<1-\delta\).
+By monotonicity of the raw moment and \(M_{\widetilde l_s}\le m_1\),
+the rescaled covariance in the integral is bounded below by the
+nonnegative part of
+\[
+     \mathop{\rm average}_{b,L,q} R_{q\mathbf1_{B_L(0)}}(-b,v-b)-m_1^2 .
+\]
+This comparison uses densities only under integration. In the original
+coordinates the centres, radii and activities of the comparison balls
+range over sets of positive measure for each anchor. Fubini applied
+first to deterministic ball parameters and the insertion pair permits
+these ranges to depend on \(x\). Translation and the preceding dilation
+give exactly the displayed average. As \(K\uparrow\infty\) and
+\(\delta\downarrow0\) these lower bounds increase to \(C_{{\rm n},1}(v)\)
+almost everywhere. Indeed the profiles exhaust unit activity, and
+on each fixed ball the stable series is continuous up to activity
+one. Averaging over \(b\) identifies the translation-invariant
+limiting density in the difference variable. The bounds are radial.
+
+First exhaust \(Q\) at fixed \(R,S\) in the interpolation inequality.
+The retained anchors account for the fraction \((1-2a_S/R)_+\)
+of \(\int h^r=|z|^rRS\). Let \(R\to\infty\) at fixed sufficiently
+large \(S\), using the annular matrix element and its vacuum slope
+in Proposition~\ref{pr:conformalpressure}. Then let \(S\to\infty\).
+The identity \(S^2|z|^r\epsilon^2=4\pi^2\), the preceding lower
+bounds and Fatou's lemma give, on exhausting \(v,t,K\) and sending
+\(\delta\downarrow0\),
+\[
+ \frac{\pi}{6}-\limsup_{S\to\infty} S(f(S)-p_{\beta,z}S)
+ \ge 4\pi^2\int_{\R^2}\!C_{{\rm n},1}(v)\dd v
+                    \int_0^\infty(yv_1-t)_+\dd t
+ =\frac{\pi^2y^2}{2}\int_{\R^2}|v|^2 C_{{\rm n},1}(v)\dd v .
+\]
+The angular integral uses rotation invariance. The left side is at
+most \(\pi/6\) by \eqref{eq:cylinderpressure}, and \(K_1\) is
+strictly positive near the origin. Finally the two activity factors
+in the particle factorial moment give
+\(C_{{\rm n},z}(v)=|z|^{4/y}C_{{\rm n},1}(|z|^{1/y}v)\)
+by dilation. The one-particle contact has zero second radial moment.
+This proves \eqref{eq:densitymomentcasimir}.
+\end{proof}
+
+Jancovici's sum rule for the total particle density has right-hand
+side \(1/(12\pi(1-\Gamma/4)^2)\) in the plasma coupling
+\(\Gamma=2d\), which is \(1/(3\pi y^2)\) here
+\cite{Jan,JKS}. Equation~\eqref{eq:densitymomentcasimir} proves
+the upper bound at this value. Equality would imply \(Sg(S)\to0\).
+
 \begin{theorem}[A sufficient lower bound on the neutral cylinder energy]
 \label{th:scaledneutral}
 Let \(\gamma_0(S)\) be the difference between the two lowest
@@ -4733,6 +4876,9 @@ is
 Equivalently, if every square fails the strict test, then for every
 \(\epsilon>0\) there are arbitrarily large \(S\) with a neutral
 excitation of energy at most \((3+\pi/3+\epsilon)/S\) above the vacuum.
+The same sufficient condition holds with the right-hand side of
+\eqref{eq:scaledneutral} replaced by
+\(3+\pi/3-\pi^2 y^2 J_\beta\).
 \end{theorem}
 \begin{proof}
 Write \(E_j(S)\) for the energies of the full trace in increasing
@@ -4755,13 +4901,16 @@ the stated vacuum energy. The positive neutral kernel has simple
 vacuum, and Theorem~\ref{th:windinggap} separates the nonzero
 winding sectors uniformly for large \(S\).
 
-Put \(\kappa=\pi/6\) and suppose that the left side of
-\eqref{eq:scaledneutral} exceeds \(c>3+2\kappa\).
+Let \(\kappa\ge0\) be an upper bound on \(Sg(S)\) for all
+sufficiently large \(S\). One may take \(\kappa=\pi/6\) or any
+\(\kappa>\pi/6-\pi^2 y^2J_\beta/2\) by
+\eqref{eq:densitymomentcasimir}. Under either strict hypothesis
+choose such a \(\kappa\) and a \(c\) with
+\(3+2\kappa<c<\liminf_{S\to\infty}S\gamma_0(S)\).
 Set \(d_j(S)=S(E_j(S)-E_0(S))\), \(a(S)=Sg(S)\), and
 \(s_S(t)=\sum_{j\ge1}e^{-t d_j(S)}\).
 All \(d_j(S)\) for \(j\ge1\) are at least \(c\) at sufficiently large
-\(S\), by the winding bound. Also \(0\le a(S)\le\kappa\) by
-\eqref{eq:cylinderpressure}. The trace with the plane bulk removed is
+\(S\), by the winding bound. Also \(0\le a(S)\le\kappa\) at large \(S\). The trace with the plane bulk removed is
 \[
  W_S(t)=e^{-p_{\beta,z}tS^2}Z(T(tS,S))
        =e^{ta(S)}(1+s_S(t)),\qquad W_S(t)=W_{tS}(1/t).
