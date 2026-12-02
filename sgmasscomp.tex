@@ -1389,6 +1389,345 @@ the fixed-torus limits by its proof, and the uniform dyadic error
 bound in Theorem~\ref{th:fixed} gives the plane limit.
 \end{proof}
 
+\section{Identification of the periodic plane state}
+\label{sec:identify}
+
+Fix a parameter in Corollary~\ref{cor:periodicproof}.
+We identify its mean-zero characteristic functional with BW,
+Theorem~1.6. A half-period shift permits \(z>0\). All estimates on
+enlarging squares below are uniform in sufficiently small \(a\).
+Write \(T_L=T(L,L)\). Use its \emph{free probability} as reference
+in this section; the absolute free traces already entered the proof
+of the three-rectangle test. For a union \(E\) of lattice cells let
+\[
+ V_E=2g_a\sum_{x\in E}\cos(\sqrt\beta h_x),\qquad
+ p_E=\log\E_{\mathrm G,T_L}e^{V_E}.
+\]
+
+\begin{lemma}[Removing the interaction in an outer strip]
+\label{lem:strip}
+For an inner square \(Q\) made of lattice cells, \(h_Q=|Q|/L^2\),
+\begin{equation}
+ |p_Q-h_Qp_{T_L}|
+       \le C\bigl(|T_L\setminus Q|+\operatorname{per}(Q)\bigr).
+                                                               \label{eq:strip}
+\end{equation}
+The constant is uniform in \(L\) bounded away from zero.
+\end{lemma}
+\begin{proof}
+Choose one short time \(t\) for the stated lower bound on \(L\)
+and the fixed \(z,\beta\). Set \(b=\int_{T_L} S_t^a(r)dr\), which
+can diverge as \(a\to0\). We keep it until cancellation. Let
+\(U_E(\phi)=\log\E_X e^{V_E(X+\phi)}\) in \eqref{eq:split} and
+\(R_E=U_E-z^2 b|E|\). Relative to the full square, the regular
+terms of \(U_E\) differ by at most \(C|T_L\setminus E|\): designate
+a label in the omitted set, root there and sum the bounds of
+Lemma~\ref{lem:short}, including the extra factor \(n\).
+The neutral part of \(R_E\) is
+\begin{align*}
+ -z^2\int_{E\times E^c} S_t^a(x-y)\,dxdy
+ -z^2\int_{E^2}S_t^a(x-y)
+       \big[1-\cos(\sqrt\beta(\phi(x)-\phi(y)))\big]\,dxdy .
+\end{align*}
+For a square the first integral is bounded by
+\(C\operatorname{per}(E)\): the area shifted across its boundary
+by \(r\) is at most \(C\operatorname{per}(E)|r|\).
+The absolute first moment of \(S_t^a\) is bounded by the local
+weighted estimate and the rapid heat tail in Lemma~\ref{lem:short}.
+
+Under the low-field marginal tilted by \(e^{U_E}\), and also under
+its free law,
+\begin{equation}
+ \E_E[1-\cos(\sqrt\beta(\phi(x)-\phi(y)))]
+                  \le C_t\min(1,|x-y|^2).                    \label{eq:phaseinc}
+\end{equation}
+Here is a direct proof uniform in \(E,L,a\). The free variance of
+\(Y(x)-Y(y)\) is at most \(C_t|x-y|^2\) by its Fourier multiplier
+(the sum of \(e^{-ct|p|^2}/L^2\) is bounded). For any real linear
+functional \(l(Y)\), Gaussian translation gives
+\(\E_E e^{l(Y)}\le \exp(\operatorname{Var}_{\rm G}(l)/2)\).
+Indeed a deterministic shift of \(Y\) can only decrease the
+unperturbed partition function. Expand the positive activity in
+charges: the uniform height enforces neutrality, the Gaussian
+factors are nonnegative, and the free winding characteristic is
+positive by Poisson summation in each direction. The shift adds
+unit phases. The tilted marginal is symmetric, so the same variance
+bound follows by differentiating at zero. Also the tilted winding
+probability of \(k=(k_0,k_1)\) is at most its unnormalized Gaussian
+weight \(e^{-P_\beta^2|k|^2/2}\). At fixed \(k\) the charge sum is
+bounded by the sum at \(k=0\) by taking absolute values, and the
+denominator includes \(k=0\). Taking the short displacement on the
+torus in the cosine now proves \eqref{eq:phaseinc}.
+
+It follows under either tilted marginal \(E=Q,T_L\) that
+\(\E_E|R_Q-R_{T_L}|\le C(|T_L\setminus Q|+\operatorname{per}(Q))\).
+The only residual neutral pairs in this difference have at least
+one point outside \(Q\); use \eqref{eq:phaseinc} on them.
+Jensen's inequality in both directions bounds the difference of the
+two log moments by the same quantity, after their scalar terms are
+removed. In addition
+\(|p_{T_L}-z^2 bL^2|\le CL^2\), by bounding \(\log\E e^{R_{T_L}}\)
+between the expectations of \(R_{T_L}\) under the free and the
+tilted marginals. Together these inequalities give \eqref{eq:strip}.
+\end{proof}
+
+\begin{lemma}[Interior comparison with the plane Gaussian reference]
+\label{lem:entropy}
+Take \(0<\delta<1/8\) and a centered square \(Q\) whose distance from
+the edges of \(T_L\), viewed as a square, is between \(\delta L\)
+and \(2\delta L\). On \(Q\) let \(P_{\rm pl,Q}\) and \(P_{\rm tor,Q}\)
+be the two laws with the same interaction \(V_Q\), obtained from the
+massless lattice plane or the compact periodic Gaussian reference.
+In the plane use the field modulo constants plus a uniform common
+phase. On the restriction to \(Q\) modulo the height period,
+\begin{equation}
+             H(P_{\rm pl,Q}\mid P_{\rm tor,Q})\le C_\delta,  \label{eq:entropy}
+\end{equation}
+where \(H\) is relative entropy. The constant is independent of
+\(L,a\) and of the magnitude of the positive activity.
+\end{lemma}
+\begin{proof}
+Put between \(Q\) and the seam a larger square \(D\) with both
+buffer widths at least \(\delta L/4\), allowing for cell rounding.
+Under either free reference the lift on \(D\) decomposes into
+a common-law zero-Dirichlet lattice GFF \(X_D\) and an independent
+harmonic field \(h_i\), \(i=1,2\) for plane and torus respectively.
+This follows by orthogonal projection in Dirichlet energy onto
+functions vanishing outside \(D\): its orthogonal complement is
+harmonic inside. One may pin the Gaussian representative at a site
+outside \(D\) before the projection. The independent uniform phase
+restores the quotient law. Add the independent affine winding to
+\(h_2\). Choose its and \(h_1\)'s additive representatives to have
+value in \([0,P_\beta)\) at a central site. This changes neither
+law modulo the period. Realize both exterior variables independently
+of each other and of \(X_D\).
+
+Let \(\chi=1\) on \(Q\), with support at distance \(c\delta L\) from
+\(\partial D\) and \(|\nabla_a\chi|\le C_\delta/L\). Write
+\(\|v\|_\nabla^2=\sum_e(\nabla_e v)^2\) for the unscaled difference
+energy. Then \(v_i=\chi h_i\) satisfy
+\begin{equation}
+                    \E\|v_i\|_\nabla^2\le C_\delta .         \label{eq:harmenergy}
+\end{equation}
+Indeed the variance of a physical edge derivative of the Gaussian
+harmonic projection is the supremum of its square on unit-energy
+harmonic Cameron--Martin functions. For such a function the discrete
+interior mean-value inequality applied to its physical first
+difference on a box of radius \(c\delta L\) bounds this square
+by \(C_\delta L^{-2}\) times its energy. This is the usual lattice
+\(L^2\) mean-value estimate for a harmonic function \(v\),
+\(|v(x)|^2\le C r^{-2}a^2\sum_{B(x,r)}|v|^2\); it follows also
+from the local parabolic mean-value inequality for the lazy
+nearest-neighbor walk applied to the time-independent harmonic
+function \cite{Del}. First differences are harmonic one lattice
+step inside the box. In the torus the affine contribution has
+the same variance bound by the free winding weights. Integrating
+along paths of length \(O(L)\) inside the buffer gives
+\(\E|h_i(x)|^2\le C_\delta\) on the support of \(\chi\) since
+the central value is bounded. The discrete product rule proves
+\eqref{eq:harmenergy}.
+
+For an exterior lift \(h\) put \(Z_D(h)=\E_{X_D}e^{V_Q(X_D+h)}\).
+Positive charge coefficients imply \(Z_D(h)\le Z_D(0)\) for every
+shift, including deterministic shifts of arbitrary sign. Gaussian
+translation by \(v=\chi h\) and the symmetry of the \(h=0\) tilted
+law give \(Z_D(h)\ge e^{-\|v\|_\nabla^2/2}Z_D(0)\) by Jensen.
+Thus \(e^{-C_\delta/2}Z_D(0)\le Z_i:=\E Z_D(h_i)\le Z_D(0)\).
+In particular the density of each tilted exterior relative to its
+free distribution is bounded uniformly.
+
+On the joint space weight the common product reference by
+\(e^{V_Q(X_D+h_i)}/Z_i\) to obtain \(\mathbb P_i\).
+Push \(\mathbb P_1\) forward by \(X_D\mapsto X_D+v_1-v_2\),
+keeping the exteriors fixed. Denote the result by \(\mathbb P'_1\).
+On \(Q\) the second lifted field under this pushforward is exactly
+the first field before it. With \(v=v_1-v_2\), Gaussian change of
+density gives
+\[
+ H(\mathbb P'_1\mid\mathbb P_2)=
+ \log(Z_2/Z_1)+\E_{\mathbb P_1}
+       [ (v,X_D)_\nabla+\tfrac12\|v\|_\nabla^2 ] .
+\]
+Conditionally on the exteriors, each sign of \((v,X_D)_\nabla\)
+has exponential moment bounded by
+\(e^{\|v\|_\nabla^2/2}Z_D(0)/Z_D(h_1)\), by the same Gaussian
+translation and the upper bound for shifts. Jensen therefore
+bounds its conditional mean in absolute value by
+\((\|v\|_\nabla^2+\|v_1\|_\nabla^2)/2\). Equation~\eqref{eq:harmenergy}
+and the exterior density bound control the expectation. Restriction
+decreases relative entropy, giving \eqref{eq:entropy}.
+\end{proof}
+
+\subsection{A weak source in reflected tiles}
+
+Fix one real smooth compactly supported mean-zero test \(f\).
+Use \(F=\cos(h,f)\), with cell integrals as coefficients at mesh
+\(a\). Put its support in the interior of a square tile of side
+\(b\), a dyadic multiple of \(M\), and tile \(T_L\). Write \(F_C\)
+for the copy in tile \(C\) obtained by successive reflections, and
+\(N=L^2/b^2\). Tile boundaries lie between lattice sites. Take
+\(M_f=2^jM\) sufficiently large that \(M_f/(2b)\) is divisible
+by four and at least sixteen, and take \(L\) a dyadic multiple of
+\(M_f\). Define \(p_E^\lambda\) as \(p_E\) with the additional
+weight \(\exp(\lambda\sum_{C\subset E}F_C)\), for a union of
+whole tiles.
+
+\begin{lemma}
+\label{lem:weaksource}
+For real \(\lambda\) close to zero and dyadic \(L\to\infty\),
+\[
+ \frac{p_{T_L}^\lambda-p_{T_L}}{N}
+     =\lambda\,\E_{a,T_L}F+|\lambda|\,o_f(1),
+\]
+where the limsup of the absolute error divided by \(|\lambda|\),
+uniformly over fine meshes, tends to zero as \(\lambda\to0\).
+Moreover \(p_Q^\lambda\le h_Q p_{T_L}^\lambda\).
+\end{lemma}
+\begin{proof}
+The tilted tiling has positive transfer in both directions on the
+coarse period \(2b\). In a fixed spatial winding, take a path kernel
+across one strip of tiles and reflect the next strip. With midpoint
+half-heat kernels at the two boundary bonds, the strip plus its
+reflection has operator \(B B^*\). Gluing half-heat kernels restores
+the original crossing Gaussian and summing the boundary lifts restores
+the temporal winding, as in Section~\ref{sec:lattice}. The spatial
+reflection argument is identical. Integrals with the root tile
+observable are dominated by the corresponding positive path integrals
+since \(|F|\le1\). Compactness and finiteness of the traces follow
+by comparison, at fixed period and cutoff, with the original path
+kernels times the finite bound for the tilt.
+
+On the six reference rectangles at \(M_f\) the change in each defect
+is at most \(8|\lambda|(M_f/b)^2\). By \eqref{eq:iteration}, their
+unperturbed defects are below \(\delta_0/2\) on increasing \(j\)
+if necessary. Thus the same three tests hold at the coarse period
+uniformly for \(|\lambda|\le\lambda_f>0\). Simplicity wherever
+used in the proof of Theorem~\ref{th:fixed} follows already from
+\(s_n\le e^p-1<1\) on the corresponding cylinders: a second top
+eigenvector would contribute one. Its finite-size estimate therefore
+applies to the root-tile expectation, uniformly in \(a,\lambda\).
+
+Reflection symmetry makes every disseminated tile expectation equal.
+Consequently \(N^{-1}\partial_\lambda p_{T_L}^\lambda\) is one
+such expectation. Comparing it to the expectation on a fixed
+dyadic \(L_0\ge M_f\) costs \(C e^{-cL_0/M_f}\) uniformly for
+\(L\ge L_0\), by telescoping. At \(L_0\) its derivative in
+\(\lambda\) is bounded by \(N_0=L_0^2/b^2\), by the variance of
+the sum of bounded tile observables divided by \(N_0\).
+Integrating in \(\lambda\) proves the stated error bound, since it
+is at most \(2Ce^{-cL_0/M_f}+N_0|\lambda|\) after division by
+\(|\lambda|\).
+
+For the last assertion apply the chessboard estimate to the
+\emph{free} compact Gaussian measure and the tile weights
+\(e^{V_C+\lambda F_C}\) in \(Q\), with weight one elsewhere.
+Reflection positivity at bond midplanes follows by cutting the
+crossing Gaussian into two half-heat kernels and integrating over
+the middle rows in the quotient. Conditional on the two cut rows
+and tangential winding this is the inner product of the two reflected
+half-torus path integrals. The classical chessboard inequality then
+bounds the expectation of the product by the product, over the
+tiles, of the \(N\)-th roots of the expectations of their reflected
+disseminations \cite[Section 4]{BK}. Equivalently it follows by
+successive reflection Cauchy--Schwarz inequalities on the dyadic
+grid. Exactly \(h_Q N\) disseminations give the full tilted weight,
+and the rest give one. Taking logarithms proves the claim for both
+signs of \(\lambda\).
+\end{proof}
+
+\begin{proposition}
+\label{pr:ident}
+The periodic continuum plane limit of Corollary~\ref{cor:periodicproof}
+has the characteristic functional of BW, Theorem~1.6, on all
+mean-zero compactly supported smooth tests.
+\end{proposition}
+\begin{proof}
+First record the fixed-volume comparison of regulators on the plane.
+For compact interaction support \(Q\), the massless lattice plane
+law used in Lemma~\ref{lem:entropy} converges on mean-zero tests
+to the BW limit with \(\varepsilon\downarrow0\) then \(m\downarrow0\)
+at that same \(Q\). Here are details of the order of limits.
+Split the BW covariance at \(t\). For \(0<m\le1\) the short heat
+kernel is \(e^{-m^2s}p_s^\infty\), starting at \(\varepsilon^2\).
+The proof of Lemma~\ref{lem:short} applies without images and with
+this extra bounded factor; at fixed \(t\) all its estimates and its
+convergence proof are uniform as \(m\downarrow0\). Its single-charge
+coefficient tends to the calibrated massless one. Subtract the
+short neutral scalar \(z^2 J_a(\mathbf1_Q)\) (or its heat analogue)
+in numerator and denominator of the Weyl expectation. The regular
+terms converge on the fixed compact support. The neutral term with
+its phase difference converges with the first-moment bound. The
+Gaussian translation for the Weyl test in
+Corollary~\ref{cor:periodicproof} changes the neutral scalar by an
+absolutely convergent integral because \(C_t f\) has bounded first
+derivatives. These arguments apply also to the sharp indicator
+of \(Q\), whose boundary has area zero.
+
+For the long field in the BW limit use the value modulo \(P_\beta\)
+at a fixed interior point \(o\) and the increments from \(o\).
+The latter and their first derivatives converge on compacts as
+\(m\downarrow0\) by the exponentially damped Fourier multiplier.
+The variance at \(o\) diverges, while its covariances with fixed
+increments are bounded. The joint Gaussian characteristic function
+therefore kills every nonzero integer Fourier mode of the phase
+at \(o\); its limit is uniform and independent of the increments.
+The lattice long field modulo constants has exactly a uniform
+phase and those limiting increments as \(a\downarrow0\). Concretely
+the difference at \(x,o\) uses the Fourier factor
+\((e^{ipx}-e^{ipo})e^{-t\lambda_a(p)/2}/\sqrt{\lambda_a(p)}\).
+Its low-frequency singularity is removable in \(L^2(dp)\).
+On each fixed compact set all gradient suprema have uniform
+exponential moments of each linear order: extend by Fourier
+interpolation, bound their Sobolev norms of order three by Gaussian
+Hilbert norms with uniformly bounded second moment, and apply the
+Gaussian exponential-square bound at a sufficiently small coefficient.
+The same argument gives tightness in \(C^1\) and convergence from
+the finite-dimensional Gaussian limits. These bounds justify the
+remaining expectation exactly as in Proposition~\ref{pr:entire}.
+The denominator after subtraction is positive. This proves the
+fixed-\(Q\) comparison without exchanging the thermodynamic and
+ultraviolet limits.
+
+Choose the inner \(Q\) in Lemma~\ref{lem:entropy} to be a union of
+whole tiles. The entropy inequality applied to the bounded signed
+source gives
+\[
+ \lambda\sum_{C\subset Q}\E_{\rm pl,Q} F_C-C_\delta
+ \le p_Q^\lambda-p_Q
+ \le h_Q(p_{T_L}^\lambda-p_{T_L})
+                  +C(|T_L\setminus Q|+\operatorname{per}(Q)).
+\]
+The upper bound uses Lemmas~\ref{lem:strip} and \ref{lem:weaksource}.
+Divide by \(h_QN\). At fixed \(L,Q\) let \(a\downarrow0\).
+The preceding comparison gives the BW finite-support expectations
+on the left. On the right Lemma~\ref{lem:weaksource} estimates the
+increment by the unperturbed tile expectation, whose continuum
+limit exists. Now take \(L\to\infty\) along the dyadic sequence.
+The average of the BW finite-support expectations on \(Q\) tends
+to the BW infinite-volume value \(b_f\). Indeed, tiles at distance
+at least \(r\) from \(\partial Q\) lie between an interaction region
+containing the radius-\(r\) box about the tile and the full plane.
+The BW activity-support monotonicity for each mean-zero cosine test
+\cite[Eq.~(3.24)]{BW} sandwiches its expectation between these
+two values. The fraction of the other tiles tends to zero at fixed
+\(r\), then take \(r\to\infty\). The reflected tests have the same
+limiting value by the symmetries of the Gaussian and the interaction.
+The periodic expectation tends to its own plane value \(b'_f\)
+by Theorem~\ref{th:fixed}. Consequently
+\[
+             \lambda(b_f-b'_f)\le |\lambda|o_f(1)+C_f\delta
+\]
+for either sign of \(\lambda\). Here \(C_f\) is independent of
+\(\delta\), since the buffer entropy \(C_\delta\) has already been
+divided by \(h_QN\), and \(1-h_Q=O(\delta)\). First send
+\(\delta\downarrow0\) at fixed \(\lambda\), then send \(\lambda\)
+to zero from each side. This proves \(b_f=b'_f\).
+Reflection of the height in zero kills the sine part of the Weyl
+expectation in both laws. Applying the result to all real linear
+combinations of the tests identifies their joint distributions.
+\end{proof}
+
+\begin{thebibliography}{99}
 \begin{thebibliography}{99}
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
@@ -1404,6 +1743,13 @@ bound in Theorem~\ref{th:fixed} gives the plane limit.
 \bibitem{BH} R. Bauerschmidt and M. Hofstetter,
   \emph{Maximum and coupling of the sine-Gordon field},
   \href{https://arxiv.org/abs/2009.09664}{arXiv:2009.09664}.
+\bibitem{BK} M. Biskup and R. Koteck\'y,
+  \emph{Phase coexistence of gradient Gibbs states},
+  \href{https://arxiv.org/abs/math/0512502}{arXiv:math/0512502}.
+\bibitem{Del} T. Delmotte,
+  \emph{Parabolic Harnack inequality and estimates of Markov chains
+  on graphs}, Rev. Mat. Iberoam. \textbf{15} (1999), 181--232.
+  \href{https://ems.press/content/serial-article-files/37954}{Publisher text}.
 \bibitem{BMW} R. Bauerschmidt, S. Mason and C. Webb,
   \emph{Twisted Dirac operators and fractional correlations of the
   massless sine-Gordon model at the free fermion point},
