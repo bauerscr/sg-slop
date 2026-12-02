@@ -6363,6 +6363,66 @@ opposite windings. The net winding across the strip between the disks
 is zero for both choices of sign. The single-pair winding estimate
 gives no decay estimate for their difference in this strip.
 
+\paragraph{Testing a direct two-point comparison.}
+One can also test the inequality
+\(E_1(x,y;z)\le{\cal R}_Q(A_{xy})^\alpha\) itself, where \(E_1\)
+is the electric sine two-point function divided by its free value
+as in Section~\ref{sec:selfdualheight}. Put \(t=\beta/(2\pi)\).
+For \(0<t<1\) its first nonconstant coefficient satisfies
+\[
+ [z^2]E_1\ \le\ \tfrac14[z^2]{\cal R}_Q(A_{xy})
+              =[z^2]\big({\cal R}_Q(A_{xy})^{1/4}\big)
+\]
+for every square and every pair of distinct interior marks.
+To see this use the cross ratio \(U\) of Section~\ref{sec:selfdualheight}.
+Set \(a=|U|^{1/2}\), \(b=a^{-1}\), \(v=\sin^2(\arg(U)/2)\),
+so \(B=(a-b)^2+4v\). The coefficient bound reduces pointwise to
+\[
+                B^t\ge (a^t-b^t)^2+v .
+\]
+At \(v=0\) this is \(|a^t-b^t|\le |a-b|^t\).
+At \(v=1\), assume \(a\ge b\) by symmetry. Then
+\((a+b)^{2t}-(a^t-b^t)^2\ge 2-b^{2t}\ge1\).
+Concavity in \(v\) proves the bound. This tests one mobile pair
+and supplies no bound on the higher coefficients.
+
+For \(1<t<2\), the same proposed comparison with unit prefactor
+fails for every \(\alpha>0\), already in a constant-activity square.
+Fix an interior \(x\) and take \(y=x+r e_1\). The formula for the
+quadratic electric coefficient at \(q=1\) is
+\[
+ [z^2]E_1=b_*^t\int_{Q^2}|u-v|^{-t}
+  \big(\cosh(t\log|U|)-1-B^t/2\big)\,du\,dv .
+\]
+It remains valid for \(1<t<2\). When both mobile points approach
+one mark, the triangle inequality bounds the local singular factors
+for opposite mobile signs by \(C_t(|u-v|^{-t}+|u-x|^{-t})\),
+after relabelling. For equal signs the bound is
+\(C_t(|u-x|^{-t}+|v-x|^{-t})\). These bounds also hold with all
+distances cut off below at the mollifier scale. At distinct marks
+the singularities are separately integrable.
+The integral with \(B^t\) is \(O_{Q,x,t}(r^2)\). Indeed
+\(|u-v|^t\le C_t(|u-x|^t+|v-x|^t)\) bounds it by
+\[
+ C_t r^{2t}\int_Q |u-y|^{-t}\,du
+             \int_Q |v-x|^{-t}|v-y|^{-t}\,dv=O_{Q,x,t}(r^2).
+\]
+The last integral scales at most as \(r^{2-2t}\), since \(1<t<2\).
+For the positive term restrict \(v\) to a disk away from \(x\),
+and \(u\) to a cone in direction \(e_1\) with
+\(4r<|u-x|<\delta\). For a narrow fixed cone and sufficiently
+small fixed \(\delta\), one has \(|\log|U||\ge c r/|u-x|\).
+Thus this term contributes at least \(c' r^2\log(\delta/(4r))\).
+In particular \([z^2]E_1>0\) for small \(r\), while
+\({\cal R}_Q(A_{xy})^\alpha\le1\). The strict coefficient
+inequality persists on small disjoint neighborhoods of the marks.
+After smearing there the expansion is analytic near zero, since
+two marked absolute insertions are bounded in the integrated
+series by the second derivative of the positive partition series
+at a larger activity. This disproves the proposed pointwise
+inequality for all small activities and all separations. A comparison
+restricted to large separations remains possible.
+
 \subsection{An integer Gaussian sum for the zero-winding test}
 \label{sec:integergap}
 
