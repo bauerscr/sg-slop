@@ -40,8 +40,9 @@ limits. For every \(0<\beta<4\pi\) we prove a bounded height
 covariance on \(L^2(\R^2)\) and the quadratic small-momentum
 screening law for the charge gas. On sufficiently wide cylinders
 every sector of nonzero spatial winding has a positive energy cost
-uniform in the width. The gap within the sector of zero spatial
-winding remains open in the intervening range.
+uniform in the width. At \(\beta=2\pi\) the height two-point
+function has positive mass. The full vacuum gap remains open in
+the intervening range.
 \end{abstract}
 
 \setcounter{tocdepth}{1}
@@ -135,6 +136,9 @@ Theorem~\ref{th:windinggap} also gives an energy separation of at
 least \(c_\beta |z|^{1/y_\beta}\) between the vacuum and all sectors
 of nonzero spatial winding on sufficiently wide periodic cylinders,
 for every \(0<\beta<4\pi\).
+At \(\beta=2\pi\), Theorem~\ref{th:selfdualheight} shows that
+the mass threshold in the plane height two-point function is at
+least \(c|z|^{2/3}\).
 
 The finite-size criteria use the \emph{full periodic trace} on a flat torus
 \(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
@@ -3342,9 +3346,10 @@ The lower mass threshold seen by a single height insertion is
 \]
 with value \(+\infty\) allowed, by the limit of \(L^p(\sigma)\)
 norms of \(s^{-1}\). The fourth-moment sum rule controls the first
-such inverse moment. The all-orders growth bound that would give
-\(m_\varphi>0\) remains open here, as does the square inequality
-\eqref{eq:onesquarerat} for the full OS gap throughout \(0<\beta<4\pi\).
+such inverse moment. At \(\beta=2\pi\),
+Theorem~\ref{th:selfdualheight} bounds all of them. A bound on
+their growth throughout \(0<\beta<4\pi\) and the full square
+inequality \eqref{eq:onesquarerat} remain open here.
 
 \subsection{The energy cost of spatial winding}
 \label{sec:windinggap}
@@ -3790,6 +3795,34 @@ a positive multiple of \(K_0(\sqrt{s_2}|u|)\) to
 Its large-distance asymptotic contradicts the displayed bound.
 This proves the support statement.
 \end{proof}
+
+One sufficient additional property at \(2\pi\) is positive
+association of the centered real BW lift. Precisely, suppose every
+finite vector \((\varphi(f_i))\) for smooth compactly supported
+\(f_i\ge0\) has nonnegative covariance between coordinatewise
+nondecreasing real functions with finite second moments. Then
+Theorem~\ref{th:selfdualheight} gives the full OS gap
+\(m_{\rm SG}(2\pi,z)\ge c|z|^{2/3}\). To verify the implication,
+take such coordinates \(X_i,Y_j\) in two separated slabs.
+For real functions \(F(X),G(Y)\) with coordinate Lipschitz
+constants \(a_i,b_j\), set \(U=\sum_i a_iX_i\), \(V=\sum_j b_jY_j\).
+The functions \(U\pm F,V\pm G\) are nondecreasing. Adding the
+two covariance inequalities with matched signs and then those
+with opposite signs gives
+\[
+ |\Cov(F,G)|\le \Cov(U,V)
+                 =\sum_{i,j}a_i b_j\Cov(X_i,Y_j).
+\]
+Equation~\eqref{eq:massmix} and the positive lower end of the mass
+support bound the right side exponentially in the slab separation.
+Real and imaginary parts of Weyl functions obey the Lipschitz
+bound, since any real smooth test in a slab is the difference of
+two nonnegative smooth tests there. Their dense linear span gives
+the OS assertion as in Theorem~\ref{th:fixed}. Association of
+this particular real lift is the unproved hypothesis in this
+argument. The construction in Theorem~\ref{th:stableloc} takes
+limits on mean-zero tests and then extends in \(L^2\), using
+differences of nonnegative tests to recover the common height.
 
 \appendix
 \section{The full subcritical interval}
