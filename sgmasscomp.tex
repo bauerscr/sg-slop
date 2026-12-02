@@ -2175,306 +2175,6 @@ activity-sign symmetry as in Theorem~\ref{th:neargap} multiply the
 gap at \(z_\beta\) by \((2\beta|z|)^{1/y_\beta}\).
 \end{proof}
 
-\section{The full subcritical interval}
-\label{sec:full}
-
-\subsection{Existence on plane tests of integral zero}
-
-\begin{proposition}
-\label{pr:fullplane}
-For \(0<\beta<8\pi\), \(z\in\R\), and real \(f\in C_c^\infty\)
-of integral zero, the characteristic functional in the order
-\(\varepsilon\downarrow0,\ m\downarrow0,\ \Lambda\uparrow\R^2\)
-of \eqref{eq:bw} exists. It defines a Euclidean-invariant law
-modulo constants, is even in \(z\), and satisfies \eqref{eq:subg}
-with the same free-field bound. This statement concerns the BW heat
-cutoff directly.
-\end{proposition}
-\begin{proof}
-We use the finite-volume ultraviolet theorem of Bonnefont--Rajamäki--Vargas
-\cite[Assumption~2.1, Remark~2.2 and Theorem~2.3]{BRV}. We spell
-out the cutoff, the observable class and the two infrared limits.
-Take \(m>0\) fixed, \(A_m=-\Delta+m^2\), and a bounded convex box
-containing the interaction and the test. In the convention of
-\cite{BRV} put \(X=\sqrt{2\pi}\varphi\), so the squared frequency
-is \(\beta/(2\pi)<4\). Use density \(\mathbf1_\Lambda\) in the box.
-The BW fields at all cutoffs can be coupled by the heat white noise
-\[
-        \varphi_\varepsilon=\int_{\varepsilon^2}^{\infty}
-                                 e^{-sA_m/2}\,dW_s .
-\]
-For \(u\ge1\) set \(\varepsilon=e^{1-u}\). The scale covariance
-density for \(X\) is
-\(Q_u(x,y)=\exp[-m^2\varepsilon^2-|x-y|^2/(4\varepsilon^2)]\).
-On \(0\le u<1\) distribute the positive smooth kernel
-\(2\pi C_1^{(m)}\) at constant unit-time density. This gives
-exactly \(2\pi C_\varepsilon^{(m)}\) for \(u\ge1\), and the same
-joint laws there as the white-noise representation. The initial
-kernel and its derivatives are bounded on the box. On the other
-scales Gaussian decay gives the three scale derivative bounds
-in \cite[(2.1)]{BRV}. Integration of the heat kernel gives
-\(-\log(|x-y|\vee e^{-u})+O_{m,\Lambda,f}(1)\) on the box,
-as required by \cite[(2.2)]{BRV}.
-
-In the Wick convention the activity multiplying the cosine integral is
-\[
-  \alpha_\varepsilon
-   =2z\varepsilon^{-d}e^{-\beta C_\varepsilon^{(m)}(0,0)/2}
-   =2z(me^{\gamma/2})^d(1+O_m(\varepsilon^2)).
-\]
-Replacing it by its limit changes the exponent uniformly by
-\(O_{m,\Lambda,z}(\varepsilon^{2-d})\), since the Wick cosine has
-absolute value at most \(O_m(\varepsilon^{-d})\). Thus the theorem
-of \cite{BRV}, after cancellation of its scalar cumulants in
-normalized expectations, gives convergence for every bounded
-observable of the field up to a fixed noise scale. In particular
-it applies to \(e^{i\varphi_\delta(f)}\) for each fixed \(\delta>0\)
-sufficiently small.
-
-For \(z>0\), any real centered Gaussian linear functional \(L\) of
-the joint noises has tilted exponential moment at \(s\) at most
-\(\exp(s^2\operatorname{Var}_{\rm G}(L)/2)\). Gaussian translation
-changes the cosine by a deterministic phase, and every charge
-weight in the unshifted Gaussian integral is nonnegative. Taking
-\(L=(\varphi_\varepsilon-\varphi_\delta)(f)\) for
-\(0<\varepsilon<\delta\), its free variance is at most
-\(\delta^2\|f\|_2^2\). Consequently replacing the cutoff Weyl
-observable by the fixed-scale one costs at most \(\delta\|f\|_2\)
-uniformly. This proves the fixed-\(m,\Lambda\) ultraviolet limit
-for the desired observable.
-
-For completeness we justify the sign of \(z\), since the Gaussian
-mass breaks invariance under constant shifts. Choose
-\(h\in C_c^\infty\) equal to \(P_\beta/2\) on a neighborhood of
-the interaction and test. Translate the white noise by
-\(v_s=e^{-sA_m/2}A_m h\). Its squared Cameron--Martin norm is
-\[
- E_m=\int_0^\infty\|v_s\|_2^2\,ds
-       =\|\nabla h\|_2^2+m^2\|h\|_2^2 .
-\]
-It translates the field at cutoff \(r\) by \(h_r=e^{-r^2 A_m}h\).
-At fixed \(h,m\), \(\|h_r-h\|_\infty=O_{h,m}(r^2)\).
-Translating the negative-activity integral therefore gives the
-positive-activity integral with a Gaussian density proportional
-to \(e^{L}\), up to a multiplicative
-\(e^{O_{h,m,\Lambda,z}(\varepsilon^{2-d})}\) uniformly in the
-field. Here \(L\) is a centered free Gaussian linear functional of
-variance \(E_m\), with its sign determined by the translation.
-Under the positive tilt \(\E e^L\ge1\) by symmetry and
-\(\E e^{2L}\le e^{2E_m}\) by the preceding bound. Thus
-Cauchy--Schwarz controls the error of replacing
-\(e^{i\varphi_\varepsilon(f)}\) by \(e^{i\varphi_\delta(f)}\)
-under negative activity as well. After translation the phase
-difference gains at most \(|(h_\varepsilon-h_\delta,f)|=O_{h,m,f}(\delta^2)\),
-and the positive-tilt \(L^2\) error of the original difference is
-at most \(\delta\|f\|_2\). Taking \(\varepsilon\downarrow0\) and
-then \(\delta\downarrow0\) proves the same fixed-mass existence
-for negative activity.
-
-For \(z>0\) the finite-cutoff Ginibre inequalities used by BW give
-monotonicity of the characteristic functional in both \(m\) and
-the activity support \(\Lambda\) \cite[Eq.~(3.24)]{BW}. They are
-inequalities before any ultraviolet limit and apply at the present
-frequencies. At fixed support take the monotone limit as \(m\downarrow0\).
-The limit as \(\Lambda\) increases then exists by monotonicity and
-boundedness. For \(z<0\), at the fixed support choose \(h=h_m\)
-above to have \(E_m\to0\). For example, take it constant on a
-fixed disk, taper linearly in \(\log r\) to zero at \(m^{-1/2}\),
-and convolve with a mollifier of radius one, allowing a unit margin
-around the prescribed plateau.
-The Dirichlet cost is \(O(1/|\log m|)\) and the mass cost is \(O(m)\).
-For a mean-zero test \((h_m,f)=0\). After removing \(\varepsilon\)
-at each \(m\), the difference from positive activity is bounded by
-\(\sqrt{e^{2E_m}-1}\), since this bounds the \(L^1\) distance of
-\(e^L/\E e^L\) from one. This proves sign independence in the
-stated order. At \(z=0\) the claim is Gaussian.
-
-The finite-cutoff positive-activity bound on the Weyl-functional
-difference at \(f,g\) is \(\|f-g\|_{\dot H^{-1}}\) for mean-zero
-tests, by the Gaussian variance bound. It passes to the limits.
-Compact mean-zero tests approximate mean-zero Schwartz tests in
-this norm (truncate in space and subtract the residual integral
-times a fixed smooth unit-integral bump). Positivity and continuity
-on this nuclear test space give its probability law by Minlos.
-Euclidean invariance follows from the cofinal support limit and
-the plane heat kernel. The sub-Gaussian bound passes by truncation
-of the exponential as in \eqref{eq:subg}.
-\end{proof}
-
-\subsection{Continuation of the trace test}
-
-At unit activity write \(E(\beta,M)=\max_{u\in\U}D_{\beta,1}(T_u(M))\)
-where these defects exist. In \(0<\beta<6\pi\) define
-\[
- \mathcal G=\{\beta:\ E(\beta,M)<\delta_0\ \hbox{for some }M>0\}.
-\]
-This set contains both intervals proved above. A bounded reference
-length along a sequence is enough to continue it through the limit.
-
-\begin{proposition}
-\label{pr:continue}
-\(\mathcal G\) is open. If \(\beta_j\in\mathcal G\) tends to
-\(\beta_*\in(0,6\pi)\) and there are passing lengths \(M_j\)
-bounded above, then \(\beta_*\in\mathcal G\).
-\end{proposition}
-\begin{proof}
-At fixed \(M\), continuity follows from Corollary~\ref{cor:sixcriterion}.
-Joint continuity in \(M>0\) follows by rescaling to unit length.
-Indeed the lattice of mesh \(a\) at length \(M\) has exactly the
-same partition integral as the lattice of mesh \(a/M\) on the unit
-shape with matched \(g\) in \eqref{eq:tuning}. The matched activity
-at unit length tends to \(M^{y_\beta}\), since the difference of
-the two single-vertex calibration constants tends to zero.
-Proposition~\ref{pr:entire} gives joint convergence with this
-activity, and \eqref{eq:remainder} gives
-\(D_{\beta,1}(T_u(M))=D_{\beta,M^{y_\beta}}(T_u(1))\).
-Let \(K>0\) bound the passing lengths. By doubling each as often
-as needed, \eqref{eq:iteration} gives passing lengths in
-\([K,2K]\). On a convergent subsequence their limit \(M_*\) has
-\(E(\beta_*,M_*)\le\delta_0\). One more doubling gives strictness
-since \(64\delta_0^2<\delta_0\). For this last step the
-one-step estimate also passes to a limiting equality at the
-threshold because its derivation is valid in a neighborhood of \(\delta_0\),
-where \(3\Delta<1/4\) and \(2\Delta+4\Delta^2\le3\Delta\).
-\end{proof}
-
-Thus a boundary point of \(\mathcal G\) inside \((0,6\pi)\) can
-only be approached from within it with the first passing lengths
-escaping every bounded interval. At the endpoint zero we can see such
-divergence explicitly. At unit activity every passing \(M\) satisfies
-\(M\ge(\log 2)/m_{\rm SG}(\beta,1)\) by Corollary~\ref{cor:sixcriterion},
-whereas the small-frequency proof supplies the passing length
-\(40(2\beta)^{-1/y_\beta}\). By \eqref{eq:smallmass} these have the
-same order as \(\beta\downarrow0\). For interior endpoints pointwise
-continuity of fixed rectangles gives no bound on the lengths.
-The monotonicity used for Proposition~\ref{pr:fullplane} also has
-a specific limitation here. In the variable \(\theta=\sqrt\beta\varphi\)
-the covariance is \(\beta C_\varepsilon^{(m)}\), and the positive
-cosine coefficient is \(2z\varepsilon^{-d_\beta}\). To compare
-\(\beta_1<\beta_2\) by decreasing covariance and increasing the
-cosine coefficient as in BW, one would need
-\(z_1/z_2\ge\varepsilon^{-(d_{\beta_2}-d_{\beta_1})}\).
-This loses the fixed physical activities as the cutoff is removed.
-The cell comparison in Section~\ref{sec:stable} preserves the
-short-distance coefficient and uses this monotonicity to control
-the height variance.
-The lattice screening theorem of D'Alimonte--Lammers concerns the Villain weights
-\cite[Theorem~2.4 and Section~14]{DL}. Our gas in \eqref{eq:coulomb}
-has the additional cutoff-dependent factors \(I_{q_x}(2g_a)\).
-The marginal construction of Bhattacharya tunes the stiffness and
-activity together at limiting squared frequency \(8\pi\) with
-Dirichlet boundary conditions \cite[Theorem~1.1]{Marg}. Neither
-comparison supplies the three subcritical trace inequalities for
-arbitrary \(\beta\).
-
-\begin{proposition}[A quantitative analytic continuation criterion]
-\label{pr:complex}
-Let \(I\) be a closed interval of positive length about \(4\pi\)
-small enough for the unit-activity tests at \(M_0=40/A\) to hold
-uniformly. Let \(K\subset(0,8\pi)\) be compact. Suppose a connected
-open set \(U\subset\{\Re\zeta>0\}\) contains \(I\cup K\).
-At length \(2^jM_0\) denote the three lattice defects, continued
-from their real values in the squared frequency, by \(D_{a,j,u}(\zeta)\).
-Assume for each \(j\) and all sufficiently fine admissible \(a\) that
-these continuations are single-valued holomorphic on \(U\) and
-agree with the real defects on \(I\cup K\). Assume on each compact
-\(B\subset U\) that
-\begin{equation}
- \lim_{j\to\infty}2^{-j}\limsup_{a\downarrow0}
-    \max_{u\in\U}\sup_{\zeta\in B}\log(1+|D_{a,j,u}(\zeta)|)=0 .
-                                                               \label{eq:holprop}
-\end{equation}
-Then a single finite length passes the three lattice tests throughout
-\(K\) for all sufficiently fine meshes. In particular it gives a
-uniform physical mass lower bound on \(K\cap(0,6\pi)\).
-\end{proposition}
-\begin{proof}
-Uniformity of the seed test follows from the joint cutoff convergence
-on \(I\) and the strict margin at \(4\pi\), after shrinking \(I\)
-once. By \eqref{eq:iteration}, on \(I\) all three defects are bounded
-in absolute value by \(e^{-c2^j}\), uniformly in \(a\).
-Take a bounded connected smooth domain \(V\) with
-\(I\cup K\subset V\Subset U\), and slit it along a closed
-nondegenerate subinterval \(I'\) inside \(I\). The harmonic measure
-\(\omega\) of the slit is strictly positive in \(V\setminus I'\)
-by the maximum principle. The slit is regular for the Dirichlet
-problem (at an endpoint use a square-root coordinate), so extending
-\(\omega\) by one on the slit gives \(\min_K\omega>0\).
-Apply the maximum principle to the subharmonic function
-\(\log |D_{a,j,u}|\), taking value \(-\infty\) at zeros. Its upper
-bound in \(V\setminus I'\) is the harmonic interpolation of
-\(-c2^j\) on the slit and
-\(\sup_{\bar V}\log(1+|D_{a,j,u}|)\) on the outer boundary.
-By \eqref{eq:holprop}, for all sufficiently large fixed \(j\) and
-then all sufficiently small \(a\), this is at most \(-c_K2^j\)
-on \(K\), uniformly in the three shapes. Fix one such \(j\) for
-which \(e^{-c_K2^j}<\delta_0\). Theorem~\ref{th:fixed} and, below
-the second threshold, Proposition~\ref{pr:ident} and the real-lift
-argument give the conclusions.
-\end{proof}
-
-In the variables \(\theta=\sqrt\beta\,h\) of \eqref{eq:response},
-the cutoff integrals themselves are holomorphic for
-\(\Re\zeta>0\), by Gaussian domination on compact subsets with the
-height period fixed at \(2\pi\). For the defects, zeros of the
-partition functions can obstruct the logarithms. A common domain
-without zeros and bounds on the log defects polynomial in area,
-uniform after cutoff removal as in \eqref{eq:holprop}, would suffice.
-The entire-activity result at fixed volume in Proposition~\ref{pr:entire}
-controls a different variable. A complex squared-frequency estimate
-of the stated size on a domain joining the whole interval has yet
-to be established.
-
-\subsection{A boundary divergence at the second threshold}
-
-There is a separate ultraviolet problem with the sharp square in
-Lemma~\ref{lem:strip}. At any cutoff let \(p_v\) be the free torus
-log moment with the cosine activity multiplied by a real spatial
-profile \(v\), and put \(h_2=|T|^{-1}\int_T v^2\). Symmetry and
-translation invariance of the neutral two-point kernel give exactly
-\begin{equation}
- [z^2](h_2 p_1-p_v)
-     =\tfrac12\int_{T^2}(v(x)-v(y))^2
-                     \mathcal C_{\beta,T,a}(x-y)\,dx\,dy .     \label{eq:interface}
-\end{equation}
-The kernel is nonnegative by the positive Gaussian winding
-characteristic. For \(v=\mathbf1_Q\) on an interior square of side
-\(b\), the right side is the integral over \(Q\times Q^c\).
-At small displacement \(r\) the area lost from the overlap is
-\(b(|r_0|+|r_1|)-|r_0r_1|\). In the continuum with point
-separation \(\rho\), \eqref{eq:pairope} therefore gives the singular
-part, for fixed small \(r_0^*>0\),
-\[
-     2B_\beta\operatorname{per}(Q)
-                 \int_\rho^{r_0^*} s^{2-2d}\,ds+O(1).
-\]
-The error is bounded for every fixed \(d<2\). The coefficient
-diverges logarithmically at \(\beta=6\pi\) and by a power above it.
-At lattice cutoff positivity and convergence away from the diagonal
-give the same divergence to \(+\infty\) by first excluding a fixed
-disk and then shrinking it. This rules out the cutoff-uniform
-quadratic-coefficient estimate used in the sharp-strip argument.
-For Lipschitz \(v\), \eqref{eq:interface} instead has the radial
-majorant \(C s^{3-2d}\) and converges throughout \(0<\beta<8\pi\).
-This repairs the interface at quadratic order.
-
-In the bulk a neutral cluster of \(2k\) unit charges has degree
-\(2k(2-d)-2\), while a nonneutral cluster of \(n\ge2\) has degree
-at least \((n-1)(2-d)>0\). Thus new neutral subtractions can be
-required at \(\beta_k=8\pi-4\pi/k\), beginning with a pair at
-\(4\pi\) and four charges at \(6\pi\). For each fixed
-\(\beta<8\pi\) only finitely many such degrees are nonpositive.
-Power counting allows their leading scalars to cancel in the
-periodic doubling defect. Proving that cancellation in the
-calibrated torus regulator requires control of all nested
-subtractions and of the normalizations on the two tori.
-The full-interval plane law in Proposition~\ref{pr:fullplane}
-does not estimate these defects.
-
-From \(6\pi\) upwards the reference-length argument also requires
-a comparison of the normalized plane and compact torus observables
-across the additional ultraviolet subtractions.
-
 \section{Height susceptibility throughout the stable range}
 \label{sec:stable}
 
@@ -3252,6 +2952,307 @@ norms of \(s^{-1}\). The fourth-moment sum rule controls the first
 such inverse moment. The all-orders growth bound that would give
 \(m_\varphi>0\) remains open here, as does the square inequality
 \eqref{eq:onesquarerat} for the full OS gap throughout \(0<\beta<4\pi\).
+
+\appendix
+\section{The full subcritical interval}
+\label{sec:full}
+
+\subsection{Existence on plane tests of integral zero}
+
+\begin{proposition}
+\label{pr:fullplane}
+For \(0<\beta<8\pi\), \(z\in\R\), and real \(f\in C_c^\infty\)
+of integral zero, the characteristic functional in the order
+\(\varepsilon\downarrow0,\ m\downarrow0,\ \Lambda\uparrow\R^2\)
+of \eqref{eq:bw} exists. It defines a Euclidean-invariant law
+modulo constants, is even in \(z\), and satisfies \eqref{eq:subg}
+with the same free-field bound. This statement concerns the BW heat
+cutoff directly.
+\end{proposition}
+\begin{proof}
+We use the finite-volume ultraviolet theorem of Bonnefont--Rajamäki--Vargas
+\cite[Assumption~2.1, Remark~2.2 and Theorem~2.3]{BRV}. We spell
+out the cutoff, the observable class and the two infrared limits.
+Take \(m>0\) fixed, \(A_m=-\Delta+m^2\), and a bounded convex box
+containing the interaction and the test. In the convention of
+\cite{BRV} put \(X=\sqrt{2\pi}\varphi\), so the squared frequency
+is \(\beta/(2\pi)<4\). Use density \(\mathbf1_\Lambda\) in the box.
+The BW fields at all cutoffs can be coupled by the heat white noise
+\[
+        \varphi_\varepsilon=\int_{\varepsilon^2}^{\infty}
+                                 e^{-sA_m/2}\,dW_s .
+\]
+For \(u\ge1\) set \(\varepsilon=e^{1-u}\). The scale covariance
+density for \(X\) is
+\(Q_u(x,y)=\exp[-m^2\varepsilon^2-|x-y|^2/(4\varepsilon^2)]\).
+On \(0\le u<1\) distribute the positive smooth kernel
+\(2\pi C_1^{(m)}\) at constant unit-time density. This gives
+exactly \(2\pi C_\varepsilon^{(m)}\) for \(u\ge1\), and the same
+joint laws there as the white-noise representation. The initial
+kernel and its derivatives are bounded on the box. On the other
+scales Gaussian decay gives the three scale derivative bounds
+in \cite[(2.1)]{BRV}. Integration of the heat kernel gives
+\(-\log(|x-y|\vee e^{-u})+O_{m,\Lambda,f}(1)\) on the box,
+as required by \cite[(2.2)]{BRV}.
+
+In the Wick convention the activity multiplying the cosine integral is
+\[
+  \alpha_\varepsilon
+   =2z\varepsilon^{-d}e^{-\beta C_\varepsilon^{(m)}(0,0)/2}
+   =2z(me^{\gamma/2})^d(1+O_m(\varepsilon^2)).
+\]
+Replacing it by its limit changes the exponent uniformly by
+\(O_{m,\Lambda,z}(\varepsilon^{2-d})\), since the Wick cosine has
+absolute value at most \(O_m(\varepsilon^{-d})\). Thus the theorem
+of \cite{BRV}, after cancellation of its scalar cumulants in
+normalized expectations, gives convergence for every bounded
+observable of the field up to a fixed noise scale. In particular
+it applies to \(e^{i\varphi_\delta(f)}\) for each fixed \(\delta>0\)
+sufficiently small.
+
+For \(z>0\), any real centered Gaussian linear functional \(L\) of
+the joint noises has tilted exponential moment at \(s\) at most
+\(\exp(s^2\operatorname{Var}_{\rm G}(L)/2)\). Gaussian translation
+changes the cosine by a deterministic phase, and every charge
+weight in the unshifted Gaussian integral is nonnegative. Taking
+\(L=(\varphi_\varepsilon-\varphi_\delta)(f)\) for
+\(0<\varepsilon<\delta\), its free variance is at most
+\(\delta^2\|f\|_2^2\). Consequently replacing the cutoff Weyl
+observable by the fixed-scale one costs at most \(\delta\|f\|_2\)
+uniformly. This proves the fixed-\(m,\Lambda\) ultraviolet limit
+for the desired observable.
+
+For completeness we justify the sign of \(z\), since the Gaussian
+mass breaks invariance under constant shifts. Choose
+\(h\in C_c^\infty\) equal to \(P_\beta/2\) on a neighborhood of
+the interaction and test. Translate the white noise by
+\(v_s=e^{-sA_m/2}A_m h\). Its squared Cameron--Martin norm is
+\[
+ E_m=\int_0^\infty\|v_s\|_2^2\,ds
+       =\|\nabla h\|_2^2+m^2\|h\|_2^2 .
+\]
+It translates the field at cutoff \(r\) by \(h_r=e^{-r^2 A_m}h\).
+At fixed \(h,m\), \(\|h_r-h\|_\infty=O_{h,m}(r^2)\).
+Translating the negative-activity integral therefore gives the
+positive-activity integral with a Gaussian density proportional
+to \(e^{L}\), up to a multiplicative
+\(e^{O_{h,m,\Lambda,z}(\varepsilon^{2-d})}\) uniformly in the
+field. Here \(L\) is a centered free Gaussian linear functional of
+variance \(E_m\), with its sign determined by the translation.
+Under the positive tilt \(\E e^L\ge1\) by symmetry and
+\(\E e^{2L}\le e^{2E_m}\) by the preceding bound. Thus
+Cauchy--Schwarz controls the error of replacing
+\(e^{i\varphi_\varepsilon(f)}\) by \(e^{i\varphi_\delta(f)}\)
+under negative activity as well. After translation the phase
+difference gains at most \(|(h_\varepsilon-h_\delta,f)|=O_{h,m,f}(\delta^2)\),
+and the positive-tilt \(L^2\) error of the original difference is
+at most \(\delta\|f\|_2\). Taking \(\varepsilon\downarrow0\) and
+then \(\delta\downarrow0\) proves the same fixed-mass existence
+for negative activity.
+
+For \(z>0\) the finite-cutoff Ginibre inequalities used by BW give
+monotonicity of the characteristic functional in both \(m\) and
+the activity support \(\Lambda\) \cite[Eq.~(3.24)]{BW}. They are
+inequalities before any ultraviolet limit and apply at the present
+frequencies. At fixed support take the monotone limit as \(m\downarrow0\).
+The limit as \(\Lambda\) increases then exists by monotonicity and
+boundedness. For \(z<0\), at the fixed support choose \(h=h_m\)
+above to have \(E_m\to0\). For example, take it constant on a
+fixed disk, taper linearly in \(\log r\) to zero at \(m^{-1/2}\),
+and convolve with a mollifier of radius one, allowing a unit margin
+around the prescribed plateau.
+The Dirichlet cost is \(O(1/|\log m|)\) and the mass cost is \(O(m)\).
+For a mean-zero test \((h_m,f)=0\). After removing \(\varepsilon\)
+at each \(m\), the difference from positive activity is bounded by
+\(\sqrt{e^{2E_m}-1}\), since this bounds the \(L^1\) distance of
+\(e^L/\E e^L\) from one. This proves sign independence in the
+stated order. At \(z=0\) the claim is Gaussian.
+
+The finite-cutoff positive-activity bound on the Weyl-functional
+difference at \(f,g\) is \(\|f-g\|_{\dot H^{-1}}\) for mean-zero
+tests, by the Gaussian variance bound. It passes to the limits.
+Compact mean-zero tests approximate mean-zero Schwartz tests in
+this norm (truncate in space and subtract the residual integral
+times a fixed smooth unit-integral bump). Positivity and continuity
+on this nuclear test space give its probability law by Minlos.
+Euclidean invariance follows from the cofinal support limit and
+the plane heat kernel. The sub-Gaussian bound passes by truncation
+of the exponential as in \eqref{eq:subg}.
+\end{proof}
+
+\subsection{Continuation of the trace test}
+
+At unit activity write \(E(\beta,M)=\max_{u\in\U}D_{\beta,1}(T_u(M))\)
+where these defects exist. In \(0<\beta<6\pi\) define
+\[
+ \mathcal G=\{\beta:\ E(\beta,M)<\delta_0\ \hbox{for some }M>0\}.
+\]
+This set contains both intervals proved above. A bounded reference
+length along a sequence is enough to continue it through the limit.
+
+\begin{proposition}
+\label{pr:continue}
+\(\mathcal G\) is open. If \(\beta_j\in\mathcal G\) tends to
+\(\beta_*\in(0,6\pi)\) and there are passing lengths \(M_j\)
+bounded above, then \(\beta_*\in\mathcal G\).
+\end{proposition}
+\begin{proof}
+At fixed \(M\), continuity follows from Corollary~\ref{cor:sixcriterion}.
+Joint continuity in \(M>0\) follows by rescaling to unit length.
+Indeed the lattice of mesh \(a\) at length \(M\) has exactly the
+same partition integral as the lattice of mesh \(a/M\) on the unit
+shape with matched \(g\) in \eqref{eq:tuning}. The matched activity
+at unit length tends to \(M^{y_\beta}\), since the difference of
+the two single-vertex calibration constants tends to zero.
+Proposition~\ref{pr:entire} gives joint convergence with this
+activity, and \eqref{eq:remainder} gives
+\(D_{\beta,1}(T_u(M))=D_{\beta,M^{y_\beta}}(T_u(1))\).
+Let \(K>0\) bound the passing lengths. By doubling each as often
+as needed, \eqref{eq:iteration} gives passing lengths in
+\([K,2K]\). On a convergent subsequence their limit \(M_*\) has
+\(E(\beta_*,M_*)\le\delta_0\). One more doubling gives strictness
+since \(64\delta_0^2<\delta_0\). For this last step the
+one-step estimate also passes to a limiting equality at the
+threshold because its derivation is valid in a neighborhood of \(\delta_0\),
+where \(3\Delta<1/4\) and \(2\Delta+4\Delta^2\le3\Delta\).
+\end{proof}
+
+Thus a boundary point of \(\mathcal G\) inside \((0,6\pi)\) can
+only be approached from within it with the first passing lengths
+escaping every bounded interval. At the endpoint zero we can see such
+divergence explicitly. At unit activity every passing \(M\) satisfies
+\(M\ge(\log 2)/m_{\rm SG}(\beta,1)\) by Corollary~\ref{cor:sixcriterion},
+whereas the small-frequency proof supplies the passing length
+\(40(2\beta)^{-1/y_\beta}\). By \eqref{eq:smallmass} these have the
+same order as \(\beta\downarrow0\). For interior endpoints pointwise
+continuity of fixed rectangles gives no bound on the lengths.
+The monotonicity used for Proposition~\ref{pr:fullplane} also has
+a specific limitation here. In the variable \(\theta=\sqrt\beta\varphi\)
+the covariance is \(\beta C_\varepsilon^{(m)}\), and the positive
+cosine coefficient is \(2z\varepsilon^{-d_\beta}\). To compare
+\(\beta_1<\beta_2\) by decreasing covariance and increasing the
+cosine coefficient as in BW, one would need
+\(z_1/z_2\ge\varepsilon^{-(d_{\beta_2}-d_{\beta_1})}\).
+This loses the fixed physical activities as the cutoff is removed.
+The cell comparison in Section~\ref{sec:stable} preserves the
+short-distance coefficient and uses this monotonicity to control
+the height variance.
+The lattice screening theorem of D'Alimonte--Lammers concerns the Villain weights
+\cite[Theorem~2.4 and Section~14]{DL}. Our gas in \eqref{eq:coulomb}
+has the additional cutoff-dependent factors \(I_{q_x}(2g_a)\).
+The marginal construction of Bhattacharya tunes the stiffness and
+activity together at limiting squared frequency \(8\pi\) with
+Dirichlet boundary conditions \cite[Theorem~1.1]{Marg}. Neither
+comparison supplies the three subcritical trace inequalities for
+arbitrary \(\beta\).
+
+\begin{proposition}[A quantitative analytic continuation criterion]
+\label{pr:complex}
+Let \(I\) be a closed interval of positive length about \(4\pi\)
+small enough for the unit-activity tests at \(M_0=40/A\) to hold
+uniformly. Let \(K\subset(0,8\pi)\) be compact. Suppose a connected
+open set \(U\subset\{\Re\zeta>0\}\) contains \(I\cup K\).
+At length \(2^jM_0\) denote the three lattice defects, continued
+from their real values in the squared frequency, by \(D_{a,j,u}(\zeta)\).
+Assume for each \(j\) and all sufficiently fine admissible \(a\) that
+these continuations are single-valued holomorphic on \(U\) and
+agree with the real defects on \(I\cup K\). Assume on each compact
+\(B\subset U\) that
+\begin{equation}
+ \lim_{j\to\infty}2^{-j}\limsup_{a\downarrow0}
+    \max_{u\in\U}\sup_{\zeta\in B}\log(1+|D_{a,j,u}(\zeta)|)=0 .
+                                                               \label{eq:holprop}
+\end{equation}
+Then a single finite length passes the three lattice tests throughout
+\(K\) for all sufficiently fine meshes. In particular it gives a
+uniform physical mass lower bound on \(K\cap(0,6\pi)\).
+\end{proposition}
+\begin{proof}
+Uniformity of the seed test follows from the joint cutoff convergence
+on \(I\) and the strict margin at \(4\pi\), after shrinking \(I\)
+once. By \eqref{eq:iteration}, on \(I\) all three defects are bounded
+in absolute value by \(e^{-c2^j}\), uniformly in \(a\).
+Take a bounded connected smooth domain \(V\) with
+\(I\cup K\subset V\Subset U\), and slit it along a closed
+nondegenerate subinterval \(I'\) inside \(I\). The harmonic measure
+\(\omega\) of the slit is strictly positive in \(V\setminus I'\)
+by the maximum principle. The slit is regular for the Dirichlet
+problem (at an endpoint use a square-root coordinate), so extending
+\(\omega\) by one on the slit gives \(\min_K\omega>0\).
+Apply the maximum principle to the subharmonic function
+\(\log |D_{a,j,u}|\), taking value \(-\infty\) at zeros. Its upper
+bound in \(V\setminus I'\) is the harmonic interpolation of
+\(-c2^j\) on the slit and
+\(\sup_{\bar V}\log(1+|D_{a,j,u}|)\) on the outer boundary.
+By \eqref{eq:holprop}, for all sufficiently large fixed \(j\) and
+then all sufficiently small \(a\), this is at most \(-c_K2^j\)
+on \(K\), uniformly in the three shapes. Fix one such \(j\) for
+which \(e^{-c_K2^j}<\delta_0\). Theorem~\ref{th:fixed} and, below
+the second threshold, Proposition~\ref{pr:ident} and the real-lift
+argument give the conclusions.
+\end{proof}
+
+In the variables \(\theta=\sqrt\beta\,h\) of \eqref{eq:response},
+the cutoff integrals themselves are holomorphic for
+\(\Re\zeta>0\), by Gaussian domination on compact subsets with the
+height period fixed at \(2\pi\). For the defects, zeros of the
+partition functions can obstruct the logarithms. A common domain
+without zeros and bounds on the log defects polynomial in area,
+uniform after cutoff removal as in \eqref{eq:holprop}, would suffice.
+The entire-activity result at fixed volume in Proposition~\ref{pr:entire}
+controls a different variable. A complex squared-frequency estimate
+of the stated size on a domain joining the whole interval has yet
+to be established.
+
+\subsection{A boundary divergence at the second threshold}
+
+There is a separate ultraviolet problem with the sharp square in
+Lemma~\ref{lem:strip}. At any cutoff let \(p_v\) be the free torus
+log moment with the cosine activity multiplied by a real spatial
+profile \(v\), and put \(h_2=|T|^{-1}\int_T v^2\). Symmetry and
+translation invariance of the neutral two-point kernel give exactly
+\begin{equation}
+ [z^2](h_2 p_1-p_v)
+     =\tfrac12\int_{T^2}(v(x)-v(y))^2
+                     \mathcal C_{\beta,T,a}(x-y)\,dx\,dy .     \label{eq:interface}
+\end{equation}
+The kernel is nonnegative by the positive Gaussian winding
+characteristic. For \(v=\mathbf1_Q\) on an interior square of side
+\(b\), the right side is the integral over \(Q\times Q^c\).
+At small displacement \(r\) the area lost from the overlap is
+\(b(|r_0|+|r_1|)-|r_0r_1|\). In the continuum with point
+separation \(\rho\), \eqref{eq:pairope} therefore gives the singular
+part, for fixed small \(r_0^*>0\),
+\[
+     2B_\beta\operatorname{per}(Q)
+                 \int_\rho^{r_0^*} s^{2-2d}\,ds+O(1).
+\]
+The error is bounded for every fixed \(d<2\). The coefficient
+diverges logarithmically at \(\beta=6\pi\) and by a power above it.
+At lattice cutoff positivity and convergence away from the diagonal
+give the same divergence to \(+\infty\) by first excluding a fixed
+disk and then shrinking it. This rules out the cutoff-uniform
+quadratic-coefficient estimate used in the sharp-strip argument.
+For Lipschitz \(v\), \eqref{eq:interface} instead has the radial
+majorant \(C s^{3-2d}\) and converges throughout \(0<\beta<8\pi\).
+This repairs the interface at quadratic order.
+
+In the bulk a neutral cluster of \(2k\) unit charges has degree
+\(2k(2-d)-2\), while a nonneutral cluster of \(n\ge2\) has degree
+at least \((n-1)(2-d)>0\). Thus new neutral subtractions can be
+required at \(\beta_k=8\pi-4\pi/k\), beginning with a pair at
+\(4\pi\) and four charges at \(6\pi\). For each fixed
+\(\beta<8\pi\) only finitely many such degrees are nonpositive.
+Power counting allows their leading scalars to cancel in the
+periodic doubling defect. Proving that cancellation in the
+calibrated torus regulator requires control of all nested
+subtractions and of the normalizations on the two tori.
+The full-interval plane law in Proposition~\ref{pr:fullplane}
+does not estimate these defects.
+
+From \(6\pi\) upwards the reference-length argument also requires
+a comparison of the normalized plane and compact torus observables
+across the additional ultraviolet subtractions.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
