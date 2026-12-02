@@ -1985,13 +1985,13 @@ In what follows take this limit at each fixed \(\beta\).
 
 Let \(t=\beta^4<1\). The short conditional log at \(z_\beta\)
 satisfies, uniformly in the remaining field,
-\[
+\begin{align*}
  \log \E_X e^{V_T(X+\phi)}
-   =\frac{b_{t,T}}{\beta}\int_T\cos(\sqrt\beta\,\phi)\,dx
-       +O_T(z_\beta^2 t^{1-d}),\qquad
- b_{t,T}=t^{-d/2}\exp\left[-\frac\beta2
+   &=\frac{b_{t,T}}{\beta}\int_T\cos(\sqrt\beta\,\phi)\,dx
+       +O_T(z_\beta^2 t^{1-d}),\\
+ b_{t,T}&=t^{-d/2}\exp\left[-\frac\beta2
           \int_0^t\sum_{v\in\Gamma_T\setminus\{0\}}p_s^\infty(v)\,ds\right],
-\]
+\end{align*}
 where \(\Gamma_T=R\Z\times S\Z\) is the period lattice. The
 coefficient comes from the plane diagonal heat integral from
 \(\varepsilon^2\) to \(t\), and the remaining heat images. For the
@@ -2343,6 +2343,64 @@ activity together at limiting squared frequency \(8\pi\) with
 Dirichlet boundary conditions \cite[Theorem~1.1]{Marg}. Neither
 comparison supplies the three subcritical trace inequalities for
 arbitrary \(\beta\).
+
+\begin{proposition}[A quantitative analytic continuation criterion]
+\label{pr:complex}
+Let \(I\) be a closed interval of positive length about \(4\pi\)
+small enough for the unit-activity tests at \(M_0=40/A\) to hold
+uniformly. Let \(K\subset(0,8\pi)\) be compact. Suppose a connected
+open set \(U\subset\{\Re\zeta>0\}\) contains \(I\cup K\).
+At length \(2^jM_0\) denote the three lattice defects, continued
+from their real values in the squared frequency, by \(D_{a,j,u}(\zeta)\).
+Assume for each \(j\) and all sufficiently fine admissible \(a\) that
+these continuations are single-valued holomorphic on \(U\) and
+agree with the real defects on \(I\cup K\). Assume on each compact
+\(B\subset U\) that
+\begin{equation}
+ \lim_{j\to\infty}2^{-j}\limsup_{a\downarrow0}
+    \max_{u\in\U}\sup_{\zeta\in B}\log(1+|D_{a,j,u}(\zeta)|)=0 .
+                                                               \label{eq:holprop}
+\end{equation}
+Then a single finite length passes the three lattice tests throughout
+\(K\) for all sufficiently fine meshes. In particular it gives a
+uniform physical mass lower bound on \(K\cap(0,6\pi)\).
+\end{proposition}
+\begin{proof}
+Uniformity of the seed test follows from the joint cutoff convergence
+on \(I\) and the strict margin at \(4\pi\), after shrinking \(I\)
+once. By \eqref{eq:iteration}, on \(I\) all three defects are bounded
+in absolute value by \(e^{-c2^j}\), uniformly in \(a\).
+Take a bounded connected smooth domain \(V\) with
+\(I\cup K\subset V\Subset U\), and slit it along a closed
+nondegenerate subinterval \(I'\) inside \(I\). The harmonic measure
+\(\omega\) of the slit is strictly positive in \(V\setminus I'\)
+by the maximum principle. The slit is regular for the Dirichlet
+problem (at an endpoint use a square-root coordinate), so extending
+\(\omega\) by one on the slit gives \(\min_K\omega>0\).
+Apply the maximum principle to the subharmonic function
+\(\log |D_{a,j,u}|\), taking value \(-\infty\) at zeros. Its upper
+bound in \(V\setminus I'\) is the harmonic interpolation of
+\(-c2^j\) on the slit and
+\(\sup_{\bar V}\log(1+|D_{a,j,u}|)\) on the outer boundary.
+By \eqref{eq:holprop}, for all sufficiently large fixed \(j\) and
+then all sufficiently small \(a\), this is at most \(-c_K2^j\)
+on \(K\), uniformly in the three shapes. Fix one such \(j\) for
+which \(e^{-c_K2^j}<\delta_0\). Theorem~\ref{th:fixed} and, below
+the second threshold, Proposition~\ref{pr:ident} and the real-lift
+argument give the conclusions.
+\end{proof}
+
+In the variables \(\theta=\sqrt\beta\,h\) of \eqref{eq:response},
+the cutoff integrals themselves are holomorphic for
+\(\Re\zeta>0\), by Gaussian domination on compact subsets with the
+height period fixed at \(2\pi\). For the defects, zeros of the
+partition functions can obstruct the logarithms. A common domain
+without zeros and bounds on the log defects polynomial in area,
+uniform after cutoff removal as in \eqref{eq:holprop}, would suffice.
+The entire-activity result at fixed volume in Proposition~\ref{pr:entire}
+controls a different variable. A complex squared-frequency estimate
+of the stated size on a domain joining the whole interval has yet
+to be established.
 
 \subsection{A boundary divergence at the second threshold}
 
