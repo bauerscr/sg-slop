@@ -38,8 +38,10 @@ Dirac determinant. The finite-size criterion applies throughout
 the plane law modulo constants in the Bauerschmidt--Webb order of
 limits. For every \(0<\beta<4\pi\) we prove a bounded height
 covariance on \(L^2(\R^2)\) and the quadratic small-momentum
-screening law for the charge gas. A spectral gap in the intervening
-range of frequencies remains open here.
+screening law for the charge gas. On sufficiently wide cylinders
+every sector of nonzero spatial winding has a positive energy cost
+uniform in the width. The gap within the sector of zero spatial
+winding remains open in the intervening range.
 \end{abstract}
 
 \setcounter{tocdepth}{1}
@@ -129,6 +131,10 @@ by comparison with an auxiliary lattice at a frequency close to \(4\pi\).
 Corollary~\ref{cor:stablescreen} deduces the small-momentum law
 \(S_{\rm ch}(p)=|p|^2/\beta+O_{\beta,z}(|p|^4)\) for the structure
 factor of the signed charge.
+Theorem~\ref{th:windinggap} also gives an energy separation of at
+least \(c_\beta |z|^{1/y_\beta}\) between the vacuum and all sectors
+of nonzero spatial winding on sufficiently wide periodic cylinders,
+for every \(0<\beta<4\pi\).
 
 The finite-size criteria use the \emph{full periodic trace} on a flat torus
 \(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
@@ -3339,6 +3345,184 @@ norms of \(s^{-1}\). The fourth-moment sum rule controls the first
 such inverse moment. The all-orders growth bound that would give
 \(m_\varphi>0\) remains open here, as does the square inequality
 \eqref{eq:onesquarerat} for the full OS gap throughout \(0<\beta<4\pi\).
+
+\subsection{The energy cost of spatial winding}
+\label{sec:windinggap}
+
+In the angular coordinate \(\theta=\sqrt\beta\,\varphi\), let
+\(2\pi k_0,2\pi k_1\) denote the increments around the time and
+space periods of \(T(R,S)\). Write \(\mathbb P_{R,S}\) for the
+probability of the winding sectors under the full continuum trace
+at \((\beta,z)\). At lattice spacing \(a\) let \(\lambda_{a,0}(S)\)
+and \(\lambda_{a,*}(S)\) be the largest transfer eigenvalues at
+width \(S/a\) in the spatial sector \(k_1=0\) and in the direct
+sum over \(k_1\ne0\), respectively.
+
+\begin{theorem}[Uniform energy separation in nonzero winding]
+\label{th:windinggap}
+For each \(0<\beta<4\pi\) there is a finite \(s_\beta>0\).
+Put \(s=s_\beta |z|^{-1/y_\beta}\) for \(z\ne0\). For \(S\ge s\)
+and all integers \(m\ge1\),
+\begin{equation}
+ \mathbb P_{mS,S}(k_1\ne0)\le 2^{-mS/(2s)},\qquad
+ \mathbb P_{S,S}((k_0,k_1)\ne(0,0))\le 2^{1-S/(2s)}.
+                                                              \label{eq:windingprob}
+\end{equation}
+At every fixed \(S\ge s\) the continuum limit of the cylinder
+energy difference exists and satisfies
+\begin{equation}
+ \lim_{a\downarrow0}\frac1a
+    \log\frac{\lambda_{a,0}(S)}{\lambda_{a,*}(S)}
+                   \ge \frac{\log2}{2s}.                    \label{eq:windingenergy}
+\end{equation}
+Here the meshes satisfy \(S/a\in\mathbb N\).
+\end{theorem}
+\begin{proof}
+Use the fixed cell size \(b\), activity \(z_b>0\), and auxiliary
+lattice of \eqref{eq:stablecost}. First take both periods to be
+multiples of \(b\) and use \(z_b\) on the target. For every
+\(q\in\R^2\) we claim
+\begin{equation}
+ \E_{\rm target}\cos(2\pi q\cdot k)
+      \ge \E_{\rm auxiliary}\cos(2\pi q\cdot k).
+                                                              \label{eq:windingorder}
+\end{equation}
+To compare the two winding laws, first let the two angular increments
+\(v=(v_0,v_1)\) take real values. The target free Gaussian modulo
+constants is the sum of its mean-zero periodic part and an independent
+affine function with increments \(v\), centered on the fundamental
+rectangle. The squared norm of the affine part is
+\(\beta^{-1}(Sv_0^2/R+Rv_1^2/S)\). Do the same on the coarse
+lattice with \(\beta'\) in place of \(\beta\) and the independent
+cell fields of Lemma~\ref{lem:stablecells}. The covariance comparison
+in that lemma holds jointly for the smeared fields and \(v\).
+Indeed a Cameron--Martin function \(h\) with real increments maps
+to its cell means and cell remainders. The means have exactly the
+same increments and the remainders repeat periodically. The edge
+identity in the lemma holds across each seam by continuing \(h\)
+with its increments. It bounds the sum of the comparison squared
+norms by the target squared norm, also on a rectangular array.
+Taking the Gaussian variational supremum for a linear functional
+of both field and increments gives the claimed order. Centering
+both fields on the fundamental rectangle respects this map.
+
+Adjoin the same independent Gaussian common angle in law. At fixed
+mollifier radius, tilt both laws also by
+\(\exp[H(\cos v_0+\cos v_1)]\), \(H>0\). Retain the full positive
+activity on the target and the core profile on the comparison field.
+The Fr\"ohlich--Park inequality in \cite[Eq.~(3.27)]{BW} applies
+to these two extra Gaussian coordinates together with the smeared
+insertion coordinates, with observable \(\cos(q\cdot v)\).
+One may take finite quadrature sums first. Sending the common
+angle variance to infinity gives the uniform angle modulo
+\(2\pi\). Sending \(H\to\infty\) restricts each increment to
+\(2\pi\Z\). In fact the normalized functions \(e^{H\cos v}\) on
+one period are an approximate identity at zero. At fixed cutoff
+the conditional field integral is bounded and continuous in the
+two increments, and their Gaussian density makes the sum over
+translated periods uniformly convergent. Thus the limit assigns
+the sectors exactly the weights of the compact trace on either
+side, including the respective free Gaussian winding weights.
+
+Remove the mollifier at each fixed rectangle. At fixed target
+winding the neutral moment integrands acquire only the affine
+unit phase. The zero-winding integrands dominate their absolute
+values. The stable moment bounds and the mixed-cutoff argument in
+Theorem~\ref{th:stableloc} apply also to the periodic mean-zero
+Gaussian, by its logarithmic Green function. Equivalently, on the
+canonical lattice the proof of Proposition~\ref{pr:entire} applies
+with the winding fixed, and the unweighted pair is integrable at
+\(d_\beta<1\). Both limits give the same integrals with the BW
+factor \(b_*\). At each cutoff the absolute charge bound gives
+\(Z^{(k_0,k_1)}\le Z^{(0,0)}
+ \exp[-P_\beta^2(Sk_0^2/R+Rk_1^2/S)/2]\),
+which allows summation over windings at fixed aspect. On the auxiliary
+side, integration of the cell fields gives precisely
+\(w_{\lambda_b}\) of \eqref{eq:stableweight}. This proves
+\eqref{eq:windingorder}. Integrate it with \(q_0=0\), \(0\le q_1\le1\).
+Fourier orthogonality gives
+\(\mathbb P_{\rm target}(k_1=0)\ge\mathbb P_{\rm auxiliary}(k_1=0)\).
+The same argument with the same target covariance on both sides
+shows that this probability is nondecreasing in positive activity
+at fixed shape and size.
+
+Let \(M_0\) be the reference length at which the three auxiliary
+tests pass. Put \(S_j=2^jM_0\), \(n_j=S_j/b\). At width \(n_j\)
+write \(r_i\) for the auxiliary transfer eigenvalues divided by their
+largest, listed in decreasing order. Its top eigenvector has
+\(k_1=0\) by the winding bound in Section~\ref{sec:lattice} and
+the nonnegative Fourier coefficients of \(w_{\lambda_b}\).
+The proof of Theorem~\ref{th:fixed} and \eqref{eq:iteration} give,
+with the directional defect \(p\) there,
+\[
+ \sum_{i\ge2}r_i^{n_j}
+ \le e^{p(n_j,n_j)}-1\le 2\Delta(n_j,n_j)\le 2^{-2^j}.
+\]
+For propagation length \(mS_j\), the auxiliary probability of the
+nonzero spatial sectors is at most \(\sum_{i\ge2}r_i^{m n_j}\),
+bounded by the \(m\)-th power of the displayed sum.
+Equation~\eqref{eq:windingorder} therefore bounds the target
+probability at \((z_b,S_j)\) by \(2^{-m2^j}\).
+
+Take \(s_\beta=M_0 z_b^{1/y_\beta}\) and choose \(j\ge0\) with
+\(2^j s\le S<2^{j+1}s\). Dilation to width \(S_j\) leaves the
+windings unchanged and sends \(|z|\) to \(|z|(S/S_j)^{y_\beta}\ge z_b\).
+A half-period shift accounts for negative \(z\). Monotonicity
+now proves the first inequality of \eqref{eq:windingprob}.
+Rotation and a union bound give the second.
+
+To pass to cylinder energies, denote the continuum spatial-sector
+traces at periods \(mS,S\) by \(Z_i(m)\), \(i=0,*\), using the
+free bulk subtraction of \eqref{eq:stablepressure} and summing
+all time windings. They are the limits of the corresponding cutoff
+traces by the fixed-sector argument above. Each is positive:
+for fixed windings the uniform common angle gives a mean-zero
+interaction at every cutoff, so Jensen bounds the normalized
+sector moment below by one. At fixed \(S\), multiply each eigenvalue
+of \(K_{a,i}^{S/a}\) by the free bulk factor for one square and
+call the resulting numbers \(u_{r,a}\). Thus
+\(\sum_r u_{r,a}^{m}\to Z_i(m)\) for each \(m\). Their sum is
+bounded by some \(C_S\) for all sufficiently small \(a\). For
+\(U_a=\max_r u_{r,a}\) one has
+\[
+ U_a^m\le\sum_r u_{r,a}^m\le C_S U_a^{m-1}.
+\]
+At \(m=2\) this bounds \(U_a\) away from zero. Along any convergent
+subsequence with limit \(U\), one has
+\(U^m\le Z_i(m)\le C_S U^{m-1}\), hence
+\(U=\lim_{m\to\infty} Z_i(m)^{1/m}\). This identifies every
+subsequential limit. Finally
+\(Z_*(m)/Z_0(m)\le 2^{-mS/(2s)}/(1-2^{-mS/(2s)})\).
+Taking \(m\)-th roots and cancelling the common eigenvalue
+normalization proves \eqref{eq:windingenergy}.
+\end{proof}
+
+Let \(Z^{(0,0)}(T)\) retain the common height integral and only
+the sector with both windings zero. Write \(D^{(0,0)}(S)\) for its
+square doubling defect. By \eqref{eq:windingprob}, at \(S>2s\),
+\[
+ 0\le\log Z(T(S,S))-\log Z^{(0,0)}(T(S,S))
+             \le -\log(1-2^{1-S/(2s)}).
+\]
+Consequently \(D(S)-D^{(0,0)}(S)=O(2^{-S/(2s)})\) as \(S\to\infty\).
+In terms of Section~\ref{sec:positivecharges}, let \(\Xi^0\) be
+the unit-square series with \(W_{\beta,T}\) replaced by one and put
+\(G_0=G/(\sum_{k\in\Z^2}e^{-P_\beta^2|k|^2/2})\).
+Then \(Z^{(0,0)}(T(S,S))=G_0\Xi^0(|z|S^{y_\beta})\) in the free
+bulk convention. The existence of a square passing Theorem~\ref{th:onesquare}
+is equivalent to
+\begin{equation}
+  \limsup_{x\to\infty}
+  \frac{\Xi^0(2^{y_\beta}x)}{\Xi^0(x)^4}>\frac45 G_0^3 .
+                                                               \label{eq:zerowindingtest}
+\end{equation}
+Indeed a passing square has defects tending to zero along its
+dyadic multiples. Conversely a strict margin along a sequence for
+the zero-winding traces absorbs the exponentially small difference.
+At \(\beta=2\pi\), \eqref{eq:free} and Poisson summation give
+\(G_0=|\eta(i)|^{-2}\). The unresolved contribution in
+\eqref{eq:zerowindingtest} already occurs with a periodic real
+Gaussian fluctuation and a single common angle.
 
 \appendix
 \section{The full subcritical interval}
