@@ -3475,8 +3475,8 @@ To pass to cylinder energies, denote the continuum spatial-sector
 traces at periods \(mS,S\) by \(Z_i(m)\), \(i=0,*\), using the
 free bulk subtraction of \eqref{eq:stablepressure} and summing
 all time windings. They are the limits of the corresponding cutoff
-traces by the fixed-sector argument above. Each is positive:
-for fixed windings the uniform common angle gives a mean-zero
+traces by the fixed-sector argument above. Each is positive because
+at fixed windings the uniform common angle gives a mean-zero
 interaction at every cutoff, so Jensen bounds the normalized
 sector moment below by one. At fixed \(S\), multiply each eigenvalue
 of \(K_{a,i}^{S/a}\) by the free bulk factor for one square and
@@ -3523,6 +3523,273 @@ At \(\beta=2\pi\), \eqref{eq:free} and Poisson summation give
 \(G_0=|\eta(i)|^{-2}\). The unresolved contribution in
 \eqref{eq:zerowindingtest} already occurs with a periodic real
 Gaussian fluctuation and a single common angle.
+
+\subsection{The height two-point function at the self-dual radius}
+\label{sec:selfdualheight}
+
+For a real angular phase \(A\) and bounded plane interaction support
+\(Q\), let \({\cal R}_Q(A)\) be the ratio of the neutral plane gas
+partition function with vertex activities \(z e^{\pm iA(u)}\) to
+that with activities \(z\). Equivalently, the cosine of \(\theta\)
+is replaced by the cosine of \(\theta+A\) in the positive field
+integral. Thus \(0<{\cal R}_Q(A)\le1\), the upper bound following
+by taking absolute values in the charge expansion.
+
+\begin{lemma}[Comparison for a prescribed phase]
+\label{lem:phasetwist}
+In the cell comparison of Theorem~\ref{th:stableloc}, at its
+activity \(z_b\) and with \(Q\) a finite union of cells, the
+target ratio \({\cal R}_Q(A)\) is bounded above by the corresponding
+ratio with the comparison field and the core activities.
+If \(A\) is constant with value \(a_B\) on each retained core,
+the latter ratio is exactly the coarse lattice partition ratio
+with site weights \(w_{\lambda_b}(\psi_B+a_B)\).
+For the target alone, \({\cal R}_Q(A)\) is nonincreasing under
+enlargement of the positive activity support.
+\end{lemma}
+\begin{proof}
+Adjoin an independent real Gaussian \(t\) of variance \(v>0\)
+to both fields, and use the insertion coordinates \(\theta(u)+tA(u)\)
+and \(\Theta(u)+tA(u)\), together with the coordinate \(t\).
+Adding the same independent Gaussian contribution preserves the
+joint covariance order. At a fixed mollifier radius this is done
+on the smeared field coordinates with deterministic phases at the
+insertion positions. Apply \cite[Eq.~(3.27)]{BW} after including
+the same positive term \(H\cos(2\pi t)\) on both sides. Take the
+uniform common angle and then \(H\to\infty\) as in
+\eqref{eq:windingorder}. Integrating the cosine comparison for
+\(\cos(qt)\) over one dual period projects onto \(t=0\).
+The reciprocal of its probability is now
+\[
+   \sum_{n\in\Z}e^{-n^2/(2v)}{\cal R}_Q(nA).
+\]
+This sum on the target is bounded above by the analogous sum on
+the comparison field. Subtract one and divide by \(2e^{-1/(2v)}\).
+Evenness and the bound of one for every ratio give the desired
+comparison on taking \(v\downarrow0\). The stable absolute moment
+bounds pass it to the continuum for bounded, piecewise continuous
+phases, including phases with isolated point singularities and a
+choice of branch cut. They also justify bounded quadrature
+approximation at fixed cutoff. On a core with constant phase,
+integrating the cell field gives the indicated translated weight.
+Repeating the argument at fixed covariance with two ordered
+activities gives the last assertion.
+\end{proof}
+
+We also use a Gaussian translation estimate. If the phases differ
+by a single-valued Cameron--Martin function \(g\), then
+\begin{equation}
+ {\cal R}_Q(A+g)\le
+     e^{\|g\|_{\rm CM}^2/2}{\cal R}_Q(A)^{1/2}.             \label{eq:phasecm}
+\end{equation}
+Indeed, in the unnormalized integral with phase \(A\), translation
+inserts \(e^{L_g-\|g\|_{\rm CM}^2/2}\), where \(L_g\) is the
+associated Gaussian linear functional. Cauchy--Schwarz followed by
+translation by \(2g\) gives the right-hand side with the additional
+factor \({\cal R}_Q(A+2g)^{1/2}\le1\). This proof applies also on
+the periodic coarse lattice at zero winding, with weights \(w\)
+having nonnegative Fourier coefficients. On the plane the squared
+norm is \(\beta^{-1}\int|\nabla g|^2\). Translation of a stable
+vertex by a smooth real \(g\) multiplies it by \(e^{\pm ig}\), by
+the mixed-cutoff convergence on the fixed support. Constants can
+be absorbed in the common angle.
+
+\begin{proposition}[A separated vortex pair]
+\label{pr:vortexpair}
+Let \(0<\beta<4\pi\) and
+\(A_{xy}(u)=\arg((u-x)/(u-y))\) in complex plane coordinates.
+There are constants \(c_\beta,C_\beta>0\) such that, for \(z\ne0\),
+\begin{equation}
+ \lim_{Q\uparrow\R^2}{\cal R}_Q(A_{xy})\le
+      C_\beta\exp[-c_\beta |z|^{1/y_\beta}|x-y|] .
+                                                               \label{eq:vortexpair}
+\end{equation}
+\end{proposition}
+\begin{proof}
+First use \(z=z_b\) and the auxiliary lattice from
+\eqref{eq:stablecost}. Write \(D=|x-y|\), and let \(r\) be the
+nearest integer to \(D/b\). It suffices to consider \(r\ge2\).
+Orient and translate the grid so that the segment from \(x\) to
+\(y\) runs along a vertical cell seam. Choose the smooth core
+profile in Theorem~\ref{th:stableloc} inside a disk of radius
+\(b/4\) about each cell center, in physical coordinates. This
+choice was free before fixing \(b,z_b\). Take the phase branch in
+\((-\pi,\pi]\) with its cut on the segment.
+
+We describe the interpolation of this phase explicitly. Multiply
+it by a smooth cutoff equal to one on the disk of radius \(2(D+b)\)
+about the midpoint and zero outside twice that disk, with gradient
+bounded by \(C/(D+b)\). Denote the result by \(A_1\), and put
+\(a_B=A_1(c_B)\) at the cell centers. On each cell add
+\(\chi_B(a_B-A_1)\) to \(A_1\), where \(\chi_B\) equals one on
+the core, vanishes outside the concentric disk of radius \(b/3\),
+and has gradient bounded by \(C/b\). Call the resulting phase
+\(A_2\). On coarse oriented edges put \(n_e=\pm1\) on the
+horizontal edges crossing the cut, with the sign of its jump,
+and zero elsewhere. The crossing edges form one string of
+\(r'=D/b+O(1)\) consecutive rows. Endpoints on an edge can be
+assigned to either adjacent row. With \(d_{\rm lat}\) the unscaled
+coarse difference, one has
+\begin{equation}
+ \int |\nabla(A_2-A_{xy})|^2+
+ \sum_e|(d_{\rm lat} a)_e-2\pi n_e|^2
+                          \le C(1+\log(2+r)).                \label{eq:vortexenergy}
+\end{equation}
+The first difference of phases is a single-valued real function,
+smooth also near the cut and endpoints. Away from the two endpoint
+disks of radius \(2b\), the uncut gradient is bounded by
+\(|u-x|^{-1}+|u-y|^{-1}\). Each dyadic annulus about the nearer
+endpoint up to radius \(O(D+b)\) therefore contributes at most
+a constant to each term, using center differences after the jump
+is removed. In the interpolation disks
+\(|a_B-A_1|\le Cb\sup|\nabla A_1|\). The bounded number of
+endpoint edges has bounded residual, and the interpolation disks
+stay at distance at least \(b/6\) from the endpoints. Beyond the
+outer cutoff \(|\nabla A_{xy}(u)|\le CD/|u-(x+y)/2|^2\).
+These bounds prove \eqref{eq:vortexenergy}. The noncompact
+real difference can be cut off farther out with arbitrarily
+small added energy, keeping it unchanged on any fixed \(Q\).
+
+Equations~\eqref{eq:phasecm}, \eqref{eq:vortexenergy} and
+Lemma~\ref{lem:phasetwist} bound the plane target ratio by
+\(C(2+r)^C\) times the square root of the coarse ratio with
+phase \(a\). For \(Q\) containing the support of \(a\), the latter
+is the expectation of the fixed local periodic function
+\(\prod_B w_{\lambda_b}(\psi_B+a_B)/w_{\lambda_b}(\psi_B)\).
+Its limit as \(Q\uparrow\R^2\) agrees with its auxiliary periodic
+plane limit. To check the class of observables, use a Fourier
+monomial \(e^{i\sum_B l_B\psi_B}\) with integer \(l_B\) of finite
+support. It is well-defined modulo the common period regardless of
+the sum of the \(l_B\). Its real part is monotone under addition
+of interacting cells before integrating their cell fields, by
+\cite[Eq.~(3.27)]{BW}, and its imaginary part has expectation
+zero by symmetry. The buffered entropy, strip and reflected tile
+bounds invoked after \eqref{eq:stablecost} apply to its bounded
+real part. The two-sided source argument of
+Proposition~\ref{pr:ident} thus identifies its two limits.
+Uniform trigonometric approximation gives the claim for the local
+continuous product above. By the same auxiliary transfer estimate
+as in \eqref{eq:windingprob}, restricting the periodic limit to
+both windings zero gives the same expectation for this fixed product.
+
+Take such a coarse square of \(N\) rows and columns, with
+\(Nb=2^jM_0\) large enough to contain the support of \(a\) and
+\(r'\le N/2\). Choose a periodic real minimizer \(h\) of
+\(\|d_{\rm lat}h-2\pi n\|_2^2\) over site functions. Orthogonal
+projection and \eqref{eq:vortexenergy} bound both
+\(\|d_{\rm lat}h-2\pi n\|_2^2\) and
+\(\|d_{\rm lat}(a-h)\|_2^2\) by \(C(1+\log(2+r))\).
+Apply \eqref{eq:phasecm} in the zero-winding coarse sector to
+replace \(a\) by \(h\). For the latter phase, completing the
+square gives exactly
+\[
+ {\cal R}^{00}_{\rm aux}(h)=
+ e^{\|d_{\rm lat}h-2\pi n\|_2^2/(2\beta')}
+                 \frac{Z^{00}_{\rm aux}[n]}{Z^{00}_{\rm aux}[0]} .
+\]
+Here brackets mean that \(2\pi n\) is subtracted from the bond
+differences in the Gaussian action. The cross term with every
+periodic gradient vanishes by the minimizing equation.
+
+For an upper bound sum all windings in the numerator. Use the cut
+as the spatial seam. In spatial winding \(k\) the row potential is
+that of sector \(k\) outside the string and that of sector \(k+1\)
+inside, after a possible reversal of orientation. Let \(H\) be the
+common row heat convolution and put
+\(J_k=H^{1/2}e^{-U_k}H^{1/2}\), where \(U_k\) includes the coarse
+site weight. The nonzero spectra of \(J_k\) and \(K_k\) agree by
+factorization. Cyclic gluing gives the full numerator
+\(\sum_k\Tr(J_k^{N-r'}J_{k+1}^{r'})\).
+Write \(\lambda\) for the auxiliary top eigenvalue and
+\(s_l=\sum_{i\ge2}(\lambda_i/\lambda)^l\) at this width.
+The three-rectangle bounds in Theorem~\ref{th:fixed} give
+\(s_{N/2}\le C e^{-cNb}\) by applying \eqref{eq:iteration}
+to the shape \((N/2,N)\). Also
+\(\|J_k\|/\lambda\le e^{-cb}\) for \(k\ne0\).
+For \(k\ne-1\) bound the second factor in operator norm and sum
+the traces of the first factors. Divided by \(\lambda^N\), this
+part is at most \(e^{-cbr'}(1+s_{N-r'})\). For \(k=-1\) the
+same bound with the second norm at most \(\lambda^{r'}\) gives
+at most \(s_{N-r'}\). Finally \(Z^{00}_{\rm aux}[0]/\lambda^N\)
+is bounded below away from zero since the full trace is at least
+\(\lambda^N\) and its nonzero winding probability tends to zero.
+This proves an upper bound \(C e^{-cbr'}\) for the bracket ratio.
+The two square roots and polynomial factors above give
+\(C'e^{-c'D}\) for the target, uniformly after \(N\to\infty\).
+The cofinal support limit exists by Lemma~\ref{lem:phasetwist}.
+Dilation from \(z_b\) to \(|z|\) gives \eqref{eq:vortexpair}.
+\end{proof}
+
+\begin{theorem}[Positive mass in the height two-point function]
+\label{th:selfdualheight}
+At \(\beta=2\pi\) and \(z\ne0\), the spectral measure of
+\eqref{eq:massmix} is supported in
+\([c^2 |z|^{4/3},\infty)\) for some \(c>0\). In particular
+\(m_\varphi(2\pi,z)\ge c |z|^{2/3}\).
+\end{theorem}
+\begin{proof}
+We identify the off-diagonal signed-charge covariance density in a
+finite interaction square. For distinct \(x,y\in Q\), it is
+\begin{equation}
+ c^{\rm off}_{Q}(x,y)=
+        -\frac{2 b_* z^2}{|x-y|}\,{\cal R}_Q(A_{xy}) .
+                                                               \label{eq:selfdualpair}
+\end{equation}
+Here is an identity for each coefficient. Order the two marked
+positions first in a list \(u_1=x,u_2=y,u_3,\ldots,u_{2l}\).
+For an up-spin set \(A\) of size \(l\) let
+\(D_A=\prod_{i<j,\ i,j\in A}(u_j-u_i)\), and let
+\(d_A\) be the sign of the permutation listing \(A\) and then
+its complement in increasing order within each. Put
+\(\Psi_A=d_A D_A D_{A^c}\), with the other spin coefficients zero.
+The neutral electric weight at \(d=1/2\), without its factor
+\(b_*^l\), is \(|\Psi_A|^2/|D_{\rm all}|\).
+
+This spin vector is invariant under simultaneous \(SU(2)\) rotation.
+Indeed put \(v_j=(u_i^j)_{i=1}^{2l}\) for \(0\le j<l\) and take
+the exterior product of the pairs
+\((v_j\otimes e_+)\wedge(v_j\otimes e_-)\).
+Each pair is invariant by determinant one. Projection onto the
+subspace with one spin at each site commutes with the rotations.
+In site order its coefficients, up to a common sign, are precisely
+\(\Psi_A\) by the two Vandermonde determinants.
+Consequently the quadratic form of the product of the two diagonal
+Pauli matrices at sites one and two equals that of the two spin-flip
+Pauli matrices there. The former weights the electric sum by
+\(\sigma_1\sigma_2\). In the latter sum only opposite marked
+spins contribute. Exchanging them reverses the shuffle sign.
+For each fixed assignment of the remaining spins the product of
+the two Vandermonde coefficients divided by \(|D_{\rm all}|\)
+then gives the negative of the unmarked neutral weight times
+\[
+ \frac{1}{|x-y|}\exp\!\left(i\sum_{j=3}^{2l}
+                        \sigma_j A_{xy}(u_j)\right)
+\]
+or its conjugate, according to the marked ordering. Indeed each
+unmarked up-spin gives the phase of \((u_j-x)/(u_j-y)\),
+and each down-spin gives the inverse. The two orderings sum to
+twice the real part. Restore the factor \(b_*\) for the marked
+pair, its activity \(z^2\), and the unchanged activity factorial
+for the unmarked positions. Integration and summation prove
+\eqref{eq:selfdualpair} as a density identity, first against compact
+tests off the diagonal by the stable absolute moment expansion.
+The signed one-point mean is zero by charge reversal.
+
+Taking \(Q\uparrow\R^2\) in \eqref{eq:selfdualpair} is justified
+locally by the bound \(2b_* z^2/|x-y|\) and by monotonicity of the
+phase ratio. Equation~\eqref{eq:chargemix} identifies the result
+with \(-h_{\rm ch}(x-y)\). Hence \eqref{eq:vortexpair} gives
+\[
+ h_{\rm ch}(u)\le \frac{C |z|^2}{|u|}\,
+                         e^{-c|z|^{2/3}|u|}.
+\]
+Any positive \(\sigma\)-mass on a compact interval
+\([s_1,s_2]\subset(0,c^2|z|^{4/3})\) would contribute at least
+a positive multiple of \(K_0(\sqrt{s_2}|u|)\) to
+\(h_{\rm ch}(u)\) by \eqref{eq:chargemix}.
+Its large-distance asymptotic contradicts the displayed bound.
+This proves the support statement.
+\end{proof}
 
 \appendix
 \section{The full subcritical interval}
