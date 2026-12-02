@@ -105,12 +105,13 @@ where \(\gamma\) is Euler's constant. At \(\beta=4\pi\) the extension
 is the BMW real field \cite[Theorem~1.12]{BMW}.
 \end{theorem}
 
-Theorem~\ref{th:smallgap} proves Theorem~\ref{th:main-smallgap}
+The proofs of Theorems~\ref{th:main-smallgap} and~\ref{th:main-neargap}
+use the three-rectangle criterion of Theorem~\ref{th:main-trace}.
+At small \(\beta\), Theorem~\ref{th:smallgap} verifies the criterion
 by comparing the cosine interaction with the mass-one Gaussian field
-at activity \(1/(2\beta)\). For Theorem~\ref{th:main-neargap}, the
-proof in Theorem~\ref{th:neargap} uses the identity between the
-bosonic and projected Dirac defects at \(4\pi\) from
-Theorem~\ref{th:match}.
+at activity \(1/(2\beta)\). Near \(4\pi\), Theorem~\ref{th:neargap}
+uses the identity between the bosonic and projected Dirac defects
+at \(4\pi\) from Theorem~\ref{th:match}.
 
 \begin{theorem}[Height susceptibility and the vacuum gap below \(4\pi\)]
 \label{th:main-susceptibility}
@@ -156,44 +157,6 @@ level separates a square of side \(R\) from the boundary is
 \(O_{\beta,z}(R^{-2})\), uniformly in the surrounding square after
 cutoff removal.
 
-The finite-size criteria use the \emph{full periodic trace} on a flat torus
-\(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
-area \(\vol=RS\). Write \(2T=T(2R,2S)\). A canonical normalization
-means the ordinary trace on the stated Hilbert space, with freedom to
-multiply by \(e^{c\vol}\) for a single bulk density \(c\).
-This freedom disappears in
-\begin{equation}
- D(T)=4\log Z(T)-\log Z(2T).                              \label{eq:defect}
-\end{equation}
-Multiplication of every trace by \(h>0\) adds \(3\log h\).
-For example, the Gaussian expectation of the interaction alone is
-one at \(z=0\) and discards the whole free trace. The zero mode of
-the unquotiented, massless periodic height has infinite volume even
-at nonzero \(z\), by the discrete shift \(\varphi\mapsto\varphi+P_\beta\).
-We use one period of the height and sum global windings for an auxiliary
-trace. Matching its local limit to \eqref{eq:bw} is part of the reduction.
-
-\begin{theorem}[Finite-size criteria for the continuum gap]
-\label{th:main-trace}
-Let \(0<\beta<6\pi\) and \(z\ne0\). For each \(M>0\), the defect
-\eqref{eq:defect} of the calibrated trace \eqref{eq:lattice}
-has a cutoff limit \(D_{\beta,z}(T)\) on each of the rectangles
-\(T(M,M),\,T(M/2,M),\,T(2M,M/2)\). If at some \(M\) their maximum
-defect is strictly below \(2^{-10}\), the BW plane law has a unique
-symmetric stationary mixing real lift, with \(m_{\rm SG}(\beta,z)\ge
-(\log 2)/M\). The single inequality
-\[
-                    D_{\beta,z}(T(M,M))<\log(5/4)
-\]
-at some \(M>0\) also gives such a lift, with \(m_{\rm SG}(\beta,z)\ge
-1/(8M)\).
-\end{theorem}
-
-Corollary~\ref{cor:sixcriterion} proves the three-rectangle criterion
-from Theorem~\ref{th:fixed}. Theorem~\ref{th:onesquare} proves the
-single-square criterion. Below \(4\pi\), Proposition~\ref{pr:squarepressure}
-gives an equivalent test using the pressure of the neutral plane gas.
-
 For distinct \(x,y\in\mathbb C\simeq\R^2\), the phase
 \(A_{xy}(u)=\arg((u-x)/(u-y))\) modulo \(2\pi\) has winding \(+1\)
 around \(x\) and \(-1\) around \(y\). In the regularization
@@ -236,6 +199,44 @@ At \(\beta=2\pi\) there is a constant \(c>0\) such that for every
                       m_{\rm SG}(2\pi,z)\ge c|z|^{2/3}.
 \]
 \end{theorem}
+
+The finite-size criteria use the \emph{full periodic trace} on a flat torus
+\(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
+area \(\vol=RS\). Write \(2T=T(2R,2S)\). A canonical normalization
+means the ordinary trace on the stated Hilbert space, with freedom to
+multiply by \(e^{c\vol}\) for a single bulk density \(c\).
+This freedom disappears in
+\begin{equation}
+ D(T)=4\log Z(T)-\log Z(2T).                              \label{eq:defect}
+\end{equation}
+Multiplication of every trace by \(h>0\) adds \(3\log h\).
+For example, the Gaussian expectation of the interaction alone is
+one at \(z=0\) and discards the whole free trace. The zero mode of
+the unquotiented, massless periodic height has infinite volume even
+at nonzero \(z\), by the discrete shift \(\varphi\mapsto\varphi+P_\beta\).
+We use one period of the height and sum global windings for an auxiliary
+trace. Matching its local limit to \eqref{eq:bw} is part of the reduction.
+
+\begin{theorem}[Finite-size criteria for the continuum gap]
+\label{th:main-trace}
+Let \(0<\beta<6\pi\) and \(z\ne0\). For each \(M>0\), the defect
+\eqref{eq:defect} of the calibrated trace \eqref{eq:lattice}
+has a cutoff limit \(D_{\beta,z}(T)\) on each of the rectangles
+\(T(M,M),\,T(M/2,M),\,T(2M,M/2)\). If at some \(M\) their maximum
+defect is strictly below \(2^{-10}\), the BW plane law has a unique
+symmetric stationary mixing real lift, with \(m_{\rm SG}(\beta,z)\ge
+(\log 2)/M\). The single inequality
+\[
+                    D_{\beta,z}(T(M,M))<\log(5/4)
+\]
+at some \(M>0\) also gives such a lift, with \(m_{\rm SG}(\beta,z)\ge
+1/(8M)\).
+\end{theorem}
+
+Corollary~\ref{cor:sixcriterion} proves the three-rectangle criterion
+from Theorem~\ref{th:fixed}. Theorem~\ref{th:onesquare} proves the
+single-square criterion. Below \(4\pi\), Proposition~\ref{pr:squarepressure}
+gives an equivalent test using the pressure of the neutral plane gas.
 
 For the full range \(0<\beta<8\pi\) and \(z\in\R\),
 Proposition~\ref{pr:fullplane} in Appendix~\ref{sec:full} constructs
