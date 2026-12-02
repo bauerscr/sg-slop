@@ -2228,7 +2228,7 @@ and encloses scalar operations by outward rounding. This proves
 
 \begin{theorem}[A passing rectangle]
 \label{th:rectanglerange}
-Let \(1/4\le d=\beta/(4\pi)\le3/8\), \(y=2-d\), and set
+Let \(d=\beta/(4\pi)\in[1/4,3/8]\), \(y=2-d\), and set
 \[
  \mu=33/8,\qquad \lambda=\mu^2/(4\pi),\qquad
  z_d=\frac{\mu^{2-d}e^{-\gamma d/2}}{8\pi d}.
@@ -3768,8 +3768,8 @@ Use the rectangle \(T(M_*,M_*/2)\) with \(M_*=40/A\) and
 \(A=4\pi e^{-\gamma/2}\). Its area is \(V=M_*^2/2<9.03\).
 The derivative estimate \(231520V+700\) per trace in the preceding
 proof bounds the variation of its defect by
-\((8V\cdot231520+3500)|d-1|<1.68\,10^7|d-1|\) when \(d\ne1\) and
-\(|d-1|\le1/256\). By rotation, Theorem~\ref{th:match} and
+\(1.68\,10^7|d-1|\) for \(|d-1|\le1/256\), since
+\(8V\cdot231520+3500<1.68\,10^7\). By rotation, Theorem~\ref{th:match} and
 \eqref{eq:margin} bound its defect at \(d=1\) by \(1.1\,10^{-5}\). Hence
 \begin{equation}
  D_{\beta,1}(T(M_*,M_*/2))
@@ -6520,23 +6520,97 @@ translations lie in four disks of radius \(\min(r,s)\). Divide by
 Proposition~\ref{pr:squarepressure} identifies the pressure of the
 plane series, proving the bound.
 
-The pole also gives the correct upper asymptotic. Indeed
-\(p_{\beta,z}\le L_{\beta,z}(1)\). On the unit square its quadratic
-coefficient is \(\int_T\mathcal C_{\beta,T}\) by
-Proposition~\ref{pr:quadratic}. By \eqref{eq:pairope} the singular
-part times \(z^2\) integrates on a fixed disk of radius \(r_0\) to
-\(\pi c r_0^{2h}/h=\pi c/h+O_z(1)\). The remainder is uniformly
-integrable there and bounded away from the pole on its complement.
-The free trace and the log of the quadratically subtracted trace
-are bounded at fixed \(z\) by \eqref{eq:free} and
-Proposition~\ref{pr:entire}. Consequently
+\paragraph{The finite part at the first collapse threshold.}
+For fixed \(z\ne0\) put \(u=(Az)^2\), \(A=2\pi b_*\), and keep the
+free bulk normalization of \eqref{eq:stablepressure}. Then
 \begin{equation}
- p_{\beta,z}=\frac{\pi |z|^2 b_*^{2d}}{1-d}+O_z(1)
+ p_{\beta,z}=\frac{\pi |z|^2 b_*^{2d}}{1-d}
+       +\frac{u}{4\pi}\left(1-2\gamma+\log\frac4u\right)+o_z(1)
              \qquad(d\uparrow1).                            \label{eq:pressurecollapse}
 \end{equation}
-Inserting \eqref{eq:greedypressure} in an excess test cancels this
-divergent term at fixed physical size. The bounded remainder still
-enters the strict threshold in Corollary~\ref{cor:aspecttwo}.
+For any fixed rectangle \(T\) of area \(V\) one also has
+\begin{equation}
+ \lim_{d\uparrow1}\left(\log Z_{4\pi d,z}(T)-V p_{4\pi d,z}\right)
+                    =\log Z_{\rm pr}(T;\sqrt u).              \label{eq:collapseexcess}
+\end{equation}
+
+Here are the constants in the finite part. For a kernel \(B\) with
+pole \(1/(4\pi^2|r|^2)\) and integrable remainder write
+\[
+ {\cal I}(B)=\lim_{\rho\downarrow0}
+ \left(\int_{T\setminus B_\rho(0)} B(r)\dd r+\frac{\log\rho}{2\pi}\right).
+\]
+Put \(B_T=A^{-2}{\cal C}_{4\pi,T}\) as in Theorem~\ref{th:match}.
+By \eqref{eq:pairope}, the difference between the quadratic coefficient
+per unit area times \(z^2\) and \(\pi c/(1-d)\) tends to \(u{\cal I}(B_T)\).
+Indeed, integrating the pure pole on a disk of radius \(\rho\) gives
+\(\pi c\rho^{2(1-d)}/(1-d)\). After subtraction its limit is
+\(u\log\rho/(2\pi)\). The remainder is uniformly integrable on the
+disk, and the kernels converge uniformly off the disk by \eqref{eq:pair}.
+
+For an invertible spin structure \(\xi\) let \(B_\xi\) be the
+absolute square of its chiral inverse, and \(\widehat F_\xi\) the
+heat-normalized determinant in the proof of Theorem~\ref{th:match}.
+The heat derivative there gives
+\[
+ \frac{(\log\widehat F_\xi)'(0)}{V}
+ =\lim_{t\downarrow0}\left\{\frac1V\sum_{p\in\Gamma_\xi}
+         \frac{e^{-t|p|^2}}{|p|^2}+\frac{\log t+\gamma-1}{4\pi}\right\}.
+\]
+To check the constant, split the heat integral at \(t\) and use
+\(\int_t^\infty e^{-us}\,ds/s=-\gamma-\log(ut)+o(1)\) as \(u\downarrow0\).
+By Parseval the sum divided by \(V\) is the integrated squared
+chiral kernel after smoothing for time \(t/2\). In a fixed disk its
+plane pole is multiplied by \(1-e^{-|r|^2/(2t)}\). This follows by
+heat convolution of the Cauchy kernel, or by integrating the heat
+kernel gradient. The regular terms converge in the integral by the
+local bounds in the same proof. Since
+\[
+ \int_0^X(1-e^{-v})^2\,\frac{dv}{v}
+      =\log X+\gamma-\log 2+o(1),
+\]
+the smoothed integral is \({\cal I}(B_\xi)+(\gamma-\log(4t))/(4\pi)+o(1)\).
+Thus \({\cal I}(B_\xi)-V^{-1}(\log\widehat F_\xi)'(0)
+=(1-2\gamma+\log4)/(4\pi)\).
+
+In the projected trace identity of Theorem~\ref{th:match} the scalar
+\(c_T\) is \(V\int(B_\xi-B_T)-(\log\widehat F_\xi)'(0)\) by
+\eqref{eq:canprod}. Restoring the quadratic coefficient above, using
+Proposition~\ref{pr:entire} for the subtracted moment, gives
+\[
+ \lim_{d\uparrow1}\left(\log Z_{4\pi d,z}(T)-\frac{V\pi c}{1-d}\right)
+ =\log Z_{\rm pr}(T;\sqrt u)+\frac{Vu}{4\pi}
+                                  (1-2\gamma+\log(4/u)).
+\]
+To pass to pressure take \(M=40/(A|z|)\). On an interval ending at
+\(d=1\), Corollary~\ref{cor:periodicproof} and \eqref{eq:iteration}
+bound the defects at \(2^jM\) by \(64^{-1}2^{-2^j}\), uniformly in
+\(d<1\). By \eqref{eq:pressuredefects} the corresponding square
+excesses tend uniformly to zero. The projected trace tends to one
+on these squares by \eqref{eq:bessel}--\eqref{eq:project}.
+Dividing the fixed-square formula by its area and letting \(j\to\infty\)
+proves \eqref{eq:pressurecollapse}. Subtraction at fixed \(T\) now
+gives \eqref{eq:collapseexcess}.
+
+This also quantifies the loss in the lower bound. Denote the optimized
+right-hand side of \eqref{eq:greedypressure} by \(p_{\rm pair}\).
+Expansion at \(d=1\) gives
+\[
+ \lim_{d\uparrow1}(p_{4\pi d,z}-p_{\rm pair})
+                   =\frac{u}{4\pi}(2-2\gamma+\log4).
+\]
+On \(T(2S,S)\), put \(x=S\sqrt u\). The limiting excess over
+\(2S^2p_{\rm pair}\) is consequently
+\(\log Z_{\rm pr}+(2-2\gamma+\log4)x^2/(2\pi)\).
+For \(x>0\) the even antiperiodic vacuum in \eqref{eq:project}
+contributes at least \(\exp(2xK_1(x)/\pi)\) to \(Z_{\rm pr}\).
+Indeed its log weight is \((4x/\pi)\sum_{j\ge1}(-1)^{j+1}K_1(jx)/j\),
+and the first two terms give the lower bound. For \(0<x\le1\),
+\(xK_1(x)\ge K_1(1)\ge e^{-1}\sqrt{\pi/2}\). For \(x\ge1\) the
+quadratic term alone exceeds \(0.35\). Thus at every fixed \(S>0\)
+the limiting excess over this lower bound exceeds \(0.29\), whereas
+the threshold in the three-scale test of Theorem~\ref{th:rectanglerange}
+is less than \(0.161\).
 
 
 At the interior value \(\beta=2\pi\) one can test how much
