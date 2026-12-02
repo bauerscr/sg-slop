@@ -248,7 +248,8 @@ at some \(M>0\) also gives such a lift, with \(m_{\rm SG}(\beta,z)\ge
 
 Corollary~\ref{cor:sixcriterion} proves the three-rectangle criterion
 from Theorem~\ref{th:fixed}. Theorem~\ref{th:onesquare} proves the
-single-square criterion. Below \(4\pi\), Proposition~\ref{pr:squarepressure}
+single-square criterion. Section~\ref{sec:furtherneutral} develops
+further tests below \(4\pi\). Proposition~\ref{pr:squarepressure}
 gives an equivalent test using the pressure of the neutral plane gas.
 Proposition~\ref{pr:integergap} expresses the same test in terms of
 finite-range integer Gaussian sums. Proposition~\ref{pr:replicagluing}
@@ -3234,8 +3235,10 @@ exponential bound on the height-weighted connectivity through
 both height ranges, or directly on the neutral plane two-point
 function, remains to be proved.
 
-\section{A single square suffices for the mass-gap test}
+\section{The square criterion and spectral estimates}
 \label{sec:onesquare}
+
+\subsection{A single-square criterion}
 
 \begin{theorem}[One square at one physical length]
 \label{th:onesquare}
@@ -3320,338 +3323,17 @@ plane limit and the same-slab real-lift approximation in the proof of
 Corollary~\ref{cor:sixcriterion} carry this rate to the OS Hamiltonian.
 \end{proof}
 
-For \(0<\beta<4\pi\) let \(\Xi=\Xi_{T(1,1)}\) be the single
-positive series of Section~\ref{sec:positivecharges}, \(G=
-Z_{\rm G}(T(1,1);P_\beta)\), and \(x=|z|M^{y_\beta}\).
-The sufficient condition \eqref{eq:onesquare} is exactly
-\begin{equation}
-            \frac{\Xi(2^{y_\beta}x)}{\Xi(x)^4}>
-                              \frac45 G^3 .                  \label{eq:onesquarerat}
-\end{equation}
-The finite upper and lower sums in Proposition~\ref{pr:stablepositive}
-apply directly. For example, at \(\beta=2\pi\) one has \(G=2\)
-exactly. Indeed at \(\tau=i\), modular symmetry gives
-\(\theta_{1/2,0}(0)=\theta_{0,1/2}(0)\). Jacobi's identities
-\(\theta_{00}^4=\theta_{1/2,0}^4+\theta_{0,1/2}^4\) and
-\(2\eta^3=\theta_{00}\theta_{1/2,0}\theta_{0,1/2}\)
-then give \(\theta_{00}(0)^2/\eta(i)^2=2\). The remaining square
-comparison at this frequency is
-\[
-                       \Xi(\sqrt8\,x)>\tfrac{32}{5}\Xi(x)^4.
-\]
-The elongated-rectangle obstruction of Section~\ref{sec:positivecharges}
-is bypassed by Theorem~\ref{th:onesquare}.
-
-\subsection{The square defect and the pressure of the plane gas}
-\label{sec:squarepressure}
-
-Fix \(0<d=\beta/(4\pi)<1\), \(y=2-d\), and \(z\ne0\). Remove just
-the free lattice bulk term of \eqref{eq:free}. In this normalization
-the logarithm of the full square trace is
-\[
- L(M)=\log G+\log\Xi(|z|M^y),\qquad D(M)=4L(M)-L(2M).
-\]
-For the plane square \(Q_\ell=[0,\ell]^2\), define
-\begin{equation}
- F(\ell)=\log\!\left[
-  1+\sum_{n\ge1}\frac{(|z|b_*^d)^{2n}}{(n!)^2}
-  \int_{Q_\ell^{2n}}\prod_{i<j}|u_i-u_j|^{2d\sigma_i\sigma_j}
-                    \,d\mathbf u\right],                    \label{eq:cellpressure}
-\end{equation}
-where the first \(n\) signs are positive and the last \(n\) negative.
-Write \(F_N(\ell)\) for the logarithm with the sum stopped at \(n=N\).
-This is the finite-support plane gas with a uniform common phase.
-The planar logarithmic Green function gives the displayed powers,
-and matching an opposite pair to \eqref{eq:pairope} fixes \(b_*\).
-The stable finite-support expansion converges at every finite
-activity, as in the proof of Theorem~\ref{th:stableloc}.
-
-\begin{proposition}[Pressure bounds for the square test]
-\label{pr:squarepressure}
-The pressure in this normalization satisfies
-\begin{equation}
- p_{\beta,z}=\lim_{M\to\infty}\frac{L(M)}{M^2}
- =\inf_{M>0}\frac{L(M)}{M^2}
- =\sup_{\ell>0,\,N\ge0}\frac{F_N(\ell)}{\ell^2}
- =|z|^{2/y}p_{\beta,1}.                                    \label{eq:stablepressure}
-\end{equation}
-Set \(E(M)=L(M)-p_{\beta,z}M^2\) and \(\delta=\log(5/4)\).
-There exists a square with \(D(M)<\delta\) if and only if there
-exists a square with \(E(M)<\delta/3\). In that event
-\(\inf_{M>0}E(M)=0\).
-In particular, with \(x=|z|M^y\) and the upper sum of
-Proposition~\ref{pr:stablepositive}, a finite sufficient inequality is
-\begin{equation}
- \log\!\big[G(P_n(x)+R_n(x))\big]
-       -\frac{M^2}{\ell^2}F_N(\ell)<\frac{\log(5/4)}3 .
-                                                               \label{eq:celltest}
-\end{equation}
-Whenever the square test passes, \eqref{eq:celltest} holds for
-some finite \(M,\ell,n,N\).
-\end{proposition}
-\begin{proof}
-For a positive cutoff transfer \(K\), the quantity
-\((\Tr K^r)^{1/r}\) is nonincreasing in the positive integer
-\(r\) by the norm inequality for its eigenvalue sequence. Apply
-this first in time, then in space. It gives decrease of the log
-trace per unit area when both sides increase on the same mesh.
-Subtracting the free bulk density preserves the inequalities.
-Pass to the continuum for commensurable square sizes and then
-use continuity of \(L(M)\) to obtain the assertion for all sizes.
-Since \(\Xi\ge1\), the limit exists, is finite, and is nonnegative.
-Activity scaling follows from the formula for \(L(M)\).
-
-For comparison with the plane, tile part of \(Q_L\) by
-\(\lfloor L/\ell\rfloor^2\) squares of side \(\ell\). Restrict
-the positive expansion to configurations neutral in every tile
-and empty outside the tiles. The factorials split into the two
-particle factorials in each tile. Swap the positive and negative
-labels independently in each tile with probability \(1/2\).
-All intratile factors and integration measures are invariant. The
-logarithm of each intertile factor has mean zero under these
-swaps at fixed distinct positions. Jensen bounds the averaged
-product of intertile factors below by one. Consequently
-\(F(L)\ge\lfloor L/\ell\rfloor^2 F(\ell)\), and
-\(\lim_{L\to\infty}F(L)/L^2=\sup_{\ell>0}F(\ell)/\ell^2\),
-allowing for now an infinite value.
-
-To identify this limit, take a centered square of side
-\(\ell=(1-2\epsilon)R\) inside \(T(R,R)\), with fixed
-\(0<\epsilon<1/8\). In the proof of Lemma~\ref{lem:entropy}
-the two normalized free-reference moments with this interaction
-support both lie between \(e^{-C_\epsilon}Z_D(0)\) and \(Z_D(0)\).
-Their logarithms thus differ by at most \(C_\epsilon\).
-Lemma~\ref{lem:strip} compares the restricted torus moment with
-the full one. Both estimates hold before any use of a strict
-trace inequality. Taking the stable fixed-volume cutoff limits gives
-\[
- \left|F(\ell)-\frac{\ell^2}{R^2}\big(L(R)-\log G\big)\right|
-       \le C_\epsilon+C\big(R^2-\ell^2+\ell\big),
-\]
-with \(C\) independent of \(\epsilon\) and \(R\ge1\).
-Rational buffers suffice by using common meshes. Divide by
-\(\ell^2\), take \(R\to\infty\), and then let \(\epsilon\downarrow0\).
-This proves equality of the pressures. Monotone convergence
-\(F_N(\ell)\uparrow F(\ell)\) proves \eqref{eq:stablepressure}.
-
-Telescoping the square defects gives the exact identity
-\begin{equation}
- E(M)=\sum_{j=0}^\infty 4^{-j-1}D(2^jM).                    \label{eq:pressuredefects}
-\end{equation}
-The remainder after \(k\) terms in the telescoping expression
-for \(L(M)\) is \(4^{-k}L(2^k M)\to M^2p_{\beta,z}\).
-The defects are nonnegative and their weights sum to \(1/3\).
-In particular \(\min_{0\le j<k}D(2^jM)\le3E(M)/(1-4^{-k})\).
-Conversely, from any square with \(D(M)<\delta\), the iteration
-in Theorem~\ref{th:onesquare} gives \(D(2^jM)\to0\). Applying
-\eqref{eq:pressuredefects} at these doubled lengths gives
-\(E(2^jM)\to0\). The upper sums for \(L(M)\) converge at fixed
-\(M\), and \eqref{eq:stablepressure} approximates \(p_{\beta,z}\)
-from below by finite plane integrals. These two limits prove both
-claims about \eqref{eq:celltest}.
-\end{proof}
-
-The pressure also determines the leading large-particle asymptotics
-in the square version of \eqref{eq:canonicalratio}. Write
-\(p=p_{\beta,1}>0\) and let \(a_n,b_n\) be the coefficients there
-on the unit square. Then
-\begin{align}
- n^y\frac{a_{n+1}}{a_n}&\longrightarrow(p/y)^y,&
- n^y\frac{b_{n+1}}{b_n}&\longrightarrow(4p/y)^y .          \label{eq:canonicalslope}
-\end{align}
-In particular \(R_n=4^{yn}a_n/b_n\) satisfies
-\(\log R_n=o(n)\) and \(R_{n+1}/R_n\to1\).
-The sufficient square test asks for an order-one lower bound
-\(\liminf R_n>(4/5)G^3\), by the averaging argument after
-\eqref{eq:canonicalratio} and Theorem~\ref{th:onesquare}.
-
-To prove \eqref{eq:canonicalslope}, let \(U\) be the integral of
-the positive-charge BW vertex on the free unit torus, including
-its uniform angle and windings. The stable \(L^2\) vertex limit
-and exponential moment bounds used in Theorem~\ref{th:stableloc}
-apply on this torus. Thus \(U\) is rotation invariant in law and
-\((n!)^2a_n=\E|U|^{2n}\). For \(S=2|U|\) we have
-\(\Xi(x)=\E I_0(xS)\). If \(v\ge0\), then
-\(I_0(v)\le e^v\le C_\delta I_0((1+\delta)v)\) for
-\(\delta>0\), by integrating the common angle near zero. With
-\(r=2/y>1\), \eqref{eq:stablepressure} consequently gives
-\(\phi(x):=\log\E e^{xS}\sim p x^r\) as \(x\to\infty\).
-Positivity of \(p\) follows already from \(F_1(1)>0\).
-
-Under the probability tilt \(e^{xS-\phi(x)}\), the variable
-\(S/(pr x^{r-1})\) tends to one in probability. For the upper tail
-at \(1+\delta\), exponential Markov bounds its log probability
-by \(\phi((1+h)x)-\phi(x)-h(1+\delta)prx^r\), which is at most
-\(-c_\delta x^r\) for a sufficiently small fixed \(h>0\). For the
-lower tail use \(h<0\) and \(1-\delta\). Take an integer \(k\to\infty\)
-and \(x=(k/(pr))^{1/r}\), so \(prx^{r-1}=k/x\). The maximum
-of \(s^k e^{-xs}\) for \(s\ge0\) is \((k/(ex))^k\).
-Restricting to \(|Sx/k-1|\le\delta\) gives a lower bound with a
-factor at least \(e^{k(\log(1-\delta)-\delta)}\) times this maximum
-on a set of tilted probability tending to one. Sending
-\(\delta\downarrow0\) yields
-\[
- \log\E S^k=\phi(x)+k\log(k/x)-k+o(k).
-\]
-At \(k=2n\) this gives
-\(m_n:=\log\E|U|^{2n}
-  =dn\log n+[y\log(p/y)-d]n+o(n)\).
-By H\"older, \(m_n\) is convex in \(n\). Bounding its forward
-difference by chord slopes at \(\lfloor(1\pm\delta)n\rfloor\)
-and sending \(\delta\downarrow0\) gives
-\(m_{n+1}-m_n=d\log n+y\log(p/y)+o(1)\). Division by the
-factorials gives the first limit in \eqref{eq:canonicalslope}.
-For \(b_n\) use the sum of four independent copies of \(U\).
-Its angle is again uniform conditional on its positive modulus,
-and its real exponential moment is \(\Xi(x)^4\), so the calculation
-replaces \(p\) by \(4p\). This proves the second limit.
-
-\begin{proposition}[A massive Gaussian lower bound]
-\label{pr:gausspressure}
-For every \(0<\beta<4\pi\) the plane pressure satisfies
-\begin{equation}
- p_{\beta,z}\ge p_{\rm G}(\beta,z)
- :=\sup_{\mu>0}\left\{2|z|e^{\gamma d/2}\mu^d
-                             -\frac{\mu^2}{8\pi}\right\}
- =\frac{y}{8\pi d}
-        \big(8\pi d\,e^{\gamma d/2}|z|\big)^{2/y}.           \label{eq:gausspressure}
-\end{equation}
-For fixed \(z\ne0\), the best excess bound from this trial satisfies
-\begin{equation}
- \lim_{\beta\uparrow4\pi}
-  \frac{\inf_{M>0}\{L(M)-M^2 p_{\rm G}(\beta,z)\}}{\log G}=1 .
-                                                               \label{eq:gausspressurelimit}
-\end{equation}
-\end{proposition}
-\begin{proof}
-A half-period shift allows \(z>0\). In the free trace on a
-square of area \(V=M^2\) the probability of zero winding in
-both directions is
-\(w_0=(\sum_{k\in\Z^2}e^{-P_\beta^2|k|^2/2})^{-1}\).
-Restrict the positive field integral to this sector. Its free
-probability law is a uniform spatial mean \(u\) modulo \(P_\beta\)
-and an independent mean-zero Gaussian. On the nonconstant modes
-use a Gaussian trial law with mass \(\mu\). At lattice cutoff its
-relative entropy with respect to the free nonconstant modes is
-the sum below with \(|k|^2\) replaced by \(\lambda_a(k)\) and
-frequencies in the lattice zone. Its continuum limit is
-\[
- H_\perp(M,\mu)=\tfrac12
- \sum_{0\ne k\in(2\pi/M)\Z^2}
- \left[\log(1+\mu^2/|k|^2)-\frac{\mu^2}{|k|^2+\mu^2}\right].
-\]
-This follows from the entropy of each real Gaussian coordinate
-and summable \(O_{M,\mu}(|k|^{-4})\) domination at high momentum.
-The mean trial cosine at fixed \(u\), multiplied by the calibrated
-lattice coupling per unit area, tends to
-\(z W_\mu(M)\cos(\sqrt\beta\,u)\), where
-\[
- W_\mu(M)=e^{\gamma d/2}\mu^d
- \exp\!\left\{\frac{\beta}{2V\mu^2}
-       -\frac{\beta}{4\pi}\sum_{0\ne j\in\Z^2}K_0(\mu M|j|)\right\}.
-\]
-Indeed, take \(m_*=\mu\) in \eqref{eq:tuning}. The massive
-torus variance is the plane variance plus the nonzero images in
-\eqref{eq:masskernel}, and omitting the constant mode subtracts
-\(1/(V\mu^2)\). The remaining plane factor tends to
-\(\lim_{a\downarrow0}a^{-d}e^{-\beta C_a^{(\mu)}(0,0)/2}
-=e^{\gamma d/2}\mu^d\). The calibration limit is independent of
-the choice of the auxiliary mass.
-
-Apply the entropy inequality to the trial law at fixed \(u\)
-and then integrate the uniform \(u\). This retains the common
-phase exactly and gives the finite-volume bound
-\[
- L(M)\ge \log(Gw_0)-H_\perp(M,\mu)
-        +\log I_0(2zV W_\mu(M)),\qquad
- I_0(t)=\frac1{2\pi}\int_0^{2\pi}e^{t\cos v}\,dv .
-\]
-At fixed \(\mu\) the image sum vanishes as \(M\to\infty\), and
-\(t^{-1}\log I_0(t)\to1\). The entropy per area is a Riemann
-sum with an integrable logarithm at zero and a fourth-power tail.
-Using polar coordinates and then integration by parts gives
-\[
- \lim_{M\to\infty}\frac{H_\perp(M,\mu)}{M^2}
- =\frac{\mu^2}{8\pi}\int_0^\infty
-        \left[\log(1+1/v)-\frac1{1+v}\right]dv
- =\frac{\mu^2}{8\pi}.
-\]
-The number of modes in each dyadic annulus is bounded by a
-constant times its area in lattice units down to the first
-nonzero frequency, which justifies this Riemann limit at the
-origin. Optimization at
-\(\mu^{2-d}=8\pi d\,z e^{\gamma d/2}\) proves \eqref{eq:gausspressure}.
-
-To test the resulting bound near \(4\pi\), keep a single pair
-in the unit plane square in \eqref{eq:cellpressure}. For
-\(u_1\in[1/4,3/4]^2\) and \(|u_2-u_1|<1/4\) its relative
-position integral is \(\pi(1/4)^{2-2d}/(1-d)\).
-Consequently \(p_{\beta,z}\ge F_1(1)\to\infty\) as \(d\uparrow1\),
-whereas \(p_{\rm G}\) stays bounded. By positivity and
-\eqref{eq:stablepressure}, \(L(M)\ge\max(\log G,p_{\beta,z}M^2)\).
-Minimizing this last bound minus \(p_{\rm G}M^2\) gives
-\((1-p_{\rm G}/p_{\beta,z})\log G\). Taking \(M\downarrow0\)
-gives the upper bound \(\log G\) for the infimum. This proves
-\eqref{eq:gausspressurelimit}. In particular
-\(\log G\ge-2\log\eta(i)>\pi/6>\log(5/4)/3\) by
-\eqref{eq:free}. Substitution of \(p_{\rm G}\) for the pressure
-therefore misses the strict excess margin throughout a left
-neighborhood of \(4\pi\).
-\end{proof}
-
-At the interior value \(\beta=2\pi\) one can test how much
-\eqref{eq:celltest} detects with three pairs in the plane square.
-In fact, for every \(z\ne0\),
-\begin{equation}
- \inf_{M,\ell>0}\left[L(M)-\frac{M^2}{\ell^2}F_3(\ell)\right]
-        \ge \frac{\log2}{9}>\frac{\log(5/4)}{3}.
-                                                               \label{eq:threepairpressure}
-\end{equation}
-To see this, identify the positions with complex numbers. At
-\(d=1/2\) the plane integrand in \eqref{eq:cellpressure} is
-\(\left|\det[(x_i-y_j)^{-1}]\right|\) by the Cauchy identity.
-Expanding the determinant and taking absolute values bounds its
-integral by \(n!(J\ell^3)^n\), where
-\[
- J=\int_{Q_1^2}|x-y|^{-1}\,dx\,dy
-  =4\int_0^1\!\int_0^1\frac{(1-u)(1-v)}{\sqrt{u^2+v^2}}\,du\,dv
-  =4\left[\log(1+\sqrt2)+\frac{1-\sqrt2}{3}\right]<3 .
-\]
-Thus \(F_3(\ell)\le\log Q(b_*J |z|^2\ell^3)\), where
-\(Q(t)=1+t+t^2/2+t^3/6\). For all \(t\ge0\),
-\(\log Q(t)\le4t^{2/3}/3\). For \(t\le2\) use \(Q(t)\le e^t\).
-On \([2,7]\), \(\log Q\) is concave since
-\((Q')^2-QQ''=t^2/2+t^3/3+t^4/12\). Its tangent at four is
-\(A(t)=\log(71/3)+(39/71)(t-4)\). The concave function
-\(4t^{2/3}/3-A(t)\) is positive at both endpoints, using
-\(A(2)<2.07\) and \(A(7)<4.82\). For \(t\ge7\), use
-\(Q'/Q\le3/t\le(8/9)t^{-1/3}\).
-
-It follows from \eqref{eq:gausspressure} that
-\[
- \frac{\sup_{\ell>0}\ell^{-2}F_3(\ell)}{p_{\rm G}(2\pi,z)}
- \le \frac89\left(\frac{J^2}{\pi e^{2\gamma}}\right)^{1/3}
- <\frac89 ,
-\]
-where \(\pi>3\) and \(e^{2\gamma}>3\). Now
-\(L(M)\ge\max(\log2,p_{\rm G}M^2)\). Minimizing this lower bound
-minus \((8/9)p_{\rm G}M^2\) proves \eqref{eq:threepairpressure}.
-Thus even with the exact torus trace, the plane lower sum in
-\eqref{eq:celltest} at this frequency requires at least four pairs.
-Whether the full sum reaches the margin remains open here.
-
-\subsection{What the localization bound implies for the spectrum}
+\subsection{Spectral representation of the height and charge covariances}
 \label{sec:chargespectrum}
 
-There is a second way to track the missing infrared estimate. In this
-subsection \(0<\beta<4\pi\), \(z\ne0\), and \(\varphi\) is the
+Throughout this subsection \(0<\beta<4\pi\), \(z\ne0\), and \(\varphi\) is the
 \(L^2\)-continuous lift of Theorem~\ref{th:stableloc}. Write
 \(G_s(x)=(2\pi)^{-1}K_0(\sqrt{s}\,|x|)\) for the free covariance
 of mass squared \(s>0\). Let \(C(x)\) and \(c_{\rm ch}(x)\) denote
 the translation-invariant height and signed-charge covariance
 distributions in the displacement variable.
 
-\begin{proposition}[Spectral measure and screening moments]
+\begin{proposition}[Spectral representation]
 \label{pr:chargespectrum}
 There is a probability measure \(\sigma\) on \((0,\infty)\) and a
 finite total particle density \(n_{\rm ch}\) such that
@@ -3664,14 +3346,6 @@ finite total particle density \(n_{\rm ch}\) such that
  h_{\rm ch}(x)&=\beta^{-1}\int s^2G_s(x)\,\sigma(ds),\qquad
  \beta n_{\rm ch}=\int s\,\sigma(ds).                       \label{eq:chargemix}
 \end{align}
-In particular \(C(x)=o(|x|^{-2})\) and \(h_{\rm ch}(x)=o(|x|^{-6})\)
-at large separation. The real-space moments are absolutely
-convergent and satisfy
-\begin{equation}
- \int c_{\rm ch}(dx)=0,\qquad
- \int |x|^2 c_{\rm ch}(dx)=-4/\beta,\qquad
- \int |x|^4 c_{\rm ch}(dx)=-64\chi/\beta.                   \label{eq:chargemoments}
-\end{equation}
 \end{proposition}
 \begin{proof}
 First use only Theorem~\ref{th:stableloc}. Rotation invariance gives
@@ -3799,175 +3473,21 @@ and boundedness forces
 \(\int\sigma=1\), and the constant term gives
 \(\beta n(z)=\int s\,\sigma(ds)\).
 
-Finally the planar heat-kernel representation gives, for integers
-\(k\ge0\),
-\begin{equation}
- \int_{\R^2}|x|^{2k}h_{\rm ch}(x)\,dx
-     =\frac{4^k(k!)^2}{\beta}\int s^{\,1-k}\,\sigma(ds),
-                                                             \label{eq:allmoments}
-\end{equation}
-allowing infinite values. This follows by integrating the radial
-heat-kernel moment \((4t)^k k!\) against \(e^{-st}dt\).
-For \(k=0,1,2\) this proves
-\eqref{eq:chargemoments}. For the pointwise decay use the finite
-measure \(s^{-1}\sigma(ds)\). The factors multiplying it in
-\(|x|^2 C(x)\) and \(|x|^6 h_{\rm ch}(x)\) are, up to constants,
-\(u^2K_0(u)\) and \(u^6K_0(u)\) with \(u=\sqrt{s}|x|\).
-Both functions are bounded and tend to zero at infinity.
 \end{proof}
 
-\begin{corollary}[Pressure and the local particle density]
-\label{cor:pressureintensity}
-With the pressure normalization of \eqref{eq:stablepressure},
-\[
- p_{\beta,z}=\frac{y}{2}n_{\rm ch}
-       =\frac{y}{2\beta}\int s\,\sigma(ds)
-       \ge \frac{y}{2\beta\chi},\qquad y=2-\frac{\beta}{4\pi}.
-\]
-For any unit square \(B\), the numbers
-\(\tfrac y2\E_{Q,|z|}N_B\) increase to \(p_{\beta,z}\) as
-interaction squares \(Q\) increase to the plane. Each gives a
-lower bound usable in \eqref{eq:pressuredefects}.
-\end{corollary}
+\subsection{Winding on the auxiliary lattice}
+
+\begin{lemma}
+\label{lem:auxwind}
+Use the auxiliary cell model of Theorem~\ref{th:stableloc}, with
+cell side \(b\) and passing reference length \(M_0\). At width
+\(S_j=2^j M_0\) and time length \(mS_j\), the probability of nonzero
+spatial winding is at most \(2^{-m2^j}\) for \(m\ge1\) an integer.
+On the square the probability of either winding being nonzero is at
+most \(2^{1-2^j}\).
+\end{lemma}
 \begin{proof}
-In \eqref{eq:cellpressure} replace \(|z|\) by \(|z|e^t\).
-The functions \(F(\ell)/\ell^2\) of \(t\) are convex and their
-derivatives at zero equal \(\E_{Q_\ell,|z|}N_{Q_\ell}/\ell^2\).
-They converge pointwise to \(p_{\beta,z}e^{2t/y}\).
-Bounding each derivative between its left and right difference
-quotients shows that the derivatives tend to \(2p_{\beta,z}/y\).
-The increasing limit of the intensity measures in the proof of
-Proposition~\ref{pr:chargespectrum} bounds these mean densities
-above by \(n_{\rm ch}\). For a lower bound fix a square \(Q\)
-containing \(B\). Pack disjoint unit translates of \(B\) into
-\(Q_\ell\) for which the corresponding translate of \(Q\) is
-also inside. Their number divided by \(\ell^2\) tends to one.
-Monotonicity bounds the expected count in each from below by
-\(\E_{Q,|z|}N_B\). Let \(\ell\to\infty\) and then
-\(Q\uparrow\R^2\) to get \(n_{\rm ch}=2p_{\beta,z}/y\).
-Equation~\eqref{eq:chargemix} identifies the spectral moment.
-Cauchy--Schwarz for the probability \(\sigma\) gives
-\(\int s\,\sigma(ds)\int s^{-1}\,\sigma(ds)\ge1\).
-\end{proof}
-
-The lower mass threshold seen by a single height insertion is
-\(m_\varphi=\sqrt{\inf\operatorname{supp}\sigma}\). Equation
-\eqref{eq:allmoments} gives the exact test
-\[
- m_\varphi^{-2}=
- \lim_{k\to\infty}
- \left(\frac{\beta}{4^k(k!)^2}
-           \int |x|^{2k}h_{\rm ch}(x)\,dx\right)^{1/(k-1)}
-\]
-with value \(+\infty\) allowed, by the limit of \(L^p(\sigma)\)
-norms of \(s^{-1}\). The fourth-moment sum rule controls the first
-such inverse moment. At \(\beta=2\pi\),
-Theorem~\ref{th:selfdualheight} bounds all of them. A bound on
-their growth throughout \(0<\beta<4\pi\) and the full square
-inequality \eqref{eq:onesquarerat} remain open here.
-
-\subsection{The energy cost of spatial winding}
-\label{sec:windinggap}
-
-In the angular coordinate \(\theta=\sqrt\beta\,\varphi\), let
-\(2\pi k_0,2\pi k_1\) denote the increments around the time and
-space periods of \(T(R,S)\). Write \(\mathbb P_{R,S}\) for the
-probability of the winding sectors under the full continuum trace
-at \((\beta,z)\). At lattice spacing \(a\) let \(\lambda_{a,0}(S)\)
-and \(\lambda_{a,*}(S)\) be the largest transfer eigenvalues at
-width \(S/a\) in the spatial sector \(k_1=0\) and in the direct
-sum over \(k_1\ne0\), respectively.
-
-\begin{theorem}[Uniform energy separation in nonzero winding]
-\label{th:windinggap}
-For each \(0<\beta<4\pi\) there is a finite \(s_\beta>0\).
-Put \(s=s_\beta |z|^{-1/y_\beta}\) for \(z\ne0\). For \(S\ge s\)
-and all integers \(m\ge1\),
-\begin{equation}
- \mathbb P_{mS,S}(k_1\ne0)\le 2^{-mS/(2s)},\qquad
- \mathbb P_{S,S}((k_0,k_1)\ne(0,0))\le 2^{1-S/(2s)}.
-                                                              \label{eq:windingprob}
-\end{equation}
-At every fixed \(S\ge s\) the continuum limit of the cylinder
-energy difference exists and satisfies
-\begin{equation}
- \lim_{a\downarrow0}\frac1a
-    \log\frac{\lambda_{a,0}(S)}{\lambda_{a,*}(S)}
-                   \ge \frac{\log2}{2s}.                    \label{eq:windingenergy}
-\end{equation}
-Here the meshes satisfy \(S/a\in\mathbb N\).
-\end{theorem}
-\begin{proof}
-Use the fixed cell size \(b\), activity \(z_b>0\), and auxiliary
-lattice of \eqref{eq:stablecost}. First take both periods to be
-multiples of \(b\) and use \(z_b\) on the target. For every
-\(q\in\R^2\) we claim
-\begin{equation}
- \E_{\rm target}\cos(2\pi q\cdot k)
-      \ge \E_{\rm auxiliary}\cos(2\pi q\cdot k).
-                                                              \label{eq:windingorder}
-\end{equation}
-To compare the two winding laws, first let the two angular increments
-\(v=(v_0,v_1)\) take real values. The target free Gaussian modulo
-constants is the sum of its mean-zero periodic part and an independent
-affine function with increments \(v\), centered on the fundamental
-rectangle. The squared norm of the affine part is
-\(\beta^{-1}(Sv_0^2/R+Rv_1^2/S)\). Do the same on the coarse
-lattice with \(\beta'\) in place of \(\beta\) and the independent
-cell fields of Lemma~\ref{lem:stablecells}. The covariance comparison
-in that lemma holds jointly for the smeared fields and \(v\).
-Indeed a Cameron--Martin function \(h\) with real increments maps
-to its cell means and cell remainders. The means have exactly the
-same increments and the remainders repeat periodically. The edge
-identity in the lemma holds across each seam by continuing \(h\)
-with its increments. It bounds the sum of the comparison squared
-norms by the target squared norm, also on a rectangular array.
-Taking the Gaussian variational supremum for a linear functional
-of both field and increments gives the claimed order. Centering
-both fields on the fundamental rectangle respects this map.
-
-Adjoin the same independent Gaussian common angle in law. At fixed
-mollifier radius, tilt both laws also by
-\(\exp[H(\cos v_0+\cos v_1)]\), \(H>0\). Retain the full positive
-activity on the target and the core profile on the comparison field.
-The Fr\"ohlich--Park inequality in \cite[Eq.~(3.27)]{BW} applies
-to these two extra Gaussian coordinates together with the smeared
-insertion coordinates, with observable \(\cos(q\cdot v)\).
-One may take finite quadrature sums first. Sending the common
-angle variance to infinity gives the uniform angle modulo
-\(2\pi\). Sending \(H\to\infty\) restricts each increment to
-\(2\pi\Z\). In fact the normalized functions \(e^{H\cos v}\) on
-one period are an approximate identity at zero. At fixed cutoff
-the conditional field integral is bounded and continuous in the
-two increments, and their Gaussian density makes the sum over
-translated periods uniformly convergent. Thus the limit assigns
-the sectors exactly the weights of the compact trace on either
-side, including the respective free Gaussian winding weights.
-
-Remove the mollifier at each fixed rectangle. At fixed target
-winding the neutral moment integrands acquire only the affine
-unit phase. The zero-winding integrands dominate their absolute
-values. The stable moment bounds and the mixed-cutoff argument in
-Theorem~\ref{th:stableloc} apply also to the periodic mean-zero
-Gaussian, by its logarithmic Green function. Equivalently, on the
-canonical lattice the proof of Proposition~\ref{pr:entire} applies
-with the winding fixed, and the unweighted pair is integrable at
-\(d_\beta<1\). Both limits give the same integrals with the BW
-factor \(b_*\). At each cutoff the absolute charge bound gives
-\(Z^{(k_0,k_1)}\le Z^{(0,0)}
- \exp[-P_\beta^2(Sk_0^2/R+Rk_1^2/S)/2]\),
-which allows summation over windings at fixed aspect. On the auxiliary
-side, integration of the cell fields gives precisely
-\(w_{\lambda_b}\) of \eqref{eq:stableweight}. This proves
-\eqref{eq:windingorder}. Integrate it with \(q_0=0\), \(0\le q_1\le1\).
-Fourier orthogonality gives
-\(\mathbb P_{\rm target}(k_1=0)\ge\mathbb P_{\rm auxiliary}(k_1=0)\).
-The same argument with the same target covariance on both sides
-shows that this probability is nondecreasing in positive activity
-at fixed shape and size.
-
-Let \(M_0\) be the reference length at which the three auxiliary
-tests pass. Put \(S_j=2^jM_0\), \(n_j=S_j/b\). At width \(n_j\)
+Put \(n_j=S_j/b\). At width \(n_j\)
 write \(r_i\) for the auxiliary transfer eigenvalues divided by their
 largest, listed in decreasing order. Its top eigenvector has
 \(k_1=0\) by the winding bound in Section~\ref{sec:lattice} and
@@ -3981,461 +3501,16 @@ with the directional defect \(p\) there,
 For propagation length \(mS_j\), the auxiliary probability of the
 nonzero spatial sectors is at most \(\sum_{i\ge2}r_i^{m n_j}\),
 bounded by the \(m\)-th power of the displayed sum.
-Equation~\eqref{eq:windingorder} therefore bounds the target
-probability at \((z_b,S_j)\) by \(2^{-m2^j}\).
-
-Take \(s_\beta=M_0 z_b^{1/y_\beta}\) and choose \(j\ge0\) with
-\(2^j s\le S<2^{j+1}s\). Dilation to width \(S_j\) leaves the
-windings unchanged and sends \(|z|\) to \(|z|(S/S_j)^{y_\beta}\ge z_b\).
-A half-period shift accounts for negative \(z\). Monotonicity
-now proves the first inequality of \eqref{eq:windingprob}.
-Rotation and a union bound give the second.
-
-To pass to cylinder energies, denote the continuum spatial-sector
-traces at periods \(mS,S\) by \(Z_i(m)\), \(i=0,*\), using the
-free bulk subtraction of \eqref{eq:stablepressure} and summing
-all time windings. They are the limits of the corresponding cutoff
-traces by the fixed-sector argument above. Each is positive because
-at fixed windings the uniform common angle gives a mean-zero
-interaction at every cutoff, so Jensen bounds the normalized
-sector moment below by one. At fixed \(S\), multiply each eigenvalue
-of \(K_{a,i}^{S/a}\) by the free bulk factor for one square and
-call the resulting numbers \(u_{r,a}\). Thus
-\(\sum_r u_{r,a}^{m}\to Z_i(m)\) for each \(m\). Their sum is
-bounded by some \(C_S\) for all sufficiently small \(a\). For
-\(U_a=\max_r u_{r,a}\) one has
-\[
- U_a^m\le\sum_r u_{r,a}^m\le C_S U_a^{m-1}.
-\]
-At \(m=2\) this bounds \(U_a\) away from zero. Along any convergent
-subsequence with limit \(U\), one has
-\(U^m\le Z_i(m)\le C_S U^{m-1}\), hence
-\(U=\lim_{m\to\infty} Z_i(m)^{1/m}\). This identifies every
-subsequential limit. Finally
-\(Z_*(m)/Z_0(m)\le 2^{-mS/(2s)}/(1-2^{-mS/(2s)})\).
-Taking \(m\)-th roots and cancelling the common eigenvalue
-normalization proves \eqref{eq:windingenergy}.
+Rotation and a union bound give the assertion for both windings.
 \end{proof}
-
-Let \(Z^{(0,0)}(T)\) retain the common height integral and only
-the sector with both windings zero. Write \(D^{(0,0)}(S)\) for its
-square doubling defect. By \eqref{eq:windingprob}, at \(S>2s\),
-\[
- 0\le\log Z(T(S,S))-\log Z^{(0,0)}(T(S,S))
-             \le -\log(1-2^{1-S/(2s)}).
-\]
-Consequently \(D(S)-D^{(0,0)}(S)=O(2^{-S/(2s)})\) as \(S\to\infty\).
-In terms of Section~\ref{sec:positivecharges}, let \(\Xi^0\) be
-the unit-square series with \(W_{\beta,T}\) replaced by one and put
-\(G_0=G/(\sum_{k\in\Z^2}e^{-P_\beta^2|k|^2/2})\).
-Then \(Z^{(0,0)}(T(S,S))=G_0\Xi^0(|z|S^{y_\beta})\) in the free
-bulk convention. The existence of a square passing Theorem~\ref{th:onesquare}
-is equivalent to
-\begin{equation}
-  \limsup_{x\to\infty}
-  \frac{\Xi^0(2^{y_\beta}x)}{\Xi^0(x)^4}>\frac45 G_0^3 .
-                                                               \label{eq:zerowindingtest}
-\end{equation}
-Indeed a passing square has defects tending to zero along its
-dyadic multiples. Conversely a strict margin along a sequence for
-the zero-winding traces absorbs the exponentially small difference.
-At \(\beta=2\pi\), \eqref{eq:free} and Poisson summation give
-\(G_0=|\eta(i)|^{-2}\). The unresolved contribution in
-\eqref{eq:zerowindingtest} already occurs with a periodic real
-Gaussian fluctuation and a single common angle.
-
-\subsection{An integer Gaussian sum for the zero-winding test}
-\label{sec:integergap}
-
-Fix \(0<\beta<4\pi\) and use the calibrated positive activity
-\(g=g_a(\beta,|z|)\) in \eqref{eq:tuning}. On a fixed square torus
-\(T=T(M,M)\) write \(N=M/a\), \(V=N^2\), and let \(L\) be the
-positive unscaled nearest-neighbor Laplacian on its vertices.
-At small mesh put \(t=2\log(1/g)\), \(u=t/\beta\), \(A=I+uL\).
-For a fixed vertex \(o\) define the ordinary integer Gaussian sum
-\[
- H_a(T)=\sum_{\substack{n\in\mathbb Z^{V}\\ n_o=0}}
-       \exp\!\left[-\frac{(2\pi)^2}{2\beta}(n,LA^{-1}n)\right],
-\]
-with the counting inner product. The root selects one member of
-each common-integer-shift class.
-
-\begin{proposition}[Integer-height square test]
-\label{pr:integergap}
-With these conventions,
-\begin{equation}
- D^{(0,0)}(M)=\lim_{a\downarrow0}
-          \log\frac{H_a(T)^4}{H_a(2T)}.                      \label{eq:intdefect}
-\end{equation}
-Both sums in the ratio use the same \(a\) and \(t\). If at a given
-\(\beta,z\)
-\begin{equation}
- \limsup_{M\to\infty}\lim_{a\downarrow0}
-          \frac{H_a(2T)}{H_a(T)^4}>\frac45,                 \label{eq:intsquare}
-\end{equation}
-then \(m_{\rm SG}(\beta,z)>0\). This inequality is equivalent to
-the existence of a square passing Theorem~\ref{th:onesquare}.
-In both formulas one may truncate the integer interaction to graph
-distance \(\lceil(\log(1/a))^3\rceil\) by \eqref{eq:inttruncate}
-below.
-\end{proposition}
-\begin{proof}
-In angular coordinates replace the single-site weight by
-\[
- W_g(s)=\sum_{j\in\mathbb Z}g^{j^2}e^{ijs}
-       =\sqrt{\frac{2\pi}{t}}\sum_{n\in\mathbb Z}
-                           e^{-(s-2\pi n)^2/(2t)} .
-\]
-The second identity is Poisson summation. Uniformly in \(s\),
-\(\log W_g(s)=2g\cos s+O(g^2)\). The resulting error in the
-log integral on \(T\) is \(O(Vg^2)=O_{T,\beta,z}(a^{2-2d_\beta})\).
-Expand the Gaussian sum at every site and unfold the common angular
-coordinate by fixing \(n_o=0\). In winding \((0,0)\), the angular
-heights now range over \(\R^V\). Completing the square for
-\[
- \frac{1}{2\beta}(\theta,L\theta)
-                  +\frac1{2t}\|\theta-2\pi n\|^2
-\]
-gives conditional mean \(2\pi A^{-1}n\), covariance \(tA^{-1}\),
-and the exponent in \(H_a\). The measure per original site is
-\(d\theta/\sqrt{2\pi\beta}\). Thus the replaced integral is exactly
-\((2\pi/\beta)^{V/2}(\det A)^{-1/2}H_a(T)\).
-
-Write \(L=4(I-P)\) for simple random walk and put
-\(\rho=4u/(1+4u)\). Expanding the logarithm gives
-\[
- V^{-1}\log\det A
-   =\log(1+4u)-\sum_{j\ge1}\frac{\rho^j}{j}P_T^j(o,o).
-\]
-For \(j<N\) the return probability equals the one in \(\mathbb Z^2\).
-Replacing all probabilities by the plane probabilities therefore
-changes the log determinant by at most \(V\rho^N/(1-\rho)\).
-The plane expression is a bulk term. In particular at fixed \(M\)
-the absolute error in replacing the cutoff zero-winding defect by
-the logarithm in \eqref{eq:intdefect} is bounded by
-\[
- C V\bigl[g^2+(1+4u)\rho^N\bigr]=o(1),
-\]
-since \(u=O_{\beta,z}(\log(1/a))\). This proves \eqref{eq:intdefect}.
-The comparison of the full and zero-winding defects following
-Theorem~\ref{th:windinggap} now gives \eqref{eq:intsquare}, including
-the converse for a passing square.
-
-For the truncation replace \(LA^{-1}\) by
-\begin{equation}
- K_r=\frac{1-\rho}{u}\sum_{j=1}^r\rho^j(I-P^j).
-                                                               \label{eq:inttruncate}
-\end{equation}
-Each summand is the quadratic form of a ferromagnetic interaction
-of range at most \(j\). The infinite sum is \(LA^{-1}\).
-For \(-1\le x\le1\) one has \(0\le1-x^j\le j(1-x)\). Comparing
-the omitted tail to the \(j=1\) term gives
-\[
- K_r\le LA^{-1}\le(1+\delta_r)K_r,\qquad
- \delta_r=\rho^r\left(\frac{r+1}{1-\rho}
-                       +\frac{\rho}{(1-\rho)^2}\right).
-\]
-For a positive definite precision \(B\) in \(V-1\) coordinates,
-Poisson summation gives, for \(\delta\ge0\),
-\[
- \sum_n e^{-(1+\delta)(n,Bn)/2}\ge
- (1+\delta)^{-(V-1)/2}\sum_n e^{-(n,Bn)/2},
-\]
-since the dual Gaussian sum increases. Apply this on the rooted
-coordinates. The change in \(\log H_a(T)\) is between zero and
-\((V-1)\log(1+\delta_r)/2\) when the tail is removed.
-For the stated \(r\), \(\rho^r\le e^{-c_{\beta,z}(\log(1/a))^2}\),
-so the error tends to zero on both tori.
-\end{proof}
-
-The integer variables also carry the continuum height covariance
-on mean-zero tests. To see this in the BW order of limits, take
-the massless lattice plane with the interaction restricted to a
-fixed \(Q\), as in Proposition~\ref{pr:ident}. Use \(W_g\) on
-the interacting sites and, given a real representative \(\theta\),
-draw their integers independently with probabilities proportional to
-\(e^{-(\theta_i-2\pi n_i)^2/(2t)}\). For any smooth test \(f\)
-supported in the interior of \(Q\), take cell-integral weights
-\(f_{a,i}\) and write \(n_a(f)=\sum_i f_{a,i}n_i\). Differentiating
-the one-site sum gives
-\[
- \E(2\pi n_i-\theta_i\mid\theta)=t(\log W_g)'(\theta_i),
- \qquad
- \operatorname{Var}(2\pi n_i\mid\theta)
-           =t+t^2(\log W_g)''(\theta_i).
-\]
-Both log derivatives are \(O(g)\) uniformly by the Fourier series.
-Conditional independence then yields
-\[
- \E|2\pi n_a(f)-\theta_a(f)|^2
- \le C\big[(t+t^2g)a^2\|f\|_2^2+t^2g^2\|f\|_1^2\big]\to0 .
-\]
-For mean-zero tests the individual smeared heights are independent
-of the choice of common representative. The bounded density ratio
-between the original and replaced fixed-support measures lies
-between \(e^{-C|Q|a^{-2}g^2}\) and \(e^{C|Q|a^{-2}g^2}\) on
-enlarging \(C\) to include the normalization. Gaussian domination
-\eqref{eq:subg} on these tests gives convergence of their second
-moments under the replacement. Hence for real compact mean-zero
-\(f,h\),
-\[
- \beta\operatorname{Cov}_{\beta,z}(\varphi(f),\varphi(h))
-   =(2\pi)^2\lim_{Q\uparrow\R^2}\lim_{a\downarrow0}
-       \operatorname{Cov}_{W_g,Q}\big(n_a(f),n_a(h)\big).
-\]
-The remaining estimate in \eqref{eq:intsquare} concerns interacting
-integer heights. The interaction in \eqref{eq:inttruncate} has
-vanishing physical range but increasing range in lattice units.
-
-There is also a deterministic choice of integer labels for the
-original cosine model. Set \(n_i=\lfloor(\theta_i+\pi)/(2\pi)\rfloor\)
-and \(r_i=\theta_i-2\pi n_i\in[-\pi,\pi)\). Write \(d=d_\beta\).
-For a fixed smooth compactly supported test \(f\) and the massless
-lattice regulator on the plane, one has
-\begin{equation}
- \E\left|\theta_a(f)-2\pi\sum_i f_{a,i}n_i\right|^2
-       \le C_{\beta,z,f}\,a^{2d(2-d)/(2+d)} .               \label{eq:roundedheight}
-\end{equation}
-The constant is uniform in the interaction square. The same bound
-holds inside a zero-winding torus or with fixed exterior heights if
-the boxes in the following proof fit around the support of \(f\).
-Consequently the neutral BW covariance above is also the limit of
-the covariances of these nearest-integer heights sampled directly
-in the original measure, with the same factor \((2\pi)^2\).
-
-Indeed, condition on the exterior of a lattice square of radius
-\(\ell\) in bonds about \(i\). The conditional free angular height
-is Gaussian with arbitrary mean and variance
-\(\beta(2\pi)^{-1}\log\ell+O_\beta(1)\). To see the coefficient,
-the Dirichlet Green function at the center is the mean of the
-lattice potential kernel at the exit site of simple random walk,
-in the normalization of \(L\). The kernel, zero at the origin,
-is \((2\pi)^{-1}\log |j|+O(1)\) at site \(j\ne0\) by the Fourier
-integral in the proof of Proposition~\ref{pr:quadratic}. Its
-harmonic extension from the boundary minus the kernel has source
-one at the center and zero boundary values. The periodic sawtooth
-\(r(s)\) has mean zero and Fourier coefficients of size \(1/|j|\)
-for \(j\ne0\), so its Gaussian mean is \(O_\beta(\ell^{-d})\)
-uniformly in the conditional mean of the height. Restoring the
-cosine tilt costs \(O(g\ell^2)\) in this expectation when
-\(g\ell^2\le1\), by its bounded oscillation and \(|r|\le\pi\).
-For centers more than \(3\ell\) bonds apart in the maximum norm,
-the interiors are independent conditional on their common exterior.
-It follows that \(|\E r_i r_j|\le C(\ell^{-d}+g\ell^2)^2\)
-there. On the other pairs use \(|r_i r_j|\le\pi^2\). Summation
-against the cell integrals, using Cauchy--Schwarz on the close
-pairs, bounds the left side of \eqref{eq:roundedheight} by
-\[
- C\big[(a\ell)^2\|f\|_2^2+
-                    (\ell^{-d}+g\ell^2)^2\|f\|_1^2\big] .
-\]
-Taking \(\ell=\lfloor g^{-1/(2+d)}\rfloor\) and using
-\(g\asymp a^{2-d}\) proves the stated rate. The equality of the
-limiting covariances follows by Cauchy--Schwarz and Gaussian
-domination on mean-zero tests.
-
-\subsection{Gluing two independent zero-winding fields}
-\label{sec:replicagluing}
-
-There is a geometric expression for the same square test in the
-original nearest-neighbor regulator. Sample two independent angular
-fields \(\theta_1,\theta_2\) from the normalized zero-winding trace
-on \(T(R,S)\), choosing their heights at one vertex in \([0,2\pi)\).
-For \(k\in\Z\) put \(d_x=(\theta_1(x)-\theta_2(x)+2\pi k)/2\).
-Conditional on the fields, open each bond \(xy\) independently
-with probability
-\[
- \mathbf1_{\{d_xd_y>0\}}\big(1-e^{-4|d_xd_y|/\beta}\big).
-\]
-Equivalently, insert independent Brownian bridges of variance
-parameter \(\beta/2\) between the endpoint values of \(d\) and
-open a bond if its bridge avoids zero. This follows by Brownian
-reflection. Let \(H_k\) be the event that every cycle of open bonds
-has even winding number in the time direction. Define
-\(J_a(R,S)=\sum_{k\in\Z}\Pr(H_k)\).
-
-\begin{proposition}[A winding-cluster test for the neutral gap]
-\label{pr:replicagluing}
-At every mesh and every \(\beta>0\),
-\[
- J_a(R,S)=\frac{Z_a^{(0,0)}(T(2R,S))}
-                   {Z_a^{(0,0)}(T(R,S))^2}.
-\]
-For \(0<\beta<4\pi\) the limit \(J(R,S)=\lim_{a\downarrow0}J_a(R,S)\)
-exists on each fixed admissible rectangle. The sufficient mass-gap
-test \eqref{eq:intsquare} is equivalent to
-\[
-            \limsup_{M\to\infty}J(M,M)^2 J(M,2M)>4/5 .
-\]
-\end{proposition}
-\begin{proof}
-First integrate each real lift with its height at the chosen vertex
-in \([0,2\pi N)\), for \(N\) a positive integer. With periodic
-bonds on both copies the integral is \(N^2 Z_a^{(0,0)}(T)^2\).
-Form a second integral by exchanging the two copies across every
-bond in the time seam. Write \(c=(\theta_1+\theta_2)/2\),
-\(d=(\theta_1-\theta_2)/2\) before reducing the lifts. Conditional on
-\(c,|d|\), the vertex weights, the Jacobian and the constraint
-\(c_o\pm d_o\in[0,2\pi N)\) are independent of the signs of \(d\).
-The bonds give Ising couplings \(K_{xy}=2|d_xd_y|/\beta\) between
-these signs. Exchanging the sheets reverses precisely the seam
-couplings. If \(\tau_e\) is the coupling sign, expand each factor
-for vertex signs \(s_x,s_y\) as
-\[
- e^{\tau_e K_e s_xs_y}
- =e^{-K_e}\big[1+(e^{2K_e}-1)\mathbf1_{\{s_xs_y=\tau_e\}}\big].
-\]
-For a selected bond set the sign sum is two to the number of
-components if the constraints are consistent, and zero otherwise.
-Consistency for the exchanged sheets is precisely even time winding
-on every selected cycle. Thus the exchanged integral is the original
-one restricted to this event in the joint spin and bond law.
-
-Now divide the exchanged integral by \(N\). Gluing the two sheets
-gives one zero-winding field on \(T(2R,S)\). For each representative
-of this field one counts the common \(2\pi\)-translations that put
-both anchor values in \([0,2\pi N)\). Their number is at most \(N\)
-and, divided by \(N\), tends to one for any fixed anchor values.
-Dominated convergence gives the doubled trace. On the original
-two periodic sheets the relative integer shift \(k\) has multiplicity
-\((N-|k|)_+\). After division by \(N Z_a^{(0,0)}(T)^2\) the
-restricted integral thus tends by monotone convergence to
-\(\sum_k\Pr(H_k)\). This proves the identity and finiteness of the
-sum. Summing over the relative shifts makes the value independent
-of the choice of representatives.
-
-Below \(4\pi\) the fixed-sector limits in the proof of
-Theorem~\ref{th:windinggap} exist after the free bulk subtraction.
-This subtraction cancels in each directional ratio. By rotation
-of the zero-winding trace,
-\[
- J(M,M)^2 J(M,2M)=e^{-D^{(0,0)}(M)} .
-\]
-Equation~\eqref{eq:intdefect} now gives the criterion. A lower
-bound on this product at intervening frequencies would control
-the neutral sector. The winding in \(H_k\) is that of a cycle of
-the difference field of two replicas, each with zero field winding.
-\end{proof}
-
-\subsection{The neutral transfer gap at fixed circumference}
-\label{sec:neutralcylinder}
-
-\begin{proposition}
-\label{pr:neutralcylinder}
-Let \(0<\beta<4\pi\), \(z\ne0\), and fix a spatial circumference
-\(S>0\). In the sector of zero spatial winding, let
-\(\lambda_{a,1}\ge\lambda_{a,2}\) be the two largest eigenvalues
-of the one-row transfer matrix. Then
-\[
- \lim_{a\downarrow0}\left(\frac{\lambda_{a,2}}{\lambda_{a,1}}
-                    \right)^{S/a}<1 .
-\]
-This limit is continuous in \((\beta,z,S)\) and is bounded strictly
-below one on compact subsets of the stated parameter range.
-\end{proposition}
-\begin{proof}
-Use the free cylinder of circumference \(S\), with the common
-height taken modulo \(P_\beta\). In an orthonormal real Fourier
-basis of the spatial circle the constant coordinate is Brownian
-motion on a circle of length \(P_\beta\sqrt S\). Each sine and
-cosine coordinate of positive frequency \(\omega_j=2\pi j/S\)
-is an independent stationary Ornstein--Uhlenbeck process with
-variance \(1/(2\omega_j)\) and time correlation \(e^{-\omega_j R}\)
-at lag \(R\). These covariances invert \(-\partial_t^2+\omega_j^2\).
-Denote the product of the uniform and stationary Gaussian laws
-on a slice by \(\mu\). At every time \(R>0\) the symmetric free
-transition density \(p_R(u,v)\) relative to \(\mu\) is strictly
-positive for \(\mu\otimes\mu\)-almost every pair. Indeed the
-common-circle kernel is strictly positive and the Gaussian
-Mehler product has finite log density almost surely, since
-\(\sum_j e^{-\omega_j R}<\infty\). Its trace is the zero-spatial-winding
-part of \eqref{eq:free} times \(e^{-\pi R/(6S)}\), by summing
-the circle momenta and each oscillator's geometric series.
-
-Mollify only in space by an even smooth probability density
-\(\rho_\varepsilon\). Let \(V_{R,\varepsilon}\) be the cosine integral
-in a time slab of length \(R\), with coefficient
-\(2z k_{\rho,\beta}\varepsilon^{-d}\). The vertex matching in the
-proof of Theorem~\ref{th:stableloc} applies with
-\(L_\rho=\iint\rho(s)\rho(t)\log|s-t|\,ds\,dt\) on the spatial
-line. On a free periodic time loop of any fixed length, the slab
-integral converges in \(L^2\) to the BW vertex integral and its
-exponential converges in every finite \(L^p\). For the mixed second
-moments the opposite-charge singularity is locally integrable in
-the two spacetime positions. For uniform exponential moments,
-Jensen bounds the neutral Wick moments by the corresponding
-moments averaged over independent spatial displacements, as in
-Theorem~\ref{th:stableloc}. Integration over the vertex positions
-and the stable torus moment bound there apply to the indicator
-of a time slab. Affine temporal windings contribute phases of
-modulus one. Gluing free cylinder transitions into a loop gives
-exactly this compact torus law: the nonconstant spatial modes
-have the periodic Green kernels, and the Brownian circle sums
-all temporal windings with their free Gaussian weights.
-
-The cutoff interacting operator has symmetric kernel
-\[
- K_{R,\varepsilon}(u,v)
-     =p_R(u,v)\,\E_{u,v}\exp V_{R,\varepsilon}
-\]
-in the free bridge of length \(R\). It has the semigroup property
-by additivity of the spatially mollified potential. These kernels
-are Cauchy in Hilbert--Schmidt norm. Indeed their squared norm
-difference is the free trace at time \(2R\) times the expectation
-of the product of the two differences of exponential weights on
-the two half-slabs of the same free loop. Apply Cauchy--Schwarz
-and the slab convergence just proved. The limit \(K_R\) has an
-almost everywhere strictly positive kernel. To see this, take
-a subsequence with almost sure convergence of the slab weights
-to a strictly positive variable on the free loop, and almost
-everywhere convergence of the kernels. The two endpoint law of the
-loop is equivalent to \(\mu\otimes\mu\), with density proportional
-to \(p_R(u,v)^2\). Conditional Fatou in the bridge gives the
-strict positivity. Also \(K_R=K_{R/2}^2\) by the semigroup property.
-The compact positive operator \(K_S\) therefore has eigenvalues
-\(u_1>u_2\ge0\), with simple top eigenvalue by positivity improvement
-(set \(u_2=0\) if the rank is one).
-
-For integers \(m\ge2\), \(\Tr K_S^m\) is the continuum zero-spatial-
-winding trace on \(T(mS,S)\) times \(e^{-\pi m/6}\), by the loop
-calculation. After removing the free lattice bulk term and this same
-Casimir factor, write \(u_{j,a}\) for the normalized eigenvalues
-of the \(S/a\)-row transfer. The fixed-sector convergence in the
-proof of Theorem~\ref{th:windinggap} gives
-\(\sum_j u_{j,a}^m\to\sum_j u_j^m\) for all \(m\ge2\).
-The measures \(\sum_j u_{j,a}^2\delta_{u_{j,a}}\) have uniformly
-bounded mass and support by the second moment sum. Polynomial
-approximation identifies their weak limit as
-\(\sum_j u_j^2\delta_{u_j}\). Above any positive threshold outside
-the limiting spectrum one can divide by the squared eigenvalue
-to recover the eigenvalue count. This gives
-\(u_{1,a}\to u_1\), \(u_{2,a}\to u_2\), and proves the assertion
-with limit \(u_2/u_1\). The continuum power traces used here are
-jointly continuous by the stable fixed-sector expansion, scaling
-to the unit width and summing the Gaussian temporal winding tails
-on compact parameter sets. The same moment argument gives
-continuity of the first two eigenvalues and hence of their ratio.
-\end{proof}
-
-In particular, let \(Z^0(R,S)\) retain all temporal windings and
-zero spatial winding. The directional doubling defect satisfies
-\[
- 2\log Z^0(kS,S)-\log Z^0(2kS,S)
-       =O_S\big((u_2/u_1)^{k-2}\big)\qquad(k\to\infty).
-\]
-Indeed \(\sum_{j\ge2}(u_j/u_1)^k\le
-(u_2/u_1)^{k-2}\sum_{j\ge2}(u_j/u_1)^2\).
-For the plane gap the circumference must also tend to infinity.
-A positive lower bound on the neutral energy difference
-\(S^{-1}\log(u_1/u_2)\) uniform as \(S\to\infty\) remains open
-at the intervening frequencies.
 
 \section{The mass gap at the self-dual radius}
 
 At \(\beta=2\pi\) the signed-charge covariance of
 Proposition~\ref{pr:chargespectrum} has an exact representation in
-terms of a vortex pair. The auxiliary winding estimates from
-Section~\ref{sec:windinggap} then give a positive height mass.
+terms of a vortex pair. The auxiliary winding estimate of
+Lemma~\ref{lem:auxwind} enters the magnetic bound used to prove
+positivity of the height mass.
 Section~\ref{sec:replicabound} identifies the height mass with
 the vacuum gap throughout \(0<\beta<4\pi\).
 
@@ -4471,8 +3546,13 @@ joint covariance order. At a fixed mollifier radius this is done
 on the smeared field coordinates with deterministic phases at the
 insertion positions. Apply \cite[Eq.~(3.27)]{BW} after including
 the same positive term \(H\cos(2\pi t)\) on both sides. Take the
-uniform common angle and then \(H\to\infty\) as in
-\eqref{eq:windingorder}. Integrating the cosine comparison for
+uniform common angle and then \(H\to\infty\). On one period
+the normalized pinning weight is an approximate identity at zero.
+At fixed mollifier the conditional field integral is bounded and
+continuous in \(t\), and the Gaussian tails sum uniformly over
+translates of that period. The limiting weights at the integers
+are therefore the corresponding Gaussian weights times the field
+integrals. Integrating the cosine comparison for
 \(\cos(qt)\) over one dual period projects onto \(t=0\).
 The reciprocal of its probability is now
 \[
@@ -4606,8 +3686,7 @@ bounds invoked after \eqref{eq:stablecost} apply to its bounded
 real part. The two-sided source argument of
 Proposition~\ref{pr:ident} thus identifies its two limits.
 Uniform trigonometric approximation gives the claim for the local
-continuous product above. By the same auxiliary transfer estimate
-as in \eqref{eq:windingprob}, restricting the periodic limit to
+continuous product above. By Lemma~\ref{lem:auxwind}, restricting the periodic limit to
 both windings zero gives the same expectation for this fixed product.
 
 Take such a coarse square of \(N\) rows and columns, with
@@ -5197,6 +4276,968 @@ where \(r'=|x-y|/b+O(1)\). This yields exponential decay at \(z_b\).
 The change of scale of \eqref{eq:bw} gives the stated factor
 \(|z|^{1/(2-d)}\) at every nonzero activity.
 \end{proof}
+
+\section{Further estimates for the neutral mass gap}
+\label{sec:furtherneutral}
+
+For \(0<\beta<4\pi\), Theorems~\ref{th:onesquare} and
+\ref{th:selfdualvacuum} give a positive vacuum gap from either a single strict square
+inequality or exponential decay of the signed-charge covariance. We study both estimates at frequencies
+where positivity remains open.
+
+\subsection{The square defect and the pressure of the plane gas}
+\label{sec:squarepressure}
+
+For \(0<\beta<4\pi\) let \(\Xi=\Xi_{T(1,1)}\) be the single
+positive series of Section~\ref{sec:positivecharges}, \(G=
+Z_{\rm G}(T(1,1);P_\beta)\), and \(x=|z|M^{y_\beta}\).
+The sufficient condition \eqref{eq:onesquare} is exactly
+\begin{equation}
+            \frac{\Xi(2^{y_\beta}x)}{\Xi(x)^4}>
+                              \frac45 G^3 .                  \label{eq:onesquarerat}
+\end{equation}
+The finite upper and lower sums in Proposition~\ref{pr:stablepositive}
+apply directly. For example, at \(\beta=2\pi\) one has \(G=2\)
+exactly. Indeed at \(\tau=i\), modular symmetry gives
+\(\theta_{1/2,0}(0)=\theta_{0,1/2}(0)\). Jacobi's identities
+\(\theta_{00}^4=\theta_{1/2,0}^4+\theta_{0,1/2}^4\) and
+\(2\eta^3=\theta_{00}\theta_{1/2,0}\theta_{0,1/2}\)
+then give \(\theta_{00}(0)^2/\eta(i)^2=2\). The remaining square
+comparison at this frequency is
+\[
+                       \Xi(\sqrt8\,x)>\tfrac{32}{5}\Xi(x)^4.
+\]
+The elongated-rectangle obstruction of Section~\ref{sec:positivecharges}
+is bypassed by Theorem~\ref{th:onesquare}.
+
+Fix \(0<d=\beta/(4\pi)<1\), \(y=2-d\), and \(z\ne0\). Remove just
+the free lattice bulk term of \eqref{eq:free}. In this normalization
+the logarithm of the full square trace is
+\[
+ L(M)=\log G+\log\Xi(|z|M^y),\qquad D(M)=4L(M)-L(2M).
+\]
+For the plane square \(Q_\ell=[0,\ell]^2\), define
+\begin{equation}
+ F(\ell)=\log\!\left[
+  1+\sum_{n\ge1}\frac{(|z|b_*^d)^{2n}}{(n!)^2}
+  \int_{Q_\ell^{2n}}\prod_{i<j}|u_i-u_j|^{2d\sigma_i\sigma_j}
+                    \,d\mathbf u\right],                    \label{eq:cellpressure}
+\end{equation}
+where the first \(n\) signs are positive and the last \(n\) negative.
+Write \(F_N(\ell)\) for the logarithm with the sum stopped at \(n=N\).
+This is the finite-support plane gas with a uniform common phase.
+The planar logarithmic Green function gives the displayed powers,
+and matching an opposite pair to \eqref{eq:pairope} fixes \(b_*\).
+The stable finite-support expansion converges at every finite
+activity, as in the proof of Theorem~\ref{th:stableloc}.
+
+\begin{proposition}[Pressure bounds for the square test]
+\label{pr:squarepressure}
+The pressure in this normalization satisfies
+\begin{equation}
+ p_{\beta,z}=\lim_{M\to\infty}\frac{L(M)}{M^2}
+ =\inf_{M>0}\frac{L(M)}{M^2}
+ =\sup_{\ell>0,\,N\ge0}\frac{F_N(\ell)}{\ell^2}
+ =|z|^{2/y}p_{\beta,1}.                                    \label{eq:stablepressure}
+\end{equation}
+Set \(E(M)=L(M)-p_{\beta,z}M^2\) and \(\delta=\log(5/4)\).
+There exists a square with \(D(M)<\delta\) if and only if there
+exists a square with \(E(M)<\delta/3\). In that event
+\(\inf_{M>0}E(M)=0\).
+In particular, with \(x=|z|M^y\) and the upper sum of
+Proposition~\ref{pr:stablepositive}, a finite sufficient inequality is
+\begin{equation}
+ \log\!\big[G(P_n(x)+R_n(x))\big]
+       -\frac{M^2}{\ell^2}F_N(\ell)<\frac{\log(5/4)}3 .
+                                                               \label{eq:celltest}
+\end{equation}
+Whenever the square test passes, \eqref{eq:celltest} holds for
+some finite \(M,\ell,n,N\).
+\end{proposition}
+\begin{proof}
+For a positive cutoff transfer \(K\), the quantity
+\((\Tr K^r)^{1/r}\) is nonincreasing in the positive integer
+\(r\) by the norm inequality for its eigenvalue sequence. Apply
+this first in time, then in space. It gives decrease of the log
+trace per unit area when both sides increase on the same mesh.
+Subtracting the free bulk density preserves the inequalities.
+Pass to the continuum for commensurable square sizes and then
+use continuity of \(L(M)\) to obtain the assertion for all sizes.
+Since \(\Xi\ge1\), the limit exists, is finite, and is nonnegative.
+Activity scaling follows from the formula for \(L(M)\).
+
+For comparison with the plane, tile part of \(Q_L\) by
+\(\lfloor L/\ell\rfloor^2\) squares of side \(\ell\). Restrict
+the positive expansion to configurations neutral in every tile
+and empty outside the tiles. The factorials split into the two
+particle factorials in each tile. Swap the positive and negative
+labels independently in each tile with probability \(1/2\).
+All intratile factors and integration measures are invariant. The
+logarithm of each intertile factor has mean zero under these
+swaps at fixed distinct positions. Jensen bounds the averaged
+product of intertile factors below by one. Consequently
+\(F(L)\ge\lfloor L/\ell\rfloor^2 F(\ell)\), and
+\(\lim_{L\to\infty}F(L)/L^2=\sup_{\ell>0}F(\ell)/\ell^2\),
+allowing for now an infinite value.
+
+To identify this limit, take a centered square of side
+\(\ell=(1-2\epsilon)R\) inside \(T(R,R)\), with fixed
+\(0<\epsilon<1/8\). In the proof of Lemma~\ref{lem:entropy}
+the two normalized free-reference moments with this interaction
+support both lie between \(e^{-C_\epsilon}Z_D(0)\) and \(Z_D(0)\).
+Their logarithms thus differ by at most \(C_\epsilon\).
+Lemma~\ref{lem:strip} compares the restricted torus moment with
+the full one. Both estimates hold before any use of a strict
+trace inequality. Taking the stable fixed-volume cutoff limits gives
+\[
+ \left|F(\ell)-\frac{\ell^2}{R^2}\big(L(R)-\log G\big)\right|
+       \le C_\epsilon+C\big(R^2-\ell^2+\ell\big),
+\]
+with \(C\) independent of \(\epsilon\) and \(R\ge1\).
+Rational buffers suffice by using common meshes. Divide by
+\(\ell^2\), take \(R\to\infty\), and then let \(\epsilon\downarrow0\).
+This proves equality of the pressures. Monotone convergence
+\(F_N(\ell)\uparrow F(\ell)\) proves \eqref{eq:stablepressure}.
+
+Telescoping the square defects gives the exact identity
+\begin{equation}
+ E(M)=\sum_{j=0}^\infty 4^{-j-1}D(2^jM).                    \label{eq:pressuredefects}
+\end{equation}
+The remainder after \(k\) terms in the telescoping expression
+for \(L(M)\) is \(4^{-k}L(2^k M)\to M^2p_{\beta,z}\).
+The defects are nonnegative and their weights sum to \(1/3\).
+In particular \(\min_{0\le j<k}D(2^jM)\le3E(M)/(1-4^{-k})\).
+Conversely, from any square with \(D(M)<\delta\), the iteration
+in Theorem~\ref{th:onesquare} gives \(D(2^jM)\to0\). Applying
+\eqref{eq:pressuredefects} at these doubled lengths gives
+\(E(2^jM)\to0\). The upper sums for \(L(M)\) converge at fixed
+\(M\), and \eqref{eq:stablepressure} approximates \(p_{\beta,z}\)
+from below by finite plane integrals. These two limits prove both
+claims about \eqref{eq:celltest}.
+\end{proof}
+
+The pressure also determines the leading large-particle asymptotics
+in the square version of \eqref{eq:canonicalratio}. Write
+\(p=p_{\beta,1}>0\) and let \(a_n,b_n\) be the coefficients there
+on the unit square. Then
+\begin{align}
+ n^y\frac{a_{n+1}}{a_n}&\longrightarrow(p/y)^y,&
+ n^y\frac{b_{n+1}}{b_n}&\longrightarrow(4p/y)^y .          \label{eq:canonicalslope}
+\end{align}
+In particular \(R_n=4^{yn}a_n/b_n\) satisfies
+\(\log R_n=o(n)\) and \(R_{n+1}/R_n\to1\).
+The sufficient square test asks for an order-one lower bound
+\(\liminf R_n>(4/5)G^3\), by the averaging argument after
+\eqref{eq:canonicalratio} and Theorem~\ref{th:onesquare}.
+
+To prove \eqref{eq:canonicalslope}, let \(U\) be the integral of
+the positive-charge BW vertex on the free unit torus, including
+its uniform angle and windings. The stable \(L^2\) vertex limit
+and exponential moment bounds used in Theorem~\ref{th:stableloc}
+apply on this torus. Thus \(U\) is rotation invariant in law and
+\((n!)^2a_n=\E|U|^{2n}\). For \(S=2|U|\) we have
+\(\Xi(x)=\E I_0(xS)\). If \(v\ge0\), then
+\(I_0(v)\le e^v\le C_\delta I_0((1+\delta)v)\) for
+\(\delta>0\), by integrating the common angle near zero. With
+\(r=2/y>1\), \eqref{eq:stablepressure} consequently gives
+\(\phi(x):=\log\E e^{xS}\sim p x^r\) as \(x\to\infty\).
+Positivity of \(p\) follows already from \(F_1(1)>0\).
+
+Under the probability tilt \(e^{xS-\phi(x)}\), the variable
+\(S/(pr x^{r-1})\) tends to one in probability. For the upper tail
+at \(1+\delta\), exponential Markov bounds its log probability
+by \(\phi((1+h)x)-\phi(x)-h(1+\delta)prx^r\), which is at most
+\(-c_\delta x^r\) for a sufficiently small fixed \(h>0\). For the
+lower tail use \(h<0\) and \(1-\delta\). Take an integer \(k\to\infty\)
+and \(x=(k/(pr))^{1/r}\), so \(prx^{r-1}=k/x\). The maximum
+of \(s^k e^{-xs}\) for \(s\ge0\) is \((k/(ex))^k\).
+Restricting to \(|Sx/k-1|\le\delta\) gives a lower bound with a
+factor at least \(e^{k(\log(1-\delta)-\delta)}\) times this maximum
+on a set of tilted probability tending to one. Sending
+\(\delta\downarrow0\) yields
+\[
+ \log\E S^k=\phi(x)+k\log(k/x)-k+o(k).
+\]
+At \(k=2n\) this gives
+\(m_n:=\log\E|U|^{2n}
+  =dn\log n+[y\log(p/y)-d]n+o(n)\).
+By H\"older, \(m_n\) is convex in \(n\). Bounding its forward
+difference by chord slopes at \(\lfloor(1\pm\delta)n\rfloor\)
+and sending \(\delta\downarrow0\) gives
+\(m_{n+1}-m_n=d\log n+y\log(p/y)+o(1)\). Division by the
+factorials gives the first limit in \eqref{eq:canonicalslope}.
+For \(b_n\) use the sum of four independent copies of \(U\).
+Its angle is again uniform conditional on its positive modulus,
+and its real exponential moment is \(\Xi(x)^4\), so the calculation
+replaces \(p\) by \(4p\). This proves the second limit.
+
+\begin{proposition}[A massive Gaussian lower bound]
+\label{pr:gausspressure}
+For every \(0<\beta<4\pi\) the plane pressure satisfies
+\begin{equation}
+ p_{\beta,z}\ge p_{\rm G}(\beta,z)
+ :=\sup_{\mu>0}\left\{2|z|e^{\gamma d/2}\mu^d
+                             -\frac{\mu^2}{8\pi}\right\}
+ =\frac{y}{8\pi d}
+        \big(8\pi d\,e^{\gamma d/2}|z|\big)^{2/y}.           \label{eq:gausspressure}
+\end{equation}
+For fixed \(z\ne0\), the best excess bound from this trial satisfies
+\begin{equation}
+ \lim_{\beta\uparrow4\pi}
+  \frac{\inf_{M>0}\{L(M)-M^2 p_{\rm G}(\beta,z)\}}{\log G}=1 .
+                                                               \label{eq:gausspressurelimit}
+\end{equation}
+\end{proposition}
+\begin{proof}
+A half-period shift allows \(z>0\). In the free trace on a
+square of area \(V=M^2\) the probability of zero winding in
+both directions is
+\(w_0=(\sum_{k\in\Z^2}e^{-P_\beta^2|k|^2/2})^{-1}\).
+Restrict the positive field integral to this sector. Its free
+probability law is a uniform spatial mean \(u\) modulo \(P_\beta\)
+and an independent mean-zero Gaussian. On the nonconstant modes
+use a Gaussian trial law with mass \(\mu\). At lattice cutoff its
+relative entropy with respect to the free nonconstant modes is
+the sum below with \(|k|^2\) replaced by \(\lambda_a(k)\) and
+frequencies in the lattice zone. Its continuum limit is
+\[
+ H_\perp(M,\mu)=\tfrac12
+ \sum_{0\ne k\in(2\pi/M)\Z^2}
+ \left[\log(1+\mu^2/|k|^2)-\frac{\mu^2}{|k|^2+\mu^2}\right].
+\]
+This follows from the entropy of each real Gaussian coordinate
+and summable \(O_{M,\mu}(|k|^{-4})\) domination at high momentum.
+The mean trial cosine at fixed \(u\), multiplied by the calibrated
+lattice coupling per unit area, tends to
+\(z W_\mu(M)\cos(\sqrt\beta\,u)\), where
+\[
+ W_\mu(M)=e^{\gamma d/2}\mu^d
+ \exp\!\left\{\frac{\beta}{2V\mu^2}
+       -\frac{\beta}{4\pi}\sum_{0\ne j\in\Z^2}K_0(\mu M|j|)\right\}.
+\]
+Indeed, take \(m_*=\mu\) in \eqref{eq:tuning}. The massive
+torus variance is the plane variance plus the nonzero images in
+\eqref{eq:masskernel}, and omitting the constant mode subtracts
+\(1/(V\mu^2)\). The remaining plane factor tends to
+\(\lim_{a\downarrow0}a^{-d}e^{-\beta C_a^{(\mu)}(0,0)/2}
+=e^{\gamma d/2}\mu^d\). The calibration limit is independent of
+the choice of the auxiliary mass.
+
+Apply the entropy inequality to the trial law at fixed \(u\)
+and then integrate the uniform \(u\). This retains the common
+phase exactly and gives the finite-volume bound
+\[
+ L(M)\ge \log(Gw_0)-H_\perp(M,\mu)
+        +\log I_0(2zV W_\mu(M)),\qquad
+ I_0(t)=\frac1{2\pi}\int_0^{2\pi}e^{t\cos v}\,dv .
+\]
+At fixed \(\mu\) the image sum vanishes as \(M\to\infty\), and
+\(t^{-1}\log I_0(t)\to1\). The entropy per area is a Riemann
+sum with an integrable logarithm at zero and a fourth-power tail.
+Using polar coordinates and then integration by parts gives
+\[
+ \lim_{M\to\infty}\frac{H_\perp(M,\mu)}{M^2}
+ =\frac{\mu^2}{8\pi}\int_0^\infty
+        \left[\log(1+1/v)-\frac1{1+v}\right]dv
+ =\frac{\mu^2}{8\pi}.
+\]
+The number of modes in each dyadic annulus is bounded by a
+constant times its area in lattice units down to the first
+nonzero frequency, which justifies this Riemann limit at the
+origin. Optimization at
+\(\mu^{2-d}=8\pi d\,z e^{\gamma d/2}\) proves \eqref{eq:gausspressure}.
+
+To test the resulting bound near \(4\pi\), keep a single pair
+in the unit plane square in \eqref{eq:cellpressure}. For
+\(u_1\in[1/4,3/4]^2\) and \(|u_2-u_1|<1/4\) its relative
+position integral is \(\pi(1/4)^{2-2d}/(1-d)\).
+Consequently \(p_{\beta,z}\ge F_1(1)\to\infty\) as \(d\uparrow1\),
+whereas \(p_{\rm G}\) stays bounded. By positivity and
+\eqref{eq:stablepressure}, \(L(M)\ge\max(\log G,p_{\beta,z}M^2)\).
+Minimizing this last bound minus \(p_{\rm G}M^2\) gives
+\((1-p_{\rm G}/p_{\beta,z})\log G\). Taking \(M\downarrow0\)
+gives the upper bound \(\log G\) for the infimum. This proves
+\eqref{eq:gausspressurelimit}. In particular
+\(\log G\ge-2\log\eta(i)>\pi/6>\log(5/4)/3\) by
+\eqref{eq:free}. Substitution of \(p_{\rm G}\) for the pressure
+therefore misses the strict excess margin throughout a left
+neighborhood of \(4\pi\).
+\end{proof}
+
+At the interior value \(\beta=2\pi\) one can test how much
+\eqref{eq:celltest} detects with three pairs in the plane square.
+In fact, for every \(z\ne0\),
+\begin{equation}
+ \inf_{M,\ell>0}\left[L(M)-\frac{M^2}{\ell^2}F_3(\ell)\right]
+        \ge \frac{\log2}{9}>\frac{\log(5/4)}{3}.
+                                                               \label{eq:threepairpressure}
+\end{equation}
+To see this, identify the positions with complex numbers. At
+\(d=1/2\) the plane integrand in \eqref{eq:cellpressure} is
+\(\left|\det[(x_i-y_j)^{-1}]\right|\) by the Cauchy identity.
+Expanding the determinant and taking absolute values bounds its
+integral by \(n!(J\ell^3)^n\), where
+\[
+ J=\int_{Q_1^2}|x-y|^{-1}\,dx\,dy
+  =4\int_0^1\!\int_0^1\frac{(1-u)(1-v)}{\sqrt{u^2+v^2}}\,du\,dv
+  =4\left[\log(1+\sqrt2)+\frac{1-\sqrt2}{3}\right]<3 .
+\]
+Thus \(F_3(\ell)\le\log Q(b_*J |z|^2\ell^3)\), where
+\(Q(t)=1+t+t^2/2+t^3/6\). For all \(t\ge0\),
+\(\log Q(t)\le4t^{2/3}/3\). For \(t\le2\) use \(Q(t)\le e^t\).
+On \([2,7]\), \(\log Q\) is concave since
+\((Q')^2-QQ''=t^2/2+t^3/3+t^4/12\). Its tangent at four is
+\(A(t)=\log(71/3)+(39/71)(t-4)\). The concave function
+\(4t^{2/3}/3-A(t)\) is positive at both endpoints, using
+\(A(2)<2.07\) and \(A(7)<4.82\). For \(t\ge7\), use
+\(Q'/Q\le3/t\le(8/9)t^{-1/3}\).
+
+It follows from \eqref{eq:gausspressure} that
+\[
+ \frac{\sup_{\ell>0}\ell^{-2}F_3(\ell)}{p_{\rm G}(2\pi,z)}
+ \le \frac89\left(\frac{J^2}{\pi e^{2\gamma}}\right)^{1/3}
+ <\frac89 ,
+\]
+where \(\pi>3\) and \(e^{2\gamma}>3\). Now
+\(L(M)\ge\max(\log2,p_{\rm G}M^2)\). Minimizing this lower bound
+minus \((8/9)p_{\rm G}M^2\) proves \eqref{eq:threepairpressure}.
+Thus even with the exact torus trace, the plane lower sum in
+\eqref{eq:celltest} at this frequency requires at least four pairs.
+Whether the full sum reaches the margin remains open here.
+
+\subsection{Charge moments and particle density}
+\label{sec:chargemoments}
+
+\begin{corollary}[Screening moments]
+\label{cor:chargemoments}
+Let \(0<\beta<4\pi\) and \(z\ne0\). For the covariances of
+Proposition~\ref{pr:chargespectrum},
+\(C(x)=o(|x|^{-2})\) and \(h_{\rm ch}(x)=o(|x|^{-6})\)
+at large separation. The real-space moments are absolutely
+convergent and satisfy
+\begin{equation}
+ \int c_{\rm ch}(dx)=0,\qquad
+ \int |x|^2 c_{\rm ch}(dx)=-4/\beta,\qquad
+ \int |x|^4 c_{\rm ch}(dx)=-64\chi/\beta.                   \label{eq:chargemoments}
+\end{equation}
+\end{corollary}
+\begin{proof}
+The planar heat-kernel representation gives, for integers
+\(k\ge0\),
+\begin{equation}
+ \int_{\R^2}|x|^{2k}h_{\rm ch}(x)\,dx
+     =\frac{4^k(k!)^2}{\beta}\int s^{\,1-k}\,\sigma(ds),
+                                                             \label{eq:allmoments}
+\end{equation}
+allowing infinite values. This follows by integrating the radial
+heat-kernel moment \((4t)^k k!\) against \(e^{-st}dt\).
+For \(k=0,1,2\) this proves
+\eqref{eq:chargemoments}. For the pointwise decay use the finite
+measure \(s^{-1}\sigma(ds)\). The factors multiplying it in
+\(|x|^2 C(x)\) and \(|x|^6 h_{\rm ch}(x)\) are, up to constants,
+\(u^2K_0(u)\) and \(u^6K_0(u)\) with \(u=\sqrt{s}|x|\).
+Both functions are bounded and tend to zero at infinity.
+\end{proof}
+
+\begin{corollary}[Pressure and the local particle density]
+\label{cor:pressureintensity}
+With the pressure normalization of \eqref{eq:stablepressure},
+\[
+ p_{\beta,z}=\frac{y}{2}n_{\rm ch}
+       =\frac{y}{2\beta}\int s\,\sigma(ds)
+       \ge \frac{y}{2\beta\chi},\qquad y=2-\frac{\beta}{4\pi}.
+\]
+For any unit square \(B\), the numbers
+\(\tfrac y2\E_{Q,|z|}N_B\) increase to \(p_{\beta,z}\) as
+interaction squares \(Q\) increase to the plane. Each gives a
+lower bound usable in \eqref{eq:pressuredefects}.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:cellpressure} replace \(|z|\) by \(|z|e^t\).
+The functions \(F(\ell)/\ell^2\) of \(t\) are convex and their
+derivatives at zero equal \(\E_{Q_\ell,|z|}N_{Q_\ell}/\ell^2\).
+They converge pointwise to \(p_{\beta,z}e^{2t/y}\).
+Bounding each derivative between its left and right difference
+quotients shows that the derivatives tend to \(2p_{\beta,z}/y\).
+The increasing limit of the intensity measures in the proof of
+Proposition~\ref{pr:chargespectrum} bounds these mean densities
+above by \(n_{\rm ch}\). For a lower bound fix a square \(Q\)
+containing \(B\). Pack disjoint unit translates of \(B\) into
+\(Q_\ell\) for which the corresponding translate of \(Q\) is
+also inside. Their number divided by \(\ell^2\) tends to one.
+Monotonicity bounds the expected count in each from below by
+\(\E_{Q,|z|}N_B\). Let \(\ell\to\infty\) and then
+\(Q\uparrow\R^2\) to get \(n_{\rm ch}=2p_{\beta,z}/y\).
+Equation~\eqref{eq:chargemix} identifies the spectral moment.
+Cauchy--Schwarz for the probability \(\sigma\) gives
+\(\int s\,\sigma(ds)\int s^{-1}\,\sigma(ds)\ge1\).
+\end{proof}
+
+The lower mass threshold seen by a single height insertion is
+\(m_\varphi=\sqrt{\inf\operatorname{supp}\sigma}\). Equation
+\eqref{eq:allmoments} gives the exact test
+\[
+ m_\varphi^{-2}=
+ \lim_{k\to\infty}
+ \left(\frac{\beta}{4^k(k!)^2}
+           \int |x|^{2k}h_{\rm ch}(x)\,dx\right)^{1/(k-1)}
+\]
+with value \(+\infty\) allowed, by the limit of \(L^p(\sigma)\)
+norms of \(s^{-1}\). The fourth-moment sum rule controls the first
+such inverse moment. At \(\beta=2\pi\),
+Theorem~\ref{th:selfdualheight} bounds all of them. A bound on
+their growth throughout \(0<\beta<4\pi\) and the full square
+inequality \eqref{eq:onesquarerat} remain open here.
+
+\subsection{The energy cost of spatial winding}
+\label{sec:windinggap}
+
+In the angular coordinate \(\theta=\sqrt\beta\,\varphi\), let
+\(2\pi k_0,2\pi k_1\) denote the increments around the time and
+space periods of \(T(R,S)\). Write \(\mathbb P_{R,S}\) for the
+probability of the winding sectors under the full continuum trace
+at \((\beta,z)\). At lattice spacing \(a\) let \(\lambda_{a,0}(S)\)
+and \(\lambda_{a,*}(S)\) be the largest transfer eigenvalues at
+width \(S/a\) in the spatial sector \(k_1=0\) and in the direct
+sum over \(k_1\ne0\), respectively.
+
+\begin{theorem}[Uniform energy separation in nonzero winding]
+\label{th:windinggap}
+For each \(0<\beta<4\pi\) there is a finite \(s_\beta>0\).
+Put \(s=s_\beta |z|^{-1/y_\beta}\) for \(z\ne0\). For \(S\ge s\)
+and all integers \(m\ge1\),
+\begin{equation}
+ \mathbb P_{mS,S}(k_1\ne0)\le 2^{-mS/(2s)},\qquad
+ \mathbb P_{S,S}((k_0,k_1)\ne(0,0))\le 2^{1-S/(2s)}.
+                                                              \label{eq:windingprob}
+\end{equation}
+At every fixed \(S\ge s\) the continuum limit of the cylinder
+energy difference exists and satisfies
+\begin{equation}
+ \lim_{a\downarrow0}\frac1a
+    \log\frac{\lambda_{a,0}(S)}{\lambda_{a,*}(S)}
+                   \ge \frac{\log2}{2s}.                    \label{eq:windingenergy}
+\end{equation}
+Here the meshes satisfy \(S/a\in\mathbb N\).
+\end{theorem}
+\begin{proof}
+Use the fixed cell size \(b\), activity \(z_b>0\), and auxiliary
+lattice of \eqref{eq:stablecost}. First take both periods to be
+multiples of \(b\) and use \(z_b\) on the target. For every
+\(q\in\R^2\) we claim
+\begin{equation}
+ \E_{\rm target}\cos(2\pi q\cdot k)
+      \ge \E_{\rm auxiliary}\cos(2\pi q\cdot k).
+                                                              \label{eq:windingorder}
+\end{equation}
+To compare the two winding laws, first let the two angular increments
+\(v=(v_0,v_1)\) take real values. The target free Gaussian modulo
+constants is the sum of its mean-zero periodic part and an independent
+affine function with increments \(v\), centered on the fundamental
+rectangle. The squared norm of the affine part is
+\(\beta^{-1}(Sv_0^2/R+Rv_1^2/S)\). Do the same on the coarse
+lattice with \(\beta'\) in place of \(\beta\) and the independent
+cell fields of Lemma~\ref{lem:stablecells}. The covariance comparison
+in that lemma holds jointly for the smeared fields and \(v\).
+Indeed a Cameron--Martin function \(h\) with real increments maps
+to its cell means and cell remainders. The means have exactly the
+same increments and the remainders repeat periodically. The edge
+identity in the lemma holds across each seam by continuing \(h\)
+with its increments. It bounds the sum of the comparison squared
+norms by the target squared norm, also on a rectangular array.
+Taking the Gaussian variational supremum for a linear functional
+of both field and increments gives the claimed order. Centering
+both fields on the fundamental rectangle respects this map.
+
+Adjoin the same independent Gaussian common angle in law. At fixed
+mollifier radius, tilt both laws also by
+\(\exp[H(\cos v_0+\cos v_1)]\), \(H>0\). Retain the full positive
+activity on the target and the core profile on the comparison field.
+The Fr\"ohlich--Park inequality in \cite[Eq.~(3.27)]{BW} applies
+to these two extra Gaussian coordinates together with the smeared
+insertion coordinates, with observable \(\cos(q\cdot v)\).
+One may take finite quadrature sums first. Sending the common
+angle variance to infinity gives the uniform angle modulo
+\(2\pi\). Sending \(H\to\infty\) restricts each increment to
+\(2\pi\Z\). In fact the normalized functions \(e^{H\cos v}\) on
+one period are an approximate identity at zero. At fixed cutoff
+the conditional field integral is bounded and continuous in the
+two increments, and their Gaussian density makes the sum over
+translated periods uniformly convergent. Thus the limit assigns
+the sectors exactly the weights of the compact trace on either
+side, including the respective free Gaussian winding weights.
+
+Remove the mollifier at each fixed rectangle. At fixed target
+winding the neutral moment integrands acquire only the affine
+unit phase. The zero-winding integrands dominate their absolute
+values. The stable moment bounds and the mixed-cutoff argument in
+Theorem~\ref{th:stableloc} apply also to the periodic mean-zero
+Gaussian, by its logarithmic Green function. Equivalently, on the
+canonical lattice the proof of Proposition~\ref{pr:entire} applies
+with the winding fixed, and the unweighted pair is integrable at
+\(d_\beta<1\). Both limits give the same integrals with the BW
+factor \(b_*\). At each cutoff the absolute charge bound gives
+\(Z^{(k_0,k_1)}\le Z^{(0,0)}
+ \exp[-P_\beta^2(Sk_0^2/R+Rk_1^2/S)/2]\),
+which allows summation over windings at fixed aspect. On the auxiliary
+side, integration of the cell fields gives precisely
+\(w_{\lambda_b}\) of \eqref{eq:stableweight}. This proves
+\eqref{eq:windingorder}. Integrate it with \(q_0=0\), \(0\le q_1\le1\).
+Fourier orthogonality gives
+\(\mathbb P_{\rm target}(k_1=0)\ge\mathbb P_{\rm auxiliary}(k_1=0)\).
+The same argument with the same target covariance on both sides
+shows that this probability is nondecreasing in positive activity
+at fixed shape and size.
+
+Put \(S_j=2^jM_0\), with the cell size and passing length of
+Lemma~\ref{lem:auxwind}. That lemma and \eqref{eq:windingorder} bound the target
+probability at \((z_b,S_j)\) by \(2^{-m2^j}\).
+
+Take \(s_\beta=M_0 z_b^{1/y_\beta}\) and choose \(j\ge0\) with
+\(2^j s\le S<2^{j+1}s\). Dilation to width \(S_j\) leaves the
+windings unchanged and sends \(|z|\) to \(|z|(S/S_j)^{y_\beta}\ge z_b\).
+A half-period shift accounts for negative \(z\). Monotonicity
+now proves the first inequality of \eqref{eq:windingprob}.
+Rotation and a union bound give the second.
+
+To pass to cylinder energies, denote the continuum spatial-sector
+traces at periods \(mS,S\) by \(Z_i(m)\), \(i=0,*\), using the
+free bulk subtraction of \eqref{eq:stablepressure} and summing
+all time windings. They are the limits of the corresponding cutoff
+traces by the fixed-sector argument above. Each is positive because
+at fixed windings the uniform common angle gives a mean-zero
+interaction at every cutoff, so Jensen bounds the normalized
+sector moment below by one. At fixed \(S\), multiply each eigenvalue
+of \(K_{a,i}^{S/a}\) by the free bulk factor for one square and
+call the resulting numbers \(u_{r,a}\). Thus
+\(\sum_r u_{r,a}^{m}\to Z_i(m)\) for each \(m\). Their sum is
+bounded by some \(C_S\) for all sufficiently small \(a\). For
+\(U_a=\max_r u_{r,a}\) one has
+\[
+ U_a^m\le\sum_r u_{r,a}^m\le C_S U_a^{m-1}.
+\]
+At \(m=2\) this bounds \(U_a\) away from zero. Along any convergent
+subsequence with limit \(U\), one has
+\(U^m\le Z_i(m)\le C_S U^{m-1}\), hence
+\(U=\lim_{m\to\infty} Z_i(m)^{1/m}\). This identifies every
+subsequential limit. Finally
+\(Z_*(m)/Z_0(m)\le 2^{-mS/(2s)}/(1-2^{-mS/(2s)})\).
+Taking \(m\)-th roots and cancelling the common eigenvalue
+normalization proves \eqref{eq:windingenergy}.
+\end{proof}
+
+Let \(Z^{(0,0)}(T)\) retain the common height integral and only
+the sector with both windings zero. Write \(D^{(0,0)}(S)\) for its
+square doubling defect. By \eqref{eq:windingprob}, at \(S>2s\),
+\[
+ 0\le\log Z(T(S,S))-\log Z^{(0,0)}(T(S,S))
+             \le -\log(1-2^{1-S/(2s)}).
+\]
+Consequently \(D(S)-D^{(0,0)}(S)=O(2^{-S/(2s)})\) as \(S\to\infty\).
+In terms of Section~\ref{sec:positivecharges}, let \(\Xi^0\) be
+the unit-square series with \(W_{\beta,T}\) replaced by one and put
+\(G_0=G/(\sum_{k\in\Z^2}e^{-P_\beta^2|k|^2/2})\).
+Then \(Z^{(0,0)}(T(S,S))=G_0\Xi^0(|z|S^{y_\beta})\) in the free
+bulk convention. The existence of a square passing Theorem~\ref{th:onesquare}
+is equivalent to
+\begin{equation}
+  \limsup_{x\to\infty}
+  \frac{\Xi^0(2^{y_\beta}x)}{\Xi^0(x)^4}>\frac45 G_0^3 .
+                                                               \label{eq:zerowindingtest}
+\end{equation}
+Indeed a passing square has defects tending to zero along its
+dyadic multiples. Conversely a strict margin along a sequence for
+the zero-winding traces absorbs the exponentially small difference.
+At \(\beta=2\pi\), \eqref{eq:free} and Poisson summation give
+\(G_0=|\eta(i)|^{-2}\). The unresolved contribution in
+\eqref{eq:zerowindingtest} already occurs with a periodic real
+Gaussian fluctuation and a single common angle.
+
+\subsection{An integer Gaussian sum for the zero-winding test}
+\label{sec:integergap}
+
+Fix \(0<\beta<4\pi\) and use the calibrated positive activity
+\(g=g_a(\beta,|z|)\) in \eqref{eq:tuning}. On a fixed square torus
+\(T=T(M,M)\) write \(N=M/a\), \(V=N^2\), and let \(L\) be the
+positive unscaled nearest-neighbor Laplacian on its vertices.
+At small mesh put \(t=2\log(1/g)\), \(u=t/\beta\), \(A=I+uL\).
+For a fixed vertex \(o\) define the ordinary integer Gaussian sum
+\[
+ H_a(T)=\sum_{\substack{n\in\mathbb Z^{V}\\ n_o=0}}
+       \exp\!\left[-\frac{(2\pi)^2}{2\beta}(n,LA^{-1}n)\right],
+\]
+with the counting inner product. The root selects one member of
+each common-integer-shift class.
+
+\begin{proposition}[Integer-height square test]
+\label{pr:integergap}
+With these conventions,
+\begin{equation}
+ D^{(0,0)}(M)=\lim_{a\downarrow0}
+          \log\frac{H_a(T)^4}{H_a(2T)}.                      \label{eq:intdefect}
+\end{equation}
+Both sums in the ratio use the same \(a\) and \(t\). If at a given
+\(\beta,z\)
+\begin{equation}
+ \limsup_{M\to\infty}\lim_{a\downarrow0}
+          \frac{H_a(2T)}{H_a(T)^4}>\frac45,                 \label{eq:intsquare}
+\end{equation}
+then \(m_{\rm SG}(\beta,z)>0\). This inequality is equivalent to
+the existence of a square passing Theorem~\ref{th:onesquare}.
+In both formulas one may truncate the integer interaction to graph
+distance \(\lceil(\log(1/a))^3\rceil\) by \eqref{eq:inttruncate}
+below.
+\end{proposition}
+\begin{proof}
+In angular coordinates replace the single-site weight by
+\[
+ W_g(s)=\sum_{j\in\mathbb Z}g^{j^2}e^{ijs}
+       =\sqrt{\frac{2\pi}{t}}\sum_{n\in\mathbb Z}
+                           e^{-(s-2\pi n)^2/(2t)} .
+\]
+The second identity is Poisson summation. Uniformly in \(s\),
+\(\log W_g(s)=2g\cos s+O(g^2)\). The resulting error in the
+log integral on \(T\) is \(O(Vg^2)=O_{T,\beta,z}(a^{2-2d_\beta})\).
+Expand the Gaussian sum at every site and unfold the common angular
+coordinate by fixing \(n_o=0\). In winding \((0,0)\), the angular
+heights now range over \(\R^V\). Completing the square for
+\[
+ \frac{1}{2\beta}(\theta,L\theta)
+                  +\frac1{2t}\|\theta-2\pi n\|^2
+\]
+gives conditional mean \(2\pi A^{-1}n\), covariance \(tA^{-1}\),
+and the exponent in \(H_a\). The measure per original site is
+\(d\theta/\sqrt{2\pi\beta}\). Thus the replaced integral is exactly
+\((2\pi/\beta)^{V/2}(\det A)^{-1/2}H_a(T)\).
+
+Write \(L=4(I-P)\) for simple random walk and put
+\(\rho=4u/(1+4u)\). Expanding the logarithm gives
+\[
+ V^{-1}\log\det A
+   =\log(1+4u)-\sum_{j\ge1}\frac{\rho^j}{j}P_T^j(o,o).
+\]
+For \(j<N\) the return probability equals the one in \(\mathbb Z^2\).
+Replacing all probabilities by the plane probabilities therefore
+changes the log determinant by at most \(V\rho^N/(1-\rho)\).
+The plane expression is a bulk term. In particular at fixed \(M\)
+the absolute error in replacing the cutoff zero-winding defect by
+the logarithm in \eqref{eq:intdefect} is bounded by
+\[
+ C V\bigl[g^2+(1+4u)\rho^N\bigr]=o(1),
+\]
+since \(u=O_{\beta,z}(\log(1/a))\). This proves \eqref{eq:intdefect}.
+The comparison of the full and zero-winding defects following
+Theorem~\ref{th:windinggap} now gives \eqref{eq:intsquare}, including
+the converse for a passing square.
+
+For the truncation replace \(LA^{-1}\) by
+\begin{equation}
+ K_r=\frac{1-\rho}{u}\sum_{j=1}^r\rho^j(I-P^j).
+                                                               \label{eq:inttruncate}
+\end{equation}
+Each summand is the quadratic form of a ferromagnetic interaction
+of range at most \(j\). The infinite sum is \(LA^{-1}\).
+For \(-1\le x\le1\) one has \(0\le1-x^j\le j(1-x)\). Comparing
+the omitted tail to the \(j=1\) term gives
+\[
+ K_r\le LA^{-1}\le(1+\delta_r)K_r,\qquad
+ \delta_r=\rho^r\left(\frac{r+1}{1-\rho}
+                       +\frac{\rho}{(1-\rho)^2}\right).
+\]
+For a positive definite precision \(B\) in \(V-1\) coordinates,
+Poisson summation gives, for \(\delta\ge0\),
+\[
+ \sum_n e^{-(1+\delta)(n,Bn)/2}\ge
+ (1+\delta)^{-(V-1)/2}\sum_n e^{-(n,Bn)/2},
+\]
+since the dual Gaussian sum increases. Apply this on the rooted
+coordinates. The change in \(\log H_a(T)\) is between zero and
+\((V-1)\log(1+\delta_r)/2\) when the tail is removed.
+For the stated \(r\), \(\rho^r\le e^{-c_{\beta,z}(\log(1/a))^2}\),
+so the error tends to zero on both tori.
+\end{proof}
+
+The integer variables also carry the continuum height covariance
+on mean-zero tests. To see this in the BW order of limits, take
+the massless lattice plane with the interaction restricted to a
+fixed \(Q\), as in Proposition~\ref{pr:ident}. Use \(W_g\) on
+the interacting sites and, given a real representative \(\theta\),
+draw their integers independently with probabilities proportional to
+\(e^{-(\theta_i-2\pi n_i)^2/(2t)}\). For any smooth test \(f\)
+supported in the interior of \(Q\), take cell-integral weights
+\(f_{a,i}\) and write \(n_a(f)=\sum_i f_{a,i}n_i\). Differentiating
+the one-site sum gives
+\[
+ \E(2\pi n_i-\theta_i\mid\theta)=t(\log W_g)'(\theta_i),
+ \qquad
+ \operatorname{Var}(2\pi n_i\mid\theta)
+           =t+t^2(\log W_g)''(\theta_i).
+\]
+Both log derivatives are \(O(g)\) uniformly by the Fourier series.
+Conditional independence then yields
+\[
+ \E|2\pi n_a(f)-\theta_a(f)|^2
+ \le C\big[(t+t^2g)a^2\|f\|_2^2+t^2g^2\|f\|_1^2\big]\to0 .
+\]
+For mean-zero tests the individual smeared heights are independent
+of the choice of common representative. The bounded density ratio
+between the original and replaced fixed-support measures lies
+between \(e^{-C|Q|a^{-2}g^2}\) and \(e^{C|Q|a^{-2}g^2}\) on
+enlarging \(C\) to include the normalization. Gaussian domination
+\eqref{eq:subg} on these tests gives convergence of their second
+moments under the replacement. Hence for real compact mean-zero
+\(f,h\),
+\[
+ \beta\operatorname{Cov}_{\beta,z}(\varphi(f),\varphi(h))
+   =(2\pi)^2\lim_{Q\uparrow\R^2}\lim_{a\downarrow0}
+       \operatorname{Cov}_{W_g,Q}\big(n_a(f),n_a(h)\big).
+\]
+The remaining estimate in \eqref{eq:intsquare} concerns interacting
+integer heights. The interaction in \eqref{eq:inttruncate} has
+vanishing physical range but increasing range in lattice units.
+
+There is also a deterministic choice of integer labels for the
+original cosine model. Set \(n_i=\lfloor(\theta_i+\pi)/(2\pi)\rfloor\)
+and \(r_i=\theta_i-2\pi n_i\in[-\pi,\pi)\). Write \(d=d_\beta\).
+For a fixed smooth compactly supported test \(f\) and the massless
+lattice regulator on the plane, one has
+\begin{equation}
+ \E\left|\theta_a(f)-2\pi\sum_i f_{a,i}n_i\right|^2
+       \le C_{\beta,z,f}\,a^{2d(2-d)/(2+d)} .               \label{eq:roundedheight}
+\end{equation}
+The constant is uniform in the interaction square. The same bound
+holds inside a zero-winding torus or with fixed exterior heights if
+the boxes in the following proof fit around the support of \(f\).
+Consequently the neutral BW covariance above is also the limit of
+the covariances of these nearest-integer heights sampled directly
+in the original measure, with the same factor \((2\pi)^2\).
+
+Indeed, condition on the exterior of a lattice square of radius
+\(\ell\) in bonds about \(i\). The conditional free angular height
+is Gaussian with arbitrary mean and variance
+\(\beta(2\pi)^{-1}\log\ell+O_\beta(1)\). To see the coefficient,
+the Dirichlet Green function at the center is the mean of the
+lattice potential kernel at the exit site of simple random walk,
+in the normalization of \(L\). The kernel, zero at the origin,
+is \((2\pi)^{-1}\log |j|+O(1)\) at site \(j\ne0\) by the Fourier
+integral in the proof of Proposition~\ref{pr:quadratic}. Its
+harmonic extension from the boundary minus the kernel has source
+one at the center and zero boundary values. The periodic sawtooth
+\(r(s)\) has mean zero and Fourier coefficients of size \(1/|j|\)
+for \(j\ne0\), so its Gaussian mean is \(O_\beta(\ell^{-d})\)
+uniformly in the conditional mean of the height. Restoring the
+cosine tilt costs \(O(g\ell^2)\) in this expectation when
+\(g\ell^2\le1\), by its bounded oscillation and \(|r|\le\pi\).
+For centers more than \(3\ell\) bonds apart in the maximum norm,
+the interiors are independent conditional on their common exterior.
+It follows that \(|\E r_i r_j|\le C(\ell^{-d}+g\ell^2)^2\)
+there. On the other pairs use \(|r_i r_j|\le\pi^2\). Summation
+against the cell integrals, using Cauchy--Schwarz on the close
+pairs, bounds the left side of \eqref{eq:roundedheight} by
+\[
+ C\big[(a\ell)^2\|f\|_2^2+
+                    (\ell^{-d}+g\ell^2)^2\|f\|_1^2\big] .
+\]
+Taking \(\ell=\lfloor g^{-1/(2+d)}\rfloor\) and using
+\(g\asymp a^{2-d}\) proves the stated rate. The equality of the
+limiting covariances follows by Cauchy--Schwarz and Gaussian
+domination on mean-zero tests.
+
+\subsection{Gluing two independent zero-winding fields}
+\label{sec:replicagluing}
+
+There is a geometric expression for the same square test in the
+original nearest-neighbor regulator. Sample two independent angular
+fields \(\theta_1,\theta_2\) from the normalized zero-winding trace
+on \(T(R,S)\), choosing their heights at one vertex in \([0,2\pi)\).
+For \(k\in\Z\) put \(d_x=(\theta_1(x)-\theta_2(x)+2\pi k)/2\).
+Conditional on the fields, open each bond \(xy\) independently
+with probability
+\[
+ \mathbf1_{\{d_xd_y>0\}}\big(1-e^{-4|d_xd_y|/\beta}\big).
+\]
+Equivalently, insert independent Brownian bridges of variance
+parameter \(\beta/2\) between the endpoint values of \(d\) and
+open a bond if its bridge avoids zero. This follows by Brownian
+reflection. Let \(H_k\) be the event that every cycle of open bonds
+has even winding number in the time direction. Define
+\(J_a(R,S)=\sum_{k\in\Z}\Pr(H_k)\).
+
+\begin{proposition}[A winding-cluster test for the neutral gap]
+\label{pr:replicagluing}
+At every mesh and every \(\beta>0\),
+\[
+ J_a(R,S)=\frac{Z_a^{(0,0)}(T(2R,S))}
+                   {Z_a^{(0,0)}(T(R,S))^2}.
+\]
+For \(0<\beta<4\pi\) the limit \(J(R,S)=\lim_{a\downarrow0}J_a(R,S)\)
+exists on each fixed admissible rectangle. The sufficient mass-gap
+test \eqref{eq:intsquare} is equivalent to
+\[
+            \limsup_{M\to\infty}J(M,M)^2 J(M,2M)>4/5 .
+\]
+\end{proposition}
+\begin{proof}
+First integrate each real lift with its height at the chosen vertex
+in \([0,2\pi N)\), for \(N\) a positive integer. With periodic
+bonds on both copies the integral is \(N^2 Z_a^{(0,0)}(T)^2\).
+Form a second integral by exchanging the two copies across every
+bond in the time seam. Write \(c=(\theta_1+\theta_2)/2\),
+\(d=(\theta_1-\theta_2)/2\) before reducing the lifts. Conditional on
+\(c,|d|\), the vertex weights, the Jacobian and the constraint
+\(c_o\pm d_o\in[0,2\pi N)\) are independent of the signs of \(d\).
+The bonds give Ising couplings \(K_{xy}=2|d_xd_y|/\beta\) between
+these signs. Exchanging the sheets reverses precisely the seam
+couplings. If \(\tau_e\) is the coupling sign, expand each factor
+for vertex signs \(s_x,s_y\) as
+\[
+ e^{\tau_e K_e s_xs_y}
+ =e^{-K_e}\big[1+(e^{2K_e}-1)\mathbf1_{\{s_xs_y=\tau_e\}}\big].
+\]
+For a selected bond set the sign sum is two to the number of
+components if the constraints are consistent, and zero otherwise.
+Consistency for the exchanged sheets is precisely even time winding
+on every selected cycle. Thus the exchanged integral is the original
+one restricted to this event in the joint spin and bond law.
+
+Now divide the exchanged integral by \(N\). Gluing the two sheets
+gives one zero-winding field on \(T(2R,S)\). For each representative
+of this field one counts the common \(2\pi\)-translations that put
+both anchor values in \([0,2\pi N)\). Their number is at most \(N\)
+and, divided by \(N\), tends to one for any fixed anchor values.
+Dominated convergence gives the doubled trace. On the original
+two periodic sheets the relative integer shift \(k\) has multiplicity
+\((N-|k|)_+\). After division by \(N Z_a^{(0,0)}(T)^2\) the
+restricted integral thus tends by monotone convergence to
+\(\sum_k\Pr(H_k)\). This proves the identity and finiteness of the
+sum. Summing over the relative shifts makes the value independent
+of the choice of representatives.
+
+Below \(4\pi\) the fixed-sector limits in the proof of
+Theorem~\ref{th:windinggap} exist after the free bulk subtraction.
+This subtraction cancels in each directional ratio. By rotation
+of the zero-winding trace,
+\[
+ J(M,M)^2 J(M,2M)=e^{-D^{(0,0)}(M)} .
+\]
+Equation~\eqref{eq:intdefect} now gives the criterion. A lower
+bound on this product at intervening frequencies would control
+the neutral sector. The winding in \(H_k\) is that of a cycle of
+the difference field of two replicas, each with zero field winding.
+\end{proof}
+
+\subsection{The neutral transfer gap at fixed circumference}
+\label{sec:neutralcylinder}
+
+\begin{proposition}
+\label{pr:neutralcylinder}
+Let \(0<\beta<4\pi\), \(z\ne0\), and fix a spatial circumference
+\(S>0\). In the sector of zero spatial winding, let
+\(\lambda_{a,1}\ge\lambda_{a,2}\) be the two largest eigenvalues
+of the one-row transfer matrix. Then
+\[
+ \lim_{a\downarrow0}\left(\frac{\lambda_{a,2}}{\lambda_{a,1}}
+                    \right)^{S/a}<1 .
+\]
+This limit is continuous in \((\beta,z,S)\) and is bounded strictly
+below one on compact subsets of the stated parameter range.
+\end{proposition}
+\begin{proof}
+Use the free cylinder of circumference \(S\), with the common
+height taken modulo \(P_\beta\). In an orthonormal real Fourier
+basis of the spatial circle the constant coordinate is Brownian
+motion on a circle of length \(P_\beta\sqrt S\). Each sine and
+cosine coordinate of positive frequency \(\omega_j=2\pi j/S\)
+is an independent stationary Ornstein--Uhlenbeck process with
+variance \(1/(2\omega_j)\) and time correlation \(e^{-\omega_j R}\)
+at lag \(R\). These covariances invert \(-\partial_t^2+\omega_j^2\).
+Denote the product of the uniform and stationary Gaussian laws
+on a slice by \(\mu\). At every time \(R>0\) the symmetric free
+transition density \(p_R(u,v)\) relative to \(\mu\) is strictly
+positive for \(\mu\otimes\mu\)-almost every pair. Indeed the
+common-circle kernel is strictly positive and the Gaussian
+Mehler product has finite log density almost surely, since
+\(\sum_j e^{-\omega_j R}<\infty\). Its trace is the zero-spatial-winding
+part of \eqref{eq:free} times \(e^{-\pi R/(6S)}\), by summing
+the circle momenta and each oscillator's geometric series.
+
+Mollify only in space by an even smooth probability density
+\(\rho_\varepsilon\). Let \(V_{R,\varepsilon}\) be the cosine integral
+in a time slab of length \(R\), with coefficient
+\(2z k_{\rho,\beta}\varepsilon^{-d}\). The vertex matching in the
+proof of Theorem~\ref{th:stableloc} applies with
+\(L_\rho=\iint\rho(s)\rho(t)\log|s-t|\,ds\,dt\) on the spatial
+line. On a free periodic time loop of any fixed length, the slab
+integral converges in \(L^2\) to the BW vertex integral and its
+exponential converges in every finite \(L^p\). For the mixed second
+moments the opposite-charge singularity is locally integrable in
+the two spacetime positions. For uniform exponential moments,
+Jensen bounds the neutral Wick moments by the corresponding
+moments averaged over independent spatial displacements, as in
+Theorem~\ref{th:stableloc}. Integration over the vertex positions
+and the stable torus moment bound there apply to the indicator
+of a time slab. Affine temporal windings contribute phases of
+modulus one. Gluing free cylinder transitions into a loop gives
+exactly this compact torus law: the nonconstant spatial modes
+have the periodic Green kernels, and the Brownian circle sums
+all temporal windings with their free Gaussian weights.
+
+The cutoff interacting operator has symmetric kernel
+\[
+ K_{R,\varepsilon}(u,v)
+     =p_R(u,v)\,\E_{u,v}\exp V_{R,\varepsilon}
+\]
+in the free bridge of length \(R\). It has the semigroup property
+by additivity of the spatially mollified potential. These kernels
+are Cauchy in Hilbert--Schmidt norm. Indeed their squared norm
+difference is the free trace at time \(2R\) times the expectation
+of the product of the two differences of exponential weights on
+the two half-slabs of the same free loop. Apply Cauchy--Schwarz
+and the slab convergence just proved. The limit \(K_R\) has an
+almost everywhere strictly positive kernel. To see this, take
+a subsequence with almost sure convergence of the slab weights
+to a strictly positive variable on the free loop, and almost
+everywhere convergence of the kernels. The two endpoint law of the
+loop is equivalent to \(\mu\otimes\mu\), with density proportional
+to \(p_R(u,v)^2\). Conditional Fatou in the bridge gives the
+strict positivity. Also \(K_R=K_{R/2}^2\) by the semigroup property.
+The compact positive operator \(K_S\) therefore has eigenvalues
+\(u_1>u_2\ge0\), with simple top eigenvalue by positivity improvement
+(set \(u_2=0\) if the rank is one).
+
+For integers \(m\ge2\), \(\Tr K_S^m\) is the continuum zero-spatial-
+winding trace on \(T(mS,S)\) times \(e^{-\pi m/6}\), by the loop
+calculation. After removing the free lattice bulk term and this same
+Casimir factor, write \(u_{j,a}\) for the normalized eigenvalues
+of the \(S/a\)-row transfer. The fixed-sector convergence in the
+proof of Theorem~\ref{th:windinggap} gives
+\(\sum_j u_{j,a}^m\to\sum_j u_j^m\) for all \(m\ge2\).
+The measures \(\sum_j u_{j,a}^2\delta_{u_{j,a}}\) have uniformly
+bounded mass and support by the second moment sum. Polynomial
+approximation identifies their weak limit as
+\(\sum_j u_j^2\delta_{u_j}\). Above any positive threshold outside
+the limiting spectrum one can divide by the squared eigenvalue
+to recover the eigenvalue count. This gives
+\(u_{1,a}\to u_1\), \(u_{2,a}\to u_2\), and proves the assertion
+with limit \(u_2/u_1\). The continuum power traces used here are
+jointly continuous by the stable fixed-sector expansion, scaling
+to the unit width and summing the Gaussian temporal winding tails
+on compact parameter sets. The same moment argument gives
+continuity of the first two eigenvalues and hence of their ratio.
+\end{proof}
+
+In particular, let \(Z^0(R,S)\) retain all temporal windings and
+zero spatial winding. The directional doubling defect satisfies
+\[
+ 2\log Z^0(kS,S)-\log Z^0(2kS,S)
+       =O_S\big((u_2/u_1)^{k-2}\big)\qquad(k\to\infty).
+\]
+Indeed \(\sum_{j\ge2}(u_j/u_1)^k\le
+(u_2/u_1)^{k-2}\sum_{j\ge2}(u_j/u_1)^2\).
+For the plane gap the circumference must also tend to infinity.
+A positive lower bound on the neutral energy difference
+\(S^{-1}\log(u_1/u_2)\) uniform as \(S\to\infty\) remains open
+at the intervening frequencies.
 
 \appendix
 \section{The full subcritical interval}
