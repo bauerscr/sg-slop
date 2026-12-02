@@ -2,6 +2,7 @@
 \usepackage[a4paper,margin=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A finite-volume test for a continuum sine-Gordon mass gap}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\E}{\mathbb E}
@@ -63,8 +64,8 @@ first, then the Gaussian mass \(m\) tends to zero, then
 \(\Lambda\uparrow\R^2\). At \(4\pi\) these limits on mean-zero tests
 specify the symmetric mixing real field of BMW, Theorem~1.12.
 Throughout, a continuum gap refers to the Osterwalder--Schrader (OS)
-Hamiltonian in a specified vacuum representation. Keeping a positive
-bare \(m\) would change the question.
+Hamiltonian in a specified vacuum representation of the \(m\downarrow0\)
+theory.
 
 The test uses the \emph{full periodic trace} on a flat torus
 \(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
@@ -122,8 +123,8 @@ Indeed \(a^{-2}g_a e^{-\beta G^{\rm nn}_{a,m_*}(0)/2}
 The difference in parentheses has a finite limit by subtracting
 \((|p|^2+a^2m_*^2)^{-1}\) near \(p=0\) in the two Fourier integrals.
 The calibration fixes a vertex convention. Convergence of interacting
-traces across regulators is a further estimate. There is no \(m_*\)
-term in the action \eqref{eq:lattice}.
+traces across regulators is a further estimate. The auxiliary \(m_*\)
+enters only the calibration in \eqref{eq:tuning}.
 
 \begin{proposition}
 Equation~\eqref{eq:lattice} is the trace of powers of positive
@@ -195,7 +196,7 @@ For an arbitrary fixed \(M\) one may take \(a=M/2^j\).
 
 \begin{theorem}[Fixed physical size]
 \label{th:fixed}
-Suppose that one \(M>0\) works at every sufficiently fine cutoff:
+Suppose there is one \(M>0\) such that at every sufficiently fine cutoff
 \begin{equation}
               \max_{u\in\U}D_a(T_u(M))\le\delta_0.           \label{eq:test}
 \end{equation}
@@ -268,6 +269,15 @@ cylinders with it. In the cylinder covariance the two insertions
 are separated by \(T_w^{d/a}-P_w\). Its norm yields
 \eqref{eq:decay} upon taking the plane limit.
 
+In particular, writing \(\omega_a\) for the periodic plane state and
+\(\nu_{a,k}\) for the square of side \(2^kM\), the telescoping bound is
+\[
+ |\nu_{a,k}(F)-\omega_a(F)|
+       \le C\|F\|_\infty e^{-c2^k}
+\]
+for support of extent at most \(2^{k-1}M\) in each direction. This
+also permits the local identification by first taking cutoff limits
+on fixed dyadic tori and then taking \(k\to\infty\).
 Pass \eqref{eq:decay} to the specified continuum observables.
 For a centered local OS vector \(\psi\), reflection and translation
 give \(\langle\psi,e^{-tH}\psi\rangle\le C_\psi e^{-t\log(2)/M}\)
@@ -279,7 +289,8 @@ The positive spectral measure of \(\psi\) vanishes on
 \subsection{How to obtain the fixed-size estimates}
 
 One route uses a coarse mesh \(a\), a length bound \(X_a\) in lattice
-units and a \emph{trace} estimate with controlled prefactor \(B_a\):
+units and a \emph{trace} estimate with controlled prefactor \(B_a\) of
+the form
 \[
  0\le D_a(T_u(M_a))\le C B_a e^{-cM_a/(aX_a)} .
 \]
@@ -298,22 +309,25 @@ If both terms tend to zero one fixes a single coarse mesh and its
 two-point function alone gives no prefactor bound for this trace.
 For example, if \(B_a\) is polynomially bounded in \(a^{-1}\),
 \(X_a=O(|g_a|^{-p})\), \(p\ge0\), and \(\delta(a)=O(a^s)\),
-\(s>0\), there is room precisely for the following sufficient
-power-law choice:
+\(s>0\), a sufficient choice is
 \[
   p\,y_\beta<1+s/2,\qquad
   \max\{0,p\,y_\beta-1\}<r<s/2,\qquad M_a\asymp a^{-r}.
 \]
 Indeed \(M_a/(aX_a)\gtrsim a^{-(r+1-py_\beta)}\) while
-\(\delta(a)M_a^2=O(a^{s-2r})\). These are conditions on estimates,
-not asserted exponents for sine-Gordon.
+\(\delta(a)M_a^2=O(a^{s-2r})\). Thus preliminary exponents larger
+than \(1/y_\beta\) can still suffice. High-temperature Coulomb
+screening \cite{Yang} and screening for the Villain lattice gas
+\cite{DL} motivate the mixing estimate. Applying it here requires
+control of the weights \(I_q(2g_a)\) in \eqref{eq:coulomb} as
+\(g_a\to0\), including the finite-torus trace prefactor.
 
 A second route is available if a reference theory can be evaluated
 on the six \emph{fixed} rectangles. Convergence of the three defects
 at fixed \(M\) to values strictly below \(\delta_0\) suffices.
 Equivalently it suffices to compare the six full log traces modulo
 a common area term with errors tending to zero. No rate on growing
-rectangles is required on this route. The next sections test it.
+rectangles is required on this route.
 
 \section{The free fermion trace at \texorpdfstring{\(\beta=4\pi\)}{beta = 4 pi}}
 \label{sec:dirac}
