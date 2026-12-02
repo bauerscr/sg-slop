@@ -70,7 +70,8 @@ Theorem~\ref{th:neargap} gives a single \(\eta>0\) such that, for
 \(|\beta-4\pi|<\eta\) and every \(z\ne0\), the gap in the symmetric
 mixing real vacuum is at least
 \((4\pi e^{-\gamma/2}\log 2/40)|z|^{1/y_\beta}\).
-The argument gives the width of the neighborhood by continuity.
+The width is determined by the continuity condition in
+Corollary~\ref{cor:neighborhood}.
 
 The test uses the \emph{full periodic trace} on a flat torus
 \(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
@@ -626,9 +627,9 @@ In the expansion of \(e^{z\int(V_++V_-)}\), the common weight for
 these configurations is \(z^{2k}/(k!)^2\). Thus the sign and the mass
 conversion in \eqref{eq:project} agree at every order away from
 coincident points. For \(k=1\) the odd term is already nonzero at
-generic separation. To identify the full trace one must integrate
-through collisions, control the contact terms in one common bulk
-scheme, and sum at the prescribed \(z\).
+generic separation. Sections~\ref{sec:allorders} and \ref{sec:match}
+integrate these identities through collisions, fix the common bulk
+subtraction, and sum at the prescribed \(z\).
 
 \section{A bosonic calculation across \texorpdfstring{\(4\pi\)}{4 pi}}
 \label{sec:cross}
@@ -1016,8 +1017,13 @@ neutral pair diverges at the point of interest. For \(s\le t\),
 \]
 Here \(|r|\) is periodic distance. For \(|r|\ge\ell_s\),
 \(C_s^a(r)\le C_N(1+|r|/\ell_s)^{-N}\) for any fixed \(N\).
-These follow from the lattice heat estimates in \cite[Appendix A]{BH}:
-periodize the plane kernel and its differences on the two periods,
+For \(v\ge a^2\) use the lattice heat estimates in
+\cite[Appendix A]{BH}. For \(v<a^2\) the underlying walk makes
+a Poisson number of jumps with mean at most four. The tail of
+this number bounds the probability of reaching a site at graph
+distance \(j\) by \(C_N(1+j)^{-N}\). A difference of order \(k\)
+costs at most \(2^k a^{-k}\) times a maximum at neighboring sites.
+Periodize the plane kernel and its differences on the two periods,
 using \(|\nabla_a^j p_v^{a,\infty}(x)|
 \le C_{j,N}\ell_v^{-2-j}(1+|x|/\ell_v)^{-N}\).
 The zero-image diagonal is \((4\pi v)^{-1}+O(a^2/v^2)\) for
@@ -1046,11 +1052,11 @@ by \(\int_0^1 u^{2-2d}\,du\). Also
 \(\delta_r\) is a translation difference. These follow from the
 first and second difference bounds and the triangle inequality.
 
-For clarity, the recursion for \(n\ge2\) is a sum over unordered
-bipartitions \(B,C\) of the labels, integrated over \(0<s<t\).
-Its integrand, up to the overall sign, is
+For \(n\ge2\), sum over unordered bipartitions \(B,C\) of the
+labels and integrate over \(0<s<t\). The integrand for \(L_{n,t}^a\)
+in each summand is
 \begin{equation}
- e^{-\frac{\beta}{2}\sum_{i,j}\sigma_i\sigma_j(C_t^a-C_s^a)(x_i-x_j)}
+ -e^{-\frac{\beta}{2}\sum_{i,j}\sigma_i\sigma_j(C_t^a-C_s^a)(x_i-x_j)}
  L_{|B|,s}^a(B)L_{|C|,s}^a(C)
        \sum_{i\in B,j\in C}\beta\sigma_i\sigma_j p_s^a(x_i-x_j).
                                                                \label{eq:shortrec}
@@ -1062,8 +1068,9 @@ heat equation to the exponential moment and taking its logarithm
 has modulus at most one by covariance positivity. Direct Gaussian
 integration gives the stated two-point kernel.
 
-In a split containing a neutral pair, sum over its two signs on
-the attachment \emph{before} taking absolute values. This replaces
+When a child is a neutral pair, add the two terms obtained by attaching
+at either one of its opposite charges \emph{before} taking absolute
+values. This replaces
 the connecting heat kernel by \(\delta_r p_s^a\), and by
 \(\delta_r\delta_{r'}p_s^a\) if both children are neutral pairs.
 Integrate the relative translation of the children first, keeping
@@ -1088,8 +1095,8 @@ For convergence, start with the one- and two-point formulas. On a
 ball of radius \(\rho\) at fixed positive \(s\), the weighted neutral
 integral is \(O_s(\rho^{3-2\max J})\) for \(a\le\rho\), with zero
 diagonal contribution. Away from the ball use uniform convergence of
-the heat kernels. In \eqref{eq:shortrec} first remove \(s<\delta\):
-its limiting upper bound in norm is
+the heat kernels. The part of \eqref{eq:shortrec} with
+\(s<\delta\) has limiting upper bound in norm
 \(C_n\delta^{n(1-\max J/2)-1}\). For \(s\ge\delta\), regular
 children converge in anchored \(L^1\) by induction. Remove a
 \(\rho\)-neighborhood for each exceptional child using the same weighted
@@ -1119,7 +1126,7 @@ in the proof are of this type.
 On each fixed torus \(\Phi_{a,T}(zv)\) has a limit, locally uniformly
 in complex \(z\) and jointly along \(d\to d_0\in J,\ a\downarrow0\).
 The limit is entire in \(z\), continuous in \(d\), and strictly
-positive for real conjugate profiles and real \(z\).
+positive when \(v_-=\overline{v_+}\) and \(z\) is real.
 Its polarized Taylor coefficients are integrals of \(L^1\) kernels
 in all insertion positions. Off the diagonals these kernels are the
 free vertex moments with all partial matchings of opposite pairs
@@ -1156,7 +1163,7 @@ The square bracket is \(O_t(|r|^2)\) at zero, uniformly in the
 cutoff. The formula includes the lattice diagonal by continuity of
 the bracket there. Lemma~\ref{lem:short} and dominated convergence
 in the remaining expectation now prove convergence on the disk.
-For real conjugate profiles the limiting representation integrates
+For conjugate profiles and real activity the limiting representation integrates
 the exponential of a finite real variable, giving strict positivity.
 Every fixed coefficient in this representation is a finite sum of
 integrals of products of regular kernels, weighted neutral kernels
@@ -1196,8 +1203,9 @@ Proposition~\ref{pr:separated} their values almost everywhere are
 the signed spin sum of the corresponding, unnormalized, subtracted
 fermionic moments, divided by \(Z_{\rm G}(T;\sqrt\pi)\).
 
-First consider an invertible flat spin twist \(\xi\), allowing
-general unitary boundary phases temporarily. Let \(S_\xi\) be the
+First consider an invertible flat twist \(\xi\). To reach the odd spin
+we also allow a continuous spatial boundary phase with periodic time.
+Let \(S_\xi\) be the
 inverse of the massless Dirac operator in that twist. In a local flat
 frame its off-diagonal entries have the plane Cauchy poles with
 bounded regular parts. Write \(B_\xi(r)\) for its opposite-density
@@ -1210,15 +1218,14 @@ over. Each remaining pair is either a Wick cycle of length two
 or a factor \(-B_T\). Summing those choices gives the product of
 the differences. Singletons vanish. The modified two-cycle is
 \(O(1+|r|^{-1})\) and thus integrable. Each longer cycle of length
-\(j\ge3\) is absolutely integrable: its absolute kernel is bounded
+\(j\ge3\) is absolutely integrable. Its kernel is bounded in modulus
 by the product of copies of \(C(1+|r|^{-1})\) on the cycle edges.
 Young's convolution inequality with exponent \(j/(j-1)<2\)
 bounds its rooted integral. Distinct cycles have disjoint labels.
 
 The exponential formula for labelled cycles, or the logarithm of
-the Fredholm determinant near zero, consequently gives the following
-entire contribution of this spin to the \emph{unnormalized} generating
-function:
+the Fredholm determinant near zero, gives this spin's entire
+contribution \(G_\xi\) to the \emph{unnormalized} generating function,
 \begin{align}
  G_\xi(\mu)&=F_\xi(T;0)\exp(q_\xi\mu^2)
        \prod_{p\in\Gamma_\xi}
@@ -1236,11 +1243,13 @@ The product converges normally on compact \(\mu\)-sets because
 \(\sum |p|^{-4}<\infty\).
 
 We compare its scalar factor with the heat determinant
-\eqref{eq:bessel}. Set \(u=\mu^2>0\),
-\(K_\xi(s)=\sum_{p\in\Gamma_\xi}e^{-s|p|^2}\), and remove the common
-nonanalytic bulk factor by putting
-\(\widehat F_\xi(u)=F_\xi(T;\sqrt u)\exp[-\vol u\log u/(4\pi)]\)
-in fixed length units. Heat differentiation gives
+\eqref{eq:bessel}. In fixed length units put \(u=\mu^2>0\) and define
+\[
+ K_\xi(s)=\sum_{p\in\Gamma_\xi}e^{-s|p|^2},\qquad
+ \widehat F_\xi(u)=F_\xi(T;\sqrt u)\exp[-\vol u\log u/(4\pi)] .
+\]
+The exponential removes the common nonanalytic bulk factor.
+Heat differentiation gives
 \[
  \partial_u\log F_\xi(T;\sqrt u)
        =\int_0^\infty e^{-us}\{K_\xi(s)-\vol/(4\pi s)\}\,ds .
@@ -1293,9 +1302,9 @@ bounds above (or interpolate at \(v=0,\pm1\)). The common pole stays
 fixed for all three choices. At \(v=|p_0|^{-1}\) the free trace
 cancels both possible inverse powers. This gives convergence of the
 integrals by domination and the unnormalized pointwise theta formula.
-It also gives the correct Taylor series at the odd spin: isolating
-the soft factor in the canonical product for \(\widehat F_\xi\)
-gives \(F_\xi(T;0)(1+u/|p_0|^2)\) times a locally normally convergent
+To obtain the Taylor series at the odd spin, isolate the soft
+factor in the canonical product for \(\widehat F_\xi\).
+This gives \(F_\xi(T;0)(1+u/|p_0|^2)\) times a locally normally convergent
 hard product and exponential. The exponent after removing
 \(|p_0|^{-2}\) converges by the heat derivative calculation with
 the soft mode omitted. The free trace divided by \(|p_0|^2\) has
@@ -1314,8 +1323,8 @@ Equality of their Taylor coefficients therefore gives, for \(u>0\),
 \]
 The shape-dependent quadratic scalar must still be accounted for
 when taking the defect. By \eqref{eq:remainder} the difference
-between the limiting bosonic defect and \(D_{\rm pr}\) is at most
-a polynomial of degree one in \(u\), with zero constant term.
+between the limiting bosonic defect and \(D_{\rm pr}\) is a
+constant multiple of \(u\), since the common area factors cancel.
 To determine the linear term write
 \[
  \log Z_{\rm pr}(T;\sqrt u)=\log Z_{\rm G}(T;\sqrt\pi)
@@ -1341,7 +1350,7 @@ and Theorem~\ref{th:match}. For existence of local torus Weyl limits
 use \eqref{eq:split} with a factor \(e^{i(X+\phi,f)}\).
 Gaussian translation in \(X\) contributes
 \(e^{-(f,C_t^af)/2}\) and multiplies each profile by
-\(e^{-\sigma\sqrt\beta C_t^af(x)}\); the remaining factor is
+\(e^{-\sigma\sqrt\beta C_t^af(x)}\), leaving the factor
 \(e^{i(\phi,f)}\). For smooth tests the shifted profiles are uniformly
 bounded, and the change in each neutral-pair scalar is integrable
 because the multiplier for its two positions is \(1+O(|r|)\).
@@ -1359,8 +1368,7 @@ We identify its mean-zero characteristic functional with BW,
 Theorem~1.6. A half-period shift permits \(z>0\). All estimates on
 enlarging squares below are uniform in sufficiently small \(a\).
 Write \(T_L=T(L,L)\). Use its \emph{free probability} as reference
-in this section; the absolute free traces already entered the proof
-of the three-rectangle test. For a union \(E\) of lattice cells let
+in this section. For a union \(E\) of lattice cells let
 \[
  V_E=2g_a\sum_{x\in E}\cos(\sqrt\beta h_x),\qquad
  p_E=\log\E_{\mathrm G,T_L}e^{V_E}.
@@ -1382,8 +1390,8 @@ and the fixed \(z,\beta\). Set \(b=\int_{T_L} S_t^a(r)dr\), which
 can diverge as \(a\to0\). We keep it until cancellation. Let
 \(U_E(\phi)=\log\E_X e^{V_E(X+\phi)}\) in \eqref{eq:split} and
 \(R_E=U_E-z^2 b|E|\). Relative to the full square, the regular
-terms of \(U_E\) differ by at most \(C|T_L\setminus E|\): designate
-a label in the omitted set, root there and sum the bounds of
+terms of \(U_E\) differ by at most \(C|T_L\setminus E|\). To see
+this, designate a label in the omitted set, root there and sum the bounds of
 Lemma~\ref{lem:short}, including the extra factor \(n\).
 The neutral part of \(R_E\) is
 \begin{align*}
@@ -1392,7 +1400,7 @@ The neutral part of \(R_E\) is
        \big[1-\cos(\sqrt\beta(\phi(x)-\phi(y)))\big]\,dxdy .
 \end{align*}
 For a square the first integral is bounded by
-\(C\operatorname{per}(E)\): the area shifted across its boundary
+\(C\operatorname{per}(E)\) because the area shifted across its boundary
 by \(r\) is at most \(C\operatorname{per}(E)|r|\).
 The absolute first moment of \(S_t^a\) is bounded by the local
 weighted estimate and the rapid heat tail in Lemma~\ref{lem:short}.
@@ -1410,7 +1418,7 @@ functional \(l(Y)\), Gaussian translation gives
 \(\E_E e^{l(Y)}\le \exp(\operatorname{Var}_{\rm G}(l)/2)\).
 Indeed a deterministic shift of \(Y\) can only decrease the
 unperturbed partition function. Expand the positive activity in
-charges: the uniform height enforces neutrality, the Gaussian
+charges. The uniform height enforces neutrality, the Gaussian
 factors are nonnegative, and the free winding characteristic is
 positive by Poisson summation in each direction. The shift adds
 unit phases. The tilted marginal is symmetric, so the same variance
@@ -1424,7 +1432,7 @@ torus in the cosine now proves \eqref{eq:phaseinc}.
 It follows under either tilted marginal \(E=Q,T_L\) that
 \(\E_E|R_Q-R_{T_L}|\le C(|T_L\setminus Q|+\operatorname{per}(Q))\).
 The only residual neutral pairs in this difference have at least
-one point outside \(Q\); use \eqref{eq:phaseinc} on them.
+one point outside \(Q\), so \eqref{eq:phaseinc} bounds their contribution.
 Jensen's inequality in both directions bounds the difference of the
 two log moments by the same quantity, after their scalar terms are
 removed. In addition
@@ -1455,7 +1463,7 @@ Under either free reference the lift on \(D\) decomposes into
 a common-law zero-Dirichlet lattice GFF \(X_D\) and an independent
 harmonic field \(h_i\), \(i=1,2\) for plane and torus respectively.
 This follows by orthogonal projection in Dirichlet energy onto
-functions vanishing outside \(D\): its orthogonal complement is
+functions vanishing outside \(D\), whose orthogonal complement is
 harmonic inside. One may pin the Gaussian representative at a site
 outside \(D\) before the projection. The independent uniform phase
 restores the quotient law. Add the independent affine winding to
@@ -1478,7 +1486,7 @@ interior mean-value inequality applied to its physical first
 difference on a box of radius \(c\delta L\) bounds this square
 by \(C_\delta L^{-2}\) times its energy. This is the usual lattice
 \(L^2\) mean-value estimate for a harmonic function \(v\),
-\(|v(x)|^2\le C r^{-2}a^2\sum_{B(x,r)}|v|^2\); it follows also
+\(|v(x)|^2\le C r^{-2}a^2\sum_{B(x,r)}|v|^2\), which follows
 from the local parabolic mean-value inequality for the lazy
 nearest-neighbor walk applied to the time-independent harmonic
 function \cite{Del}. First differences are harmonic one lattice
@@ -1510,10 +1518,12 @@ density gives
  \log(Z_2/Z_1)+\E_{\mathbb P_1}
        [ (v,X_D)_\nabla+\tfrac12\|v\|_\nabla^2 ] .
 \]
-Conditionally on the exteriors, each sign of \((v,X_D)_\nabla\)
-has exponential moment bounded by
-\(e^{\|v\|_\nabla^2/2}Z_D(0)/Z_D(h_1)\), by the same Gaussian
-translation and the upper bound for shifts. Jensen therefore
+Gaussian translation and the upper bound for shifts give
+\[
+ \E_{\mathbb P_1}\bigl[e^{\pm(v,X_D)_\nabla}\mid h_1,h_2\bigr]
+ \le e^{\|v\|_\nabla^2/2}\frac{Z_D(0)}{Z_D(h_1)} .
+\]
+Jensen therefore
 bounds its conditional mean in absolute value by
 \((\|v\|_\nabla^2+\|v_1\|_\nabla^2)/2\). Equation~\eqref{eq:harmenergy}
 and the exterior density bound control the expectation. Restriction
@@ -1523,7 +1533,7 @@ decreases relative entropy, giving \eqref{eq:entropy}.
 \subsection{A weak source in reflected tiles}
 
 Fix one real smooth compactly supported mean-zero test \(f\).
-Use \(F=\cos(h,f)\), with cell integrals as coefficients at mesh
+Use \(F=\cos((h,f))\), with cell integrals as coefficients at mesh
 \(a\). Put its support in the interior of a square tile of side
 \(b\), a dyadic multiple of \(M\), and tile \(T_L\). Write \(F_C\)
 for the copy in tile \(C\) obtained by successive reflections, and
@@ -1565,8 +1575,8 @@ unperturbed defects are below \(\delta_0/2\) on increasing \(j\)
 if necessary. Thus the same three tests hold at the coarse period
 uniformly for \(|\lambda|\le\lambda_f>0\). Simplicity wherever
 used in the proof of Theorem~\ref{th:fixed} follows already from
-\(s_n\le e^p-1<1\) on the corresponding cylinders: a second top
-eigenvector would contribute one. Its finite-size estimate therefore
+\(s_n\le e^p-1<1\) on the corresponding cylinders, since a second top
+eigenvector would contribute one. The finite-size estimate therefore
 applies to the root-tile expectation, uniformly in \(a,\lambda\).
 
 Reflection symmetry makes every disseminated tile expectation equal.
@@ -1612,7 +1622,7 @@ at that same \(Q\). Here are details of the order of limits.
 Split the BW covariance at \(t\). For \(0<m\le1\) the short heat
 kernel is \(e^{-m^2s}p_s^\infty\), starting at \(\varepsilon^2\).
 The proof of Lemma~\ref{lem:short} applies without images and with
-this extra bounded factor; at fixed \(t\) all its estimates and its
+this extra bounded factor. At fixed \(t\) all its estimates and its
 convergence proof are uniform as \(m\downarrow0\). Its single-charge
 coefficient tends to the calibrated massless one. Subtract the
 short neutral scalar \(z^2 J_a(\mathbf1_Q)\) (or its heat analogue)
@@ -1632,16 +1642,16 @@ The latter and their first derivatives converge on compacts as
 The variance at \(o\) diverges, while its covariances with fixed
 increments are bounded. The joint Gaussian characteristic function
 therefore kills every nonzero integer Fourier mode of the phase
-at \(o\); its limit is uniform and independent of the increments.
+at \(o\), leaving a uniform phase independent of the increments.
 The lattice long field modulo constants has exactly a uniform
 phase and those limiting increments as \(a\downarrow0\). Concretely
 the difference at \(x,o\) uses the Fourier factor
 \((e^{ipx}-e^{ipo})e^{-t\lambda_a(p)/2}/\sqrt{\lambda_a(p)}\).
 Its low-frequency singularity is removable in \(L^2(dp)\).
 On each fixed compact set all gradient suprema have uniform
-exponential moments of each linear order: extend by Fourier
-interpolation, bound their Sobolev norms of order three by Gaussian
-Hilbert norms with uniformly bounded second moment, and apply the
+exponential moments of each linear order. Extend by Fourier
+interpolation and bound their Sobolev norms of order three by Gaussian
+Hilbert norms with uniformly bounded second moment. Then apply the
 Gaussian exponential-square bound at a sufficiently small coefficient.
 The same argument gives tightness in \(C^1\) and convergence from
 the finite-dimensional Gaussian limits. These bounds justify the
@@ -1732,7 +1742,7 @@ truncations of the exponential and then increase the truncation.
 
 Height reflection gives mean zero. By \eqref{eq:subg} the covariance
 form is dominated by the massless Gaussian form. By translation
-invariance it has a multiplier \(q\):
+invariance it has a multiplier \(q\) satisfying
 \begin{equation}
  \E|\varphi(f)|^2=\int |\widehat f(p)|^2q(p)\frac{d^2p}{(2\pi)^2},
  \qquad 0\le q(p)\le |p|^{-2}\quad\text{a.e.}               \label{eq:q}
@@ -1761,11 +1771,11 @@ with bounded second derivatives and it agrees a.e.\ with
 \[
                \widehat C(p)=p_1^2|\widehat\rho(p)|^2 q(p).
 \]
-For any \(p_2\ne0\), \eqref{eq:q} bounds the right-hand side by
-\(C_{p_2}p_1^2\) in a neighborhood of \((0,p_2)\). The continuous
+For any \(p_0\ne0\), \eqref{eq:q} bounds the right-hand side by
+\(C_{p_0}p_1^2\) in a neighborhood of \((p_0,0)\). The continuous
 representative satisfies the same bound there, so
-\(\widehat C(0,p_2)=\partial_1\widehat C(0,p_2)=0\), also for
-\(p_2=0\) by continuity. Taylor's formula now gives
+\(\widehat C(p_0,0)=\partial_1\widehat C(p_0,0)=0\), also for
+\(p_0=0\) by continuity. Taylor's formula now gives
 \(|\widehat C(p)|\le C_\rho p_1^2\) near the origin. Since
 \(\widehat\rho(0)=1\), this proves \(q\in L^\infty\) near zero.
 Away from zero use \eqref{eq:q}. In particular
@@ -1830,7 +1840,7 @@ It respects the three successive BW limits. Choosing
 \(\ell=|z|^{-1/(2-d_\beta)}\) gives unit absolute activity in the
 rescaled coordinates, and a time separation \(s\) becomes \(s/\ell\).
 The mean-zero BW characteristic functional is even in \(z\)
-\cite[Theorem~1.6]{BW}; equivalently the uniform phase in its
+\cite[Theorem~1.6]{BW}, since the uniform phase in its
 finite-support massless construction absorbs a half-period shift.
 The uniqueness of the lift carries both scaling and this symmetry
 to the real field. This proves \eqref{eq:gap} on one two-sided
