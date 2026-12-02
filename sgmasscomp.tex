@@ -4103,6 +4103,89 @@ The remaining estimate in \eqref{eq:intsquare} concerns interacting
 integer heights. The interaction in \eqref{eq:inttruncate} has
 vanishing physical range but increasing range in lattice units.
 
+\subsection{Gluing two independent zero-winding fields}
+\label{sec:replicagluing}
+
+There is a geometric expression for the same square test in the
+original nearest-neighbor regulator. Sample two independent angular
+fields \(\theta_1,\theta_2\) from the normalized zero-winding trace
+on \(T(R,S)\), choosing their heights at one vertex in \([0,2\pi)\).
+For \(k\in\Z\) put \(d_x=(\theta_1(x)-\theta_2(x)+2\pi k)/2\).
+Conditional on the fields, open each bond \(xy\) independently
+with probability
+\[
+ \mathbf1_{\{d_xd_y>0\}}\big(1-e^{-4|d_xd_y|/\beta}\big).
+\]
+Equivalently, insert independent Brownian bridges of variance
+parameter \(\beta/2\) between the endpoint values of \(d\) and
+open a bond if its bridge avoids zero. This follows by Brownian
+reflection. Let \(H_k\) be the event that every cycle of open bonds
+has even winding number in the time direction. Define
+\(J_a(R,S)=\sum_{k\in\Z}\Pr(H_k)\).
+
+\begin{proposition}[A winding-cluster test for the neutral gap]
+\label{pr:replicagluing}
+At every mesh and every \(\beta>0\),
+\[
+ J_a(R,S)=\frac{Z_a^{(0,0)}(T(2R,S))}
+                   {Z_a^{(0,0)}(T(R,S))^2}.
+\]
+For \(0<\beta<4\pi\) the limit \(J(R,S)=\lim_{a\downarrow0}J_a(R,S)\)
+exists on each fixed admissible rectangle. The sufficient mass-gap
+test \eqref{eq:intsquare} is equivalent to
+\[
+            \limsup_{M\to\infty}J(M,M)^2 J(M,2M)>4/5 .
+\]
+\end{proposition}
+\begin{proof}
+First integrate each real lift with its height at the chosen vertex
+in \([0,2\pi N)\), for \(N\) a positive integer. With periodic
+bonds on both copies the integral is \(N^2 Z_a^{(0,0)}(T)^2\).
+Form a second integral by exchanging the two copies across every
+bond in the time seam. Write \(c=(\theta_1+\theta_2)/2\),
+\(d=(\theta_1-\theta_2)/2\) before reducing the lifts. Conditional on
+\(c,|d|\), the vertex weights, the Jacobian and the constraint
+\(c_o\pm d_o\in[0,2\pi N)\) are independent of the signs of \(d\).
+The bonds give Ising couplings \(K_{xy}=2|d_xd_y|/\beta\) between
+these signs. Exchanging the sheets reverses precisely the seam
+couplings. If \(\tau_e\) is the coupling sign, expand each factor
+for vertex signs \(s_x,s_y\) as
+\[
+ e^{\tau_e K_e s_xs_y}
+ =e^{-K_e}\big[1+(e^{2K_e}-1)\mathbf1_{\{s_xs_y=\tau_e\}}\big].
+\]
+For a selected bond set the sign sum is two to the number of
+components if the constraints are consistent, and zero otherwise.
+Consistency for the exchanged sheets is precisely even time winding
+on every selected cycle. Thus the exchanged integral is the original
+one restricted to this event in the joint spin and bond law.
+
+Now divide the exchanged integral by \(N\). Gluing the two sheets
+gives one zero-winding field on \(T(2R,S)\). For each representative
+of this field one counts the common \(2\pi\)-translations that put
+both anchor values in \([0,2\pi N)\). Their number is at most \(N\)
+and, divided by \(N\), tends to one for any fixed anchor values.
+Dominated convergence gives the doubled trace. On the original
+two periodic sheets the relative integer shift \(k\) has multiplicity
+\((N-|k|)_+\). After division by \(N Z_a^{(0,0)}(T)^2\) the
+restricted integral thus tends by monotone convergence to
+\(\sum_k\Pr(H_k)\). This proves the identity and finiteness of the
+sum. Summing over the relative shifts makes the value independent
+of the choice of representatives.
+
+Below \(4\pi\) the fixed-sector limits in the proof of
+Theorem~\ref{th:windinggap} exist after the free bulk subtraction.
+This subtraction cancels in each directional ratio. By rotation
+of the zero-winding trace,
+\[
+ J(M,M)^2 J(M,2M)=e^{-D^{(0,0)}(M)} .
+\]
+Equation~\eqref{eq:intdefect} now gives the criterion. A lower
+bound on this product at intervening frequencies would control
+the neutral sector. The winding in \(H_k\) is that of a cycle of
+the difference field of two replicas, each with zero field winding.
+\end{proof}
+
 \section{The mass gap at the self-dual radius}
 
 At \(\beta=2\pi\) the signed-charge covariance of
