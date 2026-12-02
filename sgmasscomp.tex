@@ -4299,6 +4299,111 @@ the neutral sector. The winding in \(H_k\) is that of a cycle of
 the difference field of two replicas, each with zero field winding.
 \end{proof}
 
+\subsection{The neutral transfer gap at fixed circumference}
+\label{sec:neutralcylinder}
+
+\begin{proposition}
+\label{pr:neutralcylinder}
+Let \(0<\beta<4\pi\), \(z\ne0\), and fix a spatial circumference
+\(S>0\). In the sector of zero spatial winding, let
+\(\lambda_{a,1}\ge\lambda_{a,2}\) be the two largest eigenvalues
+of the one-row transfer matrix. Then
+\[
+ \lim_{a\downarrow0}\left(\frac{\lambda_{a,2}}{\lambda_{a,1}}
+                    \right)^{S/a}<1 .
+\]
+This limit is continuous in \((\beta,z,S)\) and is bounded strictly
+below one on compact subsets of the stated parameter range.
+\end{proposition}
+\begin{proof}
+Use the free cylinder of circumference \(S\), with the common
+height taken modulo \(P_\beta\). In an orthonormal real Fourier
+basis of the spatial circle the constant coordinate is Brownian
+motion on a circle of length \(P_\beta\sqrt S\). Each sine and
+cosine coordinate of positive frequency \(\omega_j=2\pi j/S\)
+is an independent stationary Ornstein--Uhlenbeck process with
+variance \(1/(2\omega_j)\) and time correlation \(e^{-\omega_j R}\)
+at lag \(R\). These covariances invert \(-\partial_t^2+\omega_j^2\).
+Denote the product of the uniform and stationary Gaussian laws
+on a slice by \(\mu\). At every time \(R>0\) the symmetric free
+transition density \(p_R(u,v)\) relative to \(\mu\) is strictly
+positive for \(\mu\otimes\mu\)-almost every pair. Indeed the
+common-circle kernel is strictly positive and the Gaussian
+Mehler product has finite log density almost surely, since
+\(\sum_j e^{-\omega_j R}<\infty\). Its trace is the zero-spatial-winding
+part of \eqref{eq:free} times \(e^{-\pi R/(6S)}\), by summing
+the circle momenta and each oscillator's geometric series.
+
+Mollify only in space by an even smooth probability density
+\(\rho_\varepsilon\). Let \(V_{R,\varepsilon}\) be the cosine integral
+in a time slab of length \(R\), with coefficient
+\(2z k_{\rho,\beta}\varepsilon^{-d}\). The vertex matching in the
+proof of Theorem~\ref{th:stableloc} applies with
+\(L_\rho=\iint\rho(s)\rho(t)\log|s-t|\,ds\,dt\) on the spatial
+line. On a free periodic time loop of any fixed length, the slab
+integral converges in \(L^2\) to the BW vertex integral and its
+exponential converges in every finite \(L^p\). For the mixed second
+moments the opposite-charge singularity is locally integrable in
+the two spacetime positions. For uniform exponential moments,
+Jensen bounds the neutral Wick moments by the corresponding
+moments averaged over independent spatial displacements, as in
+Theorem~\ref{th:stableloc}. Integration over the vertex positions
+and the stable torus moment bound there apply to the indicator
+of a time slab. Affine temporal windings contribute phases of
+modulus one. Gluing free cylinder transitions into a loop gives
+exactly this compact torus law: the nonconstant spatial modes
+have the periodic Green kernels, and the Brownian circle sums
+all temporal windings with their free Gaussian weights.
+
+The cutoff interacting operator has symmetric kernel
+\[
+ K_{R,\varepsilon}(u,v)
+     =p_R(u,v)\,\E_{u,v}\exp V_{R,\varepsilon}
+\]
+in the free bridge of length \(R\). It has the semigroup property
+by additivity of the spatially mollified potential. These kernels
+are Cauchy in Hilbert--Schmidt norm. Indeed their squared norm
+difference is the free trace at time \(2R\) times the expectation
+of the product of the two differences of exponential weights on
+the two half-slabs of the same free loop. Apply Cauchy--Schwarz
+and the slab convergence just proved. The limit \(K_R\) has an
+almost everywhere strictly positive kernel. To see this, take
+a subsequence with almost sure convergence of the slab weights
+to a strictly positive variable on the free loop, and almost
+everywhere convergence of the kernels. The two endpoint law of the
+loop is equivalent to \(\mu\otimes\mu\), with density proportional
+to \(p_R(u,v)^2\). Conditional Fatou in the bridge gives the
+strict positivity. Also \(K_R=K_{R/2}^2\) by the semigroup property.
+The compact positive operator \(K_S\) therefore has eigenvalues
+\(u_1>u_2\ge0\), with simple top eigenvalue by positivity improvement
+(set \(u_2=0\) if the rank is one).
+
+For integers \(m\ge2\), \(\Tr K_S^m\) is the continuum zero-spatial-
+winding trace on \(T(mS,S)\) times \(e^{-\pi m/6}\), by the loop
+calculation. After removing the free lattice bulk term and this same
+Casimir factor, write \(u_{j,a}\) for the normalized eigenvalues
+of the \(S/a\)-row transfer. The fixed-sector convergence in the
+proof of Theorem~\ref{th:windinggap} gives
+\(\sum_j u_{j,a}^m\to\sum_j u_j^m\) for all \(m\ge2\).
+The measures \(\sum_j u_{j,a}^2\delta_{u_{j,a}}\) have uniformly
+bounded mass and support by the second moment sum. Polynomial
+approximation identifies their weak limit as
+\(\sum_j u_j^2\delta_{u_j}\). Above any positive threshold outside
+the limiting spectrum one can divide by the squared eigenvalue
+to recover the eigenvalue count. This gives
+\(u_{1,a}\to u_1\), \(u_{2,a}\to u_2\), and proves the assertion
+with limit \(u_2/u_1\). The continuum power traces used here are
+jointly continuous by the stable fixed-sector expansion, scaling
+to the unit width and summing the Gaussian temporal winding tails
+on compact parameter sets. The same moment argument gives
+continuity of the first two eigenvalues and hence of their ratio.
+\end{proof}
+
+For the plane gap the physical circumference must also tend to
+infinity. Proposition~\ref{pr:neutralcylinder} supplies no uniform
+lower bound as \(S\to\infty\) for the neutral energy difference
+\(S^{-1}\log(u_1/u_2)\).
+
 \section{The mass gap at the self-dual radius}
 
 At \(\beta=2\pi\) the signed-charge covariance of
