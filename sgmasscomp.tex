@@ -4400,16 +4400,66 @@ from below by finite plane integrals. These two limits prove both
 claims about \eqref{eq:celltest}.
 \end{proof}
 
-The pressure also determines the leading large-particle asymptotics
+\begin{proposition}[A perimeter bound for the square trace]
+\label{pr:surfaceexcess}
+Write \(L(t,S)=\log Z(T(t,S))\) in the normalization of
+\eqref{eq:stablepressure}, \(L(M)=L(M,M)\), and \(p=p_{\beta,z}\).
+The following limits and excesses are finite for \(S,t>0\):
+\[
+ f(S)=\lim_{t\to\infty}\frac{L(t,S)}t,\qquad
+ g(S)=f(S)-pS,\qquad T(t,S)=L(t,S)-t f(S).
+\]
+The function \(g\) is nonnegative, decreasing and convex. For every
+\(M\ge b>0\),
+\begin{equation}
+ M g(M)\le E(M)\le M\big(g(M)+g(b)\big)+T(b,b).             \label{eq:surfaceexcess}
+\end{equation}
+In particular \(E(M)=O_{\beta,z}(M)\) as \(M\to\infty\). With
+\(g_\infty=\lim_{S\to\infty}g(S)\), one has
+\[
+ g_\infty\le\liminf_{M\to\infty}\frac{E(M)}M
+       \le\limsup_{M\to\infty}\frac{E(M)}M\le2g_\infty .
+\]
+\end{proposition}
+\begin{proof}
+As in Proposition~\ref{pr:squarepressure}, \(L(t,S)/(tS)\)
+decreases in each period. At fixed \(S\), \(L(t,S)\) is convex
+in \(t\) by Hölder for the positive trace eigenvalues. Both
+inequalities pass from a common mesh to rationally related
+lengths and then to real lengths by fixed-torus continuity in the
+stable expansion. Comparison with a square of side at least
+\(\max(t,S)\) therefore gives
+\[
+ pS\le f(S)=\inf_{t>0}L(t,S)/t\le L(S)/S .
+\]
+In particular \(g(S)\ge0\) and \(g(S)/S\to0\).
+The function \(T(t,S)\) is nonnegative, convex and decreasing
+in \(t\), since every secant slope of \(L(\,\cdot\,,S)\) is at
+most its limiting slope \(f(S)\). Rotation of the torus gives
+\[
+ \lim_{S\to\infty}\frac{T(t,S)}S
+      = f(t)-pt=g(t).
+\]
+Thus \(g\) inherits monotonicity and convexity. By rotation again,
+for \(M\ge b\),
+\[
+ 0\le T(M,M)\le T(b,M)
+   = M g(b)-b g(M)+T(M,b)\le M g(b)+T(b,b).
+\]
+Adding \(M g(M)\) gives \eqref{eq:surfaceexcess}. Divide by
+\(M\), let \(M\to\infty\), and then let \(b\to\infty\).
+\end{proof}
+
+The perimeter bound also controls the large-particle asymptotics
 in the square version of \eqref{eq:canonicalratio}. Write
 \(p=p_{\beta,1}>0\) and let \(a_n,b_n\) be the coefficients there
 on the unit square. Then
 \begin{align}
- n^y\frac{a_{n+1}}{a_n}&\longrightarrow(p/y)^y,&
- n^y\frac{b_{n+1}}{b_n}&\longrightarrow(4p/y)^y .          \label{eq:canonicalslope}
+ n^y\frac{a_{n+1}}{a_n}&=(p/y)^y e^{O(n^{-1/4})},&
+ n^y\frac{b_{n+1}}{b_n}&=(4p/y)^y e^{O(n^{-1/4})}.        \label{eq:canonicalslope}
 \end{align}
 In particular \(R_n=4^{yn}a_n/b_n\) satisfies
-\(\log R_n=o(n)\) and \(R_{n+1}/R_n\to1\).
+\(\log R_n=O(\sqrt n)\) and \(\log(R_{n+1}/R_n)=O(n^{-1/4})\).
 The sufficient square test asks for an order-one lower bound
 \(\liminf R_n>(4/5)G^3\), by the averaging argument after
 \eqref{eq:canonicalratio} and Theorem~\ref{th:onesquare}.
@@ -4420,40 +4470,42 @@ its uniform angle and windings. The stable \(L^2\) vertex limit
 and exponential moment bounds used in Theorem~\ref{th:stableloc}
 apply on this torus. Thus \(U\) is rotation invariant in law and
 \((n!)^2a_n=\E|U|^{2n}\). For \(S=2|U|\) we have
-\(\Xi(x)=\E I_0(xS)\). If \(v\ge0\), then
-\(I_0(v)\le e^v\le C_\delta I_0((1+\delta)v)\) for
-\(\delta>0\), by integrating the common angle near zero. With
-\(r=2/y>1\), \eqref{eq:stablepressure} consequently gives
-\(\phi(x):=\log\E e^{xS}\sim p x^r\) as \(x\to\infty\).
+\(\Xi(x)=\E I_0(xS)\). If \(v\ge0\) and \(0<\delta\le1\), then
+\(I_0(v)\le e^v\le C\delta^{-1/2} I_0((1+\delta)v)\), by
+integrating the common angle on \([-\sqrt\delta,\sqrt\delta]\).
+With \(r=2/y>1\), \eqref{eq:surfaceexcess} at \(z=1\) gives
+\(\log\Xi(x)=p x^r+O(x^{r/2})\). Taking \(\delta=x^{-r/2}\)
+in the Bessel inequalities therefore gives
+\(\phi(x):=\log\E e^{xS}=p x^r+O(x^{r/2})\) as \(x\to\infty\).
 Positivity of \(p\) follows already from \(F_1(1)>0\).
 
-Under the probability tilt \(e^{xS-\phi(x)}\), the variable
-\(S/(pr x^{r-1})\) tends to one in probability. For the upper tail
-at \(1+\delta\), exponential Markov bounds its log probability
-by \(\phi((1+h)x)-\phi(x)-h(1+\delta)prx^r\), which is at most
-\(-c_\delta x^r\) for a sufficiently small fixed \(h>0\). For the
-lower tail use \(h<0\) and \(1-\delta\). Take an integer \(k\to\infty\)
-and \(x=(k/(pr))^{1/r}\), so \(prx^{r-1}=k/x\). The maximum
-of \(s^k e^{-xs}\) for \(s\ge0\) is \((k/(ex))^k\).
-Restricting to \(|Sx/k-1|\le\delta\) gives a lower bound with a
-factor at least \(e^{k(\log(1-\delta)-\delta)}\) times this maximum
-on a set of tilted probability tending to one. Sending
-\(\delta\downarrow0\) yields
+Take \(k\to\infty\), \(x=(k/(pr))^{1/r}\), and tilt by
+\(e^{xS-\phi(x)}\). For \(h=\pm k^{-1/4}\),
+\(\phi((1+h)x)-\phi(x)-hk=O(kh^2+\sqrt k)=O(\sqrt k)\).
+Exponential Markov on the corresponding tails therefore gives
+\(\Pr_x(|xS/k-1|>A k^{-1/4})\le2e^{-\sqrt k}\) for a fixed
+sufficiently large \(A\). The maximum of \(s^k e^{-xs}\) for
+\(s\ge0\) is \((k/(ex))^k\). On the complementary event the
+logarithm of its ratio to this maximum is
+\(k(\log(xS/k)-(xS/k-1))\ge-C\sqrt k\). Thus
 \[
- \log\E S^k=\phi(x)+k\log(k/x)-k+o(k).
+ \log\E S^k=\phi(x)+k\log(k/x)-k+O(\sqrt k).
 \]
 At \(k=2n\) this gives
 \(m_n:=\log\E|U|^{2n}
-  =dn\log n+[y\log(p/y)-d]n+o(n)\).
+  =dn\log n+[y\log(p/y)-d]n+O(\sqrt n)\).
 By H\"older, \(m_n\) is convex in \(n\). Bounding its forward
-difference by chord slopes at \(\lfloor(1\pm\delta)n\rfloor\)
-and sending \(\delta\downarrow0\) gives
-\(m_{n+1}-m_n=d\log n+y\log(p/y)+o(1)\). Division by the
-factorials gives the first limit in \eqref{eq:canonicalslope}.
+difference by chord slopes of length \(\lfloor n^{3/4}\rfloor\)
+to either side gives
+\(m_{n+1}-m_n=d\log n+y\log(p/y)+O(n^{-1/4})\).
+The errors are \(O(n^{3/4}/n+\sqrt n/n^{3/4})\).
+Division by the factorials gives the first estimate in
+\eqref{eq:canonicalslope}.
 For \(b_n\) use the sum of four independent copies of \(U\).
 Its angle is again uniform conditional on its positive modulus,
 and its real exponential moment is \(\Xi(x)^4\), so the calculation
-replaces \(p\) by \(4p\). This proves the second limit.
+replaces \(p\) by \(4p\). Subtracting the two moment expansions
+gives the stated bound on \(\log R_n\).
 
 \begin{proposition}[A massive Gaussian lower bound]
 \label{pr:gausspressure}
