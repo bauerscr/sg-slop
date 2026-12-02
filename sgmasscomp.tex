@@ -306,15 +306,17 @@ integrating the square-lattice symbol gives
                (4\sqrt2\,e^{\gamma/2})^{d_\beta}(1+o(1)).
 \]
 The leading constant is independent of \(m_*\). This mass enters only
-in \eqref{eq:tuning}; the Gaussian energy in \eqref{eq:lattice} is
+in \eqref{eq:tuning}. The Gaussian energy in \eqref{eq:lattice} is
 massless.
 
 \paragraph{Comparison on the plane.}
 Fix a bounded interaction square \(Q\) and \(0<\beta<6\pi\).
-For \(m>0\), let \(\langle\cdot\rangle^{\rm pl}_{a,m,Q}\) be the
-Gaussian law on \(a\Z^2\) with precision given by the bond energy
-plus \(\tfrac12a^2m^2\sum_x h_x^2\), tilted by
+For \(m>0\), let \(\langle\cdot\rangle^{\rm pl}_{a,m,Q}\) denote
+expectation in the Gaussian law on \(a\Z^2\) of covariance
+\((L+a^2m^2 I)^{-1}\), tilted by
 \(\exp(2g_a\sum_{x\in Q}\cos(\sqrt\beta\,h_x))\) and normalized.
+Here \((Lh)_x=\sum_{y\sim x}(h_x-h_y)\) and the covariance matrix
+uses counting measure.
 For real \(f\in C_c^\infty(\R^2)\) with \(\int f=0\), put
 \(h_a(f)=\sum_x h_x\int_{x+[-a/2,a/2)^2}f(u)\,du\).
 Writing \(B_{Q,m}(f)\) for the BW characteristic function at fixed
@@ -334,8 +336,9 @@ such tests. The proof of Proposition~\ref{pr:ident} gives this
 fixed-support comparison independently of the finite-size criterion.
 Splitting the two Gaussian covariances at the same positive heat
 time gives convergent short-distance kernels after \eqref{eq:tuning}.
-For \(4\pi\le\beta<6\pi\), the scalar from a neutral pair is subtracted
-from both log integrals defining each normalized expectation.
+For \(4\pi\le\beta<6\pi\), the same neutral-pair scalar is removed
+from the exponent in the numerator and denominator of each
+normalized expectation.
 At fixed \(m\) the remaining smooth fields have the same continuum
 covariance. As \(m\downarrow0\), their increments converge and the
 common height modulo \(P_\beta\) becomes an independent uniform
