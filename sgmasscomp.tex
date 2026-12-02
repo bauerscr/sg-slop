@@ -15,7 +15,6 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{lemma}[theorem]{Lemma}
 \numberwithin{equation}{section}
 \title{A finite-volume test for a continuum sine-Gordon mass gap}
 \author{}
@@ -119,10 +118,18 @@ Define
                                                               \label{eq:tuning}
 \end{align}
 Indeed \(a^{-2}g_a e^{-\beta G^{\rm nn}_{a,m_*}(0)/2}
-=z a^{-d_\beta}e^{-\beta C_a^{(m_*)}(0,0)/2}\).
-The difference in parentheses has a finite limit by subtracting
-\((|p|^2+a^2m_*^2)^{-1}\) near \(p=0\) in the two Fourier integrals.
-The calibration fixes a vertex convention. Convergence of interacting
+=z a^{-d_\beta}e^{-\beta C_a^{(m_*)}(0,0)/2}\). More explicitly,
+integrating the square-lattice symbol gives
+\(G^{\rm nn}_{a,m_*}(0)=2\mathbf K(4/(4+s))/(\pi(4+s))\), where
+\(s=a^2m_*^2\) and \(\mathbf K(k)=\int_0^{\pi/2}
+(1-k^2\sin^2 v)^{-1/2}dv\). Using
+\(\mathbf K(k)=\log(4/\sqrt{1-k^2})+o(1)\) as \(k\uparrow1\) and
+\(4\pi C_a^{(m_*)}(0,0)=-\gamma-\log s+o(1)\) gives
+\[
+       g_a=z\,a^{y_\beta}
+               (4\sqrt2\,e^{\gamma/2})^{d_\beta}(1+o(1)).
+\]
+This calibration fixes a vertex convention. Convergence of interacting
 traces across regulators is a further estimate. The auxiliary \(m_*\)
 enters only the calibration in \eqref{eq:tuning}.
 
@@ -305,8 +312,12 @@ Subtracting on a rectangle and its double proves exactly
                                                                \label{eq:compare}
 \end{equation}
 If both terms tend to zero one fixes a single coarse mesh and its
-\(M_a\) for all finer meshes. Exponential decay of a selected
-two-point function alone gives no prefactor bound for this trace.
+\(M_a\) for all finer meshes. If the comparison also holds on one
+fixed normalization torus \(T_0\), the quantities
+\(\log Z_a(T)-(\vol/|T_0|)\log Z_a(T_0)\) differ between these
+cutoffs by at most \(2\delta(a)\vol\) wherever both comparisons
+apply. The mixing input must control the trace prefactor as well
+as a correlation length.
 For example, if \(B_a\) is polynomially bounded in \(a^{-1}\),
 \(X_a=O(|g_a|^{-p})\), \(p\ge0\), and \(\delta(a)=O(a^s)\),
 \(s>0\), a sufficient choice is
@@ -439,8 +450,8 @@ bound gives \(\log Z_{\rm pr}(T)>4.55\,10^{-4}\).
 Equation~\eqref{eq:shell} on \(2T\) then yields
 \(D_{\rm pr}(T)>1.8\,10^{-3}>\delta_0\).
 
-The following values of \(D_{\rm pr}\) show the size of the three
-effects. The proof of \eqref{eq:margin} uses no numerical determinant.
+The numerical values of \(D_{\rm pr}\) exhibit the dependence on
+aspect ratio.
 \begin{center}
 \begin{tabular}{@{}rrrr@{}}
 \toprule
