@@ -110,13 +110,10 @@ where \(\gamma\) is Euler's constant. At \(\beta=4\pi\) the extension
 is the BMW real field \cite[Theorem~1.12]{BMW}.
 \end{theorem}
 
-The proofs of Theorems~\ref{th:main-smallgap} and~\ref{th:main-neargap}
-use the three-rectangle criterion of Theorem~\ref{th:main-trace}.
-At small \(\beta\), Theorem~\ref{th:smallgap} verifies the criterion
-by comparing the cosine interaction with the mass-one Gaussian field
-at activity \(1/(2\beta)\). Near \(4\pi\), Theorem~\ref{th:neargap}
-uses the identity between the bosonic and projected Dirac defects
-at \(4\pi\) from Theorem~\ref{th:match}.
+Both gap bounds follow from a finite-size criterion. At small \(\beta\)
+the reference is the Gaussian field of mass one at activity
+\(1/(2\beta)\). At \(4\pi\) the reference is the projected Dirac
+trace at mass \(4\pi e^{-\gamma/2}z\).
 
 \begin{theorem}[Height susceptibility and the vacuum gap below \(4\pi\)]
 \label{th:main-susceptibility}
@@ -136,35 +133,25 @@ almost everywhere.
 \item[\textup{(ii)}] This lift is the unique symmetric stationary mixing
 real lift of the BW law on mean-zero tests. Its vacuum gap satisfies
 \(m_{\rm SG}(\beta,z)=m_\varphi(\beta,z)\), where \(m_\varphi\) is the
-lower mass threshold of the height two-point function in \eqref{eq:massmix}.
+lower mass threshold of the height two-point function. Explicitly,
+\(m_\varphi^2=\inf\operatorname{supp}\sigma_{\beta,z}\), where
+\(q_{\beta,z}(p)=\int (|p|^2+s)^{-1}\,\sigma_{\beta,z}(ds)\).
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{th:stableloc} proves part~(i) by comparison with an
-auxiliary lattice at a frequency close to \(4\pi\).
-Theorem~\ref{th:selfdualvacuum} proves part~(ii) using the two-copy
-covariance inequality of Proposition~\ref{pr:replicabound}.
+For the signed unit-charge measure of the associated plasma the
+structure factor is \(S_{\rm ch}(p)=|p|^2/\beta+O_{\beta,z}(|p|^4)\)
+at small momentum. Its off-diagonal covariance is \(-h_{\rm ch}(r)\),
+and \(-\lim_{r\to\infty}r^{-1}\log h_{\rm ch}(r)=m_\varphi\).
+Thus exponential decay of this density at unit activity gives a
+positive vacuum gap at every nonzero activity by dilation.
 
-Corollary~\ref{cor:stablescreen} deduces the small-momentum law
-\(S_{\rm ch}(p)=|p|^2/\beta+O_{\beta,z}(|p|^4)\) for the structure
-factor of the signed charge.
-Theorem~\ref{th:selfdualvacuum} identifies the height mass with the
-exponential decay rate of the off-diagonal signed-charge covariance.
-Thus, at each \(0<\beta<4\pi\), exponential decay at unit activity
-suffices for a positive vacuum gap at every \(z\ne0\) by dilation.
-Theorem~\ref{th:windinggap} gives an energy separation of at
-least \(c_\beta |z|^{1/y_\beta}\) between the vacuum and all sectors
-of nonzero spatial winding on sufficiently wide periodic cylinders,
-for every \(0<\beta<4\pi\).
-In the zero-spatial-winding sector,
-Proposition~\ref{pr:neutralcylinder} gives a positive transfer gap
-at every fixed circumference. Positivity uniformly as the
-circumference increases is the remaining neutral cylinder estimate.
-Proposition~\ref{pr:dirichletlevel} applies part~(i) to the angular
-field with zero boundary values. The probability that a half-period
-level separates a square of side \(R\) from the boundary is
-\(O_{\beta,z}(R^{-2})\), uniformly in the surrounding square after
-cutoff removal.
+On periodic cylinders of sufficiently large circumference \(S\),
+every sector of nonzero spatial winding lies at least
+\(c_\beta|z|^{1/y_\beta}\) above the vacuum. The sector of zero
+spatial winding has a positive transfer gap at each fixed \(S\).
+Controlling its behavior as \(S\to\infty\) would extend the
+finite-size proof to the intervening frequencies.
 
 For distinct \(x,y\in\mathbb C\simeq\R^2\), the phase
 \(A_{xy}(u)=\arg((u-x)/(u-y))\) modulo \(2\pi\) has winding \(+1\)
@@ -194,15 +181,11 @@ limit exists and satisfies
 \]
 The iterated expectation exists in \([0,1]\) for all \(0<\beta<6\pi\).
 \end{theorem}
-Proposition~\ref{pr:vortexpair} proves the decay below \(4\pi\)
-using the energy cost of nonzero winding on the auxiliary lattice.
-Proposition~\ref{pr:magacross} extends it across \(4\pi\) by controlling
-the second Fourier harmonic of the effective lattice interaction.
-At \(\beta=2\pi\), the vortex-pair identity \eqref{eq:selfdualpair}
-transfers this decay to the signed-charge covariance and gives the
-height-mass bound of Theorem~\ref{th:selfdualheight}. The gap identity
-in Theorem~\ref{th:main-susceptibility}(ii) then yields
-Theorem~\ref{th:main-selfdual}.
+The winding estimate on an auxiliary lattice bounds the vortex-pair
+expectation. At \(\beta=2\pi\) an exact identity expresses
+\(h_{\rm ch}(|x-y|)\) as the product of this expectation and
+\(4e^{-\gamma/2}z^2/|x-y|\). This gives a positive height mass
+and hence a positive vacuum gap by Theorem~\ref{th:main-susceptibility}.
 
 \begin{theorem}[Mass gap at the self-dual radius]
 \label{th:main-selfdual}
@@ -227,13 +210,15 @@ For example, the Gaussian expectation of the interaction alone is
 one at \(z=0\) and discards the whole free trace. The zero mode of
 the unquotiented, massless periodic height has infinite volume even
 at nonzero \(z\), by the discrete shift \(\varphi\mapsto\varphi+P_\beta\).
-We use one period of the height and sum global windings for an auxiliary
-trace. Matching its local limit to \eqref{eq:bw} is part of the reduction.
+The auxiliary trace uses the nearest-neighbor square lattice with one
+common height period and both global windings summed. Its cosine
+coupling is calibrated by matching the Gaussian mean of a single
+vertex per unit area to \eqref{eq:bw} at a fixed positive mass.
 
 \begin{theorem}[Finite-size criteria for the continuum gap]
 \label{th:main-trace}
 Let \(0<\beta<6\pi\) and \(z\ne0\). For each \(M>0\), the defect
-\eqref{eq:defect} of the calibrated trace \eqref{eq:lattice}
+\eqref{eq:defect} of this calibrated lattice trace
 has a cutoff limit \(D_{\beta,z}(T)\) on each of the rectangles
 \(T(M,M),\,T(M/2,M),\,T(2M,M/2)\). If at some \(M\) their maximum
 defect is strictly below \(2^{-10}\), the BW plane law has a unique
@@ -246,21 +231,11 @@ at some \(M>0\) also gives such a lift, with \(m_{\rm SG}(\beta,z)\ge
 1/(8M)\).
 \end{theorem}
 
-Corollary~\ref{cor:sixcriterion} proves the three-rectangle criterion
-from Theorem~\ref{th:fixed}. Theorem~\ref{th:onesquare} proves the
-single-square criterion. Section~\ref{sec:furtherneutral} develops
-further tests below \(4\pi\). Proposition~\ref{pr:squarepressure}
-gives an equivalent test using the pressure of the neutral plane gas.
-Proposition~\ref{pr:integergap} expresses the same test in terms of
-finite-range integer Gaussian sums. Proposition~\ref{pr:replicagluing}
-gives its equivalent in terms of winding cycles of two independent
-zero-winding fields.
-
-For the full range \(0<\beta<8\pi\) and \(z\in\R\),
-Proposition~\ref{pr:fullplane} in Appendix~\ref{sec:full} constructs
-the Euclidean-invariant plane law modulo constants in the order of
-limits of \eqref{eq:bw}. The appendix also studies continuation of
-the finite-size criteria.
+For \(0<\beta<4\pi\) the square criterion also has formulations
+in terms of the pressure of the neutral plane gas, a finite-range
+integer Gaussian sum, and winding cycles of two independent fields
+with zero winding. On \(0<\beta<8\pi\) the BW order of limits
+constructs the plane field modulo constants.
 
 \section{Transfer matrix representation}
 \label{sec:lattice}
@@ -340,19 +315,19 @@ For real \(f\in C_c^\infty(\R^2)\) with \(\int f=0\), put
 \(h_a(f)=\sum_x h_x\int_{x+[-a/2,a/2)^2}f(u)\,du\).
 Writing \(B_{Q,m}(f)\) for the BW characteristic function at fixed
 support and mass after heat-cutoff removal, we have
-\begin{align*}
+\begin{align}
  \lim_{a\downarrow0}\langle e^{ih_a(f)}\rangle^{\rm pl}_{a,m,Q}
  &= B_{Q,m}(f)
   =\lim_{\varepsilon\downarrow0}
     \langle e^{i\varphi(f)}\rangle_{
-                \mathrm{SG}(\beta,z\mid Q,m,\varepsilon)},\\
+                \mathrm{SG}(\beta,z\mid Q,m,\varepsilon)},\notag\\
  \lim_{a\downarrow0}\lim_{m\downarrow0}
           \langle e^{ih_a(f)}\rangle^{\rm pl}_{a,m,Q}
- &=\lim_{m\downarrow0}B_{Q,m}(f).
-\end{align*}
+ &=\lim_{m\downarrow0}B_{Q,m}(f). \label{eq:regulatorplane}
+\end{align}
 Real linear combinations give the joint law of any finite list of
-such tests. The proof of Proposition~\ref{pr:ident} gives this
-fixed-support comparison independently of the finite-size criterion.
+such tests. This fixed-support identity holds independently of the
+finite-size criterion.
 Splitting the two Gaussian covariances at the same positive heat
 time gives convergent short-distance kernels after \eqref{eq:tuning}.
 For \(4\pi\le\beta<6\pi\), the same neutral-pair scalar is removed
@@ -388,30 +363,25 @@ trace by \(\Xi_{r,T}(z)=Z_{r,z}(T)/Z_{r,0}(T)\), and set
 the activity. For \(0<\beta<4\pi\), the two normalized traces
 \(\Xi_{r,T}(z)\) have the same finite positive limit as the
 respective cutoffs are removed. For \(4\pi\le\beta<6\pi\),
-Proposition~\ref{pr:entire}
-gives the common finite positive limit of
-\(e^{-z^2 I_{r,T}}\Xi_{r,T}(z)\). The shape-dependent part of the
-subtracted quadratic coefficient is kept in the canonical defect
-by Proposition~\ref{pr:quadratic}. Thus on each fixed admissible
+the two subtracted functions
+\(e^{-z^2 I_{r,T}}\Xi_{r,T}(z)\) have a common finite positive limit.
+The canonical defect retains the shape-dependent part of the
+quadratic coefficient. Thus on each fixed admissible
 rectangle and throughout \(0<\beta<6\pi\),
-\[
+\begin{equation}
  \lim_{a\downarrow0}\log\frac{Z_a(T)^4}{Z_a(2T)}
    =\lim_{\varepsilon\downarrow0}
         \log\frac{Z^{\rm heat}_\varepsilon(T)^4}
                        {Z^{\rm heat}_\varepsilon(2T)}
-   = D_{\beta,z}(T).
-\]
-The free trace calculation below and
-Propositions~\ref{pr:quadratic} and~\ref{pr:entire} prove this
-identity. Regulator-dependent bulk terms cancel because
+   = D_{\beta,z}(T). \label{eq:regulatortorus}
+\end{equation}
+Regulator-dependent bulk terms cancel because
 \(|2T|=4|T|\). Passing from these compact traces to a vacuum of
 the plane model also requires infrared control. When the finite-size
-criterion of Theorem~\ref{th:main-trace} holds,
-Proposition~\ref{pr:ident} identifies the local plane limit of the
-dyadic periodic tori with the BW law on mean-zero tests. For
-\(6\pi\le\beta<8\pi\), Appendix~\ref{sec:full} constructs the
-heat-regularized plane law and describes the additional neutral
-subtractions required to compare periodic traces.
+criterion of Theorem~\ref{th:main-trace} holds, the local limit
+along dyadic periodic tori agrees with the BW law on mean-zero tests.
+For \(6\pi\le\beta<8\pi\), comparing periodic traces requires further
+neutral subtractions.
 
 \begin{proposition}
 Equation~\eqref{eq:lattice} is the trace of powers of positive
@@ -653,148 +623,7 @@ at fixed \(M\) to values strictly below \(\delta_0\) suffices.
 For example, one can compare the six full log traces modulo
 a common area term with errors tending to zero at that fixed size.
 
-\subsection{The continuum criterion and activity scaling}
-
-\begin{corollary}[Criterion below the second collapse threshold]
-\label{cor:sixcriterion}
-For \(0<\beta<6\pi\) and fixed \(z\ne0\), the three limiting defects
-exist and are continuous in the parameters at fixed length. If at some
-\(M>0\) all three are strictly below \(\delta_0\), the BW mean-zero
-field has a unique symmetric stationary mixing real lift. This lift
-is Euclidean invariant and reflection positive, and its vacuum gap
-is at least \((\log 2)/M\).
-\end{corollary}
-\begin{proof}
-Propositions~\ref{pr:quadratic} and~\ref{pr:entire} give the
-fixed-torus limits in \eqref{eq:remainder} and their continuity.
-For \(d_\beta<1\), the neutral-pair singularity \(|x|^{-2d_\beta}\)
-is locally integrable in two dimensions, so the quadratic coefficient
-itself converges before taking the defect.
-Strictness then gives \eqref{eq:test} on fine meshes. Theorem~\ref{th:fixed}
-gives the periodic lattice plane limit and \eqref{eq:decay}.
-Section~\ref{sec:identify} constructs the continuum limit on mean-zero
-tests, and Proposition~\ref{pr:ident} identifies it with BW.
-A half-period shift makes the torus traces even in \(z\), and
-\cite[Theorem~1.6]{BW} gives the same symmetry for the mean-zero
-plane law. We may take \(z>0\).
-
-Write \(\varphi(f)\) for the real random variable defined by the mean-zero
-field. For real \(f\in C_c^\infty\) with \(\int f=0\),
-\begin{equation}
- \E e^{s\varphi(f)}
- \ \le\ \exp\left(\frac{s^2}2
-       \int\frac{|\widehat f(p)|^2}{|p|^2}\frac{d^2p}{(2\pi)^2}\right)
- \qquad(s\in\R).                                            \label{eq:subg}
-\end{equation}
-In the BW regularization, real Gaussian translation gives the free
-Gaussian moment times the ratio of the partition function with a real
-shift of the field to the unshifted one. Expanding in charges, the
-unshifted weights are nonnegative for \(z>0\), whereas the shift
-multiplies them by phases. This proves the inequality before the
-limits. The variances of the free regularizations are bounded by the
-displayed integral. Apply weak convergence on these tests to bounded
-truncations of the exponential and then increase the truncation.
-
-Height reflection gives mean zero. By \eqref{eq:subg} the covariance
-form is dominated by the massless Gaussian form. By translation
-invariance it has a multiplier \(q\) satisfying
-\begin{equation}
- \E|\varphi(f)|^2=\int |\widehat f(p)|^2q(p)\frac{d^2p}{(2\pi)^2},
- \qquad 0\le q(p)\le |p|^{-2}\quad\text{a.e.}               \label{eq:q}
-\end{equation}
-Indeed the Fourier transforms of the mean-zero tests are dense in
-\(L^2(|p|^{-2}d^2p)\). Orthogonality even to
-\(\widehat{-\Delta g}\) for all \(g\in C_c^\infty\) forces the
-orthogonal function to vanish as a tempered distribution. The
-bounded positive contraction representing the polarized form on
-this space commutes with all multipliers \(e^{ipx}\). By the
-spectral theorem for coordinate multiplication it is multiplication
-by a measurable function between zero and one. This proves
-\eqref{eq:q}.
-
-Fix a real even \(\rho\in C_c^\infty(\R^2)\) with integral one.
-Let \(X(x)=\varphi((\partial_1\rho)(\,\cdot-x))\) and
-\(C(x)=\E[X(0)X(x)]\). Truncate both variables to \([-K,K]\)
-with \(K=1+|x|\). These bounded continuous functions of individual
-mean-zero coordinates inherit \eqref{eq:decay} by joint weak
-convergence. Use the coordinate axis in which the separation is
-greatest. For large \(|x|\) the two slabs have distance at least
-\(|x|/\sqrt2-O_\rho(1)\). By \eqref{eq:subg} and Cauchy--Schwarz,
-the error of truncation in the covariance is \(O_\rho(e^{-c_\rho K^2})\).
-Thus \(C\) decays exponentially. Its Fourier transform is \(C^2\)
-with bounded second derivatives and it agrees a.e.\ with
-\[
-               \widehat C(p)=p_1^2|\widehat\rho(p)|^2 q(p).
-\]
-For any \(p_0\ne0\), \eqref{eq:q} bounds the right-hand side by
-\(C_{p_0}p_1^2\) in a neighborhood of \((p_0,0)\). The continuous
-representative satisfies the same bound there, so
-\(\widehat C(p_0,0)=\partial_1\widehat C(p_0,0)=0\), also for
-\(p_0=0\) by continuity. Taylor's formula now gives
-\(|\widehat C(p)|\le C_\rho p_1^2\) near the origin. Since
-\(\widehat\rho(0)=1\), this proves \(q\in L^\infty\) near zero.
-Away from zero use \eqref{eq:q}. In particular
-\begin{equation}
-                \E|\varphi(f)|^2\le C_{\beta,z,M}\|f\|_2^2 .
-                                                               \label{eq:lift}
-\end{equation}
-
-Mean-zero compact tests are dense also in ordinary \(L^2(\R^2)\).
-The linear map \(f\mapsto\varphi(f)\) therefore extends uniquely to
-that space with values in \(L^2\) of the BW probability space.
-Its characteristic functional restricted to \(\mathcal S\) is
-continuous and positive definite, hence defines a probability law
-on \(\mathcal S'\) by the Bochner--Minlos theorem. Its linear
-coordinates have the joint laws of the extension just constructed.
-It inherits height reflection and Euclidean invariance by continuity.
-For a test \(f\) supported in a time slab, choose smooth unit-integral
-bumps \(g_0,g_1\) on the line with \(g_0\) supported in that time
-interval. Then
-\[
- f_R(x)=f(x)-\left(\int f\right)g_0(x_0)R^{-1}g_1(x_1/R)
-\]
-has zero integral, is supported in the same time slab, and converges
-to \(f\) in \(L^2\). The corresponding Weyl functions converge in
-\(L^2\) of the field by \eqref{eq:lift}. Applying this construction
-in each of two slabs passes \eqref{eq:decay} to their local Weyl
-functions. The same approximation proves OS reflection positivity,
-first for finite linear combinations of positive-time Weyl functions.
-Here the mean-zero law has reflection positivity by the positive
-lattice transfer and local joint convergence.
-
-Finite linear combinations of Weyl functions of real compact tests
-are dense in the local \(L^2\) space. For finitely many coordinates
-this follows by uniqueness of the Fourier transform of a finite
-measure, and cylinder functions are dense. Thus the real field is
-mixing, first for Weyl functions by exponential clustering (using
-Euclidean invariance), then for arbitrary \(L^2\) observables by
-approximation. To see the asserted uniqueness, realize the linear
-\(L^2\) extension from the mean-zero coordinates of any other
-symmetric stationary mixing lift \(\widetilde\varphi\). Denote that
-extension by \(X_f\). For any unit-integral test \(g\) the difference
-\(K=\widetilde\varphi(g)-X_g\) is independent of the choice of
-\(g\), almost surely for each pair of tests, because the two maps
-agree on their mean-zero difference. The construction of \(X\) is
-translation equivariant by \(L^2\) continuity. Consequently \(K\)
-is invariant a.s.\ under unit spatial translation. Mixing implies
-ergodicity for this translation, hence \(K\) is constant. Symmetry
-forces that constant to be zero. This proves uniqueness.
-
-The OS norm is bounded by the ordinary \(L^2\) norm, so positive-time
-Weyl vectors have dense linear span in the OS Hilbert space. Their
-centered time correlations obey the exponential bound just proved,
-with exponent \((\log 2)/M\). If \(T_s\) translates a positive-time
-test forward by \(s\ge0\), reflection gives
-\(\|T_s F\|_{\rm OS}^2=(F,T_{2s}F)_{\rm OS}\).
-Cauchy--Schwarz and iteration, using
-\(\|T_{2^j s}F\|_{\rm OS}\le\|F\|_{L^2}\), imply
-\(\|T_sF\|_{\rm OS}\le\|F\|_{\rm OS}\).
-Translation is strongly continuous on Weyl vectors by
-\eqref{eq:lift}, and hence on the OS space by contractivity.
-Reflection positivity and the spectral argument in
-Theorem~\ref{th:fixed} now give
-\(\spec(H_{\beta,z}|_{\Omega^\perp})\subset[(\log2)/M,\infty)\).
-\end{proof}
+\subsection{Activity scaling}
 
 The dependence on activity follows directly from \eqref{eq:bw}.
 The dilation \(x=\ell x'\) sends the parameters to
@@ -810,498 +639,94 @@ at every \(z\ne0\). Rescaling time in its OS semigroup yields
    \label{eq:gapscaling}
 \end{equation}
 
-\section{The mass gap at small frequency}
-\label{sec:small}
+\section{The single-square criterion}
+\label{sec:onesquare}
 
-Put \(z_\beta=1/(2\beta)\) in fixed length units. The curvature of
-\(-2z_\beta\cos(\sqrt\beta\,h)\) at a minimum is then one. We compare
-the three fixed-torus defects with those of a real Gaussian field of
-mass one and apply Corollary~\ref{cor:sixcriterion}.
-
-Let \(L_{\rm sc}(T;m)\) be the logarithm of the partition function of
-one periodic real Gaussian field of mass \(m>0\), with the plane bulk
-term removed. Write \(K_T(s)=\Tr e^{s\Delta_T}\) for the heat trace.
-The determinant power \(-1/2\) and Poisson summation give
-\begin{align}
- L_{\rm sc}(T;m)
- &=\frac12\int_0^\infty \frac{e^{-m^2s}}s
-                \left(K_T(s)-\frac{\vol}{4\pi s}\right)ds \notag\\
- &=\frac{\vol m}{2\pi}\sum_{(k,l)\in\Z^2\setminus\{0\}}
-       \frac{K_1(md_{kl})}{d_{kl}},\qquad
-       d_{kl}=\sqrt{k^2R^2+l^2S^2}.                         \label{eq:scalardet}
-\end{align}
-Here \(D_{\rm sc}(T;m)=4L_{\rm sc}(T;m)-L_{\rm sc}(2T;m)\).
-On the three rectangles and their doubles,
-\(\vol m^2\le4t^2\) with \(t=m\min(R,S)\). The integral
-\(K_1(v)=v\int_1^\infty e^{-vx}\sqrt{x^2-1}\,dx\) gives
-\(K_1(v)\le e^{-v}(\sqrt{\pi/(2v)}+1/v)\le2e^{-v}\) for \(v\ge2\).
-There are \(8j\) images with \(\max(|k|,|l|)=j\), each with
-\(md_{kl}\ge jt\). Summing the resulting geometric series gives
+\begin{theorem}[One square at one physical length]
+\label{th:onesquare}
+Use the canonical traces and plane-limit hypotheses of
+Theorem~\ref{th:fixed}. Suppose at some \(M>0\) that
+\(2\log Z_a(M,2M)-\log Z_a(2M,2M)\le\log(5/4)\) on all
+sufficiently fine admissible meshes. This holds in particular if
+the square defect has a continuum limit satisfying
 \begin{equation}
- 2L_{\rm sc}(T;m)\le h(t):=\frac{64}{\pi}\frac{t e^{-t}}{1-e^{-t}}
-        \le h(20)<10^{-6}\qquad(t\ge20).                     \label{eq:shell}
+            D_{\beta,z}(T(M,M))<\log(5/4).                   \label{eq:onesquare}
 \end{equation}
-
-\begin{proposition}[Massive Gaussian comparison]
-\label{pr:semiclassical}
-For every fixed rectangle,
-\begin{equation}
- \lim_{\beta\downarrow0}\lim_{a\downarrow0}D_{a,\beta,z_\beta}(T)
-                       =D_{\rm sc}(T;1).                     \label{eq:smallref}
-\end{equation}
-On each fixed torus the joint laws of the mean-zero smeared heights
-in these successive limits are those of the periodic Gaussian field
-of covariance \((-\Delta+1)^{-1}\).
-\end{proposition}
-\begin{proof}
-Write \(d=d_\beta\). Split the free field at heat time \(t\) as in
-\eqref{eq:split}. The short Gaussian field \(X\) is independent of
-the smooth mean-zero long field \(Y_t\), the common height and the
-windings. Their sum, with the windings represented by their affine
-heights, is the remaining field \(\phi\). For \(0<d\le1/4\), the
-absolute integral of the neutral pair kernel with one point fixed
-is \(O(t^{1-d})\) in the continuum by integration of \(r^{1-2d}\)
-up to distance \(\sqrt t\). On the lattice the same bound holds
-with \(\sqrt{t+a^2}\) in place of \(\sqrt t\), by Lemma~\ref{lem:short}.
-The higher cumulants satisfy \eqref{eq:tree}. Hence the ordinary
-interacting trace, after removal of the free lattice bulk term,
-has a limit \(\mathcal Z_\beta(T)\) at each fixed \(\beta\) in this
-range. Equivalently, one can restore the convergent quadratic
-coefficient in Proposition~\ref{pr:entire}. The free reference trace
-in the limit is \(Z_{\rm G}(T;P_\beta)\) from \eqref{eq:free}.
-
-Let \(t=\beta^4<1\), and write \(V_T\) for the integrated cosine
-interaction at activity \(z_\beta\) in the BW normalization.
-Uniformly in the remaining field,
-\begin{align*}
- \log \E_X e^{V_T(X+\phi)}
-   &=\frac{b_{t,T}}{\beta}\int_T\cos(\sqrt\beta\,\phi)\,dx
-       +O_T(z_\beta^2 t^{1-d}),\\
- b_{t,T}&=t^{-d/2}\exp\left[-\frac\beta2
-          \int_0^t\sum_{v\in\Gamma_T\setminus\{0\}}p_s^\infty(v)\,ds\right],
-\end{align*}
-where \(\Gamma_T=R\Z\times S\Z\) is the period lattice and
-\(p_s^\infty(v)=(4\pi s)^{-1}e^{-|v|^2/(4s)}\). The
-coefficient comes from the plane diagonal heat integral from
-\(\varepsilon^2\) to \(t\), and the remaining heat images. For the
-error, sum \eqref{eq:tree} from \(n=3\) and use the unweighted
-two-point estimate. The series ratio is bounded by
-\(C z_\beta t^{1-d/2}=o(1)\), with a constant uniform at \(d=0\).
-The displayed error tends to zero. Write \(b=b_{t,T}\). Then
-\(b=1+O_T(\beta|\log\beta|)\), and
-\(\beta^{-1}|b-t^{-d/2}|=o_T(1)\) by the image bound.
-
-Extract \(\exp(b\vol/\beta)\) from the conditional weight. The
-remaining cosine weight is at most one, up to \(e^{o_T(1)}\).
-Put \(B=(1+|\log\beta|)^2\) and take the common height \(u\)
-in \([-P_\beta/2,P_\beta/2)\). The free probability of nonzero
-winding is \(O_T(e^{-c_T/\beta})\). For the smooth field \(Y_t\)
-in \eqref{eq:split},
-\[
-            \mathbb P(\|Y_t\|_\infty>B)=O_{T,N}(\beta^N)
-                      \qquad\text{for every }N.
-\]
-Indeed its point variance is \(O_T(1+|\log t|)\), by summing
-\(e^{-t|p|^2}/(\vol |p|^2)\) over the nonzero dual momenta.
-A grid of spacing \(t^3\) has polynomial size in \(t^{-1}\).
-At its points use the Gaussian tail at \(B/2\). By the Fourier
-series and Minkowski's inequality,
-\(\|\|\nabla Y_t\|_\infty\|_{L^q}\le C_{T,q}t^{-1}\) for fixed
-\(q\). Markov's inequality at \(t^{-2}\) controls interpolation
-from the grid to the whole torus to any desired polynomial order.
-
-At zero winding and \(\|Y_t\|_\infty\le B\), if \(|u|>2B\) the
-distance of \(u+Y_t(x)\) from \(P_\beta\Z\) is at least
-\(|u|-B\). The elementary quadratic lower bound on
-\(1-\cos\theta\) in terms of distance to \(2\pi\Z\) bounds the
-extracted weight by \(e^{-c_T B^2}\). For \(|u|\le2B\), Taylor's
-formula gives the extracted weight as
-\[
-   \exp\left[-\frac b2\int_T(u+Y_t)^2\,dx+O_T(\beta B^4)+o_T(1)\right].
-\]
-The integrated Gaussian weight at zero winding, with \(du/P_\beta\)
-extended to the real line, is
-\[
- J_{\beta,T}=\frac1{P_\beta}\sqrt{\frac{2\pi}{b\vol}}
-       \prod_{p\in\Gamma_T^*\setminus\{0\}}
-       \left(1+\frac{b e^{-t|p|^2}}{|p|^2}\right)^{-1/2},
- \qquad \Gamma_T^*=2\pi(R^{-1}\Z\times S^{-1}\Z).
-\]
-Here \(\int_T Y_t=0\). Since \(\log(1+x)\le x\), the variance sum
-above gives \(J_{\beta,T}\ge c_T\beta^{C_T}\). Consequently all the
-discarded weights are \(o(J_{\beta,T})\). For the Gaussian comparison
-the \(u\)-integral factorizes, so the same tail bounds apply also
-after extending \(u\) to the line. This proves relative convergence
-of the integrals and convergence in total variation of the low-field
-laws to their respective quadratic approximations.
-
-Write \(\pi_0\) for the free probability of zero winding. Poisson
-summation in \eqref{eq:free} gives the exact factor
-\[
-  \frac{Z_{\rm G}(T;P_\beta)\pi_0}{P_\beta}
-        =\frac{|\eta(iR/S)|^{-2}}{\sqrt{2\pi R/S}} .
-\]
-Combining it with \(J_{\beta,T}\), replacing \(b\) by one in the
-quadratic integral costs \(O_T(|b-1|(1+|\log t|))=o(1)\) in its
-logarithm. We obtain
-\begin{align}
- \log\mathcal Z_\beta(T)
-  &=\vol\,t^{-d/2}/\beta +\log G_t(T;1)+o_T(1),             \label{eq:smalltrace}\\
- G_t(T;m)&=\frac{|\eta(iR/S)|^{-2}}{Rm}
-    \prod_{p\in\Gamma_T^*\setminus\{0\}}
-        \left(1+\frac{m^2 e^{-t|p|^2}}{|p|^2}\right)^{-1/2} .
- \notag
-\end{align}
-The first term in \eqref{eq:smalltrace} cancels in the defect.
-
-We verify the remaining determinant normalization. Write
-\(\mathcal D g=4g(T)-g(2T)\) and
-\(K_T(s)=\sum_{p\in\Gamma_T^*}e^{-s|p|^2}\).
-For \(0<w=m^2\le1\), the derivative of
-\(-2\mathcal D\log G_t(T;\sqrt w)\) is
-\(\mathcal D\sum_p e^{-t|p|^2}/(|p|^2+w e^{-t|p|^2})\).
-Replacing \(w e^{-t|p|^2}\) in the denominator by \(w\) costs \(o_T(1)\)
-uniformly in \(w\), by summable domination of the nonzero mode
-errors by \((1-e^{-t|p|^2})/|p|^4\). The resulting sum is
-\(e^{tw}\int_t^\infty e^{-ws}\mathcal D K_T(s)\,ds\).
-In the derivative of \(-2\mathcal D L_{\rm sc}\) the same integral
-runs from zero without the prefactor, by \eqref{eq:scalardet}.
-Poisson summation cancels the zero image in
-\(\mathcal D K_T\), leaving \(O_T(s^{-1}e^{-c_T/s})\) at zero,
-and \(\mathcal D K_T(s)\) is bounded at infinity.
-The derivative difference therefore tends uniformly to zero even
-as \(w\downarrow0\), using \(e^{tw}-1=O(tw)\).
-To fix the integration constant at \(w=0\), take the images of zero
-time winding in \eqref{eq:scalardet} separately. For nonzero time
-winding keep the spatial Fourier modes in the heat trace. Integrating
-in heat time and summing the time windings gives
-\[
- e^{L_{\rm sc}(T;m)}
- =\exp\!\left[\frac{Rm}{\pi}\sum_{l\ge1}\frac{K_1(lSm)}{l}\right]
-     \prod_{j\in\Z}\left(1-e^{-R\sqrt{m^2+(2\pi j/S)^2}}\right)^{-1}.
-\]
-Since \(uK_1(u)\) decreases from one, the exponent tends to
-\(\pi R/(6S)\). The \(j=0\) factor is asymptotic to \(1/(Rm)\),
-and the remaining factors converge to the massless oscillator
-product. Thus \(Rm\,e^{L_{\rm sc}(T;m)}\to|\eta(iR/S)|^{-2}\),
-which also equals \(\lim_{m\downarrow0}Rm\,G_t(T;m)\) at fixed \(t\).
-The integration constants agree. Integration in \(w\) proves
-\eqref{eq:smallref}.
-
-In the quadratic comparison the nonzero-mode covariance of the low
-field is \((|p|^2 e^{t|p|^2}+b)^{-1}\), which converges to the
-unit-mass covariance on smooth tests. The contribution \(X(f)\) of
-the fast field has tilted second moment at most
-\((f,C_t f)\le t\|f\|_2^2\). To see this at either cutoff, translate
-the fast Gaussian in its exponential moment. The partition function
-is maximal at zero shift by the nonnegative neutral charge weights
-and the positive winding characteristic, as in \eqref{eq:phaseinc}.
-Taking the cutoff limit in the characteristic-function error gives
-the assertion for the full smeared heights.
-\end{proof}
-
-\begin{theorem}[Small-frequency gap and its leading constant]
-\label{th:smallgap}
-There is a \(\beta_{\rm s}>0\) such that, for \(0<\beta<\beta_{\rm s}\)
-and every \(z\ne0\), the BW plane law on mean-zero tests has a unique
-symmetric stationary mixing real lift. Its OS gap in BW units satisfies
-\begin{equation}
-  m_{\rm SG}(\beta,z)\ge\frac{\log 2}{40}
-                           (2\beta|z|)^{1/y_\beta},\qquad
-  \lim_{\beta\downarrow0}
-       \frac{m_{\rm SG}(\beta,z)}{(2\beta|z|)^{1/y_\beta}}=1 .
-                                                               \label{eq:smallmass}
-\end{equation}
+Then the three rectangle hypotheses hold at \(128M\), and the
+periodic cylinder gap along the dyadic widths \(2^j64M\) is at
+least \(1/(8M)\) in physical units. The same lower bound holds
+in an identified plane limit on a dense class of local OS vectors
+to which the cylinder correlation bound passes.
 \end{theorem}
 \begin{proof}
-At \(z=z_\beta\) and \(M=40\), \eqref{eq:shell} gives
-\(\max_u |D_{\rm sc}(T_u(M);1)|\le5h(20)/2<2.5\,10^{-6}\).
-Proposition~\ref{pr:semiclassical} leaves a strict margin for
-all sufficiently small \(\beta>0\). Corollary~\ref{cor:sixcriterion}
-gives the first bound at this activity.
-
-For the sharp lower limit, fix \(0<\epsilon<1\). On a square of
-side \(M\), \eqref{eq:shell} gives
-\(|D_{\rm sc}(T(M,M);1)|=O(M e^{-M})\).
-Choose \(M\) so large that this is strictly less than
-\(64^{-1}e^{-(1-\epsilon)M}\), and all three defects are strictly
-below \(\delta_0\). Both strict bounds pass first to sufficiently
-small \(\beta\), then to sufficiently fine lattices at that \(\beta\).
-The first inequality of \eqref{eq:iteration}, with the actual
-initial square defect, gives a cylinder ratio at length \(2^kM\)
-at most \(e^{-(1-\epsilon)a}\) for one lattice step. The other
-two shapes give convergence of local expectations as before.
-Thus \(\liminf_{\beta\downarrow0}m_{\rm SG}(\beta,z_\beta)\ge1\).
-
-For the upper limit the three tests at \(M=40\) give the local
-dyadic comparison error \(Ce^{-c2^k}\) uniformly in small \(\beta\).
-At fixed \(k\) apply Proposition~\ref{pr:semiclassical}, then let
-\(k\to\infty\). The unit-mass Gaussian torus covariances tend
-to the plane covariance by their heat kernels, so the BW plane
-Weyl laws on mean-zero tests tend to those of the unit-mass Gaussian.
-If along some sequence the gaps were at least \(1+\epsilon\), the
-centered OS time correlation of \(F=\sin(\varphi(f))\), for each
-real mean-zero \(f\) supported at positive times, would be at most
-\(e^{-(1+\epsilon)s}\) at time \(s\). This follows from
-\(\|F\|_{\rm OS}\le1\), and the bound passes to the Gaussian limit.
-Take \(f=\partial_1 g\) with \(g\) a product of two nonzero
-nonnegative smooth compact bumps, supported at positive times.
-Writing \(\omega_p=\sqrt{1+p^2}\), the reflected Gaussian covariance is
+Use the positive transfers of Section~\ref{sec:lattice} and the
+directional defects \(p,q\) of Theorem~\ref{th:fixed}. If the
+normalized eigenvalue weights of a cylinder are \(t_i\ge0\),
+\(\sum_i t_i=1\), its directional defect is \(p=-\log\sum_i t_i^2\).
+After doubling the propagation length, its defect \(p'\) obeys
 \[
- c(s)=\int_\R\frac{e^{-s\omega_p}}{2\omega_p}
-   \left|\int_0^\infty e^{-\omega_p v}\widehat f(v,p)\,dv\right|^2
-                 \frac{dp}{2\pi},
+  1-e^{-p'}=
+  \frac{2\sum_{i<j}(t_it_j)^2}{(\sum_i t_i^2)^2}
+  \le \frac{(e^p-1)^2}{2}.
 \]
-where the hat is the spatial Fourier transform. The squared factor
-is positive for sufficiently small \(p\ne0\). A compact band with
-\(\omega_p<1+\epsilon/2\) gives
-\(c(s)\ge c_\epsilon e^{-(1+\epsilon/2)s}\). The Gaussian sine
-correlation is \(e^{-\operatorname{Var}\varphi(f)}\sinh c(s)\),
-contradicting the proposed upper bound for large \(s\). This gives
-the matching upper limit. Finally \eqref{eq:gapscaling} with \(z_0=z_\beta\)
-multiplies the gap by \((2\beta|z|)^{1/y_\beta}\) at activity \(z\).
-\end{proof}
+Here we used \(\sum_{i<j}t_it_j=(1-\sum_i t_i^2)/2\).
+Thus, writing \(U(s)=s^2/(2-s^2)\), one has
+\(e^{p'}-1\le U(e^p-1)\) when \(e^p-1<\sqrt 2\).
+Also \(p'\le p\) at every \(p\), since Hölder gives
+\((\sum_i t_i^2)^3\le(\sum_i t_i)^2\sum_i t_i^4\).
 
-\section{The free fermion trace at \texorpdfstring{\(\beta=4\pi\)}{beta = 4 pi}}
-\label{sec:dirac}
-
-In BW coordinates \(x=x_1+ix_0\),
-\(\partial=(\partial_1-i\partial_0)/2\),
-\(\bar\partial=(\partial_1+i\partial_0)/2\), the Dirac operator and
-its signed mass are
-\begin{equation}
- \not\!\partial+\mu=
- \begin{pmatrix}\mu&2\bar\partial\\ 2\partial&\mu\end{pmatrix},
- \qquad \mu=Az,\quad A=4\pi e^{-\gamma/2},                 \label{eq:mu}
-\end{equation}
-where \(\gamma\) is Euler's constant. This is the mass in the plane
-correspondence of BW, Theorem~1.1. On the torus let
-\(\xi=(\xi_0,\xi_1)\), with \(0=\mathrm P\) (periodic) and
-\(1/2=\mathrm A\) (antiperiodic), and use time as the first index.
-The determinant of one complex Dirac field in spin structure \(\xi\),
-with the common plane bulk term removed, is \(F_\xi=\exp H_\xi\), where
-\begin{align}
- H_\xi(T;\mu)
- &=-\frac{\vol |\mu|}{\pi}\!
- \sum_{(k,l)\in\Z^2\setminus\{0\}}
- \frac{\cos(2\pi(k\xi_0+l\xi_1))}{d_{kl}}\,
- K_1(|\mu|d_{kl}),\qquad d_{kl}=\sqrt{k^2R^2+l^2S^2}.
-                                                               \label{eq:bessel}
-\end{align}
-Indeed the determinant in each momentum mode is \(p^2+\mu^2\).
-In periodic spin the heat formula \eqref{eq:scalardet} therefore
-gives \(H_{\rm PP}(T;\mu)=-2L_{\rm sc}(T;|\mu|)\).
-Twisting the two periods multiplies each heat image by its character.
-Pairing opposite images gives the cosine in \eqref{eq:bessel}
-and the bound \(|H_\xi(T;\mu)|\le 2L_{\rm sc}(T;|\mu|)\).
-See also \cite[Eq.~(80)]{DMW}.
-
-The candidate for the one-period boson is the ordinary trace
-\begin{equation}
- Z_{\rm pr}(T;\mu)=
- \tfrac12\big(F_{\rm AA}+F_{\rm PA}+F_{\rm AP}-F_{\rm PP}\big).
-                                                               \label{eq:project}
-\end{equation}
-For fixed space spin \(\xi_1\), time \(\mathrm A\) takes the Fock trace
-and time \(\mathrm P\) inserts fermion parity. With positive massive
-determinants and even Fock vacua, \eqref{eq:project} keeps even
-particle number in the spatially antiperiodic sector and odd particle
-number in the spatially periodic sector. This is the massive
-projection proposed by Klassen--Melzer \cite[\S4.3]{KM}. The sum is
-positive and symmetric under exchanging the axes. All four
-\(F_\xi\) tend to one as both periods grow at fixed aspect ratio.
-The sign in \eqref{eq:project} consequently leaves one vacuum.
-Changing it to a plus would leave two and would give a limiting
-defect \(3\log 2\). Section~\ref{sec:charges} derives this sign on
-the bosonic side at the level of separated insertions.
-
-\begin{proposition}[A certified margin]
-\label{pr:margin}
-Write \(D_{\rm pr}=4\log Z_{\rm pr}(T;\mu)-\log Z_{\rm pr}(2T;\mu)\).
-For \(|\mu|M\ge40\),
-\begin{equation}
-       \max_{u\in\U}|D_{\rm pr}(T_u(M))|<1.1\,10^{-5}<2^{-16}.
-                                                               \label{eq:margin}
-\end{equation}
-\end{proposition}
-\begin{proof}
-Put \(t=|\mu|\min(R,S)\). On the six rectangles \(t\ge20\), so
-\eqref{eq:shell} gives \(|H_\xi|\le h(t)\le h(20)<10^{-6}\) for
-every spin.
-The coefficients in \eqref{eq:project} sum to one and have absolute
-sum two. Consequently \(|Z_{\rm pr}-1|\le2(e^{h(t)}-1)\) and
-\(|\log Z_{\rm pr}|\le-\log(1-2(e^{h(t)}-1))<2.1\,10^{-6}\).
-Use this bound four times on \(T\) and once on \(2T\).
-\end{proof}
-
-One can also certify passage at \(|\mu|M=22\), and failure at \(20\).
-Let \(H_*\) be the positive sum bounding \(|H_\xi|\) in
-\eqref{eq:bessel}, with the character replaced by one.
-For the two nonsquare shapes the longer period is at least twice the
-shorter one. Retaining the two shortest images gives
+Write \(m=2^k M/a\), \(A_k=p(m,m)\), \(B_k=p(m,2m)\).
+Rotation gives \(B_k=q(2m,m)\) and
+\(\Delta(m,m)=2A_k+B_k\). Thus the strict continuum bound
+\eqref{eq:onesquare} implies the stated cutoff bound on \(B_0\)
+by convergence of the square defect. At fixed mesh \(A_{k+1}\)
+is the time doubling of \(B_k\). To control \(B_{k+1}\), note
+that it is the space doubling of \(q(4m,m)\), and exactly
 \[
- H_*\le \frac{8t}{\pi}K_1(t)+B(t),\qquad
- B(t)=\frac{t e^{-2t}}{\pi}\left(24+\frac{64}{1-e^{-t}}\right).
+            q(4m,m)=2B_k-2p(2m,m)+A_{k+1}.
 \]
-Here \(B(t)\) bounds the six other images in the first shell and
-all shells \(j\ge2\). The signed spin average of each image character
-is \(1\) if both image indices are even and \(-1\) otherwise. Thus
-the linear part of \(Z_{\rm pr}-1\) has absolute value at most
-\(H_*\), and its nonlinear remainder is at most \(e^{H_*}H_*^2\).
-At \(t\ge11\) the Bessel upper bound used in \eqref{eq:shell} gives \(H_*<2.2\,10^{-4}\)
-on the nonsquares. At \(t\ge22\) the bound \eqref{eq:shell} gives
-\(H_*<1.26\,10^{-7}\) on any of the shapes. Applying the latter to
-the square and to every double gives
-\(\max_u |D_{\rm pr}(T_u(M))|<8.85\,10^{-4}\)
-for \(|\mu|M\ge22\). For the rectangle \(T(2M,M/2)\) at
-\(|\mu|M=20\), the two shortest images contribute
-\(8tK_1(t)/\pi\) with positive sign to the linear part, with \(t=10\).
-Using \(K_1(t)\ge e^{-t}\sqrt{\pi/(2t)}\) from the same integral,
-the linear lower bound \(8tK_1(t)/\pi-B(t)\), and the remainder
-bound gives \(\log Z_{\rm pr}(T)>4.55\,10^{-4}\).
-Equation~\eqref{eq:shell} on \(2T\) then yields
-\(D_{\rm pr}(T)>1.8\,10^{-3}>\delta_0\).
-
-The numerical values of \(D_{\rm pr}\) exhibit the dependence on
-aspect ratio.
-\begin{center}
-\begin{tabular}{@{}rrrr@{}}
-\toprule
-\(|\mu|M\)& \(T(M,M)\)& \(T(M/2,M)\)& \(T(2M,M/2)\)\\
-\midrule
-20 & \(5.9933\,10^{-8}\)& \(9.4976\,10^{-4}\)& \(1.8995\,10^{-3}\)\\
-22 & \(8.4924\,10^{-9}\)& \(3.6531\,10^{-4}\)& \(7.3062\,10^{-4}\)\\
-24 & \(1.1988\,10^{-9}\)& \(1.4000\,10^{-4}\)& \(2.8000\,10^{-4}\)\\
-32 & \(4.6259\,10^{-13}\)& \(2.9394\,10^{-6}\)& \(5.8788\,10^{-6}\)\\
-40 & \(1.7310\,10^{-16}\)& \(5.9924\,10^{-8}\)& \(1.1985\,10^{-7}\)\\
-\bottomrule
-\end{tabular}
-\end{center}
-For reproduction one may sum \eqref{eq:bessel} over
-\(\max(|k|,|l|)\le16\). The discarded absolute tail is bounded by
-\((64/\pi)t e^{-17t}/(1-e^{-t})\). Small differences can be retained
-by summing \(F_\xi-1=\operatorname{expm1}(H_\xi)\) and evaluating
-\(\log Z_{\rm pr}=\operatorname{log1p}(Z_{\rm pr}-1)\).
-An independent evaluation uses the Fock product at fixed \(\xi_1\),
+Consequently, if \(s_k=e^{B_k}-1\), then
 \begin{align*}
- E_{\xi_1}^{\rm vac}(S)&=\frac{2|\mu|}{\pi}
-    \sum_{l\ge1}\frac{\cos(2\pi l\xi_1)}{l}K_1(lS|\mu|),\\
- H_\xi&=-R E_{\xi_1}^{\rm vac}(S)
-   +2\sum_{j\in\Z}\log\!\left(1-e^{2\pi i\xi_0}
-     e^{-R\sqrt{\mu^2+(2\pi(j+\xi_1)/S)^2}}\right).
+ e^{A_{k+1}}-1&\le U(s_k),\\
+ s_{k+1}&\le U\big((1+s_k)^2(1+U(s_k))-1\big).
 \end{align*}
-Both formulas give the displayed digits. At \(|\mu|M=20\) the
-square passes the test while the most elongated rectangle fails.
+Starting from \(s_0\le1/4\), the successive upper bounds on \(s_k\)
+for \(1\le k\le6\) are
+\[
+ 0.231262012,\quad 0.184121575,\quad 0.099958288,\quad
+ 0.023881363,\quad 0.001183940,\quad 0.000002809 .
+\]
+Each number is obtained by substituting the preceding rational
+upper bound and rounding upwards to nine decimal places.
+All uses of \(U\) are on its increasing branch below \(\sqrt2\).
+Also \(U(0.001183940)<0.000000701\). Hence
+\(\Delta(64M/a,64M/a)=2A_6+B_6<5\cdot10^{-6}\).
 
-\section{Bosonic charge coefficients at the free fermion point}
-\label{sec:charges}
+To supply the three shapes for the plane-state identification,
+use the identity
+\[
+ \Delta(2n,w)=2\Delta(n,w)-4p(n,w)+p(2n,2w).
+\]
+Here \(p(2n,2w)\le p(n,2w)\le\Delta(n,w)\).
+Thus doubling either one of the two periods multiplies a defect by
+at most three. From the square of side \(64M\) each rectangle in
+\eqref{eq:shapes} at reference length \(128M\) takes at most two
+such doublings. Their defects are bounded by
+\(9\cdot5\cdot10^{-6}<\delta_0\), uniformly in the fine mesh.
+These are the three rectangle hypotheses in Theorem~\ref{th:fixed}.
 
-Use the Jacobi functions with periods \(1,\tau\), where \(\tau=iR/S\),
+For the stated rate, apply \eqref{eq:iteration} directly to the
+square of side \(64M\) and its dyadic doubles. At width
+\(w=2^j64M/a\) the proof of Theorem~\ref{th:fixed} gives
 \[
- \theta_{\alpha b}(v)=
-  \sum_{m\in\Z}e^{\pi i\tau(m+\alpha)^2+2\pi i(m+\alpha)(v+b)},
- \qquad \theta_o=\theta_{1/2,1/2},\qquad
- E_T(x)=S\,\frac{\theta_o(x/S)}{\theta_o'(0)} .
+  (\lambda_2(w)/\lambda_1(w))^w
+   \le \Delta(w,w)\le 64^{-1}(64\cdot5\cdot10^{-6})^{2^j}.
 \]
-Thus \(E_T(x)=x+O(x^3)\). Consider distinct positive insertions
-\(x_1,\ldots,x_k\) and negative insertions \(y_1,\ldots,y_k\), in
-complex coordinates as in \eqref{eq:mu}. Put
-\[
- v=S^{-1}\sum_{i=1}^k(x_i-y_i),\qquad
- Q_T=
- \frac{\prod_{i<j}|E_T(x_i-x_j)E_T(y_i-y_j)|^2}
-      {\prod_{i,j}|E_T(x_i-y_j)|^2},\qquad b_*=2e^{-\gamma/2}.
-\]
-
-\begin{proposition}
-\label{pr:separated}
-At \(P=\sqrt\pi\), the unnormalized compact Gaussian trace with the
-\(2k\) BW vertices is
-\begin{equation}
- \frac{b_*^{2k}Q_T}{2|\eta(\tau)|^2}
-   \left(|\theta_{00}(v)|^2+|\theta_{0,1/2}(v)|^2
-        +|\theta_{1/2,0}(v)|^2-|\theta_o(v)|^2\right).        \label{eq:theta}
-\end{equation}
-It equals \(A^{2k}\) times the projected unnormalized massless
-Dirac trace with \(k\) insertions of each chiral density at these
-points. This includes \(k=0\). Unbalanced bosonic insertions vanish
-by the common-height integral.
-\end{proposition}
-
-\begin{proof}
-The mean-zero periodic Green function of \(-\Delta\) is
-\[
- G_T(x)=-\frac1{2\pi}\log|E_T(x)|
-               +\frac{(\Im(x/S))^2}{2t}+c_T .
-\]
-The theta quasi-periods, logarithmic singularity and
-\(-\Delta G_T=\delta_{\{0\}}-1/\vol\) determine it up to \(c_T\),
-where \(\delta_{\{0\}}\) denotes the Dirac measure at the origin.
-At the diagonal its heat regularization
-\(G_{T,\varepsilon}=e^{\varepsilon^2\Delta}G_T\) is
-\(-(\log\varepsilon+\log b_*)/(2\pi)+c_T+o(1)\).
-Indeed a planar heat step of time \(\varepsilon^2\) has mean log
-radius \(\log\varepsilon+\log2-\gamma/2\). In the neutral Gaussian
-moment the \(c_T\)'s cancel, giving
-\(b_*^{2k}Q_T e^{2\pi(\Im v)^2/t}\).
-The spatial and temporal windings multiply this moment by their
-characters. In \eqref{eq:free} Poisson summation replaces the momentum
-sum by the sum over temporal windings, with prefactor \(1/\sqrt{2t}\).
-Aside from \(b_*^{2k}Q_T/|\eta|^2\), the result is
-\begin{align*}
- &\frac{e^{2\pi(\Im v)^2/t}}{\sqrt{2t}}
- \sum_{p,l\in\Z}e^{-\pi(tp^2+l^2/t)/2}
-                 e^{2\pi i(p\Re v+l\Im v/t)}\\
- &\hspace{12mm}=\sum_{p,\nu\in\Z}
-  e^{-\pi t(p^2/2+2\nu^2)+2\pi i p\Re v-4\pi\nu\Im v}.
-\end{align*}
-This is the half-sum of four squared theta functions in
-\eqref{eq:theta}. Indeed, in \(|\theta_{\alpha b}|^2\) set
-\(p=m-m'\), \(\nu=(m+m'+2\alpha)/2\). The sum over \(b\) for
-\(\alpha=0\) retains even \(p\), and the difference for \(\alpha=1/2\)
-retains odd \(p\). Both give \(\nu\in\Z\).
-
-For an invertible spin structure, the massless complex Dirac trace is
-\(|\theta_{\alpha b}(0)|^2/|\eta|^2\), by the fermion mode product
-and Jacobi's triple product. The characteristics are
-\(\alpha=\xi_1-1/2,\ b=1/2-\xi_0\) modulo integers. Its chiral
-kernel, with the other chirality
-given by the conjugate up to the argument order, is
-\[
- \frac1{2\pi}\frac{\theta_{\alpha b}(x/S)}
-                        {\theta_{\alpha b}(0)E_T(x)}.
-\]
-It is determined by its pole and its two spin multipliers. The
-elliptic Cauchy identity for the kernel without \(1/(2\pi)\) has
-determinant
-\[
- \frac{\theta_{\alpha b}(v)}{\theta_{\alpha b}(0)}
- \frac{\prod_{i<j}E_T(x_i-x_j)E_T(y_j-y_i)}
-      {\prod_{i,j}E_T(x_i-y_j)} .
-\]
-Indeed both sides have the same multipliers in \(x_k\) and their
-residues at \(x_k=y_j\) agree by induction from \(k=1\).
-Their difference is entire with periodic modulus, hence constant.
-A nontrivial spin multiplier forces that constant to vanish
-\cite[Cor.~4.7]{RS}. Applying the identity to the two chiral blocks
-and multiplying by the free trace gives
-\[
-       (2\pi)^{-2k}Q_T\,|\theta_{\alpha b}(v)|^2/|\eta|^2 .
-\]
-For the periodic-periodic spin take the limit of nonzero flat twists
-in this unnormalized formula. This retains the saturated zero modes
-even though the free trace itself vanishes at zero mass. The odd
-characteristic is precisely this spin structure. Multiplying by
-\((2\pi b_*)^{2k}=A^{2k}\) and projecting gives \eqref{eq:theta}.
+Since \(64\cdot5\cdot10^{-6}<e^{-8}\), this gives a physical
+decay rate at least \(1/(8M)\) on these cylinders. The last assertion follows by taking the identified plane limit of
+the cylinder correlation bound and applying the OS spectral argument
+of Theorem~\ref{th:fixed}.
 \end{proof}
-
-In the expansion of \(e^{z\int(V_++V_-)}\), the common weight for
-these configurations is \(z^{2k}/(k!)^2\). Thus the sign and the mass
-conversion in \eqref{eq:project} agree at every order away from
-coincident points. For \(k=1\) the odd term is already nonzero at
-generic separation. Sections~\ref{sec:allorders} and \ref{sec:match}
-integrate these identities through collisions, fix the common bulk
-subtraction, and sum at the prescribed \(z\).
 
 \section{A bosonic calculation across \texorpdfstring{\(4\pi\)}{4 pi}}
 \label{sec:cross}
@@ -1309,7 +734,10 @@ subtraction, and sum at the prescribed \(z\).
 Fix a unit of length when varying \(\beta\) at fixed numerical \(z\).
 Let \(\mathcal C_{\beta,T}(r)\) be the free, \emph{normalized}
 two-point function of \(V_+(r),V_-(0)\) with one height period and
-both windings. In terms of the Green function above it is
+both windings. Write \(t=R/S\), \(G_T=(-\Delta_T)^{-1}\) for the
+mean-zero Green kernel, and \(c_T=\lim_{r\to0}
+(G_T(r)+(2\pi)^{-1}\log|r|)\). The BW constants are
+\(b_*=2e^{-\gamma/2}\) and \(A=2\pi b_*\). Gaussian integration gives
 \begin{align}
  \mathcal C_{\beta,T}(r)&=B_\beta e^{\beta(G_T(r)-c_T)}
       W_{\beta,T}(r),\qquad B_\beta=b_*^{2d_\beta},           \label{eq:pair}\\
@@ -1319,9 +747,12 @@ both windings. In terms of the Green function above it is
       {\sum_{p,l\in\Z}e^{-P_\beta^2(tp^2+l^2/t)/2}} .\notag
 \end{align}
 In particular \(W_{\beta,T}(r)=1+O(|r|^2)\) near the origin by
-symmetry of the winding sums. The same Gaussian calculation as in
-Proposition~\ref{pr:separated} proves \eqref{eq:pair} at every
-\(0<\beta<8\pi\). It gives both
+symmetry of the winding sums. Indeed the heat-regularized diagonal
+is \(c_T-(\log\varepsilon+\log b_*)/(2\pi)+o(1)\), since a planar
+heat step has mean log radius \(\log\varepsilon+\log 2-\gamma/2\).
+The near-diagonal regular part of \(G_T\) is smooth and even, and
+averaging the affine height gives the displayed winding character.
+It follows for every \(0<\beta<8\pi\) that
 \begin{equation}
  \mathcal C_{\beta,T}(r)=B_\beta |r|^{-2d_\beta}(1+O(|r|^2)),
  \qquad
@@ -1379,7 +810,7 @@ The subtracted kernel and its first \(\beta\)-derivative are bounded
 locally by \(C |r|^{2-2d_\beta}(1+|\log|r||)\) on compact
 \(\beta\)-intervals. This proves the claimed regularity of the formula.
 The individual logarithmic divergence at \(4\pi\), including \(z^2\),
-is \(\vol\,\mu^2(2\pi)^{-1}\log(1/\rho)\), in agreement with
+is \(\vol\,(Az)^2(2\pi)^{-1}\log(1/\rho)\), in agreement with
 the plane density of Dirac modes.
 
 We verify that the two actual cutoffs give this finite part. In a
@@ -1512,40 +943,7 @@ As a separate check, evaluating \eqref{eq:latpair} by the discrete
 Fourier transform of \(1/\lambda_a\) with its zero mode omitted and
 \(m_*=1\) gives all nine entries within \(0.00052\) at \(a=1/512\).
 The table measures the response at zero activity. The threshold
-test in Section~\ref{sec:dirac} uses the full trace at nonzero activity.
-
-\section{A criterion at the free fermion point}
-\label{sec:next}
-
-Fix \(z\ne0\) and \(M=40/(A|z|)\). A finite-volume form of the
-Coleman correspondence sufficient at this scale is
-\begin{equation}
- \lim_{a\downarrow0}D_{a,4\pi,z}(T_u(M))=D_{\rm pr}(T_u(M);Az)
-                       \qquad(u\in\U).                       \label{eq:endpoint}
-\end{equation}
-Continuity of the limiting defects transfers a strict inequality
-at the free fermion point to an open interval.
-
-\begin{corollary}
-\label{cor:neighborhood}
-Suppose \eqref{eq:endpoint} holds and the three limits
-\(D_{\beta,z}(T_u(M))=\lim_{a\downarrow0}D_{a,\beta,z}(T_u(M))\)
-exist for each \(\beta\) in an interval about \(4\pi\) and are
-continuous at \(4\pi\). Then \eqref{eq:test} holds for every \(\beta\)
-in a possibly smaller two-sided interval, for meshes sufficiently
-fine for that \(\beta\). With the local continuum identification in
-Theorem~\ref{th:fixed}, the physical gap is at least
-\(A|z|(\log2)/40\) there.
-\end{corollary}
-\begin{proof}
-Set \(\gamma_0=2^{-10}-1.1\,10^{-5}>0\).
-Continuity on three shapes makes their change less than \(\gamma_0/3\).
-At each such \(\beta\), take the mesh small enough that the three cutoff
-errors are less than \(\gamma_0/3\). Proposition~\ref{pr:margin}
-and Theorem~\ref{th:fixed} apply. Even \eqref{eq:endpoint} can be
-weakened to a comparison at \(4\pi\) with error less than
-\(\gamma_0/3\) in each defect.
-\end{proof}
+test of Theorem~\ref{th:main-trace} uses the full trace at nonzero activity.
 
 To isolate the ultraviolet subtraction, proceed as follows.
 For each fixed cutoff define
@@ -1566,58 +964,8 @@ The first two terms have locally uniform limits in \(\beta\), namely
 \(3\log Z_{\rm G}(T;P_\beta)\) and \(z^2 c_2(\beta,T)\).
 The free limit follows from \eqref{eq:free} since doubling preserves
 the aspect ratio and its oscillator factor is independent of \(\beta\).
-Section~\ref{sec:allorders} proves convergence of the six functions
-separately. BW, Theorem~5.1, treats the corresponding quadratic
+BW, Theorem~5.1, treats the corresponding quadratic
 subtraction for compactly supported interactions in the plane.
-
-Alternatively one can work entirely with the cutoff defects. An
-explicit sufficient estimate, together with \eqref{eq:endpoint}, is
-\(\sup_{a,u,\ |\beta-4\pi|\le\eta}
- |\partial_\beta D_{a,\beta,z}(T_u(M))|\le L<\infty\) for the fine
-meshes. Then \(|\beta-4\pi|<\min(\eta,\gamma_0/(2L))\) works with one
-cutoff bound throughout (for \(L=0\), use \(\eta\)). This derivative
-has a direct bosonic observable. Change variables to
-\(\theta=\sqrt\beta\,h\) in \eqref{eq:lattice}, so the common height
-period becomes \(2\pi\). For \(N_T=\vol/a^2\), differentiation gives
-\begin{align}
- \partial_\beta\log Z_a(T)&=-\frac{N_T}{2\beta}
-     +\left\langle \frac1{2\beta^2}\sum_e(\nabla_e\theta)^2
-               +2(\partial_\beta g_a)\sum_x\cos\theta_x
-       \right\rangle_{a,T},                                  \label{eq:response}\\
- \partial_\beta g_a&=g_a\left[-\frac{\log a}{4\pi}
-           +\tfrac12(G^{\rm nn}_{a,m_*}(0)-C_a^{(m_*)}(0,0))\right].
- \notag
-\end{align}
-The Jacobian cancels in \(4\partial_\beta\log Z_a(T)
--\partial_\beta\log Z_a(2T)\). The target is a difference of the
-two expectations, including the activity derivative. A bound on
-each extensive expectation separately loses the cancellation.
-Proposition~\ref{pr:quadratic} controls this difference through
-order \(z^2\), with the zeroth order given by \eqref{eq:free}.
-
-At \(\beta=4\pi\) the quadratic term in \eqref{eq:remainder} is
-\(-2(\log 2)\mu^2\vol/\pi\). On the reference square it is about
-\(-706\), independently of how small \(|z|\) is, since \(|\mu|M=40\).
-The higher orders are essential even to recover the nonnegativity
-of the trace defect. For a cluster of \(N\ge2\) unit charges of total
-charge \(Q\), a simultaneous contraction of all relative positions
-by \(\lambda\) scales its leading integrand times volume by the
-power of \(\lambda\) with exponent
-\[
-       2(N-1)+d_\beta(Q^2-N).
-\]
-For \(\beta<6\pi\) it is positive for every cluster except possibly
-a neutral pair. This follows from \(|Q|\ge1\) for charged clusters
-and \(N\ge4\) for the other neutral clusters. The scale recursion
-below also controls nested and disjoint pair collisions.
-Related constructions treat a finite-support Coleman correspondence
-\cite{BFM}, a massive finite-volume torus field \cite{Pel}, and
-ultraviolet renormalization on bounded convex domains \cite{BRV}.
-Dimock and Hurd study weak-activity ultraviolet stability with an
-infrared cutoff \cite{DH}. Pelaič discusses a gap in their
-cluster-expansion estimate \cite[Section~1.1]{Pel}.
-Sections~\ref{sec:match} and \ref{sec:identify} match the compact
-trace and the plane observables, respectively.
 
 \section{Summing the renormalized finite-volume expansion}
 \label{sec:allorders}
@@ -1907,179 +1255,9 @@ additional distributions on coincident positions.
 Combining Proposition~\ref{pr:entire} with \eqref{eq:free},
 \eqref{eq:c2} and \eqref{eq:remainder} proves existence and continuity
 of \(D_{\beta,z}(T)\) through \(4\pi\) at \emph{every fixed real}
-\(z\). This removes the stability hypothesis of
-Corollary~\ref{cor:neighborhood}.
-
-\section{The interacting torus identity at \texorpdfstring{\(4\pi\)}{4 pi}}
-\label{sec:match}
-
-\begin{theorem}
-\label{th:match}
-At \(\beta=4\pi\), for each fixed rectangular torus and all real
-\(z\ne0\),
-\[
-                \lim_{a\downarrow0}D_{a,4\pi,z}(T)
-                       =D_{\rm pr}(T;Az).
-\]
-\end{theorem}
-\begin{proof}
-We identify the complete Taylor kernels of the normalized trace.
-Use \(\mu=Az\) as expansion variable, and take unit profiles.
-The subtraction for one opposite pair in fermionic units is
-\(B_T(r)=A^{-2}\mathcal C_{4\pi,T}(r)\). Its leading singularity is
-\(1/(4\pi^2|r|^2)\). Proposition~\ref{pr:entire} gives ordinary
-integrable kernels after the matching subtractions. By
-Proposition~\ref{pr:separated} their values almost everywhere are
-the signed spin sum of the corresponding, unnormalized, subtracted
-fermionic moments, divided by \(Z_{\rm G}(T;\sqrt\pi)\).
-
-First consider an invertible flat twist \(\xi\). To reach the odd spin
-we also allow a continuous spatial boundary phase with periodic time.
-Let \(S_\xi\) be the
-inverse of the massless Dirac operator in that twist. In a local flat
-frame its off-diagonal entries have the plane Cauchy poles with
-bounded regular parts. Write \(B_\xi(r)\) for its opposite-density
-two-cycle in the ordering \(+,-\), the absolute square of a chiral
-kernel. The reversed ordering gives \(B_\xi(-r)\). Expanding the
-Wick determinant in permutation cycles, each two-cycle combines
-with the matching subtraction to have weight \(B_\xi-B_T\).
-To see this, fix the longer cycles and the unordered pairs left
-over. Each remaining pair is either a Wick cycle of length two
-or a factor \(-B_T\). Summing those choices gives the product of
-the differences. Singletons vanish. The modified two-cycle is
-\(O(1+|r|^{-1})\) and thus integrable. Each longer cycle of length
-\(j\ge3\) is absolutely integrable. Its kernel is bounded in modulus
-by the product of copies of \(C(1+|r|^{-1})\) on the cycle edges.
-Young's convolution inequality with exponent \(j/(j-1)<2\)
-bounds its rooted integral. Distinct cycles have disjoint labels.
-
-The exponential formula for labelled cycles, or the logarithm of
-the Fredholm determinant near zero, gives this spin's entire
-contribution \(G_\xi\) to the \emph{unnormalized} generating function,
-\begin{align}
- G_\xi(\mu)&=F_\xi(T;0)\exp(q_\xi\mu^2)
-       \prod_{p\in\Gamma_\xi}
-       (1+\mu^2/|p|^2)\exp(-\mu^2/|p|^2),                 \label{eq:canprod}\\
- q_\xi&=\vol\int_T(B_\xi(r)-B_T(r))dr,\qquad
- \Gamma_\xi=\{2\pi((j+\xi_0)/R,(l+\xi_1)/S):j,l\in\Z\}.\notag
-\end{align}
-Indeed odd cycles have vanishing spin trace. For \(j=2h\ge4\),
-the coefficient of \(\mu^{2h}\) in the log after division by
-\(F_\xi(T;0)\) is
-\((-1)^{h-1}\sum_{p\in\Gamma_\xi}|p|^{-2h}/h\), by the two spin
-eigenvalues of \(S_\xi(p)\). Fourier evaluation can first be done
-with heat-smoothed kernels, then by the cycle bound just given.
-The product converges normally on compact \(\mu\)-sets because
-\(\sum |p|^{-4}<\infty\).
-
-We compare its scalar factor with the heat determinant
-\eqref{eq:bessel}. In fixed length units put \(u=\mu^2>0\) and define
-\[
- K_\xi(s)=\sum_{p\in\Gamma_\xi}e^{-s|p|^2},\qquad
- \widehat F_\xi(u)=F_\xi(T;\sqrt u)\exp[-\vol u\log u/(4\pi)] .
-\]
-The exponential removes the common nonanalytic bulk factor.
-Heat differentiation gives
-\[
- \partial_u\log F_\xi(T;\sqrt u)
-       =\int_0^\infty e^{-us}\{K_\xi(s)-\vol/(4\pi s)\}\,ds .
-\]
-One more derivative shows
-\(\partial_u^2\log\widehat F_\xi(u)
-=-\sum_{p\in\Gamma_\xi}(|p|^2+u)^{-2}\).
-At invertible twists \(\log\widehat F_\xi\) and its first derivative
-have finite limits at zero, by splitting the preceding integral at
-\(s=1\) and subtracting the explicit logarithm. Its value at zero is
-the free spin trace in Section~\ref{sec:charges}. This also follows
-by taking the massless limit in the Fock product of
-Section~\ref{sec:dirac}. Thus it has the same canonical product
-as \eqref{eq:canprod}, with a possibly different quadratic coefficient.
-That difference is independent of spin. Indeed for any two invertible
-twists \(\xi,\xi'\),
-\begin{align*}
- (\log\widehat F_\xi-\log\widehat F_{\xi'})'(0)
- &=\lim_{\rho\downarrow0}
-    \left(\sum_{p\in\Gamma_\xi}\frac{e^{-\rho|p|^2}}{|p|^2}
-          -\sum_{p\in\Gamma_{\xi'}}\frac{e^{-\rho|p|^2}}{|p|^2}\right)\\
- &=\vol\int_T(B_\xi-B_{\xi'})(r)\,dr=q_\xi-q_{\xi'} .
-\end{align*}
-The first equality integrates \(K_\xi-K_{\xi'}\), exponentially
-small as \(s\downarrow0\) by periodization. The second is Parseval
-applied after heat smoothing each chiral inverse for time \(\rho/2\).
-In a disk about zero the common smoothed pole is bounded by
-\(C/(|r|+\sqrt\rho)\), and the smoothed regular parts are bounded.
-This follows by cutting off the local pole and heat averaging on
-the plane, with smooth image errors on the smaller disk. The
-difference of the squared kernels is therefore dominated by an
-integrable \(C(1+|r|^{-1})\). We have proved
-\(G_\xi(\mu)=e^{c_T u}\widehat F_\xi(u)\) with one \(c_T\) for all
-invertible twists.
-
-For the periodic-periodic spin let a nonzero twist momentum \(p_0\)
-tend to zero. The free spin trace is \(O(|p_0|^2)\) by the simple
-zero of \(\theta_o\). Removing this one momentum from the inverse
-leaves chiral poles with uniformly bounded regular parts on a fixed
-small disk and bounded kernels off it. For example this follows by
-integrating the short Dirac heat kernel and removing the soft
-eigenfunction in the long heat integral. The removed matrix kernel
-has rank two and size \(O(|p_0|^{-1})\). To justify passage of the
-integrals to this twist, replace it by \(v\) times the same kernel
-multiplied by \(|p_0|\). Every subtracted Wick moment is a polynomial
-of degree at most two in \(v\), by rank two and the determinant
-expansion on every unmatched subset. For \(|v|\le1\) its coefficients
-have uniform integrable majorants by the two-cycle and longer-cycle
-bounds above (or interpolate at \(v=0,\pm1\)). The common pole stays
-fixed for all three choices. At \(v=|p_0|^{-1}\) the free trace
-cancels both possible inverse powers. This gives convergence of the
-integrals by domination and the unnormalized pointwise theta formula.
-To obtain the Taylor series at the odd spin, isolate the soft
-factor in the canonical product for \(\widehat F_\xi\).
-This gives \(F_\xi(T;0)(1+u/|p_0|^2)\) times a locally normally convergent
-hard product and exponential. The exponent after removing
-\(|p_0|^{-2}\) converges by the heat derivative calculation with
-the soft mode omitted. The free trace divided by \(|p_0|^2\) has
-a finite limit by the theta formula (equivalently the zero momentum
-mode product). Continuity at real \(u>0\) follows directly from
-\eqref{eq:bessel}. Thus the odd contribution is the same
-\(e^{c_T u}\widehat F_{\rm PP}(u)\), including its saturated zero modes.
-
-The bosonic function is entire by Proposition~\ref{pr:entire} and
-the projected product is entire in \(\mu\) by the preceding calculation.
-Equality of their Taylor coefficients therefore gives, for \(u>0\),
-\[
- Z_{\rm G}(T;\sqrt\pi)\Phi_T(z)
-     =e^{c_T u-\vol u\log u/(4\pi)}Z_{\rm pr}(T;\mu),
-       \qquad \mu=Az .
-\]
-The shape-dependent quadratic scalar must still be accounted for
-when taking the defect. By \eqref{eq:remainder} the difference
-between the limiting bosonic defect and \(D_{\rm pr}\) is a
-constant multiple of \(u\), since the common area factors cancel.
-To determine the linear term write
-\[
- \log Z_{\rm pr}(T;\sqrt u)=\log Z_{\rm G}(T;\sqrt\pi)
-             +\vol u\log u/(4\pi)+b_T u+O(u^2).
-\]
-Equation~\eqref{eq:bessel} implies
-\(Z_{\rm pr}(2T;\sqrt u)=Z_{\rm pr}(T;2\sqrt u)\).
-The coefficient of \(u\) in its defect is consequently
-\(-2\vol\log 2/\pi\), precisely \eqref{eq:anomaly} in fermionic
-units. This proves equality for all real nonzero \(z\).
-\end{proof}
-
-\begin{corollary}
-\label{cor:periodicproof}
-For fixed \(z\ne0\) there is a two-sided interval about \(4\pi\)
-on which \eqref{eq:test} holds for all sufficiently fine meshes,
-with \(M=40/(A|z|)\). The periodic continuum state on mean-zero
-Weyl tests exists and inherits \eqref{eq:decay}.
-\end{corollary}
-\begin{proof}
-Apply Corollary~\ref{cor:neighborhood} using Proposition~\ref{pr:entire}
-and Theorem~\ref{th:match}. The construction at the start of
-Section~\ref{sec:identify} gives the stated continuum limit and its
-clustering bound at every passing parameter.
-\end{proof}
+\(z\). The heat version of the same expansion has the same limit after
+the quadratic subtraction, while Proposition~\ref{pr:quadratic}
+matches its quadratic defect. This proves \eqref{eq:regulatortorus}.
 
 \section{Identification of the periodic plane state}
 \label{sec:identify}
@@ -2398,7 +1576,9 @@ Hilbert norms with uniformly bounded second moment. Then apply the
 Gaussian exponential-square bound at a sufficiently small coefficient.
 The same argument gives tightness in \(C^1\) and convergence from
 the finite-dimensional Gaussian limits. These bounds justify the
-remaining expectation exactly as in Proposition~\ref{pr:entire}.
+remaining expectation exactly as in Proposition~\ref{pr:entire}. This proves the
+fixed-support regulator comparison \eqref{eq:regulatorplane} in both
+orders of the cutoff and Gaussian mass limits.
 The denominator after subtraction is positive. This proves the
 fixed-\(Q\) comparison without exchanging the thermodynamic and
 ultraviolet limits.
@@ -2442,6 +1622,901 @@ expectation in both laws. Applying the result to all real linear
 combinations of the tests identifies their joint distributions.
 \end{proof}
 
+\subsection{The continuum finite-size criteria}
+
+\begin{corollary}[Criterion below the second collapse threshold]
+\label{cor:sixcriterion}
+For \(0<\beta<6\pi\) and fixed \(z\ne0\), the three limiting defects
+exist and are continuous in the parameters at fixed length. If at some
+\(M>0\) all three are strictly below \(\delta_0\), the BW mean-zero
+field has a unique symmetric stationary mixing real lift. This lift
+is Euclidean invariant and reflection positive, and its vacuum gap
+is at least \((\log 2)/M\).
+\end{corollary}
+\begin{proof}
+Propositions~\ref{pr:quadratic} and~\ref{pr:entire} give the
+fixed-torus limits in \eqref{eq:remainder} and their continuity.
+For \(d_\beta<1\), the neutral-pair singularity \(|x|^{-2d_\beta}\)
+is locally integrable in two dimensions, so the quadratic coefficient
+itself converges before taking the defect.
+Strictness then gives \eqref{eq:test} on fine meshes. Theorem~\ref{th:fixed}
+gives the periodic lattice plane limit and \eqref{eq:decay}.
+Proposition~\ref{pr:ident} identifies this limit on mean-zero tests
+with the BW law.
+A half-period shift makes the torus traces even in \(z\), and
+\cite[Theorem~1.6]{BW} gives the same symmetry for the mean-zero
+plane law. We may take \(z>0\).
+
+Write \(\varphi(f)\) for the real random variable defined by the mean-zero
+field. For real \(f\in C_c^\infty\) with \(\int f=0\),
+\begin{equation}
+ \E e^{s\varphi(f)}
+ \ \le\ \exp\left(\frac{s^2}2
+       \int\frac{|\widehat f(p)|^2}{|p|^2}\frac{d^2p}{(2\pi)^2}\right)
+ \qquad(s\in\R).                                            \label{eq:subg}
+\end{equation}
+In the BW regularization, real Gaussian translation gives the free
+Gaussian moment times the ratio of the partition function with a real
+shift of the field to the unshifted one. Expanding in charges, the
+unshifted weights are nonnegative for \(z>0\), whereas the shift
+multiplies them by phases. This proves the inequality before the
+limits. The variances of the free regularizations are bounded by the
+displayed integral. Apply weak convergence on these tests to bounded
+truncations of the exponential and then increase the truncation.
+
+Height reflection gives mean zero. By \eqref{eq:subg} the covariance
+form is dominated by the massless Gaussian form. By translation
+invariance it has a multiplier \(q\) satisfying
+\begin{equation}
+ \E|\varphi(f)|^2=\int |\widehat f(p)|^2q(p)\frac{d^2p}{(2\pi)^2},
+ \qquad 0\le q(p)\le |p|^{-2}\quad\text{a.e.}               \label{eq:q}
+\end{equation}
+Indeed the Fourier transforms of the mean-zero tests are dense in
+\(L^2(|p|^{-2}d^2p)\). Orthogonality even to
+\(\widehat{-\Delta g}\) for all \(g\in C_c^\infty\) forces the
+orthogonal function to vanish as a tempered distribution. The
+bounded positive contraction representing the polarized form on
+this space commutes with all multipliers \(e^{ipx}\). By the
+spectral theorem for coordinate multiplication it is multiplication
+by a measurable function between zero and one. This proves
+\eqref{eq:q}.
+
+Fix a real even \(\rho\in C_c^\infty(\R^2)\) with integral one.
+Let \(X(x)=\varphi((\partial_1\rho)(\,\cdot-x))\) and
+\(C(x)=\E[X(0)X(x)]\). Truncate both variables to \([-K,K]\)
+with \(K=1+|x|\). These bounded continuous functions of individual
+mean-zero coordinates inherit \eqref{eq:decay} by joint weak
+convergence. Use the coordinate axis in which the separation is
+greatest. For large \(|x|\) the two slabs have distance at least
+\(|x|/\sqrt2-O_\rho(1)\). By \eqref{eq:subg} and Cauchy--Schwarz,
+the error of truncation in the covariance is \(O_\rho(e^{-c_\rho K^2})\).
+Thus \(C\) decays exponentially. Its Fourier transform is \(C^2\)
+with bounded second derivatives and it agrees a.e.\ with
+\[
+               \widehat C(p)=p_1^2|\widehat\rho(p)|^2 q(p).
+\]
+For any \(p_0\ne0\), \eqref{eq:q} bounds the right-hand side by
+\(C_{p_0}p_1^2\) in a neighborhood of \((p_0,0)\). The continuous
+representative satisfies the same bound there, so
+\(\widehat C(p_0,0)=\partial_1\widehat C(p_0,0)=0\), also for
+\(p_0=0\) by continuity. Taylor's formula now gives
+\(|\widehat C(p)|\le C_\rho p_1^2\) near the origin. Since
+\(\widehat\rho(0)=1\), this proves \(q\in L^\infty\) near zero.
+Away from zero use \eqref{eq:q}. In particular
+\begin{equation}
+                \E|\varphi(f)|^2\le C_{\beta,z,M}\|f\|_2^2 .
+                                                               \label{eq:lift}
+\end{equation}
+
+Mean-zero compact tests are dense also in ordinary \(L^2(\R^2)\).
+The linear map \(f\mapsto\varphi(f)\) therefore extends uniquely to
+that space with values in \(L^2\) of the BW probability space.
+Its characteristic functional restricted to \(\mathcal S\) is
+continuous and positive definite, hence defines a probability law
+on \(\mathcal S'\) by the Bochner--Minlos theorem. Its linear
+coordinates have the joint laws of the extension just constructed.
+It inherits height reflection and Euclidean invariance by continuity.
+For a test \(f\) supported in a time slab, choose smooth unit-integral
+bumps \(g_0,g_1\) on the line with \(g_0\) supported in that time
+interval. Then
+\[
+ f_R(x)=f(x)-\left(\int f\right)g_0(x_0)R^{-1}g_1(x_1/R)
+\]
+has zero integral, is supported in the same time slab, and converges
+to \(f\) in \(L^2\). The corresponding Weyl functions converge in
+\(L^2\) of the field by \eqref{eq:lift}. Applying this construction
+in each of two slabs passes \eqref{eq:decay} to their local Weyl
+functions. The same approximation proves OS reflection positivity,
+first for finite linear combinations of positive-time Weyl functions.
+Here the mean-zero law has reflection positivity by the positive
+lattice transfer and local joint convergence.
+
+Finite linear combinations of Weyl functions of real compact tests
+are dense in the local \(L^2\) space. For finitely many coordinates
+this follows by uniqueness of the Fourier transform of a finite
+measure, and cylinder functions are dense. Thus the real field is
+mixing, first for Weyl functions by exponential clustering (using
+Euclidean invariance), then for arbitrary \(L^2\) observables by
+approximation. To see the asserted uniqueness, realize the linear
+\(L^2\) extension from the mean-zero coordinates of any other
+symmetric stationary mixing lift \(\widetilde\varphi\). Denote that
+extension by \(X_f\). For any unit-integral test \(g\) the difference
+\(K=\widetilde\varphi(g)-X_g\) is independent of the choice of
+\(g\), almost surely for each pair of tests, because the two maps
+agree on their mean-zero difference. The construction of \(X\) is
+translation equivariant by \(L^2\) continuity. Consequently \(K\)
+is invariant a.s.\ under unit spatial translation. Mixing implies
+ergodicity for this translation, hence \(K\) is constant. Symmetry
+forces that constant to be zero. This proves uniqueness.
+
+The OS norm is bounded by the ordinary \(L^2\) norm, so positive-time
+Weyl vectors have dense linear span in the OS Hilbert space. Their
+centered time correlations obey the exponential bound just proved,
+with exponent \((\log 2)/M\). If \(T_s\) translates a positive-time
+test forward by \(s\ge0\), reflection gives
+\(\|T_s F\|_{\rm OS}^2=(F,T_{2s}F)_{\rm OS}\).
+Cauchy--Schwarz and iteration, using
+\(\|T_{2^j s}F\|_{\rm OS}\le\|F\|_{L^2}\), imply
+\(\|T_sF\|_{\rm OS}\le\|F\|_{\rm OS}\).
+Translation is strongly continuous on Weyl vectors by
+\eqref{eq:lift}, and hence on the OS space by contractivity.
+Reflection positivity and the spectral argument in
+Theorem~\ref{th:fixed} now give
+\(\spec(H_{\beta,z}|_{\Omega^\perp})\subset[(\log2)/M,\infty)\).
+\end{proof}
+
+For the square alternative in Theorem~\ref{th:main-trace}, apply
+Theorem~\ref{th:onesquare}. Its three rectangle bounds allow
+Proposition~\ref{pr:ident} to identify the continuum plane limit.
+The cylinder correlation estimate at rate \(1/(8M)\) passes to
+mean-zero Weyl tests by joint convergence, and to all real local
+OS vectors by the same-slab approximation in the proof of
+Corollary~\ref{cor:sixcriterion}. This proves both alternatives
+of Theorem~\ref{th:main-trace}.
+
+\section{The mass gap at small frequency}
+\label{sec:small}
+
+Put \(z_\beta=1/(2\beta)\) in fixed length units. The curvature of
+\(-2z_\beta\cos(\sqrt\beta\,h)\) at a minimum is then one. We compare
+the three fixed-torus defects with those of a real Gaussian field of
+mass one and apply Corollary~\ref{cor:sixcriterion}.
+
+Let \(L_{\rm sc}(T;m)\) be the logarithm of the partition function of
+one periodic real Gaussian field of mass \(m>0\), with the plane bulk
+term removed. Write \(K_T(s)=\Tr e^{s\Delta_T}\) for the heat trace.
+The determinant power \(-1/2\) and Poisson summation give
+\begin{align}
+ L_{\rm sc}(T;m)
+ &=\frac12\int_0^\infty \frac{e^{-m^2s}}s
+                \left(K_T(s)-\frac{\vol}{4\pi s}\right)ds \notag\\
+ &=\frac{\vol m}{2\pi}\sum_{(k,l)\in\Z^2\setminus\{0\}}
+       \frac{K_1(md_{kl})}{d_{kl}},\qquad
+       d_{kl}=\sqrt{k^2R^2+l^2S^2}.                         \label{eq:scalardet}
+\end{align}
+Here \(D_{\rm sc}(T;m)=4L_{\rm sc}(T;m)-L_{\rm sc}(2T;m)\).
+On the three rectangles and their doubles,
+\(\vol m^2\le4t^2\) with \(t=m\min(R,S)\). The integral
+\(K_1(v)=v\int_1^\infty e^{-vx}\sqrt{x^2-1}\,dx\) gives
+\(K_1(v)\le e^{-v}(\sqrt{\pi/(2v)}+1/v)\le2e^{-v}\) for \(v\ge2\).
+There are \(8j\) images with \(\max(|k|,|l|)=j\), each with
+\(md_{kl}\ge jt\). Summing the resulting geometric series gives
+\begin{equation}
+ 2L_{\rm sc}(T;m)\le h(t):=\frac{64}{\pi}\frac{t e^{-t}}{1-e^{-t}}
+        \le h(20)<10^{-6}\qquad(t\ge20).                     \label{eq:shell}
+\end{equation}
+
+\begin{proposition}[Massive Gaussian comparison]
+\label{pr:semiclassical}
+For every fixed rectangle,
+\begin{equation}
+ \lim_{\beta\downarrow0}\lim_{a\downarrow0}D_{a,\beta,z_\beta}(T)
+                       =D_{\rm sc}(T;1).                     \label{eq:smallref}
+\end{equation}
+On each fixed torus the joint laws of the mean-zero smeared heights
+in these successive limits are those of the periodic Gaussian field
+of covariance \((-\Delta+1)^{-1}\).
+\end{proposition}
+\begin{proof}
+Write \(d=d_\beta\). Split the free field at heat time \(t\) as in
+\eqref{eq:split}. The short Gaussian field \(X\) is independent of
+the smooth mean-zero long field \(Y_t\), the common height and the
+windings. Their sum, with the windings represented by their affine
+heights, is the remaining field \(\phi\). For \(0<d\le1/4\), the
+absolute integral of the neutral pair kernel with one point fixed
+is \(O(t^{1-d})\) in the continuum by integration of \(r^{1-2d}\)
+up to distance \(\sqrt t\). On the lattice the same bound holds
+with \(\sqrt{t+a^2}\) in place of \(\sqrt t\), by Lemma~\ref{lem:short}.
+The higher cumulants satisfy \eqref{eq:tree}. Hence the ordinary
+interacting trace, after removal of the free lattice bulk term,
+has a limit \(\mathcal Z_\beta(T)\) at each fixed \(\beta\) in this
+range. Equivalently, one can restore the convergent quadratic
+coefficient in Proposition~\ref{pr:entire}. The free reference trace
+in the limit is \(Z_{\rm G}(T;P_\beta)\) from \eqref{eq:free}.
+
+Let \(t=\beta^4<1\), and write \(V_T\) for the integrated cosine
+interaction at activity \(z_\beta\) in the BW normalization.
+Uniformly in the remaining field,
+\begin{align*}
+ \log \E_X e^{V_T(X+\phi)}
+   &=\frac{b_{t,T}}{\beta}\int_T\cos(\sqrt\beta\,\phi)\,dx
+       +O_T(z_\beta^2 t^{1-d}),\\
+ b_{t,T}&=t^{-d/2}\exp\left[-\frac\beta2
+          \int_0^t\sum_{v\in\Gamma_T\setminus\{0\}}p_s^\infty(v)\,ds\right],
+\end{align*}
+where \(\Gamma_T=R\Z\times S\Z\) is the period lattice and
+\(p_s^\infty(v)=(4\pi s)^{-1}e^{-|v|^2/(4s)}\). The
+coefficient comes from the plane diagonal heat integral from
+\(\varepsilon^2\) to \(t\), and the remaining heat images. For the
+error, sum \eqref{eq:tree} from \(n=3\) and use the unweighted
+two-point estimate. The series ratio is bounded by
+\(C z_\beta t^{1-d/2}=o(1)\), with a constant uniform at \(d=0\).
+The displayed error tends to zero. Write \(b=b_{t,T}\). Then
+\(b=1+O_T(\beta|\log\beta|)\), and
+\(\beta^{-1}|b-t^{-d/2}|=o_T(1)\) by the image bound.
+
+Extract \(\exp(b\vol/\beta)\) from the conditional weight. The
+remaining cosine weight is at most one, up to \(e^{o_T(1)}\).
+Put \(B=(1+|\log\beta|)^2\) and take the common height \(u\)
+in \([-P_\beta/2,P_\beta/2)\). The free probability of nonzero
+winding is \(O_T(e^{-c_T/\beta})\). For the smooth field \(Y_t\)
+in \eqref{eq:split},
+\[
+            \mathbb P(\|Y_t\|_\infty>B)=O_{T,N}(\beta^N)
+                      \qquad\text{for every }N.
+\]
+Indeed its point variance is \(O_T(1+|\log t|)\), by summing
+\(e^{-t|p|^2}/(\vol |p|^2)\) over the nonzero dual momenta.
+A grid of spacing \(t^3\) has polynomial size in \(t^{-1}\).
+At its points use the Gaussian tail at \(B/2\). By the Fourier
+series and Minkowski's inequality,
+\(\|\|\nabla Y_t\|_\infty\|_{L^q}\le C_{T,q}t^{-1}\) for fixed
+\(q\). Markov's inequality at \(t^{-2}\) controls interpolation
+from the grid to the whole torus to any desired polynomial order.
+
+At zero winding and \(\|Y_t\|_\infty\le B\), if \(|u|>2B\) the
+distance of \(u+Y_t(x)\) from \(P_\beta\Z\) is at least
+\(|u|-B\). The elementary quadratic lower bound on
+\(1-\cos\theta\) in terms of distance to \(2\pi\Z\) bounds the
+extracted weight by \(e^{-c_T B^2}\). For \(|u|\le2B\), Taylor's
+formula gives the extracted weight as
+\[
+   \exp\left[-\frac b2\int_T(u+Y_t)^2\,dx+O_T(\beta B^4)+o_T(1)\right].
+\]
+The integrated Gaussian weight at zero winding, with \(du/P_\beta\)
+extended to the real line, is
+\[
+ J_{\beta,T}=\frac1{P_\beta}\sqrt{\frac{2\pi}{b\vol}}
+       \prod_{p\in\Gamma_T^*\setminus\{0\}}
+       \left(1+\frac{b e^{-t|p|^2}}{|p|^2}\right)^{-1/2},
+ \qquad \Gamma_T^*=2\pi(R^{-1}\Z\times S^{-1}\Z).
+\]
+Here \(\int_T Y_t=0\). Since \(\log(1+x)\le x\), the variance sum
+above gives \(J_{\beta,T}\ge c_T\beta^{C_T}\). Consequently all the
+discarded weights are \(o(J_{\beta,T})\). For the Gaussian comparison
+the \(u\)-integral factorizes, so the same tail bounds apply also
+after extending \(u\) to the line. This proves relative convergence
+of the integrals and convergence in total variation of the low-field
+laws to their respective quadratic approximations.
+
+Write \(\pi_0\) for the free probability of zero winding. Poisson
+summation in \eqref{eq:free} gives the exact factor
+\[
+  \frac{Z_{\rm G}(T;P_\beta)\pi_0}{P_\beta}
+        =\frac{|\eta(iR/S)|^{-2}}{\sqrt{2\pi R/S}} .
+\]
+Combining it with \(J_{\beta,T}\), replacing \(b\) by one in the
+quadratic integral costs \(O_T(|b-1|(1+|\log t|))=o(1)\) in its
+logarithm. We obtain
+\begin{align}
+ \log\mathcal Z_\beta(T)
+  &=\vol\,t^{-d/2}/\beta +\log G_t(T;1)+o_T(1),             \label{eq:smalltrace}\\
+ G_t(T;m)&=\frac{|\eta(iR/S)|^{-2}}{Rm}
+    \prod_{p\in\Gamma_T^*\setminus\{0\}}
+        \left(1+\frac{m^2 e^{-t|p|^2}}{|p|^2}\right)^{-1/2} .
+ \notag
+\end{align}
+The first term in \eqref{eq:smalltrace} cancels in the defect.
+
+We verify the remaining determinant normalization. Write
+\(\mathcal D g=4g(T)-g(2T)\) and
+\(K_T(s)=\sum_{p\in\Gamma_T^*}e^{-s|p|^2}\).
+For \(0<w=m^2\le1\), the derivative of
+\(-2\mathcal D\log G_t(T;\sqrt w)\) is
+\(\mathcal D\sum_p e^{-t|p|^2}/(|p|^2+w e^{-t|p|^2})\).
+Replacing \(w e^{-t|p|^2}\) in the denominator by \(w\) costs \(o_T(1)\)
+uniformly in \(w\), by summable domination of the nonzero mode
+errors by \((1-e^{-t|p|^2})/|p|^4\). The resulting sum is
+\(e^{tw}\int_t^\infty e^{-ws}\mathcal D K_T(s)\,ds\).
+In the derivative of \(-2\mathcal D L_{\rm sc}\) the same integral
+runs from zero without the prefactor, by \eqref{eq:scalardet}.
+Poisson summation cancels the zero image in
+\(\mathcal D K_T\), leaving \(O_T(s^{-1}e^{-c_T/s})\) at zero,
+and \(\mathcal D K_T(s)\) is bounded at infinity.
+The derivative difference therefore tends uniformly to zero even
+as \(w\downarrow0\), using \(e^{tw}-1=O(tw)\).
+To fix the integration constant at \(w=0\), take the images of zero
+time winding in \eqref{eq:scalardet} separately. For nonzero time
+winding keep the spatial Fourier modes in the heat trace. Integrating
+in heat time and summing the time windings gives
+\[
+ e^{L_{\rm sc}(T;m)}
+ =\exp\!\left[\frac{Rm}{\pi}\sum_{l\ge1}\frac{K_1(lSm)}{l}\right]
+     \prod_{j\in\Z}\left(1-e^{-R\sqrt{m^2+(2\pi j/S)^2}}\right)^{-1}.
+\]
+Since \(uK_1(u)\) decreases from one, the exponent tends to
+\(\pi R/(6S)\). The \(j=0\) factor is asymptotic to \(1/(Rm)\),
+and the remaining factors converge to the massless oscillator
+product. Thus \(Rm\,e^{L_{\rm sc}(T;m)}\to|\eta(iR/S)|^{-2}\),
+which also equals \(\lim_{m\downarrow0}Rm\,G_t(T;m)\) at fixed \(t\).
+The integration constants agree. Integration in \(w\) proves
+\eqref{eq:smallref}.
+
+In the quadratic comparison the nonzero-mode covariance of the low
+field is \((|p|^2 e^{t|p|^2}+b)^{-1}\), which converges to the
+unit-mass covariance on smooth tests. The contribution \(X(f)\) of
+the fast field has tilted second moment at most
+\((f,C_t f)\le t\|f\|_2^2\). To see this at either cutoff, translate
+the fast Gaussian in its exponential moment. The partition function
+is maximal at zero shift by the nonnegative neutral charge weights
+and the positive winding characteristic, as in \eqref{eq:phaseinc}.
+Taking the cutoff limit in the characteristic-function error gives
+the assertion for the full smeared heights.
+\end{proof}
+
+\begin{theorem}[Small-frequency gap and its leading constant]
+\label{th:smallgap}
+There is a \(\beta_{\rm s}>0\) such that, for \(0<\beta<\beta_{\rm s}\)
+and every \(z\ne0\), the BW plane law on mean-zero tests has a unique
+symmetric stationary mixing real lift. Its OS gap in BW units satisfies
+\begin{equation}
+  m_{\rm SG}(\beta,z)\ge\frac{\log 2}{40}
+                           (2\beta|z|)^{1/y_\beta},\qquad
+  \lim_{\beta\downarrow0}
+       \frac{m_{\rm SG}(\beta,z)}{(2\beta|z|)^{1/y_\beta}}=1 .
+                                                               \label{eq:smallmass}
+\end{equation}
+\end{theorem}
+\begin{proof}
+At \(z=z_\beta\) and \(M=40\), \eqref{eq:shell} gives
+\(\max_u |D_{\rm sc}(T_u(M);1)|\le5h(20)/2<2.5\,10^{-6}\).
+Proposition~\ref{pr:semiclassical} leaves a strict margin for
+all sufficiently small \(\beta>0\). Corollary~\ref{cor:sixcriterion}
+gives the first bound at this activity.
+
+For the sharp lower limit, fix \(0<\epsilon<1\). On a square of
+side \(M\), \eqref{eq:shell} gives
+\(|D_{\rm sc}(T(M,M);1)|=O(M e^{-M})\).
+Choose \(M\) so large that this is strictly less than
+\(64^{-1}e^{-(1-\epsilon)M}\), and all three defects are strictly
+below \(\delta_0\). Both strict bounds pass first to sufficiently
+small \(\beta\), then to sufficiently fine lattices at that \(\beta\).
+The first inequality of \eqref{eq:iteration}, with the actual
+initial square defect, gives a cylinder ratio at length \(2^kM\)
+at most \(e^{-(1-\epsilon)a}\) for one lattice step. The other
+two shapes give convergence of local expectations as before.
+Thus \(\liminf_{\beta\downarrow0}m_{\rm SG}(\beta,z_\beta)\ge1\).
+
+For the upper limit the three tests at \(M=40\) give the local
+dyadic comparison error \(Ce^{-c2^k}\) uniformly in small \(\beta\).
+At fixed \(k\) apply Proposition~\ref{pr:semiclassical}, then let
+\(k\to\infty\). The unit-mass Gaussian torus covariances tend
+to the plane covariance by their heat kernels, so the BW plane
+Weyl laws on mean-zero tests tend to those of the unit-mass Gaussian.
+If along some sequence the gaps were at least \(1+\epsilon\), the
+centered OS time correlation of \(F=\sin(\varphi(f))\), for each
+real mean-zero \(f\) supported at positive times, would be at most
+\(e^{-(1+\epsilon)s}\) at time \(s\). This follows from
+\(\|F\|_{\rm OS}\le1\), and the bound passes to the Gaussian limit.
+Take \(f=\partial_1 g\) with \(g\) a product of two nonzero
+nonnegative smooth compact bumps, supported at positive times.
+Writing \(\omega_p=\sqrt{1+p^2}\), the reflected Gaussian covariance is
+\[
+ c(s)=\int_\R\frac{e^{-s\omega_p}}{2\omega_p}
+   \left|\int_0^\infty e^{-\omega_p v}\widehat f(v,p)\,dv\right|^2
+                 \frac{dp}{2\pi},
+\]
+where the hat is the spatial Fourier transform. The squared factor
+is positive for sufficiently small \(p\ne0\). A compact band with
+\(\omega_p<1+\epsilon/2\) gives
+\(c(s)\ge c_\epsilon e^{-(1+\epsilon/2)s}\). The Gaussian sine
+correlation is \(e^{-\operatorname{Var}\varphi(f)}\sinh c(s)\),
+contradicting the proposed upper bound for large \(s\). This gives
+the matching upper limit. Finally \eqref{eq:gapscaling} with \(z_0=z_\beta\)
+multiplies the gap by \((2\beta|z|)^{1/y_\beta}\) at activity \(z\).
+\end{proof}
+
+This proves Theorem~\ref{th:main-smallgap}.
+
+\section{The free fermion trace at \texorpdfstring{\(\beta=4\pi\)}{beta = 4 pi}}
+\label{sec:dirac}
+
+In BW coordinates \(x=x_1+ix_0\),
+\(\partial=(\partial_1-i\partial_0)/2\),
+\(\bar\partial=(\partial_1+i\partial_0)/2\), the Dirac operator and
+its signed mass are
+\begin{equation}
+ \not\!\partial+\mu=
+ \begin{pmatrix}\mu&2\bar\partial\\ 2\partial&\mu\end{pmatrix},
+ \qquad \mu=Az,\quad A=4\pi e^{-\gamma/2},                 \label{eq:mu}
+\end{equation}
+where \(\gamma\) is Euler's constant. This is the mass in the plane
+correspondence of BW, Theorem~1.1. On the torus let
+\(\xi=(\xi_0,\xi_1)\), with \(0=\mathrm P\) (periodic) and
+\(1/2=\mathrm A\) (antiperiodic), and use time as the first index.
+The determinant of one complex Dirac field in spin structure \(\xi\),
+with the common plane bulk term removed, is \(F_\xi=\exp H_\xi\), where
+\begin{align}
+ H_\xi(T;\mu)
+ &=-\frac{\vol |\mu|}{\pi}\!
+ \sum_{(k,l)\in\Z^2\setminus\{0\}}
+ \frac{\cos(2\pi(k\xi_0+l\xi_1))}{d_{kl}}\,
+ K_1(|\mu|d_{kl}),\qquad d_{kl}=\sqrt{k^2R^2+l^2S^2}.
+                                                               \label{eq:bessel}
+\end{align}
+Indeed the determinant in each momentum mode is \(p^2+\mu^2\).
+In periodic spin the heat formula \eqref{eq:scalardet} therefore
+gives \(H_{\rm PP}(T;\mu)=-2L_{\rm sc}(T;|\mu|)\).
+Twisting the two periods multiplies each heat image by its character.
+Pairing opposite images gives the cosine in \eqref{eq:bessel}
+and the bound \(|H_\xi(T;\mu)|\le 2L_{\rm sc}(T;|\mu|)\).
+See also \cite[Eq.~(80)]{DMW}.
+
+The candidate for the one-period boson is the ordinary trace
+\begin{equation}
+ Z_{\rm pr}(T;\mu)=
+ \tfrac12\big(F_{\rm AA}+F_{\rm PA}+F_{\rm AP}-F_{\rm PP}\big).
+                                                               \label{eq:project}
+\end{equation}
+For fixed space spin \(\xi_1\), time \(\mathrm A\) takes the Fock trace
+and time \(\mathrm P\) inserts fermion parity. With positive massive
+determinants and even Fock vacua, \eqref{eq:project} keeps even
+particle number in the spatially antiperiodic sector and odd particle
+number in the spatially periodic sector. This is the massive
+projection proposed by Klassen--Melzer \cite[\S4.3]{KM}. The sum is
+positive and symmetric under exchanging the axes. All four
+\(F_\xi\) tend to one as both periods grow at fixed aspect ratio.
+The sign in \eqref{eq:project} consequently leaves one vacuum.
+Changing it to a plus would leave two and would give a limiting
+defect \(3\log 2\). 
+
+\begin{proposition}[A certified margin]
+\label{pr:margin}
+Write \(D_{\rm pr}=4\log Z_{\rm pr}(T;\mu)-\log Z_{\rm pr}(2T;\mu)\).
+For \(|\mu|M\ge40\),
+\begin{equation}
+       \max_{u\in\U}|D_{\rm pr}(T_u(M))|<1.1\,10^{-5}<2^{-16}.
+                                                               \label{eq:margin}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put \(t=|\mu|\min(R,S)\). On the six rectangles \(t\ge20\), so
+\eqref{eq:shell} gives \(|H_\xi|\le h(t)\le h(20)<10^{-6}\) for
+every spin.
+The coefficients in \eqref{eq:project} sum to one and have absolute
+sum two. Consequently \(|Z_{\rm pr}-1|\le2(e^{h(t)}-1)\) and
+\(|\log Z_{\rm pr}|\le-\log(1-2(e^{h(t)}-1))<2.1\,10^{-6}\).
+Use this bound four times on \(T\) and once on \(2T\).
+\end{proof}
+
+One can also certify passage at \(|\mu|M=22\), and failure at \(20\).
+Let \(H_*\) be the positive sum bounding \(|H_\xi|\) in
+\eqref{eq:bessel}, with the character replaced by one.
+For the two nonsquare shapes the longer period is at least twice the
+shorter one. Retaining the two shortest images gives
+\[
+ H_*\le \frac{8t}{\pi}K_1(t)+B(t),\qquad
+ B(t)=\frac{t e^{-2t}}{\pi}\left(24+\frac{64}{1-e^{-t}}\right).
+\]
+Here \(B(t)\) bounds the six other images in the first shell and
+all shells \(j\ge2\). The signed spin average of each image character
+is \(1\) if both image indices are even and \(-1\) otherwise. Thus
+the linear part of \(Z_{\rm pr}-1\) has absolute value at most
+\(H_*\), and its nonlinear remainder is at most \(e^{H_*}H_*^2\).
+At \(t\ge11\) the Bessel upper bound used in \eqref{eq:shell} gives \(H_*<2.2\,10^{-4}\)
+on the nonsquares. At \(t\ge22\) the bound \eqref{eq:shell} gives
+\(H_*<1.26\,10^{-7}\) on any of the shapes. Applying the latter to
+the square and to every double gives
+\(\max_u |D_{\rm pr}(T_u(M))|<8.85\,10^{-4}\)
+for \(|\mu|M\ge22\). For the rectangle \(T(2M,M/2)\) at
+\(|\mu|M=20\), the two shortest images contribute
+\(8tK_1(t)/\pi\) with positive sign to the linear part, with \(t=10\).
+Using \(K_1(t)\ge e^{-t}\sqrt{\pi/(2t)}\) from the same integral,
+the linear lower bound \(8tK_1(t)/\pi-B(t)\), and the remainder
+bound gives \(\log Z_{\rm pr}(T)>4.55\,10^{-4}\).
+Equation~\eqref{eq:shell} on \(2T\) then yields
+\(D_{\rm pr}(T)>1.8\,10^{-3}>\delta_0\).
+
+The numerical values of \(D_{\rm pr}\) exhibit the dependence on
+aspect ratio.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(|\mu|M\)& \(T(M,M)\)& \(T(M/2,M)\)& \(T(2M,M/2)\)\\
+\midrule
+20 & \(5.9933\,10^{-8}\)& \(9.4976\,10^{-4}\)& \(1.8995\,10^{-3}\)\\
+22 & \(8.4924\,10^{-9}\)& \(3.6531\,10^{-4}\)& \(7.3062\,10^{-4}\)\\
+24 & \(1.1988\,10^{-9}\)& \(1.4000\,10^{-4}\)& \(2.8000\,10^{-4}\)\\
+32 & \(4.6259\,10^{-13}\)& \(2.9394\,10^{-6}\)& \(5.8788\,10^{-6}\)\\
+40 & \(1.7310\,10^{-16}\)& \(5.9924\,10^{-8}\)& \(1.1985\,10^{-7}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproduction one may sum \eqref{eq:bessel} over
+\(\max(|k|,|l|)\le16\). The discarded absolute tail is bounded by
+\((64/\pi)t e^{-17t}/(1-e^{-t})\). Small differences can be retained
+by summing \(F_\xi-1=\operatorname{expm1}(H_\xi)\) and evaluating
+\(\log Z_{\rm pr}=\operatorname{log1p}(Z_{\rm pr}-1)\).
+An independent evaluation uses the Fock product at fixed \(\xi_1\),
+\begin{align*}
+ E_{\xi_1}^{\rm vac}(S)&=\frac{2|\mu|}{\pi}
+    \sum_{l\ge1}\frac{\cos(2\pi l\xi_1)}{l}K_1(lS|\mu|),\\
+ H_\xi&=-R E_{\xi_1}^{\rm vac}(S)
+   +2\sum_{j\in\Z}\log\!\left(1-e^{2\pi i\xi_0}
+     e^{-R\sqrt{\mu^2+(2\pi(j+\xi_1)/S)^2}}\right).
+\end{align*}
+Both formulas give the displayed digits. At \(|\mu|M=20\) the
+square passes the test while the most elongated rectangle fails.
+
+\section{Bosonic charge coefficients at the free fermion point}
+\label{sec:charges}
+
+Use the Jacobi functions with periods \(1,\tau\), where \(\tau=iR/S\),
+\[
+ \theta_{\alpha b}(v)=
+  \sum_{m\in\Z}e^{\pi i\tau(m+\alpha)^2+2\pi i(m+\alpha)(v+b)},
+ \qquad \theta_o=\theta_{1/2,1/2},\qquad
+ E_T(x)=S\,\frac{\theta_o(x/S)}{\theta_o'(0)} .
+\]
+Thus \(E_T(x)=x+O(x^3)\). Consider distinct positive insertions
+\(x_1,\ldots,x_k\) and negative insertions \(y_1,\ldots,y_k\), in
+complex coordinates as in \eqref{eq:mu}. Put
+\[
+ v=S^{-1}\sum_{i=1}^k(x_i-y_i),\qquad
+ Q_T=
+ \frac{\prod_{i<j}|E_T(x_i-x_j)E_T(y_i-y_j)|^2}
+      {\prod_{i,j}|E_T(x_i-y_j)|^2},\qquad b_*=2e^{-\gamma/2}.
+\]
+
+\begin{proposition}
+\label{pr:separated}
+At \(P=\sqrt\pi\), the unnormalized compact Gaussian trace with the
+\(2k\) BW vertices is
+\begin{equation}
+ \frac{b_*^{2k}Q_T}{2|\eta(\tau)|^2}
+   \left(|\theta_{00}(v)|^2+|\theta_{0,1/2}(v)|^2
+        +|\theta_{1/2,0}(v)|^2-|\theta_o(v)|^2\right).        \label{eq:theta}
+\end{equation}
+It equals \(A^{2k}\) times the projected unnormalized massless
+Dirac trace with \(k\) insertions of each chiral density at these
+points. This includes \(k=0\). Unbalanced bosonic insertions vanish
+by the common-height integral.
+\end{proposition}
+
+\begin{proof}
+The mean-zero periodic Green function of \(-\Delta\) is
+\[
+ G_T(x)=-\frac1{2\pi}\log|E_T(x)|
+               +\frac{(\Im(x/S))^2}{2t}+c_T .
+\]
+The theta quasi-periods, logarithmic singularity and
+\(-\Delta G_T=\delta_{\{0\}}-1/\vol\) determine it up to \(c_T\),
+where \(\delta_{\{0\}}\) denotes the Dirac measure at the origin.
+At the diagonal its heat regularization
+\(G_{T,\varepsilon}=e^{\varepsilon^2\Delta}G_T\) is
+\(-(\log\varepsilon+\log b_*)/(2\pi)+c_T+o(1)\).
+Indeed a planar heat step of time \(\varepsilon^2\) has mean log
+radius \(\log\varepsilon+\log2-\gamma/2\). In the neutral Gaussian
+moment the \(c_T\)'s cancel, giving
+\(b_*^{2k}Q_T e^{2\pi(\Im v)^2/t}\).
+The spatial and temporal windings multiply this moment by their
+characters. In \eqref{eq:free} Poisson summation replaces the momentum
+sum by the sum over temporal windings, with prefactor \(1/\sqrt{2t}\).
+Aside from \(b_*^{2k}Q_T/|\eta|^2\), the result is
+\begin{align*}
+ &\frac{e^{2\pi(\Im v)^2/t}}{\sqrt{2t}}
+ \sum_{p,l\in\Z}e^{-\pi(tp^2+l^2/t)/2}
+                 e^{2\pi i(p\Re v+l\Im v/t)}\\
+ &\hspace{12mm}=\sum_{p,\nu\in\Z}
+  e^{-\pi t(p^2/2+2\nu^2)+2\pi i p\Re v-4\pi\nu\Im v}.
+\end{align*}
+This is the half-sum of four squared theta functions in
+\eqref{eq:theta}. Indeed, in \(|\theta_{\alpha b}|^2\) set
+\(p=m-m'\), \(\nu=(m+m'+2\alpha)/2\). The sum over \(b\) for
+\(\alpha=0\) retains even \(p\), and the difference for \(\alpha=1/2\)
+retains odd \(p\). Both give \(\nu\in\Z\).
+
+For an invertible spin structure, the massless complex Dirac trace is
+\(|\theta_{\alpha b}(0)|^2/|\eta|^2\), by the fermion mode product
+and Jacobi's triple product. The characteristics are
+\(\alpha=\xi_1-1/2,\ b=1/2-\xi_0\) modulo integers. Its chiral
+kernel, with the other chirality
+given by the conjugate up to the argument order, is
+\[
+ \frac1{2\pi}\frac{\theta_{\alpha b}(x/S)}
+                        {\theta_{\alpha b}(0)E_T(x)}.
+\]
+It is determined by its pole and its two spin multipliers. The
+elliptic Cauchy identity for the kernel without \(1/(2\pi)\) has
+determinant
+\[
+ \frac{\theta_{\alpha b}(v)}{\theta_{\alpha b}(0)}
+ \frac{\prod_{i<j}E_T(x_i-x_j)E_T(y_j-y_i)}
+      {\prod_{i,j}E_T(x_i-y_j)} .
+\]
+Indeed both sides have the same multipliers in \(x_k\) and their
+residues at \(x_k=y_j\) agree by induction from \(k=1\).
+Their difference is entire with periodic modulus, hence constant.
+A nontrivial spin multiplier forces that constant to vanish
+\cite[Cor.~4.7]{RS}. Applying the identity to the two chiral blocks
+and multiplying by the free trace gives
+\[
+       (2\pi)^{-2k}Q_T\,|\theta_{\alpha b}(v)|^2/|\eta|^2 .
+\]
+For the periodic-periodic spin take the limit of nonzero flat twists
+in this unnormalized formula. This retains the saturated zero modes
+even though the free trace itself vanishes at zero mass. The odd
+characteristic is precisely this spin structure. Multiplying by
+\((2\pi b_*)^{2k}=A^{2k}\) and projecting gives \eqref{eq:theta}.
+\end{proof}
+
+In the expansion of \(e^{z\int(V_++V_-)}\), the common weight for
+these configurations is \(z^{2k}/(k!)^2\). Thus the sign and the mass
+conversion in \eqref{eq:project} agree at every order away from
+coincident points. For \(k=1\) the odd term is already nonzero at
+generic separation. The finite-volume expansion of Section~\ref{sec:allorders} controls
+the integrals through coincident insertions.
+
+\section{A criterion at the free fermion point}
+\label{sec:next}
+
+Fix \(z\ne0\) and \(M=40/(A|z|)\). A finite-volume form of the
+Coleman correspondence sufficient at this scale is
+\begin{equation}
+ \lim_{a\downarrow0}D_{a,4\pi,z}(T_u(M))=D_{\rm pr}(T_u(M);Az)
+                       \qquad(u\in\U).                       \label{eq:endpoint}
+\end{equation}
+Continuity of the limiting defects transfers a strict inequality
+at the free fermion point to an open interval.
+
+\begin{corollary}
+\label{cor:neighborhood}
+Suppose \eqref{eq:endpoint} holds. Then \eqref{eq:test} holds for every \(\beta\)
+in a possibly smaller two-sided interval, for meshes sufficiently
+fine for that \(\beta\). With the local continuum identification in
+Theorem~\ref{th:fixed}, the physical gap is at least
+\(A|z|(\log2)/40\) there.
+\end{corollary}
+\begin{proof}
+Set \(\gamma_0=2^{-10}-1.1\,10^{-5}>0\).
+The continuity in Corollary~\ref{cor:sixcriterion} on three shapes
+makes their change less than \(\gamma_0/3\).
+At each such \(\beta\), take the mesh small enough that the three cutoff
+errors are less than \(\gamma_0/3\). Proposition~\ref{pr:margin}
+and Theorem~\ref{th:fixed} apply. Even \eqref{eq:endpoint} can be
+weakened to a comparison at \(4\pi\) with error less than
+\(\gamma_0/3\) in each defect.
+\end{proof}
+
+Alternatively one can work entirely with the cutoff defects. An
+explicit sufficient estimate, together with \eqref{eq:endpoint}, is
+\(\sup_{a,u,\ |\beta-4\pi|\le\eta}
+ |\partial_\beta D_{a,\beta,z}(T_u(M))|\le L<\infty\) for the fine
+meshes. Then \(|\beta-4\pi|<\min(\eta,\gamma_0/(2L))\) works with one
+cutoff bound throughout (for \(L=0\), use \(\eta\)). This derivative
+has a direct bosonic observable. Change variables to
+\(\theta=\sqrt\beta\,h\) in \eqref{eq:lattice}, so the common height
+period becomes \(2\pi\). For \(N_T=\vol/a^2\), differentiation gives
+\begin{align}
+ \partial_\beta\log Z_a(T)&=-\frac{N_T}{2\beta}
+     +\left\langle \frac1{2\beta^2}\sum_e(\nabla_e\theta)^2
+               +2(\partial_\beta g_a)\sum_x\cos\theta_x
+       \right\rangle_{a,T},                                  \label{eq:response}\\
+ \partial_\beta g_a&=g_a\left[-\frac{\log a}{4\pi}
+           +\tfrac12(G^{\rm nn}_{a,m_*}(0)-C_a^{(m_*)}(0,0))\right].
+ \notag
+\end{align}
+The Jacobian cancels in \(4\partial_\beta\log Z_a(T)
+-\partial_\beta\log Z_a(2T)\). The target is a difference of the
+two expectations, including the activity derivative. A bound on
+each extensive expectation separately loses the cancellation.
+Proposition~\ref{pr:quadratic} controls this difference through
+order \(z^2\), with the zeroth order given by \eqref{eq:free}.
+
+At \(\beta=4\pi\) the quadratic term in \eqref{eq:remainder} is
+\(-2(\log 2)\mu^2\vol/\pi\). On the reference square it is about
+\(-706\), independently of how small \(|z|\) is, since \(|\mu|M=40\).
+The higher orders are essential even to recover the nonnegativity
+of the trace defect. For a cluster of \(N\ge2\) unit charges of total
+charge \(Q\), a simultaneous contraction of all relative positions
+by \(\lambda\) scales its leading integrand times volume by the
+power of \(\lambda\) with exponent
+\[
+       2(N-1)+d_\beta(Q^2-N).
+\]
+For \(\beta<6\pi\) it is positive for every cluster except possibly
+a neutral pair. This follows from \(|Q|\ge1\) for charged clusters
+and \(N\ge4\) for the other neutral clusters. The scale recursion in Lemma~\ref{lem:short} also controls
+nested and disjoint pair collisions.
+Related constructions treat a finite-support Coleman correspondence
+\cite{BFM}, a massive finite-volume torus field \cite{Pel}, and
+ultraviolet renormalization on bounded convex domains \cite{BRV}.
+Dimock and Hurd study weak-activity ultraviolet stability with an
+infrared cutoff \cite{DH}. Pelaič discusses a gap in their
+cluster-expansion estimate \cite[Section~1.1]{Pel}.
+
+
+\section{The interacting torus identity at \texorpdfstring{\(4\pi\)}{4 pi}}
+\label{sec:match}
+
+\begin{theorem}
+\label{th:match}
+At \(\beta=4\pi\), for each fixed rectangular torus and all real
+\(z\ne0\),
+\[
+                \lim_{a\downarrow0}D_{a,4\pi,z}(T)
+                       =D_{\rm pr}(T;Az).
+\]
+\end{theorem}
+\begin{proof}
+We identify the complete Taylor kernels of the normalized trace.
+Use \(\mu=Az\) as expansion variable, and take unit profiles.
+The subtraction for one opposite pair in fermionic units is
+\(B_T(r)=A^{-2}\mathcal C_{4\pi,T}(r)\). Its leading singularity is
+\(1/(4\pi^2|r|^2)\). Proposition~\ref{pr:entire} gives ordinary
+integrable kernels after the matching subtractions. By
+Proposition~\ref{pr:separated} their values almost everywhere are
+the signed spin sum of the corresponding, unnormalized, subtracted
+fermionic moments, divided by \(Z_{\rm G}(T;\sqrt\pi)\).
+
+First consider an invertible flat twist \(\xi\). To reach the odd spin
+we also allow a continuous spatial boundary phase with periodic time.
+Let \(S_\xi\) be the
+inverse of the massless Dirac operator in that twist. In a local flat
+frame its off-diagonal entries have the plane Cauchy poles with
+bounded regular parts. Write \(B_\xi(r)\) for its opposite-density
+two-cycle in the ordering \(+,-\), the absolute square of a chiral
+kernel. The reversed ordering gives \(B_\xi(-r)\). Expanding the
+Wick determinant in permutation cycles, each two-cycle combines
+with the matching subtraction to have weight \(B_\xi-B_T\).
+To see this, fix the longer cycles and the unordered pairs left
+over. Each remaining pair is either a Wick cycle of length two
+or a factor \(-B_T\). Summing those choices gives the product of
+the differences. Singletons vanish. The modified two-cycle is
+\(O(1+|r|^{-1})\) and thus integrable. Each longer cycle of length
+\(j\ge3\) is absolutely integrable. Its kernel is bounded in modulus
+by the product of copies of \(C(1+|r|^{-1})\) on the cycle edges.
+Young's convolution inequality with exponent \(j/(j-1)<2\)
+bounds its rooted integral. Distinct cycles have disjoint labels.
+
+The exponential formula for labelled cycles, or the logarithm of
+the Fredholm determinant near zero, gives this spin's entire
+contribution \(G_\xi\) to the \emph{unnormalized} generating function,
+\begin{align}
+ G_\xi(\mu)&=F_\xi(T;0)\exp(q_\xi\mu^2)
+       \prod_{p\in\Gamma_\xi}
+       (1+\mu^2/|p|^2)\exp(-\mu^2/|p|^2),                 \label{eq:canprod}\\
+ q_\xi&=\vol\int_T(B_\xi(r)-B_T(r))dr,\qquad
+ \Gamma_\xi=\{2\pi((j+\xi_0)/R,(l+\xi_1)/S):j,l\in\Z\}.\notag
+\end{align}
+Indeed odd cycles have vanishing spin trace. For \(j=2h\ge4\),
+the coefficient of \(\mu^{2h}\) in the log after division by
+\(F_\xi(T;0)\) is
+\((-1)^{h-1}\sum_{p\in\Gamma_\xi}|p|^{-2h}/h\), by the two spin
+eigenvalues of \(S_\xi(p)\). Fourier evaluation can first be done
+with heat-smoothed kernels, then by the cycle bound just given.
+The product converges normally on compact \(\mu\)-sets because
+\(\sum |p|^{-4}<\infty\).
+
+We compare its scalar factor with the heat determinant
+\eqref{eq:bessel}. In fixed length units put \(u=\mu^2>0\) and define
+\[
+ K_\xi(s)=\sum_{p\in\Gamma_\xi}e^{-s|p|^2},\qquad
+ \widehat F_\xi(u)=F_\xi(T;\sqrt u)\exp[-\vol u\log u/(4\pi)] .
+\]
+The exponential removes the common nonanalytic bulk factor.
+Heat differentiation gives
+\[
+ \partial_u\log F_\xi(T;\sqrt u)
+       =\int_0^\infty e^{-us}\{K_\xi(s)-\vol/(4\pi s)\}\,ds .
+\]
+One more derivative shows
+\(\partial_u^2\log\widehat F_\xi(u)
+=-\sum_{p\in\Gamma_\xi}(|p|^2+u)^{-2}\).
+At invertible twists \(\log\widehat F_\xi\) and its first derivative
+have finite limits at zero, by splitting the preceding integral at
+\(s=1\) and subtracting the explicit logarithm. Its value at zero is
+the free spin trace in Section~\ref{sec:charges}. This also follows
+by taking the massless limit in the Fock product of
+Section~\ref{sec:dirac}. Thus it has the same canonical product
+as \eqref{eq:canprod}, with a possibly different quadratic coefficient.
+That difference is independent of spin. Indeed for any two invertible
+twists \(\xi,\xi'\),
+\begin{align*}
+ (\log\widehat F_\xi-\log\widehat F_{\xi'})'(0)
+ &=\lim_{\rho\downarrow0}
+    \left(\sum_{p\in\Gamma_\xi}\frac{e^{-\rho|p|^2}}{|p|^2}
+          -\sum_{p\in\Gamma_{\xi'}}\frac{e^{-\rho|p|^2}}{|p|^2}\right)\\
+ &=\vol\int_T(B_\xi-B_{\xi'})(r)\,dr=q_\xi-q_{\xi'} .
+\end{align*}
+The first equality integrates \(K_\xi-K_{\xi'}\), exponentially
+small as \(s\downarrow0\) by periodization. The second is Parseval
+applied after heat smoothing each chiral inverse for time \(\rho/2\).
+In a disk about zero the common smoothed pole is bounded by
+\(C/(|r|+\sqrt\rho)\), and the smoothed regular parts are bounded.
+This follows by cutting off the local pole and heat averaging on
+the plane, with smooth image errors on the smaller disk. The
+difference of the squared kernels is therefore dominated by an
+integrable \(C(1+|r|^{-1})\). We have proved
+\(G_\xi(\mu)=e^{c_T u}\widehat F_\xi(u)\) with one \(c_T\) for all
+invertible twists.
+
+For the periodic-periodic spin let a nonzero twist momentum \(p_0\)
+tend to zero. The free spin trace is \(O(|p_0|^2)\) by the simple
+zero of \(\theta_o\). Removing this one momentum from the inverse
+leaves chiral poles with uniformly bounded regular parts on a fixed
+small disk and bounded kernels off it. For example this follows by
+integrating the short Dirac heat kernel and removing the soft
+eigenfunction in the long heat integral. The removed matrix kernel
+has rank two and size \(O(|p_0|^{-1})\). To justify passage of the
+integrals to this twist, replace it by \(v\) times the same kernel
+multiplied by \(|p_0|\). Every subtracted Wick moment is a polynomial
+of degree at most two in \(v\), by rank two and the determinant
+expansion on every unmatched subset. For \(|v|\le1\) its coefficients
+have uniform integrable majorants by the two-cycle and longer-cycle
+bounds above (or interpolate at \(v=0,\pm1\)). The common pole stays
+fixed for all three choices. At \(v=|p_0|^{-1}\) the free trace
+cancels both possible inverse powers. This gives convergence of the
+integrals by domination and the unnormalized pointwise theta formula.
+To obtain the Taylor series at the odd spin, isolate the soft
+factor in the canonical product for \(\widehat F_\xi\).
+This gives \(F_\xi(T;0)(1+u/|p_0|^2)\) times a locally normally convergent
+hard product and exponential. The exponent after removing
+\(|p_0|^{-2}\) converges by the heat derivative calculation with
+the soft mode omitted. The free trace divided by \(|p_0|^2\) has
+a finite limit by the theta formula (equivalently the zero momentum
+mode product). Continuity at real \(u>0\) follows directly from
+\eqref{eq:bessel}. Thus the odd contribution is the same
+\(e^{c_T u}\widehat F_{\rm PP}(u)\), including its saturated zero modes.
+
+The bosonic function is entire by Proposition~\ref{pr:entire} and
+the projected product is entire in \(\mu\) by the preceding calculation.
+Equality of their Taylor coefficients therefore gives, for \(u>0\),
+\[
+ Z_{\rm G}(T;\sqrt\pi)\Phi_T(z)
+     =e^{c_T u-\vol u\log u/(4\pi)}Z_{\rm pr}(T;\mu),
+       \qquad \mu=Az .
+\]
+The shape-dependent quadratic scalar must still be accounted for
+when taking the defect. By \eqref{eq:remainder} the difference
+between the limiting bosonic defect and \(D_{\rm pr}\) is a
+constant multiple of \(u\), since the common area factors cancel.
+To determine the linear term write
+\[
+ \log Z_{\rm pr}(T;\sqrt u)=\log Z_{\rm G}(T;\sqrt\pi)
+             +\vol u\log u/(4\pi)+b_T u+O(u^2).
+\]
+Equation~\eqref{eq:bessel} implies
+\(Z_{\rm pr}(2T;\sqrt u)=Z_{\rm pr}(T;2\sqrt u)\).
+The coefficient of \(u\) in its defect is consequently
+\(-2\vol\log 2/\pi\), precisely \eqref{eq:anomaly} in fermionic
+units. This proves equality for all real nonzero \(z\).
+\end{proof}
+
+\begin{corollary}
+\label{cor:periodicproof}
+For fixed \(z\ne0\) there is a two-sided interval about \(4\pi\)
+on which \eqref{eq:test} holds for all sufficiently fine meshes,
+with \(M=40/(A|z|)\). The periodic continuum state on mean-zero
+Weyl tests exists and inherits \eqref{eq:decay}.
+\end{corollary}
+\begin{proof}
+Apply Corollary~\ref{cor:neighborhood} using Proposition~\ref{pr:entire}
+and Theorem~\ref{th:match}. The construction at the start of
+Section~\ref{sec:identify} gives the stated continuum limit and its
+clustering bound at every passing parameter.
+\end{proof}
+
 \section{The mass gap near the free fermion point}
 \label{sec:gap}
 
@@ -2474,7 +2549,9 @@ At \(4\pi\) uniqueness identifies the lift with the BMW field
 \cite[Theorem~1.12]{BMW}.
 \end{proof}
 
-\section{Height susceptibility throughout the stable range}
+This proves Theorem~\ref{th:main-neargap}.
+
+\section{Height susceptibility and the spectral representation}
 \label{sec:stable}
 
 \begin{theorem}[Localization below the first collapse threshold]
@@ -2508,8 +2585,7 @@ Proposition~\ref{pr:entire} and \eqref{eq:remainder}. Here
 Theorem~\ref{th:fixed} gives clustering on that lattice, and the
 identification argument of Section~\ref{sec:identify} gives its
 plane susceptibility. The cell comparison then gives
-\eqref{eq:stablesusc} at \(\beta\). The target traces at \(\beta\)
-enter separately in Section~\ref{sec:positivecharges}.
+\eqref{eq:stablesusc} at \(\beta\). 
 
 Fix such a \(\beta'\). The following Gaussian comparison retains
 the short-distance logarithmic coefficient of \(\theta\) at \(\beta\).
@@ -2773,6 +2849,8 @@ in the lift. The two bounds on the multiplier follow from
 \eqref{eq:q} and \eqref{eq:stablesusc}.
 \end{proof}
 
+This proves Theorem~\ref{th:main-susceptibility}(i).
+
 \begin{corollary}[Long-wavelength charge screening]
 \label{cor:stablescreen}
 Let \(\rho_{\rm ch}=\sum_i\sigma_i\delta_{x_i}\) be the signed
@@ -2818,510 +2896,6 @@ close to zero. Thus a bounded height susceptibility is compatible
 with a zero OS gap. Estimate~\eqref{eq:stablecost} makes the three
 defects small for the auxiliary lattice. Inequality
 \eqref{eq:stableorder} transfers a variance to the target.
-Section~\ref{sec:replicabound} shows that exponential decay of the
-height two-point function suffices for the target vacuum gap.
-Section~\ref{sec:selfdualheight} supplies this decay at \(2\pi\).
-
-\subsection{A positive charge test for the target traces}
-\label{sec:positivecharges}
-
-There is a direct finite-integral test on the target side of this
-comparison. Put \(d=d_\beta<1,\ y=2-d\), \(T=T_u(1)\),
-\(x=|z|M^y\). With the prime form, \(v\) and \(Q_T\) of
-Section~\ref{sec:charges} and the winding characteristic
-of \eqref{eq:pair}, define \(a_0(T)=1\) and
-\[
- a_n(T)=\frac{b_*^{2dn}}{(n!)^2}
- \int_{T^{2n}} Q_T^d\,e^{2\pi d(\Im v)^2/t}W_{\beta,T}(Sv)
-                           \,d\mathbf x\,d\mathbf y,\qquad
- \Xi_T(x)=\sum_{n\ge0}a_n(T)x^{2n}.
-\]
-The Gaussian calculation in Proposition~\ref{pr:separated} at
-general \(d\) gives this formula before the positions are integrated.
-Poisson summation in the two windings gives \(0<W_{\beta,T}\le1\).
-In particular \(a_n(T)>0\). Below the first threshold the quadratic
-subtraction in Proposition~\ref{pr:entire} is itself integrable.
-Restoring it gives the unrenormalized coefficients above by the
-all-orders convergence in that proposition. Dilation then gives
-\begin{equation}
- D_{\beta,z}(T_u(M))=
- 3\log Z_{\rm G}(T;P_\beta)
-       +4\log\Xi_T(x)-\log\Xi_T(2^y x).
- \label{eq:stablepositive}
-\end{equation}
-In particular only the three unit shapes enter the charge integrals.
-
-\begin{proposition}[A finite upper bound for a target defect]
-\label{pr:stablepositive}
-For the three even theta characteristics \(j\), let
-\[
- K_j(r)=\frac{\theta_j(r/S)}{\theta_j(0)E_T(r)},\qquad
- h_t=\min_{v\bmod(\Z+\tau\Z)}e^{-2\pi(\Im v)^2/t}
-                  \sum_j|\theta_j(v)/\theta_j(0)|^2 .
-\]
-Choose \(d<d_1<1\), put \(\kappa=d/d_1\), and set
-\[
- \alpha=2-\kappa,\qquad
- B=e^\kappa b_*^{2d}|T|^2
-       \left(\max_j |T|^{-1}\int_T|K_j(r)|^{2d_1}\,dr\right)^\kappa.
-\]
-Then \(h_t>0,\ B<\infty\). Write
-\(P_N(x)=\sum_{n=0}^N a_n(T)x^{2n}\). For \(x\ge0\) and
-\(Bx^2<(N+2)^\alpha\), set
-\[
- R_N(x)=\frac{3h_t^{-d}(Bx^2)^{N+1}}
- {((N+1)!)^\alpha[1-Bx^2/(N+2)^\alpha]} .
-\]
-For any \(m\ge0\) the right-hand side of \eqref{eq:stablepositive}
-is bounded above by
-\[
-     3\log Z_{\rm G}(T;P_\beta)+4\log(P_N(x)+R_N(x))
-                        -\log P_m(2^y x).
-\]
-The infimum of these bounds over admissible \(N,m\) equals the
-actual defect at \(x\).
-\end{proposition}
-\begin{proof}
-The expression minimized in \(h_t\) is continuous and periodic by
-theta quasiperiodicity. The even theta functions have their zeros
-at distinct half-periods by the Jacobi product, so the minimum is
-positive. The only pole of each kernel on the torus is simple and
-\(2d_1<2\). The elliptic Cauchy identity from Section~\ref{sec:charges}
-and \((\sum_j u_j)^d\le\sum_j u_j^d\) for \(u_j\ge0\) give
-\[
- Q_T^d e^{2\pi d(\Im v)^2/t}
-            \le h_t^{-d}\sum_j|\det[K_j(x_i-y_l)]_{i,l=1}^n|^{2d}.
-\]
-Give each position uniform probability on \(T\). For fixed
-\(\mathbf y\), Hadamard's row bound gives
-\[
- \E_{\mathbf x}|\det K_j|^{2d_1}
- \le\left[|T|^{-1}\int_T
-          \Big(\sum_l |K_j(x-y_l)|^2\Big)^{d_1}\,dx\right]^n
- \le\left[n |T|^{-1}\int_T |K_j|^{2d_1}\right]^n .
-\]
-This bound is uniform in \(\mathbf y\). Jensen bounds the
-\(2d\)-moment by the \(\kappa\)-th power of the displayed bound.
-Restore the integration volume \(|T|^{2n}\) and use
-\(n^n\le e^n n!\). This gives
-\(a_n(T)\le3h_t^{-d}B^n/(n!)^\alpha\) for \(n\ge1\).
-The ratio of consecutive terms of this majorant beyond \(N+1\)
-is at most \(Bx^2/(N+2)^\alpha\). Summing the tail bounds the
-numerator in \eqref{eq:stablepositive}, and positivity bounds the
-denominator from below. Both bounds converge at every fixed \(x\).
-\end{proof}
-
-One sufficient large-particle estimate can also be stated without
-a bulk pressure. Set \(b_n(T)=\sum_{k_1+\cdots+k_4=n}
-a_{k_1}(T)\cdots a_{k_4}(T)\), with \(k_i\ge0\). If at a given
-\(\beta\) each of the three shapes satisfies
-\begin{equation}
-   \liminf_{n\to\infty}\frac{2^{2yn}a_n(T)}{b_n(T)}
-             > e^{-\delta_0} Z_{\rm G}(T;P_\beta)^3,         \label{eq:canonicalratio}
-\end{equation}
-then the BW real vacuum has a positive mass gap at that \(\beta\).
-Indeed \(\Xi_T(2^y x)/\Xi_T(x)^4\) is the average of these ratios
-with probability weights \(b_n(T)x^{2n}/\Xi_T(x)^4\).
-Every fixed finite set of indices has vanishing weight as
-\(x\to\infty\), since all coefficients are positive. Thus
-\eqref{eq:canonicalratio} implies the strict test for all three
-shapes at a common finite \(x\), giving the gap by
-Corollary~\ref{cor:sixcriterion}.
-
-At the interior value \(\beta=2\pi\) the ratio in
-\eqref{eq:canonicalratio} is \(8^n a_n/b_n\). In the order of
-\eqref{eq:shapes} its three required lower thresholds lie in
-\[
- (7.9921,7.9922),\qquad (23.6415,23.6416),\qquad
- (534.9913,534.9914).
-\]
-Indeed \(P_\beta^2=2\pi\) and \eqref{eq:free} gives
-\(Z_{\rm G}=\theta_{00}(0)^2/|\eta(it)|^2\) at
-\(t=1,1/2,4\), respectively. For example, put \(q=e^{-\pi t}\)
-and keep the terms through \(N=20\) in the theta sum and in
-the logarithm of the eta product. The respective absolute
-remainders are at most \(2q^{(N+1)^2}/(1-q^{2N+3})\) and
-\(q^{2(N+1)}/[(1-q^2)(1-q^{2(N+1)})]\), which give the
-displayed enclosures. In particular, truncating the doubled trace
-at three charge pairs can never certify the elongated rectangle,
-at any activity. For \(n\ge1\), one has \(b_n\ge4a_n\). Hence
-\[
- \frac{P_3(2^y x)}{\Xi_T(x)^4}
- \le\max_{0\le n\le3}\frac{8^n a_n}{b_n}\le128 .
-\]
-Proposition~\ref{pr:stablepositive} controls the error at arbitrary
-order. A passing bound on the full ratios at the intervening
-couplings remains to be proved.
-
-\subsection{Separation by a half-period level}
-\label{sec:dirichletlevel}
-
-Use the nearest-neighbor regulator \eqref{eq:lattice} with fixed
-boundary angular height zero and the activity \(g_a\) of
-\eqref{eq:tuning} at \(|z|\). For \(z<0\) the angular coordinate here
-is \(\sqrt\beta\,\varphi-\pi\), so the boundary always selects a
-minimum of the potential. Join adjacent vertex values by conditionally
-independent Brownian bridges with variance parameter \(\beta\) on
-the edge time interval \([0,1]\). This interpolation leaves the vertex
-law unchanged. A domain \(D\) may have cuts inside edges, with zero
-boundary values at the cuts. Write \(\E^0_{D,a}\) for its expectation
-and extend the vertex field by zero off \(D\). For a real smooth
-compactly supported \(f\), let \(f_{a,x}\) be its integral over the
-mesh cell centered at \(x\) and put
-\(\theta_a(f)=\sum_x f_{a,x}\theta_x\).
-
-\begin{proposition}[Dirichlet susceptibility and half-period levels]
-\label{pr:dirichletlevel}
-Fix \(0<\beta<4\pi\), \(z\ne0\), and set
-\(K^\theta_{\beta,z}=\beta K_\beta |z|^{-2/y_\beta}\) as in
-\eqref{eq:stablesusc}. For every fixed bounded square \(B\),
-\begin{equation}
- \limsup_{a\downarrow0}\ \sup_{D\subset B}
-           \E^0_{D,a}\theta_a(f)^2
-       \le K^\theta_{\beta,z}\|f\|_2^2 .                    \label{eq:dirichletsusc}
-\end{equation}
-The domains in the supremum are cable domains with finitely many
-boundary points. The test \(f\) may have nonzero integral.
-
-Let \(v\ge0\) be smooth with integral one and support in \((-1,1)^2\),
-and let \(v_R(x)=R^{-2}v(x/R)\). Take a square \(D=(-L,L)^2\)
-with zero boundary values on its lattice approximation, where \(L>R\).
-For \(u\in\pi\mathbb Z\setminus\{0\}\), let \(E_u\) be the event
-that every cable path from the boundary to any vertex with
-\((v_R)_{a,x}>0\) meets the level \(\theta=u\). Then
-\begin{equation}
- \limsup_{a\downarrow0}\Pr^0_{D,a}(E_u)
-       \le \frac{K^\theta_{\beta,z}\|v\|_2^2}{u^2 R^2}.
-                                                               \label{eq:levelshield}
-\end{equation}
-If \(L>3R\), let \(p_a(L,R)\) be the probability of a left-to-right
-crossing of \([-3R,3R]\times[R,3R]\) on which \(|\theta|\ge\pi\).
-Use rectangles with endpoints rounded symmetrically to the mesh.
-Then
-\begin{equation}
- \limsup_{a\downarrow0}p_a(L,R)
-       \le \left(\frac{2K^\theta_{\beta,z}\|v\|_2^2}
-                            {\pi^2R^2}\right)^{1/4}.
-                                                               \label{eq:highcrossing}
-\end{equation}
-\end{proposition}
-\begin{proof}
-Choose a smooth \(w\) of integral one supported at positive distance
-from \(B\) and from \(\operatorname{supp} f\), outside both.
-Put \(f_0=f-w\int f\). At all sufficiently small meshes
-\(\theta_a(f_0)=\theta_a(f)\) in every \(D\subset B\).
-First give the free lattice plane a mass \(m>0\). Its Dirichlet
-restriction to \(D\) has smaller covariance as a quadratic form
-on all the vertex tests. Indeed, extending by zero embeds its
-Cameron--Martin space isometrically in the plane cable energy
-space, including the mass term on vertices. Minimizing the cable
-energy between consecutive specified values gives the usual lattice
-energy, with conductance divided by the remaining edge fraction at
-a cut.
-
-Compare these two Gaussians with identical positive cosine activities
-on a finite square \(Q\supset B\). Vertices outside \(D\) contribute
-only a constant on the Dirichlet side. The cosine comparison
-\cite[Eq.~(3.27)]{BW} for the test \(t f_0\), expanded at \(t=0\),
-bounds the Dirichlet second moment by the plane second moment.
-Send \(m\downarrow0\) at fixed \(Q,a\). The right side has the
-massless, uniform-phase limit on the mean-zero test \(f_0\).
-It is independent of \(D\), so the same bound holds for the
-supremum in \eqref{eq:dirichletsusc}. The fixed-support regulator
-comparison in the proof of Proposition~\ref{pr:ident} gives the
-BW second moment as \(a\downarrow0\) at fixed \(Q\). Gaussian
-domination \eqref{eq:subg} on \(f_0\) gives uniform integrability
-in these limits and as \(Q\uparrow\R^2\).
-Theorem~\ref{th:stableloc} now bounds the result by
-\(K^\theta_{\beta,z}(\|f\|_2^2+|\int f|^2\|w\|_2^2)\).
-Broadening and translating \(w\) outside the two fixed supports
-makes its squared norm tend to zero.
-
-For \(u>0\), explore the component of \(\{\theta<u\}\) reachable
-from the boundary, stopping each cable branch when it first hits
-\(u\). Start from every boundary vertex. The event \(E_u\) is
-measurable in this exploration. On it all the test vertices are
-behind the stopped branches or have value \(u\). Conditional on
-the exploration, each remaining component has the original
-interaction and boundary value \(u\). To see this, expose an edge
-from a known endpoint. At a first hit, Brownian strong Markov
-factorization leaves the heat kernel on the remaining segment
-started at \(u\). Reaching a new vertex exposes its value and
-leaves the other incident segments with that endpoint. The vertex
-weights at all unrevealed vertices stay in the remaining integral.
-This procedure takes at most two explorations from the endpoints
-of each edge. Reflection \(\theta\mapsto2u-\theta\) preserves the
-remaining density since \(2u\in2\pi\mathbb Z\). Thus on \(E_u\)
-the conditional expectation of \(\theta_a(v_R)\) is \(u\).
-Conditional Jensen gives
-\(u^2\Pr^0_{D,a}(E_u)\le\E^0_{D,a}\theta_a(v_R)^2\).
-Equation~\eqref{eq:dirichletsusc} proves \eqref{eq:levelshield}.
-Height reflection gives the result for \(u<0\).
-
-For \eqref{eq:highcrossing}, the absolute heights on the cables
-are positively associated under zero boundary values. Here is a
-finite-dimensional verification. Subdivide the edges, denote the
-absolute values at the observed points by \(r_i\), and let \(J_{ij}>0\)
-be the Gaussian bond coefficient in the term \(J_{ij}\theta_i\theta_j\).
-Summing the signs gives a product of one-site factors times the
-Ising partition function with couplings \(J_{ij}r_i r_j\).
-For \(i\ne j\) the mixed \(r_i,r_j\) derivative of its logarithm is
-a sum with nonnegative coefficients of Ising bond expectations
-and covariances of two bonds. These are nonnegative by the two
-Griffiths inequalities. The absolute-value density therefore
-satisfies the FKG lattice condition. Increasing dyadic subdivisions
-detect the minimum of the continuous absolute height on each edge,
-which gives the association for the crossing events.
-
-Take long-way crossings in the four rotations of the stated
-rectangle. Their probability of simultaneous occurrence is at
-least \(p_a(L,R)^4\) by association and rotation invariance.
-In each corner square the horizontal and vertical crossings
-intersect. Their union contains a circuit around \((-R,R)^2\)
-on which the height has one sign and absolute value at least \(\pi\).
-A path from the zero boundary to the support of \(v_R\) must
-therefore hit \(\pi\) or, for the opposite sign of the circuit,
-\(-\pi\). The union bound and \eqref{eq:levelshield} prove the claim.
-\end{proof}
-
-\begin{proposition}[Opposite height levels in the plane regulator]
-\label{pr:oppositelevels}
-Take two disjoint boxes containing nonnegative smooth tests \(v_+,v_-\)
-of integral one in their interiors. Fix \(u_+>u_-\) in \(\pi\mathbb Z\).
-In the first box let \(C_+\) be the event of a nearest-neighbor vertex
-circuit of heights at least \(u_+\) surrounding the test vertices.
-Define \(C_-\) in the second box with heights at most \(u_-\).
-Use the fixed-support plane lattice approximation from the proof of
-Proposition~\ref{pr:ident}, choosing the real representative by a
-unit average in the exterior of both boxes, taken modulo \(2\pi\)
-in \([-\pi,\pi)\). Write \(\limsup_{\rm reg}\) for the successive
-upper limits as the zero-winding free torus exhausts the plane,
-\(a\downarrow0\) at fixed interaction square \(Q\), and then
-\(Q\uparrow\R^2\), in that order. For \(0<\beta<4\pi\) one has
-\begin{equation}
- \limsup_{\rm reg}\Pr(C_+\cap C_-)
- \le \exp\!\left[-\frac{(u_+-u_-)^2}
-           {2\beta\|v_+-v_-\|_{\dot H^{-1}(\R^2)}^2}\right],
-                                                               \label{eq:oppositelevels}
-\end{equation}
-where \(\|f\|_{\dot H^{-1}}^2=(f,(-\Delta)^{-1}f)\).
-In particular, for parallel test strips of length \(\ell\), width
-\(w\), and transverse separation of order \(w\), one can take
-translated unit averages for which the upper bound at
-\(u_\pm=\pm\pi\) is \(\exp[-c\ell/(\beta w)]\) with \(c>0\)
-independent of \(\ell,w,\beta,z\).
-\end{proposition}
-\begin{proof}
-Condition on the exterior, which fixes the representative without
-restricting the real heights in the boxes. Reveal both box boundaries.
-From the first boundary explore through vertices of height \(<u_+\),
-revealing their neighbors and stopping each branch at heights
-\(\ge u_+\). In the second box reverse the inequalities. Every
-remaining component in the first box has boundary heights at least
-\(u_+\). Its conditional mean at each vertex is at least \(u_+\).
-Indeed, for constant boundary \(u_+\) the mean is \(u_+\) by
-reflection. Increasing the boundary values tilts this law by the
-exponential of a linear form with nonnegative coefficients, and the
-nearest-neighbor Gaussian bonds give the FKG lattice condition.
-The same argument bounds the remaining means in the second box
-from above by \(u_-\).
-
-On \(C_+\cap C_-\) no test vertex can have been reached through
-the respective strict sublevel or superlevel from the boundary.
-The exploration-measurable event that every test vertex is either
-unrevealed or stopped at the prescribed inequality thus contains
-\(C_+\cap C_-\). On this larger event the conditional mean of
-\(\theta_a(v_+-v_-)\) is at least \(u_+-u_-\).
-For \(t>0\), conditional Jensen bounds
-\(e^{t(u_+-u_-)}\Pr(C_+\cap C_-)\) by
-\(\E e^{t\theta_a(v_+-v_-)}\). The test has sum zero, so this last
-observable is independent of the representative. Gaussian domination
-\eqref{eq:subg} bounds it by the free exponential moment, uniformly
-in \(Q\). The free quadratic form converges to
-\(\beta\|v_+-v_-\|_{\dot H^{-1}}^2\) by the mean-zero Fourier
-formula. Optimizing \(t\) proves \eqref{eq:oppositelevels}.
-
-For the strips take \(v_+(x_1,x_2)=(\ell w)^{-1}
-v(x_1/\ell,x_2/w)\) with a fixed smooth unit average supported
-inside the unit square. Translate it by \(3w\) in the second
-coordinate to obtain \(v_-\). Their difference is the derivative
-in that coordinate of the integral of the translates along the
-segment. Consequently
-\(\|v_+-v_-\|_{\dot H^{-1}}\le 3w\|v_+\|_2
-=3\|v\|_2\sqrt{w/\ell}\), as claimed. This estimate also holds
-when the cosine activity is zero, by the same Gaussian calculation.
-\end{proof}
-
-There is also a one-circuit bound in this plane approximation.
-For \(u_+>0\) choose the exterior average against
-\(w_S(x)=S^{-2}w(x/S)\) with \(w\) a smooth, nonnegative unit
-average supported in \(1<|x|<2\). Denote its principal value by
-\(b_S\). In the limits \(\limsup_{\rm reg}\) followed by
-\(S\to\infty\), \(\E b_S^2\to0\) by \eqref{eq:macrophase} and
-boundedness of \(b_S\). The one-box exploration and conditional
-Jensen give \(u_+^2\Pr(C_+)\le\E\theta_a(v_+)^2\). Since
-\(\theta_a(v_+)=\theta_a(v_+-w_S)+b_S\), the triangle inequality
-in mean square and Theorem~\ref{th:stableloc} yield
-\[
- \limsup_{S\to\infty}\limsup_{\rm reg}\Pr(C_+)
-          \le K^\theta_{\beta,z}\|v_+\|_2^2/u_+^2 .
-\]
-
-The neutral covariance involves the level zero. In the finite
-zero-boundary model of Proposition~\ref{pr:dirichletlevel} there
-is the exact identity
-\[
- \E^0_{D,a}[\theta_x\theta_y]
- =\E^0_{D,a}\!\left[|\theta_x\theta_y|\,
-      \mathbf1_{\{x\ \mathrm{connected\ to}\ y\
-                         \mathrm{in}\ \{\theta\ne0\}\}}\right].
-\]
-Indeed, condition on the absolute vertex heights. Given the signs,
-a bridge between vertices of equal sign avoids zero with probability
-\(1-e^{-2|\theta_i\theta_j|/\beta}\) on a full edge, by Brownian
-reflection. These are the bond probabilities in the Ising expansion
-used in Proposition~\ref{pr:replicabound}, so the signs of the
-resulting components are independent and fair.
-
-One can exclude a long connection confined between consecutive
-half-period levels in a representation of this same covariance.
-Replace each full edge by \(N\) parallel independent bridges,
-conditional on its endpoints, each of variance parameter \(N\beta\).
-The product of their endpoint heat kernels gives the original bond
-density up to a constant. For endpoints \(s,t>0\), the probability
-that at least one bridge avoids zero is
-\[
-  1-\big(e^{-2st/(N\beta)}\big)^N=1-e^{-2st/\beta}.
-\]
-The edge states are independent conditional on the vertex heights,
-so the entire level-zero connectivity relation on vertices has
-the same conditional law as before, also for negative signs.
-
-Fix an interval of height values of width \(\pi\), translated to
-\((0,\pi)\) in the following calculation. For endpoints
-\(s,t\in(0,\pi)\), the probability that a single bridge stays in
-this interval is at most
-\[
- (1-e^{-2st/(N\beta)})
- (1-e^{-2(\pi-s)(\pi-t)/(N\beta)})
- \le \frac{\pi^4}{4N^2\beta^2}.
-\]
-Indeed, staying above zero is increasing in the bridge and staying
-below \(\pi\) is decreasing. The bridge is positively associated,
-as follows from the Gaussian bond density on every subdivision.
-Brownian reflection gives the two marginal probabilities, and
-\(s(\pi-s),t(\pi-t)\le\pi^2/4\) gives the last bound. For other
-endpoints the confinement probability is zero. Thus, conditional
-on arbitrary vertex heights, the probability that a specified bond
-offers any confined bridge is at most \(q_N=\pi^4/(4N\beta^2)\).
-Choose \(N\) so that \(\rho=6\sqrt{q_N}<1\). Let \(A_n(x)\) be the
-event that a simple \(n\)-bond path starting at \(x\) offers a
-confined bridge on at least half its bonds. There are at most
-\(4\cdot3^{n-1}\) paths and at most \(2^n\) choices of bonds on
-each. Independence across bonds gives
-\[
- \Pr(A_n(x)\mid\text{vertex heights})
-      \le 4\cdot 3^{n-1}2^n q_N^{n/2}=\tfrac43\,\rho^n .
-\]
-In a fixed box even the sum over starting vertices and
-\(n\ge R/a\) tends to zero exponentially in \(R/a\) at fixed
-\(R>0\). Outside this exceptional event, any such simple positive
-path reaches \(\pi\) or higher on more than half its bonds. Those
-contacts need not form a connected path at height at least \(\pi\),
-as required in
-\eqref{eq:highcrossing}. Equation~\eqref{eq:oppositelevels}
-requires two surrounding circuits at distinct heights. An
-exponential bound on the height-weighted connectivity through
-both height ranges, or directly on the neutral plane two-point
-function, remains to be proved.
-
-\section{The square criterion and spectral estimates}
-\label{sec:onesquare}
-
-\subsection{A single-square criterion}
-
-\begin{theorem}[One square at one physical length]
-\label{th:onesquare}
-Let \(0<\beta<6\pi\), \(z\ne0\), and \(T=T(M,M)\). If
-\begin{equation}
-             D_{\beta,z}(T)<\log(5/4),                       \label{eq:onesquare}
-\end{equation}
-then the symmetric mixing BW real vacuum has an OS gap at least
-\(1/(8M)\). At the cutoff it suffices to have the single directional
-inequality \(2\log Z_a(M,2M)-\log Z_a(2M,2M)\le\log(5/4)\) on all
-sufficiently fine admissible meshes. These tests use the canonical
-partition functions of Section~\ref{sec:lattice}.
-\end{theorem}
-\begin{proof}
-Use the positive transfers of Section~\ref{sec:lattice} and the
-directional defects \(p,q\) of Theorem~\ref{th:fixed}. If the
-normalized eigenvalue weights of a cylinder are \(t_i\ge0\),
-\(\sum_i t_i=1\), its directional defect is \(p=-\log\sum_i t_i^2\).
-After doubling the propagation length, its defect \(p'\) obeys
-\[
-  1-e^{-p'}=
-  \frac{2\sum_{i<j}(t_it_j)^2}{(\sum_i t_i^2)^2}
-  \le \frac{(e^p-1)^2}{2}.
-\]
-Here we used \(\sum_{i<j}t_it_j=(1-\sum_i t_i^2)/2\).
-Thus, writing \(U(s)=s^2/(2-s^2)\), one has
-\(e^{p'}-1\le U(e^p-1)\) when \(e^p-1<\sqrt 2\).
-Also \(p'\le p\) at every \(p\), since Hölder gives
-\((\sum_i t_i^2)^3\le(\sum_i t_i)^2\sum_i t_i^4\).
-
-Write \(m=2^k M/a\), \(A_k=p(m,m)\), \(B_k=p(m,2m)\).
-Rotation gives \(B_k=q(2m,m)\) and
-\(\Delta(m,m)=2A_k+B_k\). Thus the strict continuum bound
-\eqref{eq:onesquare} implies the stated cutoff bound on \(B_0\)
-by convergence of the square defect. At fixed mesh \(A_{k+1}\)
-is the time doubling of \(B_k\). To control \(B_{k+1}\), note
-that it is the space doubling of \(q(4m,m)\), and exactly
-\[
-            q(4m,m)=2B_k-2p(2m,m)+A_{k+1}.
-\]
-Consequently, if \(s_k=e^{B_k}-1\), then
-\begin{align*}
- e^{A_{k+1}}-1&\le U(s_k),\\
- s_{k+1}&\le U\big((1+s_k)^2(1+U(s_k))-1\big).
-\end{align*}
-Starting from \(s_0\le1/4\), the successive upper bounds on \(s_k\)
-for \(1\le k\le6\) are
-\[
- 0.231262012,\quad 0.184121575,\quad 0.099958288,\quad
- 0.023881363,\quad 0.001183940,\quad 0.000002809 .
-\]
-Each number is obtained by substituting the preceding rational
-upper bound and rounding upwards to nine decimal places.
-All uses of \(U\) are on its increasing branch below \(\sqrt2\).
-Also \(U(0.001183940)<0.000000701\). Hence
-\(\Delta(64M/a,64M/a)=2A_6+B_6<5\cdot10^{-6}\).
-
-To supply the three shapes for the plane-state identification,
-use the identity
-\[
- \Delta(2n,w)=2\Delta(n,w)-4p(n,w)+p(2n,2w).
-\]
-Here \(p(2n,2w)\le p(n,2w)\le\Delta(n,w)\).
-Thus doubling either one of the two periods multiplies a defect by
-at most three. From the square of side \(64M\) each rectangle in
-\eqref{eq:shapes} at reference length \(128M\) takes at most two
-such doublings. Their defects are bounded by
-\(9\cdot5\cdot10^{-6}<\delta_0\), uniformly in the fine mesh.
-Corollary~\ref{cor:sixcriterion} and its proof identify the real
-vacuum.
-
-For the stated rate, apply \eqref{eq:iteration} directly to the
-square of side \(64M\) and its dyadic doubles. At width
-\(w=2^j64M/a\) the proof of Theorem~\ref{th:fixed} gives
-\[
-  (\lambda_2(w)/\lambda_1(w))^w
-   \le \Delta(w,w)\le 64^{-1}(64\cdot5\cdot10^{-6})^{2^j}.
-\]
-Since \(64\cdot5\cdot10^{-6}<e^{-8}\), this gives a physical
-decay rate at least \(1/(8M)\) on these cylinders. The identified
-plane limit and the same-slab real-lift approximation in the proof of
-Corollary~\ref{cor:sixcriterion} carry this rate to the OS Hamiltonian.
-\end{proof}
 
 \subsection{Spectral representation of the height and charge covariances}
 \label{sec:chargespectrum}
@@ -4059,6 +3633,9 @@ bound. Such endpoints can approach the bottom of the support,
 which gives the reverse exponential rate.
 \end{proof}
 
+Theorem~\ref{th:selfdualvacuum} proves
+Theorem~\ref{th:main-susceptibility}(ii).
+
 \begin{proof}[Proof of Theorem~\ref{th:main-selfdual}]
 At \(\beta=2\pi\), Theorems~\ref{th:selfdualvacuum} and
 \ref{th:selfdualheight} give, respectively, the equality and the
@@ -4261,6 +3838,9 @@ The change of scale of \eqref{eq:bw} gives the stated factor
 \(|z|^{1/(2-d)}\) at every nonzero activity.
 \end{proof}
 
+Propositions~\ref{pr:vortexpair} and~\ref{pr:magacross} give the two
+decay ranges and the existence statement of Theorem~\ref{th:main-magnetic}.
+
 \section{Further estimates for the neutral mass gap}
 \label{sec:furtherneutral}
 
@@ -4268,6 +3848,137 @@ For \(0<\beta<4\pi\), Theorems~\ref{th:onesquare} and
 \ref{th:selfdualvacuum} give a positive vacuum gap from either a single strict square
 inequality or exponential decay of the signed-charge covariance. We study both estimates at frequencies
 where positivity remains open.
+
+\subsection{A positive charge test for the target traces}
+\label{sec:positivecharges}
+
+There is a direct finite-integral test on the target side of this
+comparison. Put \(d=d_\beta<1,\ y=2-d\), \(T=T_u(1)\),
+\(x=|z|M^y\). With the prime form, \(v\) and \(Q_T\) of
+Section~\ref{sec:charges} and the winding characteristic
+of \eqref{eq:pair}, define \(a_0(T)=1\) and
+\[
+ a_n(T)=\frac{b_*^{2dn}}{(n!)^2}
+ \int_{T^{2n}} Q_T^d\,e^{2\pi d(\Im v)^2/t}W_{\beta,T}(Sv)
+                           \,d\mathbf x\,d\mathbf y,\qquad
+ \Xi_T(x)=\sum_{n\ge0}a_n(T)x^{2n}.
+\]
+The Gaussian calculation in Proposition~\ref{pr:separated} at
+general \(d\) gives this formula before the positions are integrated.
+Poisson summation in the two windings gives \(0<W_{\beta,T}\le1\).
+In particular \(a_n(T)>0\). Below the first threshold the quadratic
+subtraction in Proposition~\ref{pr:entire} is itself integrable.
+Restoring it gives the unrenormalized coefficients above by the
+all-orders convergence in that proposition. Dilation then gives
+\begin{equation}
+ D_{\beta,z}(T_u(M))=
+ 3\log Z_{\rm G}(T;P_\beta)
+       +4\log\Xi_T(x)-\log\Xi_T(2^y x).
+ \label{eq:stablepositive}
+\end{equation}
+In particular only the three unit shapes enter the charge integrals.
+
+\begin{proposition}[A finite upper bound for a target defect]
+\label{pr:stablepositive}
+For the three even theta characteristics \(j\), let
+\[
+ K_j(r)=\frac{\theta_j(r/S)}{\theta_j(0)E_T(r)},\qquad
+ h_t=\min_{v\bmod(\Z+\tau\Z)}e^{-2\pi(\Im v)^2/t}
+                  \sum_j|\theta_j(v)/\theta_j(0)|^2 .
+\]
+Choose \(d<d_1<1\), put \(\kappa=d/d_1\), and set
+\[
+ \alpha=2-\kappa,\qquad
+ B=e^\kappa b_*^{2d}|T|^2
+       \left(\max_j |T|^{-1}\int_T|K_j(r)|^{2d_1}\,dr\right)^\kappa.
+\]
+Then \(h_t>0,\ B<\infty\). Write
+\(P_N(x)=\sum_{n=0}^N a_n(T)x^{2n}\). For \(x\ge0\) and
+\(Bx^2<(N+2)^\alpha\), set
+\[
+ R_N(x)=\frac{3h_t^{-d}(Bx^2)^{N+1}}
+ {((N+1)!)^\alpha[1-Bx^2/(N+2)^\alpha]} .
+\]
+For any \(m\ge0\) the right-hand side of \eqref{eq:stablepositive}
+is bounded above by
+\[
+     3\log Z_{\rm G}(T;P_\beta)+4\log(P_N(x)+R_N(x))
+                        -\log P_m(2^y x).
+\]
+The infimum of these bounds over admissible \(N,m\) equals the
+actual defect at \(x\).
+\end{proposition}
+\begin{proof}
+The expression minimized in \(h_t\) is continuous and periodic by
+theta quasiperiodicity. The even theta functions have their zeros
+at distinct half-periods by the Jacobi product, so the minimum is
+positive. The only pole of each kernel on the torus is simple and
+\(2d_1<2\). The elliptic Cauchy identity from Section~\ref{sec:charges}
+and \((\sum_j u_j)^d\le\sum_j u_j^d\) for \(u_j\ge0\) give
+\[
+ Q_T^d e^{2\pi d(\Im v)^2/t}
+            \le h_t^{-d}\sum_j|\det[K_j(x_i-y_l)]_{i,l=1}^n|^{2d}.
+\]
+Give each position uniform probability on \(T\). For fixed
+\(\mathbf y\), Hadamard's row bound gives
+\[
+ \E_{\mathbf x}|\det K_j|^{2d_1}
+ \le\left[|T|^{-1}\int_T
+          \Big(\sum_l |K_j(x-y_l)|^2\Big)^{d_1}\,dx\right]^n
+ \le\left[n |T|^{-1}\int_T |K_j|^{2d_1}\right]^n .
+\]
+This bound is uniform in \(\mathbf y\). Jensen bounds the
+\(2d\)-moment by the \(\kappa\)-th power of the displayed bound.
+Restore the integration volume \(|T|^{2n}\) and use
+\(n^n\le e^n n!\). This gives
+\(a_n(T)\le3h_t^{-d}B^n/(n!)^\alpha\) for \(n\ge1\).
+The ratio of consecutive terms of this majorant beyond \(N+1\)
+is at most \(Bx^2/(N+2)^\alpha\). Summing the tail bounds the
+numerator in \eqref{eq:stablepositive}, and positivity bounds the
+denominator from below. Both bounds converge at every fixed \(x\).
+\end{proof}
+
+One sufficient large-particle estimate can also be stated without
+a bulk pressure. Set \(b_n(T)=\sum_{k_1+\cdots+k_4=n}
+a_{k_1}(T)\cdots a_{k_4}(T)\), with \(k_i\ge0\). If at a given
+\(\beta\) each of the three shapes satisfies
+\begin{equation}
+   \liminf_{n\to\infty}\frac{2^{2yn}a_n(T)}{b_n(T)}
+             > e^{-\delta_0} Z_{\rm G}(T;P_\beta)^3,         \label{eq:canonicalratio}
+\end{equation}
+then the BW real vacuum has a positive mass gap at that \(\beta\).
+Indeed \(\Xi_T(2^y x)/\Xi_T(x)^4\) is the average of these ratios
+with probability weights \(b_n(T)x^{2n}/\Xi_T(x)^4\).
+Every fixed finite set of indices has vanishing weight as
+\(x\to\infty\), since all coefficients are positive. Thus
+\eqref{eq:canonicalratio} implies the strict test for all three
+shapes at a common finite \(x\), giving the gap by
+Corollary~\ref{cor:sixcriterion}.
+
+At the interior value \(\beta=2\pi\) the ratio in
+\eqref{eq:canonicalratio} is \(8^n a_n/b_n\). In the order of
+\eqref{eq:shapes} its three required lower thresholds lie in
+\[
+ (7.9921,7.9922),\qquad (23.6415,23.6416),\qquad
+ (534.9913,534.9914).
+\]
+Indeed \(P_\beta^2=2\pi\) and \eqref{eq:free} gives
+\(Z_{\rm G}=\theta_{00}(0)^2/|\eta(it)|^2\) at
+\(t=1,1/2,4\), respectively. For example, put \(q=e^{-\pi t}\)
+and keep the terms through \(N=20\) in the theta sum and in
+the logarithm of the eta product. The respective absolute
+remainders are at most \(2q^{(N+1)^2}/(1-q^{2N+3})\) and
+\(q^{2(N+1)}/[(1-q^2)(1-q^{2(N+1)})]\), which give the
+displayed enclosures. In particular, truncating the doubled trace
+at three charge pairs can never certify the elongated rectangle,
+at any activity. For \(n\ge1\), one has \(b_n\ge4a_n\). Hence
+\[
+ \frac{P_3(2^y x)}{\Xi_T(x)^4}
+ \le\max_{0\le n\le3}\frac{8^n a_n}{b_n}\le128 .
+\]
+Proposition~\ref{pr:stablepositive} controls the error at arbitrary
+order. A passing bound on the full ratios at the intervening
+couplings remains to be proved.
 
 \subsection{The square defect and the pressure of the plane gas}
 \label{sec:squarepressure}
@@ -5304,6 +5015,288 @@ For the plane gap the circumference must also tend to infinity.
 A positive lower bound on the neutral energy difference
 \(S^{-1}\log(u_1/u_2)\) uniform as \(S\to\infty\) remains open
 at the intervening frequencies.
+
+\subsection{Separation by a half-period level}
+\label{sec:dirichletlevel}
+
+Use the nearest-neighbor regulator \eqref{eq:lattice} with fixed
+boundary angular height zero and the activity \(g_a\) of
+\eqref{eq:tuning} at \(|z|\). For \(z<0\) the angular coordinate here
+is \(\sqrt\beta\,\varphi-\pi\), so the boundary always selects a
+minimum of the potential. Join adjacent vertex values by conditionally
+independent Brownian bridges with variance parameter \(\beta\) on
+the edge time interval \([0,1]\). This interpolation leaves the vertex
+law unchanged. A domain \(D\) may have cuts inside edges, with zero
+boundary values at the cuts. Write \(\E^0_{D,a}\) for its expectation
+and extend the vertex field by zero off \(D\). For a real smooth
+compactly supported \(f\), let \(f_{a,x}\) be its integral over the
+mesh cell centered at \(x\) and put
+\(\theta_a(f)=\sum_x f_{a,x}\theta_x\).
+
+\begin{proposition}[Dirichlet susceptibility and half-period levels]
+\label{pr:dirichletlevel}
+Fix \(0<\beta<4\pi\), \(z\ne0\), and set
+\(K^\theta_{\beta,z}=\beta K_\beta |z|^{-2/y_\beta}\) as in
+\eqref{eq:stablesusc}. For every fixed bounded square \(B\),
+\begin{equation}
+ \limsup_{a\downarrow0}\ \sup_{D\subset B}
+           \E^0_{D,a}\theta_a(f)^2
+       \le K^\theta_{\beta,z}\|f\|_2^2 .                    \label{eq:dirichletsusc}
+\end{equation}
+The domains in the supremum are cable domains with finitely many
+boundary points. The test \(f\) may have nonzero integral.
+
+Let \(v\ge0\) be smooth with integral one and support in \((-1,1)^2\),
+and let \(v_R(x)=R^{-2}v(x/R)\). Take a square \(D=(-L,L)^2\)
+with zero boundary values on its lattice approximation, where \(L>R\).
+For \(u\in\pi\mathbb Z\setminus\{0\}\), let \(E_u\) be the event
+that every cable path from the boundary to any vertex with
+\((v_R)_{a,x}>0\) meets the level \(\theta=u\). Then
+\begin{equation}
+ \limsup_{a\downarrow0}\Pr^0_{D,a}(E_u)
+       \le \frac{K^\theta_{\beta,z}\|v\|_2^2}{u^2 R^2}.
+                                                               \label{eq:levelshield}
+\end{equation}
+If \(L>3R\), let \(p_a(L,R)\) be the probability of a left-to-right
+crossing of \([-3R,3R]\times[R,3R]\) on which \(|\theta|\ge\pi\).
+Use rectangles with endpoints rounded symmetrically to the mesh.
+Then
+\begin{equation}
+ \limsup_{a\downarrow0}p_a(L,R)
+       \le \left(\frac{2K^\theta_{\beta,z}\|v\|_2^2}
+                            {\pi^2R^2}\right)^{1/4}.
+                                                               \label{eq:highcrossing}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose a smooth \(w\) of integral one supported at positive distance
+from \(B\) and from \(\operatorname{supp} f\), outside both.
+Put \(f_0=f-w\int f\). At all sufficiently small meshes
+\(\theta_a(f_0)=\theta_a(f)\) in every \(D\subset B\).
+First give the free lattice plane a mass \(m>0\). Its Dirichlet
+restriction to \(D\) has smaller covariance as a quadratic form
+on all the vertex tests. Indeed, extending by zero embeds its
+Cameron--Martin space isometrically in the plane cable energy
+space, including the mass term on vertices. Minimizing the cable
+energy between consecutive specified values gives the usual lattice
+energy, with conductance divided by the remaining edge fraction at
+a cut.
+
+Compare these two Gaussians with identical positive cosine activities
+on a finite square \(Q\supset B\). Vertices outside \(D\) contribute
+only a constant on the Dirichlet side. The cosine comparison
+\cite[Eq.~(3.27)]{BW} for the test \(t f_0\), expanded at \(t=0\),
+bounds the Dirichlet second moment by the plane second moment.
+Send \(m\downarrow0\) at fixed \(Q,a\). The right side has the
+massless, uniform-phase limit on the mean-zero test \(f_0\).
+It is independent of \(D\), so the same bound holds for the
+supremum in \eqref{eq:dirichletsusc}. The fixed-support regulator
+comparison in the proof of Proposition~\ref{pr:ident} gives the
+BW second moment as \(a\downarrow0\) at fixed \(Q\). Gaussian
+domination \eqref{eq:subg} on \(f_0\) gives uniform integrability
+in these limits and as \(Q\uparrow\R^2\).
+Theorem~\ref{th:stableloc} now bounds the result by
+\(K^\theta_{\beta,z}(\|f\|_2^2+|\int f|^2\|w\|_2^2)\).
+Broadening and translating \(w\) outside the two fixed supports
+makes its squared norm tend to zero.
+
+For \(u>0\), explore the component of \(\{\theta<u\}\) reachable
+from the boundary, stopping each cable branch when it first hits
+\(u\). Start from every boundary vertex. The event \(E_u\) is
+measurable in this exploration. On it all the test vertices are
+behind the stopped branches or have value \(u\). Conditional on
+the exploration, each remaining component has the original
+interaction and boundary value \(u\). To see this, expose an edge
+from a known endpoint. At a first hit, Brownian strong Markov
+factorization leaves the heat kernel on the remaining segment
+started at \(u\). Reaching a new vertex exposes its value and
+leaves the other incident segments with that endpoint. The vertex
+weights at all unrevealed vertices stay in the remaining integral.
+This procedure takes at most two explorations from the endpoints
+of each edge. Reflection \(\theta\mapsto2u-\theta\) preserves the
+remaining density since \(2u\in2\pi\mathbb Z\). Thus on \(E_u\)
+the conditional expectation of \(\theta_a(v_R)\) is \(u\).
+Conditional Jensen gives
+\(u^2\Pr^0_{D,a}(E_u)\le\E^0_{D,a}\theta_a(v_R)^2\).
+Equation~\eqref{eq:dirichletsusc} proves \eqref{eq:levelshield}.
+Height reflection gives the result for \(u<0\).
+
+For \eqref{eq:highcrossing}, the absolute heights on the cables
+are positively associated under zero boundary values. Here is a
+finite-dimensional verification. Subdivide the edges, denote the
+absolute values at the observed points by \(r_i\), and let \(J_{ij}>0\)
+be the Gaussian bond coefficient in the term \(J_{ij}\theta_i\theta_j\).
+Summing the signs gives a product of one-site factors times the
+Ising partition function with couplings \(J_{ij}r_i r_j\).
+For \(i\ne j\) the mixed \(r_i,r_j\) derivative of its logarithm is
+a sum with nonnegative coefficients of Ising bond expectations
+and covariances of two bonds. These are nonnegative by the two
+Griffiths inequalities. The absolute-value density therefore
+satisfies the FKG lattice condition. Increasing dyadic subdivisions
+detect the minimum of the continuous absolute height on each edge,
+which gives the association for the crossing events.
+
+Take long-way crossings in the four rotations of the stated
+rectangle. Their probability of simultaneous occurrence is at
+least \(p_a(L,R)^4\) by association and rotation invariance.
+In each corner square the horizontal and vertical crossings
+intersect. Their union contains a circuit around \((-R,R)^2\)
+on which the height has one sign and absolute value at least \(\pi\).
+A path from the zero boundary to the support of \(v_R\) must
+therefore hit \(\pi\) or, for the opposite sign of the circuit,
+\(-\pi\). The union bound and \eqref{eq:levelshield} prove the claim.
+\end{proof}
+
+\begin{proposition}[Opposite height levels in the plane regulator]
+\label{pr:oppositelevels}
+Take two disjoint boxes containing nonnegative smooth tests \(v_+,v_-\)
+of integral one in their interiors. Fix \(u_+>u_-\) in \(\pi\mathbb Z\).
+In the first box let \(C_+\) be the event of a nearest-neighbor vertex
+circuit of heights at least \(u_+\) surrounding the test vertices.
+Define \(C_-\) in the second box with heights at most \(u_-\).
+Use the fixed-support plane lattice approximation from the proof of
+Proposition~\ref{pr:ident}, choosing the real representative by a
+unit average in the exterior of both boxes, taken modulo \(2\pi\)
+in \([-\pi,\pi)\). Write \(\limsup_{\rm reg}\) for the successive
+upper limits as the zero-winding free torus exhausts the plane,
+\(a\downarrow0\) at fixed interaction square \(Q\), and then
+\(Q\uparrow\R^2\), in that order. For \(0<\beta<4\pi\) one has
+\begin{equation}
+ \limsup_{\rm reg}\Pr(C_+\cap C_-)
+ \le \exp\!\left[-\frac{(u_+-u_-)^2}
+           {2\beta\|v_+-v_-\|_{\dot H^{-1}(\R^2)}^2}\right],
+                                                               \label{eq:oppositelevels}
+\end{equation}
+where \(\|f\|_{\dot H^{-1}}^2=(f,(-\Delta)^{-1}f)\).
+In particular, for parallel test strips of length \(\ell\), width
+\(w\), and transverse separation of order \(w\), one can take
+translated unit averages for which the upper bound at
+\(u_\pm=\pm\pi\) is \(\exp[-c\ell/(\beta w)]\) with \(c>0\)
+independent of \(\ell,w,\beta,z\).
+\end{proposition}
+\begin{proof}
+Condition on the exterior, which fixes the representative without
+restricting the real heights in the boxes. Reveal both box boundaries.
+From the first boundary explore through vertices of height \(<u_+\),
+revealing their neighbors and stopping each branch at heights
+\(\ge u_+\). In the second box reverse the inequalities. Every
+remaining component in the first box has boundary heights at least
+\(u_+\). Its conditional mean at each vertex is at least \(u_+\).
+Indeed, for constant boundary \(u_+\) the mean is \(u_+\) by
+reflection. Increasing the boundary values tilts this law by the
+exponential of a linear form with nonnegative coefficients, and the
+nearest-neighbor Gaussian bonds give the FKG lattice condition.
+The same argument bounds the remaining means in the second box
+from above by \(u_-\).
+
+On \(C_+\cap C_-\) no test vertex can have been reached through
+the respective strict sublevel or superlevel from the boundary.
+The exploration-measurable event that every test vertex is either
+unrevealed or stopped at the prescribed inequality thus contains
+\(C_+\cap C_-\). On this larger event the conditional mean of
+\(\theta_a(v_+-v_-)\) is at least \(u_+-u_-\).
+For \(t>0\), conditional Jensen bounds
+\(e^{t(u_+-u_-)}\Pr(C_+\cap C_-)\) by
+\(\E e^{t\theta_a(v_+-v_-)}\). The test has sum zero, so this last
+observable is independent of the representative. Gaussian domination
+\eqref{eq:subg} bounds it by the free exponential moment, uniformly
+in \(Q\). The free quadratic form converges to
+\(\beta\|v_+-v_-\|_{\dot H^{-1}}^2\) by the mean-zero Fourier
+formula. Optimizing \(t\) proves \eqref{eq:oppositelevels}.
+
+For the strips take \(v_+(x_1,x_2)=(\ell w)^{-1}
+v(x_1/\ell,x_2/w)\) with a fixed smooth unit average supported
+inside the unit square. Translate it by \(3w\) in the second
+coordinate to obtain \(v_-\). Their difference is the derivative
+in that coordinate of the integral of the translates along the
+segment. Consequently
+\(\|v_+-v_-\|_{\dot H^{-1}}\le 3w\|v_+\|_2
+=3\|v\|_2\sqrt{w/\ell}\), as claimed. This estimate also holds
+when the cosine activity is zero, by the same Gaussian calculation.
+\end{proof}
+
+There is also a one-circuit bound in this plane approximation.
+For \(u_+>0\) choose the exterior average against
+\(w_S(x)=S^{-2}w(x/S)\) with \(w\) a smooth, nonnegative unit
+average supported in \(1<|x|<2\). Denote its principal value by
+\(b_S\). In the limits \(\limsup_{\rm reg}\) followed by
+\(S\to\infty\), \(\E b_S^2\to0\) by \eqref{eq:macrophase} and
+boundedness of \(b_S\). The one-box exploration and conditional
+Jensen give \(u_+^2\Pr(C_+)\le\E\theta_a(v_+)^2\). Since
+\(\theta_a(v_+)=\theta_a(v_+-w_S)+b_S\), the triangle inequality
+in mean square and Theorem~\ref{th:stableloc} yield
+\[
+ \limsup_{S\to\infty}\limsup_{\rm reg}\Pr(C_+)
+          \le K^\theta_{\beta,z}\|v_+\|_2^2/u_+^2 .
+\]
+
+The neutral covariance involves the level zero. In the finite
+zero-boundary model of Proposition~\ref{pr:dirichletlevel} there
+is the exact identity
+\[
+ \E^0_{D,a}[\theta_x\theta_y]
+ =\E^0_{D,a}\!\left[|\theta_x\theta_y|\,
+      \mathbf1_{\{x\ \mathrm{connected\ to}\ y\
+                         \mathrm{in}\ \{\theta\ne0\}\}}\right].
+\]
+Indeed, condition on the absolute vertex heights. Given the signs,
+a bridge between vertices of equal sign avoids zero with probability
+\(1-e^{-2|\theta_i\theta_j|/\beta}\) on a full edge, by Brownian
+reflection. These are the bond probabilities in the Ising expansion
+used in Proposition~\ref{pr:replicabound}, so the signs of the
+resulting components are independent and fair.
+
+One can exclude a long connection confined between consecutive
+half-period levels in a representation of this same covariance.
+Replace each full edge by \(N\) parallel independent bridges,
+conditional on its endpoints, each of variance parameter \(N\beta\).
+The product of their endpoint heat kernels gives the original bond
+density up to a constant. For endpoints \(s,t>0\), the probability
+that at least one bridge avoids zero is
+\[
+  1-\big(e^{-2st/(N\beta)}\big)^N=1-e^{-2st/\beta}.
+\]
+The edge states are independent conditional on the vertex heights,
+so the entire level-zero connectivity relation on vertices has
+the same conditional law as before, also for negative signs.
+
+Fix an interval of height values of width \(\pi\), translated to
+\((0,\pi)\) in the following calculation. For endpoints
+\(s,t\in(0,\pi)\), the probability that a single bridge stays in
+this interval is at most
+\[
+ (1-e^{-2st/(N\beta)})
+ (1-e^{-2(\pi-s)(\pi-t)/(N\beta)})
+ \le \frac{\pi^4}{4N^2\beta^2}.
+\]
+Indeed, staying above zero is increasing in the bridge and staying
+below \(\pi\) is decreasing. The bridge is positively associated,
+as follows from the Gaussian bond density on every subdivision.
+Brownian reflection gives the two marginal probabilities, and
+\(s(\pi-s),t(\pi-t)\le\pi^2/4\) gives the last bound. For other
+endpoints the confinement probability is zero. Thus, conditional
+on arbitrary vertex heights, the probability that a specified bond
+offers any confined bridge is at most \(q_N=\pi^4/(4N\beta^2)\).
+Choose \(N\) so that \(\rho=6\sqrt{q_N}<1\). Let \(A_n(x)\) be the
+event that a simple \(n\)-bond path starting at \(x\) offers a
+confined bridge on at least half its bonds. There are at most
+\(4\cdot3^{n-1}\) paths and at most \(2^n\) choices of bonds on
+each. Independence across bonds gives
+\[
+ \Pr(A_n(x)\mid\text{vertex heights})
+      \le 4\cdot 3^{n-1}2^n q_N^{n/2}=\tfrac43\,\rho^n .
+\]
+In a fixed box even the sum over starting vertices and
+\(n\ge R/a\) tends to zero exponentially in \(R/a\) at fixed
+\(R>0\). Outside this exceptional event, any such simple positive
+path reaches \(\pi\) or higher on more than half its bonds. Those
+contacts need not form a connected path at height at least \(\pi\),
+as required in
+\eqref{eq:highcrossing}. Equation~\eqref{eq:oppositelevels}
+requires two surrounding circuits at distinct heights. An
+exponential bound on the height-weighted connectivity through
+both height ranges, or directly on the neutral plane two-point
+function, remains to be proved.
 
 \appendix
 \section{The full subcritical interval}
