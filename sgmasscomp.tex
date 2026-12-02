@@ -2826,14 +2826,19 @@ In particular only the three unit shapes enter the charge integrals.
 
 \begin{proposition}[A finite upper bound for a target defect]
 \label{pr:stablepositive}
-For the three even theta characteristics \(j\), put
+For the three even theta characteristics \(j\), let
 \[
  K_j(r)=\frac{\theta_j(r/S)}{\theta_j(0)E_T(r)},\qquad
- h_t=\min_{v\bmod(\Z+\tau\Z)}
- e^{-2\pi(\Im v)^2/t}\sum_j|\theta_j(v)/\theta_j(0)|^2,\qquad
- B=b_*^{2d}|T|\max_j\int_T|K_j(r)|^{2d}\,dr .
+ h_t=\min_{v\bmod(\Z+\tau\Z)}e^{-2\pi(\Im v)^2/t}
+                  \sum_j|\theta_j(v)/\theta_j(0)|^2 .
 \]
-Then \(h_t>0,\ B<\infty\). Write \(\alpha=\min(1,2-2d)\) and
+Choose \(d<d_1<1\), put \(\kappa=d/d_1\), and set
+\[
+ \alpha=2-\kappa,\qquad
+ B=e^\kappa b_*^{2d}|T|^2
+       \left(\max_j |T|^{-1}\int_T|K_j(r)|^{2d_1}\,dr\right)^\kappa.
+\]
+Then \(h_t>0,\ B<\infty\). Write
 \(P_N(x)=\sum_{n=0}^N a_n(T)x^{2n}\). For \(x\ge0\) and
 \(Bx^2<(N+2)^\alpha\), set
 \[
@@ -2854,16 +2859,24 @@ The expression minimized in \(h_t\) is continuous and periodic by
 theta quasiperiodicity. The even theta functions have their zeros
 at distinct half-periods by the Jacobi product, so the minimum is
 positive. The only pole of each kernel on the torus is simple and
-\(2d<2\). The elliptic Cauchy identity from Section~\ref{sec:charges}
+\(2d_1<2\). The elliptic Cauchy identity from Section~\ref{sec:charges}
 and \((\sum_j u_j)^d\le\sum_j u_j^d\) for \(u_j\ge0\) give
 \[
  Q_T^d e^{2\pi d(\Im v)^2/t}
             \le h_t^{-d}\sum_j|\det[K_j(x_i-y_l)]_{i,l=1}^n|^{2d}.
 \]
-For each determinant the permutation expansion bounds its \(2d\)-th
-power by \((n!)^{\max(2d-1,0)}\) times the sum over permutations
-of the products of \(|K_j|^{2d}\). Every product integrates to
-\((|T|\int_T|K_j|^{2d})^n\). Dividing by \((n!)^2\) thus gives
+Give each position uniform probability on \(T\). For fixed
+\(\mathbf y\), Hadamard's row bound gives
+\[
+ \E_{\mathbf x}|\det K_j|^{2d_1}
+ \le\left[|T|^{-1}\int_T
+          \Big(\sum_l |K_j(x-y_l)|^2\Big)^{d_1}\,dx\right]^n
+ \le\left[n |T|^{-1}\int_T |K_j|^{2d_1}\right]^n .
+\]
+This bound is uniform in \(\mathbf y\). Jensen bounds the
+\(2d\)-moment by the \(\kappa\)-th power of the displayed bound.
+Restore the integration volume \(|T|^{2n}\) and use
+\(n^n\le e^n n!\). This gives
 \(a_n(T)\le3h_t^{-d}B^n/(n!)^\alpha\) for \(n\ge1\).
 The ratio of consecutive terms of this majorant beyond \(N+1\)
 is at most \(Bx^2/(N+2)^\alpha\). Summing the tail bounds the
@@ -2885,7 +2898,8 @@ with probability weights \(b_n(T)x^{2n}/\Xi_T(x)^4\).
 Every fixed finite set of indices has vanishing weight as
 \(x\to\infty\), since all coefficients are positive. Thus
 \eqref{eq:canonicalratio} implies the strict test for all three
-shapes at a common finite \(x\); apply Corollary~\ref{cor:sixcriterion}.
+shapes at a common finite \(x\), giving the gap by
+Corollary~\ref{cor:sixcriterion}.
 The absolute tail estimate certifies a finite computation at any
 chosen \(x\). It gives no lower bound of the size in
 \eqref{eq:canonicalratio}. Establishing either the three finite
