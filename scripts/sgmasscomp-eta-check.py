@@ -180,6 +180,14 @@ def compare_predictions():
     assert abs(root - refined) < 1.e-10
     print(f"Lower crossings in units of pi: axial {4*axial_root:.8f}, cylinder {4*root:.8f}")
 
+    def breather_difference(d):
+        xi = d / (2 - d)
+        first_breather = 2 * soliton_mass(d) * math.sin(math.pi * xi / 2)
+        return first_breather - math.log(2) / LENGTH
+
+    beta = 4 * math.pi * brentq(breather_difference, .001, .0011, xtol=1.e-16)
+    print(f"First-breather crossing of the mass bound: beta {beta:.9f}, distance {4*math.pi-beta:.8f}")
+
 
 if __name__ == "__main__":
     verify_bounds()
