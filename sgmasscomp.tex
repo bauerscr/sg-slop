@@ -170,10 +170,8 @@ On periodic cylinders of sufficiently large circumference \(S\),
 every sector of nonzero spatial winding lies at least
 \(c_\beta|z|^{1/y_\beta}\) above the vacuum. The sector of zero
 spatial winding has a positive transfer gap \(\gamma_0(S)\) at
-each fixed \(S\). Below \(4\pi\), the single-square test is equivalent
-to \(\liminf_{S\to\infty}S\gamma_0(S)\ge3+\pi/3\). A passing square
-of side \(M\) gives \(\gamma_0(S)\ge1/(8M)\) for every \(S\ge64M\)
-by Theorem~\ref{th:scaledneutral}.
+each fixed \(S\). A sufficient estimate at the intervening
+frequencies is \(\liminf_{S\to\infty}S\gamma_0(S)\ge3+\pi/3\).
 
 For distinct \(x,y\in\mathbb C\simeq\R^2\), the phase
 \(A_{xy}(u)=\arg((u-x)/(u-y))\) modulo \(2\pi\) has winding \(+1\)
@@ -264,7 +262,10 @@ Corollary~\ref{cor:sixcriterion} proves the three-rectangle criterion.
 The \hyperlink{proof:main-trace-square}{paragraph following its proof}
 applies Theorem~\ref{th:onesquare} to obtain the single-square bound.
 
-For \(0<\beta<4\pi\) the square criterion also has formulations
+For \(0<\beta<4\pi\), a passing square of side \(M\) gives
+\(\gamma_0(S)\ge1/(8M)\) for every \(S\ge64M\). Conversely,
+\(\limsup_{S\to\infty}\gamma_0(S)>0\) guarantees a passing square
+by Theorem~\ref{th:scaledneutral}. The square criterion also has formulations
 in terms of the pressure of the neutral plane gas, a finite-range
 integer Gaussian sum, and winding cycles of two independent fields
 with zero winding. On \(0<\beta<8\pi\) the BW order of limits
@@ -5627,7 +5628,7 @@ subtracted free winding energy. The last bound is
 Theorem~\ref{th:windinggap}.
 \end{proof}
 
-The signed-charge insertion \(V_+-V_-\) is odd under height reflection.
+The signed-charge insertion \(z(V_+-V_-)\) is odd under height reflection.
 The neutral cylinder vacuum is even by positivity and simplicity. Thus
 the decay rate in \eqref{eq:chargecylrate} gives no bound on the energies
 of even neutral excitations, all of which have zero vacuum matrix element
