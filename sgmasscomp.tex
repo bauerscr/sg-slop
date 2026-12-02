@@ -1641,6 +1641,129 @@ multiplies the gap by \((2\beta|z|)^{1/y_\beta}\) at activity \(z\).
 
 This proves the small-frequency assertions of Theorem~\ref{th:main-smallgap}.
 
+\subsection{The square test at \texorpdfstring{\(\beta=\pi/2\)}{beta = pi/2}}
+\label{sec:pihalf}
+
+\begin{theorem}[A passing square at \(\pi/2\)]
+\label{th:pihalf}
+In the normalization \eqref{eq:bw}, the unit square at activity \(5\)
+satisfies
+\[
+ D_{\pi/2,5}(T(1,1))<0.208<\log(5/4).
+\]
+Consequently, for every \(z\ne0\),
+\[
+ m_{\rm SG}(\pi/2,z)\ge \frac18\left(\frac{|z|}{5}\right)^{8/15}.
+\]
+The unit square at activity \(5\) continues to pass throughout an
+open interval containing \(\pi/2\). There the same conclusion holds
+with exponent \(1/y_\beta\).
+\end{theorem}
+
+Write \(L_{\beta,z}(S)=\log Z_{\beta,z}(T(S,S))\), removing just the
+free lattice bulk as in Lemma~\ref{lem:integrableinputs}. To bound
+\(4L_{\beta,z}(1)-L_{\beta,z}(2)\) from above, we use a massive
+Gaussian trial law for the doubled square. On the unit square we
+integrate the Fourier modes in groups and retain the common angle
+until the last integration.
+
+\begin{lemma}[Gaussian lower bound on a square]
+\label{lem:squaregausslower}
+For \(0<d=\beta/(4\pi)<1\), \(y=2-d\), and every \(S>0\),
+\begin{equation}
+ \frac{L_{\beta,z}(S)}{S^2}\ \ge\ p_{\rm G}(\beta,z)
+ :=\sup_{\mu>0}\left\{2|z|e^{\gamma d/2}\mu^d-\frac{\mu^2}{8\pi}\right\}
+ =\frac{y}{8\pi d}\big(8\pi d\,e^{\gamma d/2}|z|\big)^{2/y}.
+ \label{eq:squaregausslower}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The two positive transfers give \(L_{\beta,z}(2S)\le4L_{\beta,z}(S)\)
+by doubling one direction at a time, first at mesh \(a\), then in
+the limit. It suffices to bound the limiting lower density on
+squares of side \(R=2^jS\). A half-period shift allows \(z>0\).
+In a free square the sector of zero winding in both directions has
+probability \(w_0=(\sum_{k\in\Z^2}e^{-P_\beta^2|k|^2/2})^{-1}\).
+Restrict the positive field integral to this sector and fix the
+uniform common angle \(u\). Replace the massless Gaussian on the
+nonconstant height modes by the centered Gaussian with variances
+\((|p|^2+\mu^2)^{-1}\) in an orthonormal Fourier basis. Its relative
+entropy with respect to the original Gaussian is
+\[
+ H_\perp(R,\mu)=\tfrac12\sum_{0\ne p\in(2\pi/R)\Z^2}
+ \left[\log(1+\mu^2/|p|^2)-\frac{\mu^2}{|p|^2+\mu^2}\right].
+\]
+This follows at finite Fourier cutoff from the real Gaussian entropy
+formula and passes to the limit by the summable fourth-power tail.
+
+Use the BW heat multiplier \(e^{-\varepsilon^2|p|^2/2}\) on the
+height in both laws. Under the trial law the mean of
+\(\varepsilon^{-d}\cos(\sqrt\beta\,\varphi_\varepsilon)\) at angle
+\(u\) tends to \(W_\mu(R)\cos u\), where
+\[
+ W_\mu(R)=e^{\gamma d/2}\mu^d
+ \exp\left\{\frac{\beta}{2R^2\mu^2}
+       -d\sum_{0\ne j\in\Z^2}K_0(\mu R|j|)\right\}.
+\]
+Indeed, on each mode the smoothed massive covariance is
+\(e^{\mu^2\varepsilon^2}\int_{\varepsilon^2}^\infty
+e^{-s(|p|^2+\mu^2)}\,ds\). In the periodized heat kernel the zero
+image therefore has diagonal \(e^{\mu^2\varepsilon^2}C_\varepsilon^{(\mu)}(0,0)\).
+By \eqref{eq:bw} its vertex mean tends to \(e^{\gamma d/2}\mu^d\).
+Each nonzero image contributes \(K_0(\mu R|j|)/(2\pi)\) in the limit,
+by integrating the planar heat kernel. The image series is absolutely
+convergent, and deleting the constant mode subtracts \(1/(R^2\mu^2)\).
+
+Apply the Gaussian entropy inequality at fixed \(u,\varepsilon\) and
+then integrate \(u\) with normalized Haar measure. Removing the
+cutoff by Lemma~\ref{lem:integrableinputs} gives, with
+\(G=Z_{\rm G}(T(1,1);P_\beta)\) and
+\(I_0(t)=(2\pi)^{-1}\int_0^{2\pi} e^{t\cos u}\,du\),
+\[
+ L_{\beta,z}(R)\ge\log(Gw_0)-H_\perp(R,\mu)
+                    +\log I_0\big(2zR^2 W_\mu(R)\big).
+\]
+As \(R\to\infty\), the nonzero images vanish and
+\(\log I_0(t)/t\to1\) as \(t\to\infty\). The entropy density is a
+Riemann sum with a logarithmic singularity at zero and a fourth-power
+tail. Summing dyadic annuli controls both ends. Polar coordinates
+and integration by parts give its limit
+\[
+ \frac{\mu^2}{8\pi}\int_0^\infty
+ \left[\log(1+1/v)-\frac1{1+v}\right]dv=\frac{\mu^2}{8\pi}.
+\]
+Maximizing at \(\mu^{2-d}=8\pi d\, z e^{\gamma d/2}\) proves
+\eqref{eq:squaregausslower}.
+\end{proof}
+
+\begin{lemma}[Gaussian comparison on the unit square]
+\label{lem:pihalfband}
+Give \(T=T(1,1)\) its area measure of mass one. Let \(X\) be a real
+centered Gaussian field with finite-rank covariance \(K\), constant
+diagonal \(K(t,t)=v\), and \(0\le K\le h I\) on \(L^2(T)\). Write
+\(P_v f(u)=\E f(u+\sqrt v\,N)\) for circle heat convolution, where
+\(N\) is a standard normal. For smooth real \(2\pi\)-periodic \(f\),
+any background angle \(b(t)\), and \(n>0\) with \(nh\le v\),
+\begin{equation}
+ \E\exp\left\{\int_T f(b+X)\right\}
+ \le\exp\left\{\int_T n\log(P_v e^{f/n})(b)\right\}.
+ \label{eq:pihalfband}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(F(b)=\exp\int_T f(b)\), its second derivative contracted with
+\(K\) is
+\[
+ \frac{\Delta_K F(b)}{F(b)}
+ =v\int_T f''(b)+\langle f'(b),K f'(b)\rangle_{L^2(T)}.
+\]
+Put \(f_s=n\log P_{sv}e^{f/n}\). Then
+\(2\partial_s f_s=v f_s''+(v/n)(f_s')^2\).
+Since \(K\le(v/n)I\), \(F_s=\exp\int_T f_s\) satisfies
+\(2\partial_sF_s\ge\Delta_KF_s\). Integrating the derivative of
+\(\E F_s(b+\sqrt{1-s}\,X)\) on \(0\le s\le1\) gives the result.
+\end{proof}
+
 \part{Mass gap near the free fermion point $\beta \in [4\pi-\eta,4\pi+\eta]$}
 \section{A bosonic calculation across \texorpdfstring{\(4\pi\)}{4 pi}}
 \label{sec:cross}
