@@ -133,7 +133,8 @@ is the BMW real field \cite[Theorem~1.12]{BMW}.
 
 The proof of Theorem~\ref{th:neargap} uses the projected Dirac trace
 at mass \(4\pi e^{-\gamma/2}z\) and continuity of the finite-size
-defects in \(\beta\).
+defects in \(\beta\). Proposition~\ref{pr:etaradius} gives the
+explicit choice \(\eta=3.3\,10^{-10}\).
 
 \begin{theorem}[Height susceptibility and the vacuum gap below \(4\pi\)]
 \label{th:main-susceptibility}
@@ -3123,12 +3124,11 @@ these three fixed rectangles has radius
  \R\setminus\left\{\beta\in(0,6\pi):
        \max_{u\in\U}D_{\beta,1}(T_u(M_*))<2^{-10}\right\}\right).
 \]
-One has \(0<\eta_{\rm rect}\le2\pi\). Positivity follows from the
-strict margin \eqref{eq:margin} and continuity. The upper bound
-comes from the range of Corollary~\ref{cor:sixcriterion}. A numerical
-lower bound requires control of the variation of the defects away
-from \(4\pi\), and their first threshold crossing would determine
-an interior endpoint. The optimal radius for the mass bound
+Proposition~\ref{pr:etaradius} below gives
+\(3.3\,10^{-10}<\eta_{\rm rect}\le2\pi\). The upper bound comes
+from the range of Corollary~\ref{cor:sixcriterion}. An interior
+endpoint of the passing interval must be a first contact of one
+of the three defects with \(2^{-10}\). The optimal radius for the mass bound
 \eqref{eq:gap} itself is also undetermined. It is strictly less
 than \(4\pi\), since at \(z=1\) the bound has a fixed positive
 right-hand side whereas \eqref{eq:smallmass} gives
@@ -3149,6 +3149,174 @@ use at most one third of the margin \(\delta_0-1.1\,10^{-5}\) from
 Proposition~\ref{pr:margin}. Take \(\rho=(\delta_0-1.1\,10^{-5})/3\).
 Proposition~\ref{pr:ident} and \eqref{eq:decay} then give the plane
 limit and its clustering bound.
+\end{proof}
+
+\subsection{An explicit interval for the three rectangles}
+
+\begin{proposition}[Variation of the full defects at unit activity]
+\label{pr:etaradius}
+Put \(M_*=40/(4\pi e^{-\gamma/2})\). For real \(d,d'\) with
+\(|d-1|,|d'-1|\le1/256\), and all \(u\in\U\),
+\begin{equation}
+ \big|D_{4\pi d,1}(T_u(M_*))-D_{4\pi d',1}(T_u(M_*))\big|
+ \le 3.6\,10^7\,|d-d'|.                                     \label{eq:etavariation}
+\end{equation}
+In particular
+\(\eta_{\rm rect}\ge 4\pi(2^{-10}-1.1\,10^{-5})/(3.6\,10^7)
+>3.3\,10^{-10}\).
+\end{proposition}
+\begin{proof}
+Work at BW heat cutoff \(\varepsilon^2<t=2^{-21}\). The sides of
+all six tori lie between \(2\) and \(18\), their aspect ratios between
+\(1/4\) and \(4\), and \(V=|T|<80\). We bound the derivative of each
+log trace after subtracting the same density per unit area. The use
+of a common subtraction permits taking the cutoff limit directly
+in the resulting Lipschitz bound.
+
+\emph{The short expansion.}
+Use \eqref{eq:split} and \eqref{eq:shortrec} from \(\varepsilon^2\)
+up to \(s\le t\). Allow complex \(|d-1|\le1/16\) in the short
+kernels, and put \(D_*=17/16\), \(w_s(r)=\min(1,|r|/\sqrt s)\),
+using the centered representative on the torus. Write \(H+I\) for
+\(4\pi\int_{\varepsilon^2}^s p_v^T\,dv\), where \(H\) is the
+zero image and \(I\) the sum of the others. Then
+\[
+ H(r)=\int_{\varepsilon^2}^s e^{-|r|^2/(4v)}\,\frac{dv}{v},
+ \qquad |I|+|\nabla I|\le 48e^{-1/(4s)}
+                    \le e^{-1/(8s)}\le s^4 .
+\]
+Indeed, an image of index \(k\) in maximum norm has distance at
+least \(k\) from the centered cell. The plane bounds on \(H(x)\)
+and \(|\nabla H(x)|\) are \(4s|x|^{-2}e^{-|x|^2/(4s)}\) and
+\(2|x|^{-1}e^{-|x|^2/(4s)}\). Sum over the \(8k\) images in
+each shell. The first kernel is \(b_s=s^{-d/2}e^{-d I(0)/2}\).
+The neutral pair is \(S_s=b_s^2(e^{d(H+I)}-1)\).
+
+For \(|r|\le\sqrt s\), integration at \(v=|r|^2/4\) gives
+\(H(r)\le\log(4s/|r|^2)+1/e\). Thus
+\(e^{D_*(H+I)}\le7(s/|r|^2)^{D_*}\) there. Outside this disk,
+\(H+I<1.77\) and \(e^{D_*(H+I)}-1\le4(H+I)\).
+Since \(\int_T(H+I)=4\pi(s-\varepsilon^2)\), these bounds give
+\[
+ \int_T w_s|e^{d(H+I)}-1|
+ \le \left(\frac{14\pi}{3-2D_*}+16\pi\right)s<128s .
+ \qquad
+ \int_T |e^{-d(H+I)}-1|\le 4\pi D_*s .
+\]
+The second bound uses \(\Re d>0\). For every order \(n\), the
+rooted norm of the short kernel is therefore bounded by
+\[
+ n^{n-2}128^{n-1}s^{n(1-D_*/2)-1},                          \tag{*}
+\]
+with weight \(w_s\) only for the neutral two-charge kernel.
+For \(n\ge3\) this follows by the tree induction
+\eqref{eq:shortrec}. The common exponential has modulus at most one.
+For a neutral child, summing its two signed attachments gives
+\(\|\delta_r p_s^T\|_1\le2w_s(r)\). For two neutral children it
+gives \(4w_s(r)w_s(r')\), by applying the single difference to
+each factor of \(p_{s/2}^T*p_{s/2}^T\) and the planar Gaussian
+gradient bound. These factors \(2\) already count the two labels
+of each such child. The marked-tree count and the scale integral
+cost at most \(4\pi D_*(n-1)/(n(1-D_*/2)-1)<128\).
+This proves \((*)\), including at finite cutoff.
+
+Let \(U\) denote the sum of the regular short terms at scale \(t\),
+with both activities one, evaluated on real background angles.
+The sum of their absolute bounds, even after multiplying each by
+its order \(n\), is at most \(7600V\). In fact with
+\(v=256t^{15/32}<e^{-1/2}/2\) the sum from \((*)\) is at most
+\[
+ \frac{V}{128t}\sum_{n\ge1}\frac{n^{n-1}v^n}{n!}
+ \le 2e^{1/2}Vt^{-17/32}<7600V .
+\]
+The series is the solution \(a=ve^a\) obtained by iteration from
+zero, hence \(a\le1/2\). For \(|d-1|\le1/256\), Cauchy's formula
+on the circle of radius \(1/18\) costs a factor \(18\) for one
+\(d\)-derivative of any kernel bound. The neutral pair at scale
+\(t\) has weighted norm at most \(128t^{1-D_*}<320\).
+
+\emph{Cancellation of the scalar.}
+Subtract \(V\int_{\R^2}S_t^\infty(r)\,dr\) from the log trace,
+with \(S_t^\infty=t^{-d}(e^{dH}-1)\) at the same cutoff. The
+deterministic scalar left from the neutral pair is
+\(J_T=V(\int_T S_t-\int_{\R^2}S_t^\infty)\). We have \(|J_T|<1\)
+on the complex disk. Indeed on the centered cell the kernel
+difference divided by \(t^{-d}\) is
+\[
+ e^{dH(r)}\big(e^{d(I(r)-I(0))}-1\big)+1-e^{-dI(0)} .
+\]
+With \(h=e^{-1/(8t)}\), the first parenthesis has modulus at most
+\(2h\min(2,|r|)\), and the last difference at most \(2h\).
+The integral of \(e^{D_*H}\min(2,|r|)\) is at most
+\(51t^{3/2}+14V\) by the disk bounds above. Outside the cell,
+\(\int H\le4\pi t e^{-1/(4t)}\) by polar integration outside
+the unit disk. These estimates give \(|J_T|\le10^4 V t^{-D_*}h<1\)
+and hence \(|J_T'|\le18\). The random part of the neutral pair is
+\[
+ Q=\int_{T^2} S_t(x-y)
+     \big[\cos(b(x)-b(y))-1\big]\,dx\,dy,\qquad
+ b(x)=\sqrt{4\pi d}\,Y(x)+u+2\pi(k_0x_0/R+k_1x_1/S).
+\]
+Here \(u\) has normalized Haar measure and the covariance of \(Y\)
+is \(B=e^{t\Delta_T}(-\Delta_T)^{-1}\) on nonconstant modes.
+
+\emph{The long Gaussian and the windings.}
+Let \(\langle\cdot\rangle\) be the expectation with the full
+interacting weight. For every real linear functional \(Y(f)\),
+\(\langle e^{Y(f)}\rangle\le e^{(f,Bf)/2}\). In fact translate
+the long Gaussian and expand the interaction in charges before
+integrating the short field, long field, angle and windings.
+Each unshifted coefficient is nonnegative, since the free winding
+characteristic is positive by Poisson summation. The translation
+multiplies each integrand by a phase of modulus one. Applying the
+bound at both signs and differentiating at zero controls the
+second moment by the free variance, also for point evaluations
+of the smooth \(Y\). In particular
+\[
+ \langle |Y(x)|\rangle\le\sqrt{B(0)}<4,\qquad
+ \langle |Y(x+r)-Y(x)|\rangle\le
+          \min(8,|r|/\sqrt t).
+\]
+For the first bound, \(p_s^T(0)<1/(2s)\) for \(s\le1\) by the
+image sum and the shortest side bound. For \(s\ge1\),
+\(p_s^T(0)-1/V\le p_1^T(0)e^{-(s-1)/9}\) by the first nonzero
+frequency. Integrating from \(t\) gives \(B(0)<16\).
+For the second bound use
+\(|e^{ip\cdot r}-1|\le|p||r|\) in the variance and \(p_t^T(0)<1/t\).
+
+At fixed winding \(k\), the normalized free expectation of the
+interaction is at most its value at zero winding, again by its charge
+expansion. Retaining zero winding in the denominator thus gives
+\(\Pr(k)\le e^{-|k|^2/3}\), since the winding action is
+\(\pi W(k)/(2d)\) with \(W(k)=Sk_0^2/R+Rk_1^2/S\).
+It follows that \(\langle |k|^2\rangle<90\), using
+\((6/e)(1+\sqrt{6\pi})^2<90\) to bound the Gaussian sum.
+Consequently \(\langle|\cos(b(x+r)-b(x))-1|\rangle\le5w_t(r)\):
+in the disk use the long-field increment and
+\(\pi\langle|k|\rangle |r|\), and outside use \(2\).
+The expected absolute \(d\)-derivative of this phase factor is at
+most \(16w_t(r)\), since \((\sqrt{4\pi d})'<2\). For a regular
+term of order \(n\) the phase derivative costs at most \(8n\).
+
+Write \(\widetilde L_T\) for the log trace with the common plane
+scalar subtracted. After Poisson summation in \eqref{eq:free}, its
+free prefactor with unnormalized winding weights is a shape constant
+times \(d^{-1/2}\). Differentiating therefore gives the expectation
+of \(\partial_d(U+Q)+\pi W(k)/(2d^2)\), plus
+\(J_T'-1/(2d)\). At fixed cutoff this differentiation is legitimate
+by the Gaussian moments and the convergent short expansion. The
+preceding bounds yield
+\[
+ |\partial_d\widetilde L_T|
+ \le \big[(18+8)7600+(18\cdot5+16)320\big]V+700
+ =231520 V+700 .
+\]
+For each undoubled rectangle \(V\le M_*^2<19\). Its defect derivative
+is bounded by \(8\cdot19\cdot231520+5\cdot700<3.6\,10^7\).
+Integrate this inequality at fixed cutoff. The plane scalar cancels
+between \(T\) and \(2T\), so \eqref{eq:regulatortorus} gives
+\eqref{eq:etavariation}. Applying \eqref{eq:margin} at \(d=1\)
+proves the asserted radius.
 \end{proof}
 
 \part{Tightness and exponential decay of magnetic correlations for $\beta <4\pi$}
