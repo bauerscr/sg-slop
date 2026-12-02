@@ -5750,63 +5750,8 @@ For fixed \(z\ne0\), the best excess bound from this trial satisfies
 \end{equation}
 \end{proposition}
 \begin{proof}
-A half-period shift allows \(z>0\). In the free trace on a
-square of area \(V=M^2\) the probability of zero winding in
-both directions is
-\(w_0=(\sum_{k\in\Z^2}e^{-P_\beta^2|k|^2/2})^{-1}\).
-Restrict the positive field integral to this sector. Its free
-probability law is a uniform spatial mean \(u\) modulo \(P_\beta\)
-and an independent mean-zero Gaussian. On the nonconstant modes
-use a Gaussian trial law with mass \(\mu\). At lattice cutoff its
-relative entropy with respect to the free nonconstant modes is
-the sum below with \(|k|^2\) replaced by \(\lambda_a(k)\) and
-frequencies in the lattice zone. Its continuum limit is
-\[
- H_\perp(M,\mu)=\tfrac12
- \sum_{0\ne k\in(2\pi/M)\Z^2}
- \left[\log(1+\mu^2/|k|^2)-\frac{\mu^2}{|k|^2+\mu^2}\right].
-\]
-This follows from the entropy of each real Gaussian coordinate
-and summable \(O_{M,\mu}(|k|^{-4})\) domination at high momentum.
-The mean trial cosine at fixed \(u\), multiplied by the calibrated
-lattice coupling per unit area, tends to
-\(z W_\mu(M)\cos(\sqrt\beta\,u)\), where
-\[
- W_\mu(M)=e^{\gamma d/2}\mu^d
- \exp\!\left\{\frac{\beta}{2V\mu^2}
-       -\frac{\beta}{4\pi}\sum_{0\ne j\in\Z^2}K_0(\mu M|j|)\right\}.
-\]
-Indeed, take \(m_*=\mu\) in \eqref{eq:tuning}. The massive
-torus variance is the plane variance plus the nonzero images in
-\eqref{eq:masskernel}, and omitting the constant mode subtracts
-\(1/(V\mu^2)\). The remaining plane factor tends to
-\(\lim_{a\downarrow0}a^{-d}e^{-\beta C_a^{(\mu)}(0,0)/2}
-=e^{\gamma d/2}\mu^d\). The calibration limit is independent of
-the choice of the auxiliary mass.
-
-Apply the entropy inequality to the trial law at fixed \(u\)
-and then integrate the uniform \(u\). This retains the common
-phase exactly and gives the finite-volume bound
-\[
- L(M)\ge \log(Gw_0)-H_\perp(M,\mu)
-        +\log I_0(2zV W_\mu(M)),\qquad
- I_0(t)=\frac1{2\pi}\int_0^{2\pi}e^{t\cos v}\,dv .
-\]
-At fixed \(\mu\) the image sum vanishes as \(M\to\infty\), and
-\(t^{-1}\log I_0(t)\to1\). The entropy per area is a Riemann
-sum with an integrable logarithm at zero and a fourth-power tail.
-Using polar coordinates and then integration by parts gives
-\[
- \lim_{M\to\infty}\frac{H_\perp(M,\mu)}{M^2}
- =\frac{\mu^2}{8\pi}\int_0^\infty
-        \left[\log(1+1/v)-\frac1{1+v}\right]dv
- =\frac{\mu^2}{8\pi}.
-\]
-The number of modes in each dyadic annulus is bounded by a
-constant times its area in lattice units down to the first
-nonzero frequency, which justifies this Riemann limit at the
-origin. Optimization at
-\(\mu^{2-d}=8\pi d\,z e^{\gamma d/2}\) proves \eqref{eq:gausspressure}.
+Pass to the square pressure limit \eqref{eq:stablepressure} in
+Lemma~\ref{lem:squaregausslower} to obtain \eqref{eq:gausspressure}.
 
 To test the resulting bound near \(4\pi\), keep a single pair
 in the unit plane square in \eqref{eq:cellpressure}. For
