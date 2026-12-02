@@ -202,10 +202,40 @@ At \(\beta=2\pi\) there is a constant \(c>0\) such that for every
                       m_{\rm SG}(2\pi,z)\ge c|z|^{2/3}.
 \]
 \end{theorem}
-The proof at the end of Section~\ref{sec:replicabound} combines the
-gap identity in Theorem~\ref{th:main-susceptibility}(ii) with the
-positive height-mass bound of Theorem~\ref{th:selfdualheight},
-obtained from the vortex-pair identity \eqref{eq:selfdualpair}.
+
+For distinct \(x,y\in\mathbb C\simeq\R^2\), the phase
+\(A_{xy}(u)=\arg((u-x)/(u-y))\) modulo \(2\pi\) has winding \(+1\)
+around \(x\) and \(-1\) around \(y\). In the regularization
+\eqref{eq:bw}, the magnetic observable for this vortex pair is
+\[
+ F_{xy}^{\Lambda,\varepsilon}(\varphi)=
+ \exp\!\left\{2z\varepsilon^{-d_\beta}\int_\Lambda
+ \big[\cos(\sqrt\beta\,\varphi(u)+A_{xy}(u))
+       -\cos(\sqrt\beta\,\varphi(u))\big]\dd u\right\}.
+\]
+Its expectation is the ratio of the partition function with phase
+\(A_{xy}\) in the cosine to the original partition function.
+
+\begin{theorem}[Exponential decay of the magnetic observable]
+\label{th:main-magnetic}
+For every \(0<\beta<4\pi\) there are constants \(c_\beta,C_\beta>0\)
+such that, for every \(z\ne0\) and distinct \(x,y\), the following
+limit exists and satisfies
+\[
+ 0\le \lim_{\Lambda\uparrow\R^2}\lim_{m\downarrow0}
+       \lim_{\varepsilon\downarrow0}
+       \big\langle F_{xy}^{\Lambda,\varepsilon}\big\rangle_{
+                    \mathrm{SG}(\beta,z\mid\Lambda,m,\varepsilon)}
+ \le C_\beta\exp\!\big[-c_\beta |z|^{1/y_\beta}|x-y|\big].
+\]
+\end{theorem}
+Proposition~\ref{pr:vortexpair} proves Theorem~\ref{th:main-magnetic}
+using the energy cost of nonzero winding on the auxiliary lattice.
+At \(\beta=2\pi\), the vortex-pair identity \eqref{eq:selfdualpair}
+transfers this decay to the signed-charge covariance and gives the
+height-mass bound of Theorem~\ref{th:selfdualheight}. The gap identity
+in Theorem~\ref{th:main-susceptibility}(ii) then yields
+Theorem~\ref{th:main-selfdual}.
 
 For the full range \(0<\beta<8\pi\) and \(z\in\R\),
 Proposition~\ref{pr:fullplane} in Appendix~\ref{sec:full} constructs
