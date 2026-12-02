@@ -3335,16 +3335,15 @@ distributions in the displacement variable.
 
 \begin{proposition}[Spectral representation]
 \label{pr:chargespectrum}
-There is a probability measure \(\sigma\) on \((0,\infty)\) and a
-finite total particle density \(n_{\rm ch}\) such that
+There is a probability measure \(\sigma\) on \((0,\infty)\) such that
 \begin{align}
  C(x)&=\int G_s(x)\,\sigma(ds),&
  \chi:=\int_{\R^2} C(x)\,dx
        &=\int s^{-1}\,\sigma(ds)\le K_\beta |z|^{-2/y_\beta},
                                                              \label{eq:massmix}\\
- c_{\rm ch}(dx)&=n_{\rm ch}\delta_0(dx)-h_{\rm ch}(x)\,dx,&
- h_{\rm ch}(x)&=\beta^{-1}\int s^2G_s(x)\,\sigma(ds),\qquad
- \beta n_{\rm ch}=\int s\,\sigma(ds).                       \label{eq:chargemix}
+ c_{\rm ch}(x)&=-h_{\rm ch}(x) \quad (x\ne0),&
+ h_{\rm ch}(x)&=\beta^{-1}\int s^2G_s(x)\,\sigma(ds).
+                                                             \label{eq:chargemix}
 \end{align}
 \end{proposition}
 \begin{proof}
@@ -3394,8 +3393,8 @@ plane Fourier transform gives the positive mixture in
 \eqref{eq:massmix}. It is locally and globally integrable since
 \(\int G_s=s^{-1}\).
 
-We verify that the plasma covariance is a measure and fix the
-contact term. A half-period shift permits \(z>0\). On a finite
+To fix the normalization of \(\sigma\), we bound high-frequency
+charge tests on a fixed square. A half-period shift permits \(z>0\). On a finite
 plane interaction square \(Q_0\) let \(N_B\) count all particles
 in a Borel set \(B\). For constant activity \(A>0\) let
 \(Z_{Q_0}^{\rm pl}(A)\) denote the neutral expansion, normalized to
@@ -3418,13 +3417,8 @@ profile. Before cutoff removal their integrands are the local
 activity times the expectation of the sum of the two vertices.
 The expectation is nonnegative by the charge expansion and increases
 by the positive-cosine correlation inequality \cite[Eq.~(3.24)]{BW}.
-The same holds for the unsigned second factorial moment measure
-because the product of the two inserted cosines is a positive linear
-combination of cosines of linear tests. These inequalities pass
-to the finite-support stable gas, first integrated against
-nonnegative test functions, by convergence of the finite-support
-charge expansion at larger activity. Its moments are absolutely
-continuous in all insertion positions.
+This inequality passes to the finite-support stable gas by the
+convergent charge expansion at larger activity.
 
 The increasing limit of the intensity measures is locally finite.
 For a fixed unit square inside a fixed interaction square, pack
@@ -3442,37 +3436,27 @@ For a bounded \(B\), varying the activity in \(B\) by \(e^t\) gives
 \]
 by integrating the first derivative, the expected local count,
 and comparing at every intermediate profile with homogeneous
-activity \(ze^t\) in the whole plane. Thus the increasing unsigned
-second factorial measures have locally finite limits as well.
-Those limits assign zero mass to every Lebesgue-null set, by
-monotone convergence from absolutely continuous measures. The
-signed factorial measures are dominated in absolute value by the
-unsigned ones. Corollary~\ref{cor:stablescreen} identifies their
-distributional limit after the diagonal term \(n(z)\delta_0\) is
-restored in the displacement variable. In particular that limit
-has a locally integrable off-diagonal density and precisely this
-particle contact term.
-
+activity \(ze^t\) in the whole plane. In particular
+\(\sup_{Q_0}\E_{Q_0,z}N_B^2<\infty\) for each bounded \(B\).
+Fix a nonzero \(f\in C_c^\infty(B)\). The charge variance of
+\(f(x)e^{i\xi x_1}\) is bounded uniformly in \(\xi\) by this
+estimate, using the sum of the variances of the real and imaginary
+parts and passing to the limit by Corollary~\ref{cor:stablescreen}.
+On the other hand, \eqref{eq:stablescreen} and the representation
+of \(q\) give
+\begin{equation}
+ \beta S_{\rm ch}(p)
+   =(1-\sigma((0,\infty)))|p|^2
+       +\int \frac{|p|^2s}{|p|^2+s}\,\sigma(ds).             \label{eq:chargepositive}
+\end{equation}
+Both terms are nonnegative. Testing the first against
+\(|\widehat f(p-\xi e_1)|^2\) would give quadratic growth in
+\(\xi\) if \(\int\sigma<1\). Hence \(\int\sigma=1\).
 For \(x\ne0\), \eqref{eq:stablescreen} gives
 \(c_{\rm ch}(x)=-\beta^{-1}\Delta^2 C(x)=-h_{\rm ch}(x)\),
 since \(\Delta G_s=sG_s\) there. Differentiation under the
 integral is justified away from the origin by the Bessel kernel
-and its derivatives. Local integrability of \(h_{\rm ch}\) now
-implies \(\int s\,\sigma(ds)<\infty\), since for large \(s\) the
-integral of \(G_s\) over the unit disk is at least \(c/s\) by dilation.
-The small-\(s\) part is bounded by \(\int\sigma\le1\). Tonelli
-therefore gives \(h_{\rm ch}\in L^1(\R^2)\). The Fourier transform
-of the entire covariance measure is bounded. Polynomial division
-in \eqref{eq:stablescreen} gives
-\[
- \beta S_{\rm ch}(p)=
-  (1-\textstyle\int\sigma)|p|^2+
-  \int s\,\sigma(ds)-\int \frac{s^2}{|p|^2+s}\,\sigma(ds)
-\]
-and boundedness forces
-\(\int\sigma=1\), and the constant term gives
-\(\beta n(z)=\int s\,\sigma(ds)\).
-
+and its derivatives.
 \end{proof}
 
 \subsection{Winding on the auxiliary lattice}
@@ -4611,7 +4595,13 @@ Whether the full sum reaches the margin remains open here.
 \begin{corollary}[Screening moments]
 \label{cor:chargemoments}
 Let \(0<\beta<4\pi\) and \(z\ne0\). For the covariances of
-Proposition~\ref{pr:chargespectrum},
+Proposition~\ref{pr:chargespectrum}, the total particle intensity
+\(n_{\rm ch}\) satisfies
+\begin{equation}
+ c_{\rm ch}(dx)=n_{\rm ch}\delta_0(dx)-h_{\rm ch}(x)\,dx,
+ \qquad \beta n_{\rm ch}=\int s\,\sigma(ds)<\infty.           \label{eq:chargecontact}
+\end{equation}
+Moreover,
 \(C(x)=o(|x|^{-2})\) and \(h_{\rm ch}(x)=o(|x|^{-6})\)
 at large separation. The real-space moments are absolutely
 convergent and satisfy
@@ -4622,6 +4612,30 @@ convergent and satisfy
 \end{equation}
 \end{corollary}
 \begin{proof}
+In the high-frequency test of Proposition~\ref{pr:chargespectrum},
+Fatou's lemma applied to the second term of \eqref{eq:chargepositive}
+gives \(\|f\|_2^2\int s\,\sigma(ds)<\infty\), with Plancherel
+normalization. Inverting that term as
+\(s-s^2/(|p|^2+s)\) gives the contact coefficient
+\(\beta^{-1}\int s\,\sigma(ds)\) and the integrable density
+\(-h_{\rm ch}\), since \(\int G_s=s^{-1}\).
+
+To identify the coefficient with the particle intensity, the
+one-particle diagonal term in the charge covariance tends to
+\(n(|z|)\delta_0\), with \(n\) as in the proof of
+Proposition~\ref{pr:chargespectrum}. The unsigned second factorial
+moment measures increase under increasing activity support.
+Indeed, the product of two inserted cosines is a positive linear
+combination of cosines of linear tests, so the positive-cosine
+inequality applies before cutoff removal. Stable convergence passes
+the inequality to the moment measures. Their increasing limit on
+each bounded set is finite by the local count bound in that proof,
+and is absolutely continuous since every finite-support measure is.
+It dominates the signed factorial measures in absolute value.
+Their distributional limit after subtracting the one-particle
+term therefore gives no mass to the diagonal. This proves
+\eqref{eq:chargecontact} with \(n_{\rm ch}=n(|z|)\).
+
 The planar heat-kernel representation gives, for integers
 \(k\ge0\),
 \begin{equation}
@@ -4668,7 +4682,7 @@ also inside. Their number divided by \(\ell^2\) tends to one.
 Monotonicity bounds the expected count in each from below by
 \(\E_{Q,|z|}N_B\). Let \(\ell\to\infty\) and then
 \(Q\uparrow\R^2\) to get \(n_{\rm ch}=2p_{\beta,z}/y\).
-Equation~\eqref{eq:chargemix} identifies the spectral moment.
+Equation~\eqref{eq:chargecontact} identifies the spectral moment.
 Cauchy--Schwarz for the probability \(\sigma\) gives
 \(\int s\,\sigma(ds)\int s^{-1}\,\sigma(ds)\ge1\).
 \end{proof}
