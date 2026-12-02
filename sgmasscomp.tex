@@ -1182,7 +1182,7 @@ at every \(z\ne0\). Rescaling time in its OS semigroup yields
    \label{eq:gapscaling}
 \end{equation}
 
-\part{Mass gap at small frequency and near $\pi/2$}
+\part{Mass gap at small frequency and near \texorpdfstring{\(\pi/2\)}{pi/2}}
 \section{The small-frequency limit and the square test at \texorpdfstring{\(\pi/2\)}{pi/2}}
 \label{sec:small}
 
@@ -1857,8 +1857,8 @@ error in the log weight satisfies
 \end{equation}
 The remaining covariance has eigenvalues \((g_p^\varepsilon-q)_+\).
 Only the fixed set \(\{p:g_p>q\}\) can contribute. Its Gaussian
-integral thus passes to the limit with eigenvalues \((g_p-q)_+\);
-bounded convergence also applies to the averages in \(u,w\), by the
+integral thus passes to the limit with eigenvalues \((g_p-q)_+\).
+Bounded convergence also applies to the averages in \(u,w\), by the
 uniform bound on the conditional weight just obtained.
 
 \emph{Integrating the remaining modes.}
@@ -1882,8 +1882,8 @@ of each \(r=\max(1,j^2+k^2)\) for \(-32\le j,k\le32\) and summing
 \(c(\min(1/r,1/\ell_{i-1})-1/\ell_i)_+\) with that multiplicity.
 Starting with \(F_9=P_{v_9}\exp[(A/n_9)\cos]\), define
 \(F_i=P_{v_i}(F_{i+1}^2)\) down to \(i=1\).
-Lemma~\ref{lem:pihalfband} applies at each step since \(n_ih_i\le v_i\);
-the square comes from \(n_{i+1}/n_i=2\). At fixed winding the final
+Lemma~\ref{lem:pihalfband} applies at each step since \(n_ih_i\le v_i\).
+The square comes from \(n_{i+1}/n_i=2\). At fixed winding the final
 bound has the angle dependence \(\exp\int_T 5\log F_1(u+2\pi w\cdot t)\).
 By Jensen this is at most \(\int_T F_1(u+2\pi w\cdot t)^5\,dt\).
 Integrating \(u\) gives the same answer for every \(w\). Restoring
@@ -1907,7 +1907,7 @@ Put \(B=10^{16}\) and \(a=18.900/1280\). Start with
 \[
  b_r=1+\left\lceil B\sum_{j=0}^8\frac{(a/2)^j}{j!}
              \sum_{\substack{0\le k\le j\\2k-j\equiv r\;(\mathrm{mod}\,64)}}
-                     {j\choose k}\right\rceil .
+                     \binom{j}{k}\right\rceil .
 \]
 The omitted Taylor mass in all classes together is at most
 \(a^9/(9!(1-a/10))<1/B\). For integer vectors let
@@ -1935,22 +1935,24 @@ Combining the two square bounds gives
  <4\big[\log(3.389\cdot37389)+0.0081-11.706\big]
  <0.208<\log(5/4).
 \]
-At unit side and activity \(5\), Theorem~\ref{th:onesquare},
-Lemma~\ref{lem:integrableinputs} and Corollary~\ref{cor:periodiclift}
-give the BW real vacuum and the lower bound \(1/8\). The fixed-square
-traces at sides \(1,2\) are continuous in \(\beta\) near \(\pi/2\):
-in Lemma~\ref{lem:smallshort} choose \(d_+<1\) uniformly there.
+At unit side and activity \(5\), Theorem~\ref{th:onesquare} gives
+the cylinder bound \(1/8\). Lemma~\ref{lem:integrableinputs} supplies
+the hypotheses of Proposition~\ref{pr:planecriterion}, and the
+OS density in Corollary~\ref{cor:periodiclift} passes this rate to
+the BW real vacuum. To see continuity of the fixed-square traces at
+sides \(1,2\), choose \(d_+<1\) in Lemma~\ref{lem:smallshort}
+uniformly near \(\pi/2\).
 Each short kernel is continuous by dominated convergence in its
 recursion, the series is uniformly summable, and the smooth long
 field and the Gaussian winding weights vary continuously.
 The strict inequality therefore persists. Finally
 \eqref{eq:gapscaling} rescales the bound from \(5\) to every
-\(z\ne0\); the passing square has side \((5/|z|)^{1/y_\beta}\).
+\(z\ne0\), with passing square of side \((5/|z|)^{1/y_\beta}\).
 At \(\pi/2\) one has \(1/y_\beta=8/15\). This finishes the proof of
 Theorem~\ref{th:main-smallgap}.
 \end{proof}
 
-\part{Mass gap near the free fermion point $\beta \in [4\pi-\eta,4\pi+\eta]$}
+\part{Mass gap near the free fermion point \texorpdfstring{\(\lvert\beta-4\pi\rvert<\eta\)}{|beta - 4 pi| < eta}}
 \section{A bosonic calculation across \texorpdfstring{\(4\pi\)}{4 pi}}
 \label{sec:cross}
 
@@ -3111,6 +3113,25 @@ At \(4\pi\) uniqueness identifies the lift with the BMW field
 \end{proof}
 
 This proves Theorem~\ref{th:main-neargap}.
+
+\paragraph{The radius of the interval.}
+At \(M_*=40/A\), the largest open symmetric interval certified by
+these three fixed rectangles has radius
+\[
+ \eta_{\rm rect}=\operatorname{dist}\!\left(4\pi,\,
+ \R\setminus\left\{\beta\in(0,6\pi):
+       \max_{u\in\U}D_{\beta,1}(T_u(M_*))<2^{-10}\right\}\right).
+\]
+One has \(0<\eta_{\rm rect}\le2\pi\). Positivity follows from the
+strict margin \eqref{eq:margin} and continuity. The upper bound
+comes from the range of Corollary~\ref{cor:sixcriterion}. A numerical
+lower bound requires control of the variation of the defects away
+from \(4\pi\), and their first threshold crossing would determine
+an interior endpoint. The optimal radius for the mass bound
+\eqref{eq:gap} itself is also undetermined. It is strictly less
+than \(4\pi\), since at \(z=1\) the bound has a fixed positive
+right-hand side whereas \eqref{eq:smallmass} gives
+\(m_{\rm SG}(\beta,1)\to0\) as \(\beta\downarrow0\).
 
 \begin{corollary}[Periodic trace estimates near the free fermion point]
 \label{cor:periodicproof}
