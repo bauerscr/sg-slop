@@ -6,7 +6,10 @@
 \hypersetup{pdftitle={Mass gaps for the continuum sine-Gordon model}}
 \usepackage[titles]{tocloft}
 \setlength{\cftbeforepartskip}{1ex}
-\setlength{\cftbeforesecskip}{0.35ex}
+\setlength{\cftbeforesecskip}{0pt}
+\setlength{\cftsecindent}{1.5em}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
 
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
@@ -53,6 +56,7 @@ a charge identity and this estimate bound the vacuum gap below by
 
 \setcounter{tocdepth}{1}
 \tableofcontents
+\clearpage
 
 \part{Overview}
 \section{The field and the partition function}
@@ -1310,17 +1314,17 @@ hold.
 \begin{proof}
 Choose \(d_+\in[d_\beta,1)\) and \(t>0\) so small that
 Lemma~\ref{lem:smallshort} applies at \(z\), uniformly over all
-the tori under consideration with shortest side bounded below. Its rooted
-convergence and summable bounds pass the conditional weight in
-\eqref{eq:split} to the continuum. Here the smooth long fields
+the tori under consideration with shortest side bounded below.
+Convergence in the rooted norm and the summable bounds pass the
+conditional weight in \eqref{eq:split} to the continuum. The smooth long fields
 converge uniformly under a Fourier coupling at fixed \(t\), since
 \(\lambda_a(p)\asymp |p|^2\) on the lattice frequency rectangle and
 the heat multipliers decay exponentially in \(|p|^2\). The common
 height and the two windings have the same laws at every mesh.
 At real activity the short logarithm is real and uniformly bounded
 on the fixed torus. Taking the remaining free expectation therefore
-gives a finite positive trace after removal
-of the free lattice bulk, with free factor \(Z_{\rm G}(T;P_\beta)\)
+gives a finite positive trace after removal of the free lattice bulk,
+with free factor \(Z_{\rm G}(T;P_\beta)\)
 from \eqref{eq:free}.
 
 The same argument gives the cutoff limit of each fixed-torus Weyl
@@ -1346,8 +1350,8 @@ The smooth long field enters through its increments from one point
 on compacts as \(m\downarrow0\), with the same covariance as the
 massless lattice increments in the mesh limit. Indeed their Fourier
 multipliers have the extra factor \(e^{ipx}-e^{ipo}\) at zero and
-exponential damping at large momentum. The variances of the value at
-\(o\) diverge while its covariances with fixed increments stay bounded.
+exponential damping at large momentum. The variance at \(o\) diverges
+while its covariances with fixed increments stay bounded.
 The Gaussian characteristic function therefore leaves an independent
 uniform phase there, as in the massless lattice law. At fixed \(m>0\)
 the smooth massive fields converge by the same Fourier comparison.
@@ -1550,11 +1554,13 @@ side \(M\), \eqref{eq:shell} gives
 \(|D_{\rm sc}(T(M,M);1)|=O(M e^{-M})\).
 Choose \(M=40\cdot2^j\) so large that this is strictly less than
 \(64^{-1}e^{-(1-\epsilon)M}\) and all three defects are strictly
-below \(\delta_0\). These dyadic lengths give the same plane limit. Both strict bounds pass first to sufficiently
-small \(\beta\), then to sufficiently fine lattices at that \(\beta\).
+below \(\delta_0\). These dyadic lengths give the same plane limit.
+Both strict bounds pass first to sufficiently small \(\beta\), then
+to sufficiently fine lattices at that \(\beta\).
 The first inequality of \eqref{eq:iteration}, with the actual
 initial square defect, gives a cylinder ratio at length \(2^kM\)
-at most \(e^{-(1-\epsilon)a}\) for one lattice step. Using this ratio for the two separated insertions in the proof of
+at most \(e^{-(1-\epsilon)a}\) for one lattice step. Using this
+ratio for the two separated insertions in the proof of
 Theorem~\ref{th:fixed} gives the plane correlation bound at rate
 \(1-\epsilon\) on mean-zero Weyl functions. Their positive-time span
 is OS dense by Corollary~\ref{cor:periodiclift}. The spectral
@@ -2170,7 +2176,7 @@ weight. The proof of Proposition~\ref{pr:entire} now gives a limiting
 characteristic function continuous at zero for any finite list of
 tests, by applying the estimates to their real linear combinations.
 
-We next compare regulators on the plane. For compact interaction support \(Q\), the massless lattice plane
+For compact interaction support \(Q\), the massless lattice plane
 law used in Lemma~\ref{lem:entropy} converges on mean-zero tests
 to the BW limit with \(\varepsilon\downarrow0\) then \(m\downarrow0\)
 at that same \(Q\). Here are details of the order of limits.
@@ -2184,8 +2190,8 @@ short neutral scalar \(z^2 J_a(\mathbf1_Q)\) (or its heat analogue)
 in numerator and denominator of the Weyl expectation. The regular
 terms converge on the fixed compact support. The neutral term with
 its phase difference converges with the first-moment bound. The
-Gaussian translation for the Weyl test used above changes the neutral scalar by an
-absolutely convergent integral because \(C_t f\) has bounded first
+Gaussian translation for the Weyl test changes the neutral scalar
+by an absolutely convergent integral because \(C_t f\) has bounded first
 derivatives. These arguments apply also to the sharp indicator
 of \(Q\), whose boundary has area zero.
 
@@ -2209,12 +2215,9 @@ Hilbert norms with uniformly bounded second moment. Then apply the
 Gaussian exponential-square bound at a sufficiently small coefficient.
 The same argument gives tightness in \(C^1\) and convergence from
 the finite-dimensional Gaussian limits. These bounds justify the
-remaining expectation exactly as in Proposition~\ref{pr:entire}. This proves the
-fixed-support regulator comparison \eqref{eq:regulatorplane} in both
-orders of the cutoff and Gaussian mass limits.
-The denominator after subtraction is positive. This proves the
-fixed-\(Q\) comparison without exchanging the thermodynamic and
-ultraviolet limits.
+remaining expectation as in Proposition~\ref{pr:entire}. The denominator
+after subtraction is positive. This proves both fixed-support regulator
+comparisons in \eqref{eq:regulatorplane}.
 Together with Lemma~\ref{lem:strip} this verifies the three
 finite-volume properties of Section~\ref{sec:identify}.
 Proposition~\ref{pr:planecriterion} now identifies the two plane
