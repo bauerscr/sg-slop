@@ -1847,9 +1847,15 @@ the identification at the endpoint with BMW.
 The OS norm is bounded by the ordinary \(L^2\) norm, so positive-time
 Weyl vectors have dense linear span in the OS Hilbert space. Their
 centered time correlations obey the exponential bound just proved,
-with exponent \((\log 2)/M\). Translation is strongly continuous
-on these vectors by \eqref{eq:lift}, and hence on the OS space by
-contractivity. Reflection positivity and the spectral argument in
+with exponent \((\log 2)/M\). If \(T_s\) translates a positive-time
+test forward by \(s\ge0\), reflection gives
+\(\|T_s F\|_{\rm OS}^2=(F,T_{2s}F)_{\rm OS}\).
+Cauchy--Schwarz and iteration, using
+\(\|T_{2^j s}F\|_{\rm OS}\le\|F\|_{L^2}\), imply
+\(\|T_sF\|_{\rm OS}\le\|F\|_{\rm OS}\).
+Translation is strongly continuous on Weyl vectors by
+\eqref{eq:lift}, and hence on the OS space by contractivity.
+Reflection positivity and the spectral argument in
 Theorem~\ref{th:fixed} now give \eqref{eq:gap} at unit activity.
 
 Finally the change \(x=\ell x'\) in \eqref{eq:bw} sends the parameters
