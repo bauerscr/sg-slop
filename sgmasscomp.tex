@@ -4947,6 +4947,64 @@ Cauchy--Schwarz for the probability \(\sigma\) gives
 \(\int s\,\sigma(ds)\int s^{-1}\,\sigma(ds)\ge1\).
 \end{proof}
 
+\begin{corollary}[Susceptibility of the total particle density]
+\label{cor:countsusceptibility}
+Write \(N(f)=\sum_i f(x_i)\) for the unsigned plasma count and
+\(r=2/y\). For \(f\in C_c^\infty(\R^2)\), \(f\ge0\), and \(t\ge0\),
+the finite-support plane gas satisfies in the cofinal limit
+\begin{equation}
+ \log \E_{\beta,z} e^{tN(f)}
+      \le p_{\beta,z}\int_{\R^2}(e^{rtf(x)}-1)\,dx .
+                                                        \label{eq:countsource}
+\end{equation}
+For every real \(f\in C_c^\infty(\R^2)\) this gives
+\(\operatorname{Var}_{\beta,z}N(f)\le r n_{\rm ch}\|f\|_2^2\).
+In particular the integrated cosine, with
+\(V_\pm\) in the normalization of \eqref{eq:bw}, satisfies
+\[
+ \operatorname{Var}_{\beta,z}\big((V_++V_-)(f)\big)
+        \le \frac{(r-1)n_{\rm ch}}{|z|^2}\|f\|_2^2 .
+\]
+Here the vertex variance is the limit of finite-support covariances.
+\end{corollary}
+\begin{proof}
+Take \(z>0\) by a half-period shift. For a square \(Q\) containing
+the support of \(f\), put \(h=z(e^{tf}-1)\) and
+\(D_Q=F[z\mathbf1_Q+h]-F[z\mathbf1_Q]\). The nonnegative
+cosine covariances in the proof of \eqref{eq:profilepressure}
+show that \(D_Q\) increases with \(Q\). Place \(n_L\) translates
+of \(Q\) with disjoint interiors on a fixed grid inside a square
+\(Q_L\) of side \(L\), with \(n_L/L^2\) tending to a positive
+constant. Add the translates of \(h\) successively to
+\(z\mathbf1_{Q_L}\). Each increment of \(F\) is at least \(D_Q\)
+by the same covariance inequality. Since the sources have disjoint
+supports, \eqref{eq:profilepressure} gives
+\[
+ n_L D_Q
+ \le p_{\beta,z}L^2-F[z\mathbf1_{Q_L}]
+       +n_L p_{\beta,z}\int(e^{rtf}-1).
+\]
+Divide by \(n_L\) and use \eqref{eq:stablepressure}. Taking the
+increasing limit in \(Q\) proves \eqref{eq:countsource}.
+The local exponential count bounds in Proposition~\ref{pr:chargespectrum}
+justify a Taylor expansion with uniformly bounded third-order
+remainder. The first two moments converge by the intensity and
+factorial moment limits used in Corollary~\ref{cor:chargemoments}.
+The linear terms agree since \(n_{\rm ch}=r p_{\beta,z}\). Comparison
+of the quadratic terms gives the count variance bound for \(f\ge0\).
+
+At finite support, differentiating \(F[z e^{tf}]\) twice at zero
+gives the exact decomposition of the count variance into
+\(\E N(f^2)+z^2\operatorname{Var}((V_++V_-)(f))\). The stable
+expansion justifies both derivatives. The second covariance kernel
+is a positive measure by the positive-cosine inequality, and the
+first term is a positive diagonal measure. Hence the variance on
+a real test is bounded by the variance on its absolute value.
+Approximation of \(|f|\) by nonnegative tests gives the same count
+bound for real \(f\). Subtracting the limiting diagonal term
+\(n_{\rm ch}\|f\|_2^2\) proves the last assertion.
+\end{proof}
+
 The lower mass threshold seen by a single height insertion is
 \(m_\varphi=\sqrt{\inf\operatorname{supp}\sigma}\). Equation
 \eqref{eq:allmoments} gives the exact test
@@ -6033,5 +6091,8 @@ across the additional ultraviolet subtractions.
   \href{https://arxiv.org/abs/2610.32927}{arXiv:2610.32927}.
 \bibitem{Marg} D. Bhattacharya, \emph{The marginal sine-Gordon field
   theory}, \href{https://arxiv.org/abs/2611.29024}{arXiv:2611.29024}.
+\bibitem{Hellerman} S. Hellerman, \emph{A universal inequality for CFT
+  and quantum gravity}, J. High Energy Phys. \textbf{2011}, no.~8, 130.
+  \href{https://arxiv.org/abs/0902.2790}{arXiv:0902.2790}.
 \end{thebibliography}
 \end{document}
