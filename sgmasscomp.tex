@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A finite-volume test for a continuum sine-Gordon mass gap}}
+\hypersetup{pdftitle={A continuum sine-Gordon mass gap near the free fermion point}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\E}{\mathbb E}
@@ -18,25 +18,23 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
-\title{A finite-volume test for a continuum sine-Gordon mass gap}
+\title{A continuum sine-Gordon mass gap near the free fermion point}
 \author{}
 \date{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-At fixed nonzero activity, three inequalities for periodic partition
-functions at one physical length imply a uniform spectral gap. We give
-the reduction, including a positive lattice transfer operator with both
-global winding numbers and the condition for passing to the continuum
-vacuum. At the free fermion point the parity-projected massive Dirac
-trace satisfies the inequalities with an explicit margin. We derive
-its spin weights from the compact Gaussian boson's separated vertex
-insertions and verify cancellation of the first ultraviolet divergence
-in the doubling defect on both sides of \(4\pi\). To deduce a
-sine-Gordon gap in a neighborhood one still needs control of the
-interacting bosonic traces at fixed activity and identification of the
-periodic plane limit.
+We prove a mass gap for the symmetric mixing continuum sine-Gordon
+field in a two-sided neighborhood of \(\beta=4\pi\). Three periodic
+partition-function inequalities at one physical length give a gap
+uniform in the lattice spacing. At \(4\pi\) we identify their limits
+with defects of a parity-projected Dirac determinant. A short-distance
+expansion controls the neutral-pair subtraction and proves continuity
+in \(\beta\) at fixed nonzero activity. A comparison in an interior
+square identifies the resulting plane law on mean-zero tests with the
+Bauerschmidt--Webb limit. We recover the real field and its
+Osterwalder--Schrader gap from the infrared behavior of this law.
 \end{abstract}
 
 \section{The field and the partition function}
@@ -837,7 +835,7 @@ Fourier transform of \(1/\lambda_a\) with its zero mode omitted and
 The table measures the response at zero activity. The threshold
 test in Section~\ref{sec:dirac} uses the full trace at nonzero activity.
 
-\section{What would prove a neighborhood of the free fermion point}
+\section{A criterion at the free fermion point}
 \label{sec:next}
 
 Fix \(z\ne0\) and \(M=40/(A|z|)\). A finite-volume form of the
@@ -846,8 +844,8 @@ Coleman correspondence sufficient at this scale is
  \lim_{a\downarrow0}D_{a,4\pi,z}(T_u(M))=D_{\rm pr}(T_u(M);Az)
                        \qquad(u\in\U).                       \label{eq:endpoint}
 \end{equation}
-Stability under changing \(\beta\) with the cutoff removed would
-then give the following conclusion.
+Continuity of the limiting defects transfers a strict inequality
+at the free fermion point to an open interval.
 
 \begin{corollary}
 \label{cor:neighborhood}
@@ -870,7 +868,7 @@ weakened to a comparison at \(4\pi\) with error less than
 \(\gamma_0/3\) in each defect.
 \end{proof}
 
-The unresolved finite-volume quantity can be isolated exactly.
+To isolate the ultraviolet subtraction, proceed as follows.
 For each fixed cutoff define
 \[
  I_{a,\beta}(T)=[z^2]\log Z_{a,\beta,z}(T),\qquad
@@ -889,14 +887,9 @@ The first two terms have locally uniform limits in \(\beta\), namely
 \(3\log Z_{\rm G}(T;P_\beta)\) and \(z^2 c_2(\beta,T)\).
 The free limit follows from \eqref{eq:free} since doubling preserves
 the aspect ratio and its oscillator factor is independent of \(\beta\).
-Thus it suffices to control the last difference at the one value of
-\(z\) on the three pairs of tori and to match its value at \(4\pi\).
-Controlling the six functions separately would also suffice if their
-limits are continuous and positive at real \(z\) and the value at
-\(4\pi\) matches. BW, Theorem~5.1, proves convergence and entire dependence on
-the activity after a quadratic subtraction for compactly supported
-interactions in the plane. Its geometry and zero-mode prescription
-enter the comparison with \(\Phi_{a,\beta,T}\).
+Section~\ref{sec:allorders} proves convergence of the six functions
+separately. BW, Theorem~5.1, treats the corresponding quadratic
+subtraction for compactly supported interactions in the plane.
 
 Alternatively one can work entirely with the cutoff defects. An
 explicit sufficient estimate, together with \eqref{eq:endpoint}, is
@@ -936,51 +929,14 @@ power of \(\lambda\) with exponent
 \]
 For \(\beta<6\pi\) it is positive for every cluster except possibly
 a neutral pair. This follows from \(|Q|\ge1\) for charged clusters
-and \(N\ge4\) for the other neutral clusters. A proof of
-\eqref{eq:endpoint} along the expansion must handle nested and disjoint
-pair collisions, with uniform control sufficient for summation at the
-fixed activity. BW prove a plane correlation correspondence. BMW's
-twists around insertion points describe fractional correlations in
-the plane. The absolute finite-torus trace is an additional object.
+and \(N\ge4\) for the other neutral clusters. The scale recursion
+below also controls nested and disjoint pair collisions.
 Related constructions control a finite-support Coleman correspondence
 \cite{BFM}, weak-activity ultraviolet stability with an infrared
 cutoff \cite{DH}, a massive finite-volume torus field \cite{Pel}, and
 ultraviolet renormalization on bounded convex domains \cite{BRV}.
-Matching the regulator, the global winding sum and the common bulk
-normalization in \eqref{eq:endpoint} remains necessary here.
-
-Finally the plane observable identification in Theorem~\ref{th:fixed}
-has a useful simplification for the BMW vacuum. On a bounded patch
-the smeared height \((\varphi,f)\) for \(\int f=0\) is independent
-of the choice of lift. At mesh \(a\), weighting the heights by the
-integrals of \(f\) over lattice cells enforces zero total weight
-exactly and gives a Weyl observable of absolute value one. Suppose
-the periodic plane limits give the target joint laws on these tests,
-and the target real field is
-translation invariant, symmetric, mixing and has finite second moments
-on tests. Then their Weyl observables suffice for the gap in the
-full vacuum. Indeed choose \(g\) of integral one in the same time
-slab as \(f\), and set \(g_N=N^{-1}\sum_{j=1}^N g(\,\cdot-je_1)\)
-using spatial translations. Symmetry gives mean zero and mixing gives
-\(\E|(\varphi,g_N)|^2\to0\) by Ces\`aro summation of the covariances.
-The mean-zero tests \(f-(\int f)g_N\) are still in that time slab.
-Their Weyl observables have norm one and tend in \(L^2\) to
-\(e^{i(\varphi,f)}\). Thus the separated-slab bound on these exponentials
-passes to all local Weyl observables. Their linear span is dense in
-the local \(L^2\) space by uniqueness of Fourier transforms of finite
-dimensional laws and cylinder approximation, hence also in the OS
-space by reflection positivity and Cauchy--Schwarz. BMW,
-Theorem~1.12 supplies the stated real-field properties at \(4\pi\).
-For a nearby \(\beta\), the vacuum and its identification on mean-zero
-tests are additional continuum inputs.
-
-The unconditional results of the test are the projected-trace
-bound \eqref{eq:margin}, the bosonic coefficient identity
-\eqref{eq:theta}, and the cutoff calculation
-\eqref{eq:c2}--\eqref{eq:anomaly}. A uniform comparison at the
-prescribed nonzero activity would turn the finite-volume margin into
-a neighborhood theorem. Extension throughout \(0<\beta<8\pi\) would
-require suitable reference estimates beyond that neighborhood.
+Sections~\ref{sec:match} and \ref{sec:identify} match the compact
+trace and the plane observables, respectively.
 
 \section{Summing the renormalized finite-volume expansion}
 \label{sec:allorders}
