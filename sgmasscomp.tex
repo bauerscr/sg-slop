@@ -948,10 +948,12 @@ For \(\beta<6\pi\) it is positive for every cluster except possibly
 a neutral pair. This follows from \(|Q|\ge1\) for charged clusters
 and \(N\ge4\) for the other neutral clusters. The scale recursion
 below also controls nested and disjoint pair collisions.
-Related constructions control a finite-support Coleman correspondence
-\cite{BFM}, weak-activity ultraviolet stability with an infrared
-cutoff \cite{DH}, a massive finite-volume torus field \cite{Pel}, and
+Related constructions treat a finite-support Coleman correspondence
+\cite{BFM}, a massive finite-volume torus field \cite{Pel}, and
 ultraviolet renormalization on bounded convex domains \cite{BRV}.
+Dimock and Hurd study weak-activity ultraviolet stability with an
+infrared cutoff \cite{DH}. Pelaič discusses a gap in their
+cluster-expansion estimate \cite[Section~1.1]{Pel}.
 Sections~\ref{sec:match} and \ref{sec:identify} match the compact
 trace and the plane observables, respectively.
 
@@ -2268,7 +2270,8 @@ The limit as \(\Lambda\) increases then exists by monotonicity and
 boundedness. For \(z<0\), at the fixed support choose \(h=h_m\)
 above to have \(E_m\to0\). For example, take it constant on a
 fixed disk, taper linearly in \(\log r\) to zero at \(m^{-1/2}\),
-and smooth with fixed support radius preserving the plateau.
+and convolve with a mollifier of radius one, allowing a unit margin
+around the prescribed plateau.
 The Dirichlet cost is \(O(1/|\log m|)\) and the mass cost is \(O(m)\).
 For a mean-zero test \((h_m,f)=0\). After removing \(\varepsilon\)
 at each \(m\), the difference from positive activity is bounded by
@@ -2334,8 +2337,15 @@ whereas the small-frequency proof supplies the passing length
 \(40(2\beta)^{-1/y_\beta}\). By \eqref{eq:smallmass} these have the
 same order as \(\beta\downarrow0\). For interior endpoints pointwise
 continuity of fixed rectangles gives no bound on the lengths.
-The lattice screening
-theorem of D'Alimonte--Lammers concerns the Villain weights
+The monotonicity used for Proposition~\ref{pr:fullplane} also has
+a specific limitation here. In the variable \(\theta=\sqrt\beta\varphi\)
+the covariance is \(\beta C_\varepsilon^{(m)}\), and the positive
+cosine coefficient is \(2z\varepsilon^{-d_\beta}\). To compare
+\(\beta_1<\beta_2\) by decreasing covariance and increasing the
+cosine coefficient as in BW, one would need
+\(z_1/z_2\ge\varepsilon^{-(d_{\beta_2}-d_{\beta_1})}\).
+This loses the fixed physical activities as the cutoff is removed.
+The lattice screening theorem of D'Alimonte--Lammers concerns the Villain weights
 \cite[Theorem~2.4 and Section~14]{DL}. Our gas in \eqref{eq:coulomb}
 has the additional cutoff-dependent factors \(I_{q_x}(2g_a)\).
 The marginal construction of Bhattacharya tunes the stiffness and
