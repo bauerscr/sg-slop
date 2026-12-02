@@ -6499,22 +6499,35 @@ Dilation contributes \(M_j^{2n(2-d)}\), of modulus at most
 \(\max(1,M_j^4)^n\). Dominated integration gives holomorphic
 coefficients and the series converges locally uniformly.
 
+In fact the square trace at any side \(M\) is a positive Laplace
+transform up to a known factor. Write \(Z(M;\zeta)\) for this trace,
+\(u=(\Re v,\Im v)\), and \(T=T(1,1)\). Poisson summation in both
+coordinates of the displayed multiplier gives
+\[
+ \begin{aligned}
+ \mathcal L_M(\zeta)
+   &:=|\eta(i)|^2\sqrt{2\pi/\zeta}\,Z(M;\zeta)
+     =\sum_{n\ge0}\frac{M^{4n}}{(n!)^2}
+       \int_{T^{2n}}\sum_{k\in\Z^2}e^{\zeta H_M}\,
+                       d\mathbf x\,d\mathbf y,\\
+ H_M&=\frac{\log X_n-2n\log M}{4\pi}-\frac{|k-u|^2}{2}.
+ \end{aligned}
+\]
+At \(n=0\) take \(X_0=1,\ u=0\). The real identity extends to
+\(\mathcal B\) by the same locally integrable majorants and the
+uniform bound on the translated Gaussian sum. In particular
+\(|\mathcal L_M(x+it)|\le\mathcal L_M(x)\), and
+\(\ell_M(x)=\log\mathcal L_M(x)\) is convex.
+
 Choose a compact real interval \(J'\subset(0,4\pi)\) containing
-\([a-r_*,b+r_*]\) in its interior. Let \(Y_j(x)\) be the series at
-real \(x\) with the displayed winding multiplier replaced by one.
-For \(x\in J'\) the multiplier is bounded above and bounded away
-from zero uniformly in \(v\), by Poisson summation in both windings.
-Hence \(Z_j(x)\ge c_1Y_j(x)\), and on \(J'+i[-r_*,r_*]\) we have
-\(|Z_j(\zeta)|\le C_1Y_j(\Re\zeta)\) by taking absolute values
-termwise. The positive trace inequality of Proposition~\ref{pr:squarepressure}
-gives \(Z_j(x)\le Z_{x,1}(T(1,1))^{M_j^2}\) for \(M_j\ge1\).
-Thus \(0\le\log Y_j(x)\le C_2(1+M_j^2)\) on \(J'\), using its
-constant term one. Also \(\log Y_j\) is convex by H\"older, since
-the exponent \((x/(4\pi))\log X_n+2n(2-x/(4\pi))\log M_j\) is
-affine in \(x\). The secant bounds on \(J'\) give
-\(|(\log Y_j)'|\le C_3(1+M_j^2)\) on \([a-r_*,b+r_*]\).
+\([a-r_*,b+r_*]\) in its interior. The term \(n=0,k=0\) gives
+\(\ell_M\ge0\). The trace inequality of Proposition~\ref{pr:squarepressure}
+gives \(Z(M;x)\le Z(1;x)^{M^2}\) for \(M\ge1\). Hence for \(M=M_j\),
+\(\ell_M\le C(1+M^2)\) on \(J'\), including the finitely many
+smaller sides. Convex secant bounds give
+\(|\ell_M'|\le C'(1+M^2)\) on \([a-r_*,b+r_*]\).
 Consequently, for \(x\in J\) and \(h_j=\min\{r_*,(1+M_j^2)^{-1}\}\),
-\(\sup_{B(x,h_j)}|Z_j|\le C_4 Z_j(x)\). Cauchy's derivative estimate
+\(\sup_{B(x,h_j)}|Z_j|\le C'' Z_j(x)\). Cauchy's derivative estimate
 on the half-disk gives \(|Z_j(\zeta)-Z_j(x)|<Z_j(x)/2\) for
 \(|\zeta-x|<c_2 h_j\) with a fixed \(c_2>0\). Applying this also
 at \(j+1\) gives the asserted lower bound on \(r_j\).
