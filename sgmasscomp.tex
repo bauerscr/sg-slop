@@ -81,6 +81,9 @@ At small positive \(\beta\), Theorem~\ref{th:smallgap} gives
 \(m_{\rm SG}(\beta,z)\sim(2\beta|z|)^{1/y_\beta}\).
 Section~\ref{sec:full} treats the full subcritical plane law and the
 remaining question of bounding the scale at which the three traces pass.
+The later sections can be read directly after Section~\ref{sec:small}.
+For their range of frequencies, \cite[Theorem~1.6]{BW} already
+supplies the plane law on mean-zero tests.
 Section~\ref{sec:stable} proves an infrared bound on the height
 throughout \(0<\beta<4\pi\) by comparing the block averages with a
 model inside the free-fermion neighborhood.
@@ -3084,8 +3087,8 @@ finite total particle density \(n_{\rm ch}\) such that
  \beta n_{\rm ch}=\int s\,\sigma(ds).                       \label{eq:chargemix}
 \end{align}
 In particular \(C(x)=o(|x|^{-2})\) and \(h_{\rm ch}(x)=o(|x|^{-6})\)
-at large separation. The following are absolutely convergent
-real-space sum rules:
+at large separation. The real-space moments are absolutely
+convergent and satisfy
 \begin{equation}
  \int c_{\rm ch}(dx)=0,\qquad
  \int |x|^2 c_{\rm ch}(dx)=-4/\beta,\qquad
@@ -3116,7 +3119,7 @@ Approximate individual times by smooth tests and use continuity of
 Complete the span of symbols \(e_t\), \(t\ge0\), with Gram kernel
 \((e_t,e_u)=g(t+u)\), taking the quotient by null vectors.
 The shifts \(e_t\mapsto e_{t+v}\) extend to a strongly continuous
-symmetric contraction semigroup: on formal finite sums use
+symmetric contraction semigroup. On formal finite sums apply
 \(\|T_vF\|^2=(F,T_{2v}F)\) iteratively and the uniform bound on
 \(\|T_wF\|\) from boundedness of \(g\). This also proves that the
 shifts respect null vectors. The spectral measure of \(e_0\) gives
@@ -3163,8 +3166,8 @@ profile. Before cutoff removal their integrands are the local
 activity times the expectation of the sum of the two vertices.
 The expectation is nonnegative by the charge expansion and increases
 by the positive-cosine correlation inequality \cite[Eq.~(3.24)]{BW}.
-The same holds for the unsigned second factorial moment measure:
-the product of the two inserted cosines is a positive linear
+The same holds for the unsigned second factorial moment measure
+because the product of the two inserted cosines is a positive linear
 combination of cosines of linear tests. These inequalities pass
 to the finite-support stable gas, first integrated against
 nonnegative test functions, by convergence of the finite-support
@@ -3203,18 +3206,18 @@ For \(x\ne0\), \eqref{eq:stablescreen} gives
 since \(\Delta G_s=sG_s\) there. Differentiation under the
 integral is justified away from the origin by the Bessel kernel
 and its derivatives. Local integrability of \(h_{\rm ch}\) now
-implies \(\int s\,\sigma(ds)<\infty\): for large \(s\) the integral
-of \(G_s\) over the unit disk is at least \(c/s\) by dilation.
+implies \(\int s\,\sigma(ds)<\infty\), since for large \(s\) the
+integral of \(G_s\) over the unit disk is at least \(c/s\) by dilation.
 The small-\(s\) part is bounded by \(\int\sigma\le1\). Tonelli
 therefore gives \(h_{\rm ch}\in L^1(\R^2)\). The Fourier transform
-of the entire covariance measure is bounded. But by polynomial
-division in \eqref{eq:stablescreen} it equals
+of the entire covariance measure is bounded. Polynomial division
+in \eqref{eq:stablescreen} gives
 \[
  \beta S_{\rm ch}(p)=
   (1-\textstyle\int\sigma)|p|^2+
   \int s\,\sigma(ds)-\int \frac{s^2}{|p|^2+s}\,\sigma(ds)
 \]
-after multiplication by \(\beta\). Boundedness forces
+and boundedness forces
 \(\int\sigma=1\), and the constant term gives
 \(\beta n(z)=\int s\,\sigma(ds)\).
 
@@ -3225,9 +3228,9 @@ Finally the planar heat-kernel representation gives, for integers
      =\frac{4^k(k!)^2}{\beta}\int s^{\,1-k}\,\sigma(ds),
                                                              \label{eq:allmoments}
 \end{equation}
-allowing infinite values. Indeed the \(2k\)-th radial moment of
-a planar heat step of time \(t\) is \((4t)^k k!\); integrate against
-\(e^{-st}dt\). For \(k=0,1,2\) this proves
+allowing infinite values. This follows by integrating the radial
+heat-kernel moment \((4t)^k k!\) against \(e^{-st}dt\).
+For \(k=0,1,2\) this proves
 \eqref{eq:chargemoments}. For the pointwise decay use the finite
 measure \(s^{-1}\sigma(ds)\). The factors multiplying it in
 \(|x|^2 C(x)\) and \(|x|^6 h_{\rm ch}(x)\) are, up to constants,
