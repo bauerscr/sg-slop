@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\U}{\mathcal U}
+\newcommand{\vol}{\lvert T\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\dd}{\,d}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\title{A finite-volume test for a continuum sine-Gordon mass gap}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At fixed nonzero activity, three inequalities for periodic partition
+functions at one physical length imply a uniform spectral gap. We give
+the reduction, including a positive lattice transfer operator with both
+global winding numbers and the condition for passing to the continuum
+vacuum. At the free fermion point the parity-projected massive Dirac
+trace satisfies the inequalities with an explicit margin. We derive
+its spin weights from the compact Gaussian boson's separated vertex
+insertions and verify cancellation of the first ultraviolet divergence
+in the doubling defect on both sides of \(4\pi\). To deduce a
+sine-Gordon gap in a neighborhood one still needs control of the
+interacting bosonic traces at fixed activity and identification of the
+periodic plane limit.
+\end{abstract}
+
+\section{The field and the partition function}
+
+We use the conventions of Bauerschmidt--Webb (BW) and
+Bauerschmidt--Mason--Webb (BMW) \cite{BW,BMW}. Fix
+\(0<\beta<8\pi\), \(z\in\R\setminus\{0\}\), and write
+\[
+ d_\beta=\frac{\beta}{4\pi},\qquad y_\beta=2-d_\beta,\qquad
+ P_\beta=\frac{2\pi}{\sqrt\beta}.
+\]
+The regularized plane measure is
+\begin{align}
+ \nu^{\mathrm{SG}(\beta,z\mid\Lambda,m,\varepsilon)}(d\varphi)
+ &\ \propto\
+ \exp\!\left(2z\int_\Lambda\varepsilon^{-d_\beta}
+             \cos(\sqrt\beta\,\varphi(x))\dd x\right)
+             \nu^{\mathrm{GFF}(m,\varepsilon)}(d\varphi), \label{eq:bw}\\
+ C_\varepsilon^{(m)}(x,y)
+ &=\int_{\varepsilon^2}^{\infty}
+   \frac{e^{-m^2s-|x-y|^2/(4s)}}{4\pi s}\dd s. \notag
+\end{align}
+Thus \(V_{\pm,\varepsilon}(x)=\varepsilon^{-d_\beta}
+e^{\pm i\sqrt\beta\varphi(x)}\). The cutoff \(\varepsilon\) is removed
+first, then the Gaussian mass \(m\) tends to zero, then
+\(\Lambda\uparrow\R^2\). At \(4\pi\) these limits on mean-zero tests
+specify the symmetric mixing real field of BMW, Theorem~1.12.
+Throughout, a continuum gap refers to the Osterwalder--Schrader (OS)
+Hamiltonian in a specified vacuum representation. Keeping a positive
+bare \(m\) would change the question.
+
+The test uses the \emph{full periodic trace} on a flat torus
+\(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
+area \(\vol=RS\). Write \(2T=T(2R,2S)\). A canonical normalization
+means the ordinary trace on the stated Hilbert space, with freedom to
+multiply by \(e^{c\vol}\) for a single bulk density \(c\).
+This freedom disappears in
+\begin{equation}
+ D(T)=4\log Z(T)-\log Z(2T).                              \label{eq:defect}
+\end{equation}
+Multiplication of every trace by \(h>0\) adds \(3\log h\).
+For example, the Gaussian expectation of the interaction alone is
+one at \(z=0\) and discards the whole free trace. The zero mode of
+the unquotiented, massless periodic height has infinite volume even
+at nonzero \(z\), by the discrete shift \(\varphi\mapsto\varphi+P_\beta\).
+We use one period of the height and sum global windings for an auxiliary
+trace. Matching its local limit to \eqref{eq:bw} is part of the reduction.
+
+\section{A positive periodic regulator}
+\label{sec:lattice}
+
+Let \(a\) be a lattice spacing, \(n=R/a,\ w=S/a\) integers. On the
+universal cover take real heights \(h_{ij}\), with
+\[
+ h_{i+n,j}=h_{ij}+k_0P_\beta,\qquad
+ h_{i,j+w}=h_{ij}+k_1P_\beta,\qquad (k_0,k_1)\in\Z^2.
+\]
+Integrate one representative with \(0\le h_{00}<P_\beta\), integrate
+the other \(nw-1\) heights over \(\R\), and sum over \(k_0,k_1\).
+With one positive bond per site in each coordinate direction, set
+\begin{equation}
+ Z_a(T)=\sum_{k_0,k_1}\int
+ \exp\!\left(-\tfrac12\sum_e(\nabla_e h)^2
+                  +2g_a\sum_x\cos(\sqrt\beta\,h_x)\right)
+               \prod_x\frac{dh_x}{\sqrt{2\pi}}.             \label{eq:lattice}
+\end{equation}
+Every elementary plaquette has zero circulation. Local observables
+include bounded functions of the lifted differences on a patch and
+of the phase \(e^{i\sqrt\beta h}\).
+
+For specificity one can calibrate the activity to the heat cutoff
+by matching a single Gaussian vertex at an auxiliary mass \(m_*>0\).
+Define
+\begin{align}
+ G^{\rm nn}_{a,m_*}(0)
+ &=\int_{[-\pi,\pi]^2}\frac{d^2p}{(2\pi)^2}
+       \frac1{a^2m_*^2+4\sum_{j=0}^1\sin^2(p_j/2)},\notag\\
+ g_a &=z\,a^{y_\beta}
+   \exp\!\left\{\tfrac{\beta}{2}
+       \big(G^{\rm nn}_{a,m_*}(0)-C_a^{(m_*)}(0,0)\big)\right\}.
+                                                              \label{eq:tuning}
+\end{align}
+Indeed \(a^{-2}g_a e^{-\beta G^{\rm nn}_{a,m_*}(0)/2}
+=z a^{-d_\beta}e^{-\beta C_a^{(m_*)}(0,0)/2}\).
+The difference in parentheses has a finite limit by subtracting
+\((|p|^2+a^2m_*^2)^{-1}\) near \(p=0\) in the two Fourier integrals.
+The calibration fixes a vertex convention. Convergence of interacting
+traces across regulators is a further estimate. There is no \(m_*\)
+term in the action \eqref{eq:lattice}.
+
+\begin{proposition}
+Equation~\eqref{eq:lattice} is the trace of powers of positive
+self-adjoint trace-class operators in either direction. Each has a
+simple largest eigenvalue.
+\end{proposition}
+\begin{proof}
+In spatial winding \(k\), a row lies in
+\(Q_w=\R^w/(P_\beta\Z\mathbf1)\), with Lebesgue measure on one
+fundamental domain. Put
+\[
+ U_k(s)=\tfrac12\sum_{j=0}^{w-1}(s_{j+1}-s_j)^2
+              -2g_a\sum_{j=0}^{w-1}\cos(\sqrt\beta\,s_j),
+ \qquad s_w=s_0+kP_\beta .
+\]
+Use the kernel
+\[
+ K_k(s,s')=e^{-U_k(s)/2-U_k(s')/2}(2\pi)^{-w/2}
+     \sum_{d\in\Z}\exp\!\left(-\tfrac12
+           \lVert s'-s+dP_\beta\mathbf1\rVert^2\right).
+\]
+The middle factor is heat convolution on \(Q_w\), the square of a
+half-time heat convolution. Composing the latter with multiplication
+by \(e^{-U_k/2}\) gives a Hilbert--Schmidt operator. Indeed its squared
+norm is a constant times \(\int_{Q_w} e^{-U_k(s)}ds\), bounded by
+\(C_{w,g_a}e^{-k^2P_\beta^2/(2w)}\) by subtracting the affine slope
+\(jkP_\beta/w\). Relative heights have a nondegenerate Gaussian
+integral and the common height ranges over one period. Thus
+\(K=\bigoplus_k K_k\) is positive and trace class. Gluing \(n\)
+rows unwraps the intermediate shifts \(d\) and leaves their sum
+as \(k_0\). This gives \(\Tr K^n=Z_a(T)\). Interchanging coordinates
+gives the second trace with the same normalization.
+
+To see which block carries the top eigenvalue, subtract both affine
+slopes in \eqref{eq:lattice}. Expand
+\(e^{2g_a\cos\theta}=\sum_{q\in\Z}I_q(2g_a)e^{iq\theta}\).
+Integration over the common height imposes \(\sum_x q_x=0\).
+Relative to the free, zero-winding integral, a term at fixed windings
+is
+\begin{align}
+ &e^{-\frac{P_\beta^2}{2}(wk_0^2/n+nk_1^2/w)}
+ e^{2\pi i(k_0 b_0+k_1 b_1)}
+ e^{-\frac{\beta}{2}(q,G_{n,w}q)}\prod_x I_{q_x}(2g_a),
+                                                        \label{eq:coulomb}\\
+ &\hspace{16mm} b_0=\sum_{ij} i q_{ij}/n,\qquad
+ b_1=\sum_{ij} j q_{ij}/w .\notag
+\end{align}
+Here \(G_{n,w}\) is the inverse of the periodic lattice Laplacian
+\(-\Delta\) on mean-zero vectors. A half-period shift allows \(g_a\ge0\).
+The Bessel series is absolutely convergent at finite cutoff.
+Summing the \(k_0\) Gaussian with its character gives a positive
+periodic Gaussian by Poisson summation. Taking the modulus of the
+remaining phase therefore gives
+\(\Tr K_k^n\le e^{-nk^2P_\beta^2/(2w)}\Tr K_0^n\).
+Taking \(n\)-th roots selects \(k=0\). Its kernel is strictly
+positive, so its maximal eigenvalue is simple.
+\end{proof}
+
+\section{The three-rectangle reduction}
+\label{sec:reduction}
+
+For \(u=(u_1,u_2)\) put \(T_u(M)=T(u_1M,u_2M)\) and set
+\begin{equation}
+ \U=\{(1,1),(1/2,1),(2,1/2)\},\qquad \delta_0=2^{-10}.    \label{eq:shapes}
+\end{equation}
+Use nested meshes on which the rectangles and the half-periods used
+below are admissible, for example \(M/a\in4\Z,\ M/a\ge16\).
+For an arbitrary fixed \(M\) one may take \(a=M/2^j\).
+
+\begin{theorem}[Fixed physical size]
+\label{th:fixed}
+Suppose that one \(M>0\) works at every sufficiently fine cutoff:
+\begin{equation}
+              \max_{u\in\U}D_a(T_u(M))\le\delta_0.           \label{eq:test}
+\end{equation}
+For \eqref{eq:lattice}, the periodic dyadic square tori then have a
+local plane limit at each such \(a\). On cylinders of circumference
+\(2^kM,\ k\ge0\), the ratio of the second to the first transfer
+eigenvalue is at most \(e^{-a\log(2)/M}\). For bounded local
+observables in time slabs separated by distance \(d\), the plane
+covariance obeys
+\begin{equation}
+              |\Cov_a(F,G)|\le
+              \|F\|_\infty\|G\|_\infty e^{-d\log(2)/M}.     \label{eq:decay}
+\end{equation}
+If bounded local representatives converge jointly to those of a
+reflection-positive continuum vacuum and generate a dense space
+of OS vectors there, its Hamiltonian satisfies
+\(\spec(H|_{\Omega^\perp})\subset[(\log 2)/M,\infty)\).
+It suffices that the representatives be uniformly bounded for
+each fixed observable and respect supports and separated products.
+\end{theorem}
+
+\begin{proof}
+Here is the doubling argument of \cite{MG}. Suppress \(a\), write
+\(L(n,w)=\log Z(n,w)\), and let \(p=2L(n,w)-L(2n,w)\),
+\(q=2L(n,w)-L(n,2w)\), \(\Delta=4L(n,w)-L(2n,2w)\).
+Both \(p,q\) are nonnegative by the two positive traces, and
+\[
+ \Delta=2p(n,w)+q(2n,w)=2q(n,w)+p(n,2w).
+\]
+For the time transfer at width \(w\), put \(r_i=\lambda_i/\lambda_1\)
+and \(s_n=\sum_{i\ge2}r_i^n\). With \(t_i=r_i^n/(1+s_n)\),
+\(e^{-p}=\sum_i t_i^2\le t_1\), hence \(s_n\le e^p-1\).
+Since \(s_{2n}\le s_n^2\), for \(p\le1/4\) this gives
+\[
+ r_2^n\le2p,\qquad p(2n,w)\le 2s_{2n}\le4p^2 .
+\]
+The transposed bounds hold for \(q\). If \(\Delta\le\delta_0\), then
+\(p(2n,2w)\le4\Delta^2\) and
+\(q(4n,w)=2q(2n,w)-2p(2n,w)+p(2n,2w)\le3\Delta\).
+Squaring in the space direction gives
+\(\Delta(2n,2w)\le(8+36)\Delta^2\le64\Delta^2\).
+Since \(3\delta_0<1/4\), iteration gives
+\begin{equation}
+ \Delta(2^kn,2^kw)\le 64^{-1}(64\Delta(n,w))^{2^k}
+                          \le64^{-1}2^{-2^k}.                \label{eq:iteration}
+\end{equation}
+For the square \(n_k=w_k=2^kM/a\), we have
+\(r_2(w_k)^{n_k}\le2p(n_k,w_k)\le\Delta(n_k,w_k)\).
+Taking the \(n_k\)-th root proves the cylinder estimate.
+
+For completeness let \(T_w=K/\lambda_1\) and \(P_w\) be its top
+projection. A slab insertion of width \(r\) defines an operator
+\(A_F\) by inserting \(F\) in the \(r\)-row integral and dividing by
+\(\lambda_1^r\). Pointwise kernel domination by
+\(\|F\|_\infty T_w^r\) gives \(\|A_F\|\le\|F\|_\infty\).
+At \(r=0\) use multiplication. If \(r\le n/2\), splitting the
+periodic trace at \(P_w\) gives
+\[
+ \left|\frac{\Tr(A_F T_w^{\,n-r})}{\Tr T_w^n}
+                     -\Tr(A_FP_w)\right|
+              \le2\|F\|_\infty s_{n/2}(w).
+\]
+Compare \((n,w)\) to \((2n,w)\) in time, then to \((2n,2w)\) in
+space. At \(n=w=n_k\), \eqref{eq:iteration} applied to \((n/2,w)\)
+and \((2n,w/2)\) bounds each error by
+\(C\|F\|_\infty e^{-c2^k}\) whenever the support fits in both
+half-periods. Summation gives a local limit, uniformly in \(a\)
+in this estimate, and identifies the limit of the infinite-time
+cylinders with it. In the cylinder covariance the two insertions
+are separated by \(T_w^{d/a}-P_w\). Its norm yields
+\eqref{eq:decay} upon taking the plane limit.
+
+Pass \eqref{eq:decay} to the specified continuum observables.
+For a centered local OS vector \(\psi\), reflection and translation
+give \(\langle\psi,e^{-tH}\psi\rangle\le C_\psi e^{-t\log(2)/M}\)
+at large \(t\), with fixed slab widths absorbed into \(C_\psi\).
+The positive spectral measure of \(\psi\) vanishes on
+\([0,(\log2)/M)\). Density proves the assertion.
+\end{proof}
+
+\subsection{How to obtain the fixed-size estimates}
+
+One route uses a coarse mesh \(a\), a length bound \(X_a\) in lattice
+units and a \emph{trace} estimate with controlled prefactor \(B_a\):
+\[
+ 0\le D_a(T_u(M_a))\le C B_a e^{-cM_a/(aX_a)} .
+\]
+For every finer mesh \(b\) assume that on the six rectangles
+\(T_u(M_a),2T_u(M_a)\) there is a single number \(c_{b,a}\) with
+\[
+ |\log Z_b(T)-\log Z_a(T)-c_{b,a}\vol|\le\delta(a)\vol .
+\]
+Subtracting on a rectangle and its double proves exactly
+\begin{equation}
+ \max_u D_b(T_u(M_a))\le C B_a e^{-cM_a/(aX_a)}+8\delta(a)M_a^2.
+                                                               \label{eq:compare}
+\end{equation}
+If both terms tend to zero one fixes a single coarse mesh and its
+\(M_a\) for all finer meshes. Exponential decay of a selected
+two-point function alone gives no prefactor bound for this trace.
+For example, if \(B_a\) is polynomially bounded in \(a^{-1}\),
+\(X_a=O(|g_a|^{-p})\), \(p\ge0\), and \(\delta(a)=O(a^s)\),
+\(s>0\), there is room precisely for the following sufficient
+power-law choice:
+\[
+  p\,y_\beta<1+s/2,\qquad
+  \max\{0,p\,y_\beta-1\}<r<s/2,\qquad M_a\asymp a^{-r}.
+\]
+Indeed \(M_a/(aX_a)\gtrsim a^{-(r+1-py_\beta)}\) while
+\(\delta(a)M_a^2=O(a^{s-2r})\). These are conditions on estimates,
+not asserted exponents for sine-Gordon.
+
+A second route is available if a reference theory can be evaluated
+on the six \emph{fixed} rectangles. Convergence of the three defects
+at fixed \(M\) to values strictly below \(\delta_0\) suffices.
+Equivalently it suffices to compare the six full log traces modulo
+a common area term with errors tending to zero. No rate on growing
+rectangles is required on this route. The next sections test it.
