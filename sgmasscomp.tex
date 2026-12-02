@@ -4114,6 +4114,53 @@ The remaining estimate in \eqref{eq:intsquare} concerns interacting
 integer heights. The interaction in \eqref{eq:inttruncate} has
 vanishing physical range but increasing range in lattice units.
 
+There is also a deterministic choice of integer labels for the
+original cosine model. Set \(n_i=\lfloor(\theta_i+\pi)/(2\pi)\rfloor\)
+and \(r_i=\theta_i-2\pi n_i\in[-\pi,\pi)\). Write \(d=d_\beta\).
+For a fixed smooth compactly supported test \(f\) and the massless
+lattice regulator on the plane, one has
+\begin{equation}
+ \E\left|\theta_a(f)-2\pi\sum_i f_{a,i}n_i\right|^2
+       \le C_{\beta,z,f}\,a^{2d(2-d)/(2+d)} .               \label{eq:roundedheight}
+\end{equation}
+The constant is uniform in the interaction square. The same bound
+holds inside a zero-winding torus or with fixed exterior heights if
+the boxes in the following proof fit around the support of \(f\).
+Consequently the neutral BW covariance above is also the limit of
+the covariances of these nearest-integer heights sampled directly
+in the original measure, with the same factor \((2\pi)^2\).
+
+Indeed, condition on the exterior of a lattice square of radius
+\(\ell\) in bonds about \(i\). The conditional free angular height
+is Gaussian with arbitrary mean and variance
+\(\beta(2\pi)^{-1}\log\ell+O_\beta(1)\). To see the coefficient,
+the Dirichlet Green function at the center is the mean of the
+lattice potential kernel at the exit site of simple random walk,
+in the normalization of \(L\). The kernel, zero at the origin,
+is \((2\pi)^{-1}\log |j|+O(1)\) at site \(j\ne0\) by the Fourier
+integral in the proof of Proposition~\ref{pr:quadratic}. Its
+harmonic extension from the boundary minus the kernel has source
+one at the center and zero boundary values. The periodic sawtooth
+\(r(s)\) has mean zero and Fourier coefficients of size \(1/|j|\)
+for \(j\ne0\), so its Gaussian mean is \(O_\beta(\ell^{-d})\)
+uniformly in the conditional mean of the height. Restoring the
+cosine tilt costs \(O(g\ell^2)\) in this expectation when
+\(g\ell^2\le1\), by its bounded oscillation and \(|r|\le\pi\).
+For centers more than \(3\ell\) bonds apart in the maximum norm,
+the interiors are independent conditional on their common exterior.
+It follows that \(|\E r_i r_j|\le C(\ell^{-d}+g\ell^2)^2\)
+there. On the other pairs use \(|r_i r_j|\le\pi^2\). Summation
+against the cell integrals, using Cauchy--Schwarz on the close
+pairs, bounds the left side of \eqref{eq:roundedheight} by
+\[
+ C\big[(a\ell)^2\|f\|_2^2+
+                    (\ell^{-d}+g\ell^2)^2\|f\|_1^2\big] .
+\]
+Taking \(\ell=\lfloor g^{-1/(2+d)}\rfloor\) and using
+\(g\asymp a^{2-d}\) proves the stated rate. The equality of the
+limiting covariances follows by Cauchy--Schwarz and Gaussian
+domination on mean-zero tests.
+
 \subsection{Gluing two independent zero-winding fields}
 \label{sec:replicagluing}
 
