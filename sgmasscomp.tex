@@ -1211,6 +1211,185 @@ of \(D_{\beta,z}(T)\) through \(4\pi\) at \emph{every fixed real}
 \(z\). This removes the stability hypothesis of
 Corollary~\ref{cor:neighborhood}.
 
+\section{The interacting torus identity at \texorpdfstring{\(4\pi\)}{4 pi}}
+\label{sec:match}
+
+\begin{theorem}
+\label{th:match}
+At \(\beta=4\pi\), for each fixed rectangular torus and all real
+\(z\ne0\),
+\[
+                \lim_{a\downarrow0}D_{a,4\pi,z}(T)
+                       =D_{\rm pr}(T;Az).
+\]
+\end{theorem}
+\begin{proof}
+We identify the complete Taylor kernels of the normalized trace.
+Use \(\mu=Az\) as expansion variable, and take unit profiles.
+The subtraction for one opposite pair in fermionic units is
+\(B_T(r)=A^{-2}\mathcal C_{4\pi,T}(r)\). Its leading singularity is
+\(1/(4\pi^2|r|^2)\). Proposition~\ref{pr:entire} gives ordinary
+integrable kernels after the matching subtractions. By
+Proposition~\ref{pr:separated} their values almost everywhere are
+the signed spin sum of the corresponding, unnormalized, subtracted
+fermionic moments, divided by \(Z_{\rm G}(T;\sqrt\pi)\).
+
+First consider an invertible flat spin twist \(\xi\), allowing
+general unitary boundary phases temporarily. Let \(S_\xi\) be the
+inverse of the massless Dirac operator in that twist. In a local flat
+frame its off-diagonal entries have the plane Cauchy poles with
+bounded regular parts. Write \(B_\xi(r)\) for its opposite-density
+two-cycle in the ordering \(+,-\), the absolute square of a chiral
+kernel. The reversed ordering gives \(B_\xi(-r)\). Expanding the
+Wick determinant in permutation cycles, each two-cycle combines
+with the matching subtraction to have weight \(B_\xi-B_T\).
+To see this, fix the longer cycles and the unordered pairs left
+over. Each remaining pair is either a Wick cycle of length two
+or a factor \(-B_T\). Summing those choices gives the product of
+the differences. Singletons vanish. The modified two-cycle is
+\(O(1+|r|^{-1})\) and thus integrable. Each longer cycle of length
+\(j\ge3\) is absolutely integrable: its absolute kernel is bounded
+by the product of copies of \(C(1+|r|^{-1})\) on the cycle edges.
+Young's convolution inequality with exponent \(j/(j-1)<2\)
+bounds its rooted integral. Distinct cycles have disjoint labels.
+
+The exponential formula for labelled cycles, or the logarithm of
+the Fredholm determinant near zero, consequently gives the following
+entire contribution of this spin to the \emph{unnormalized} generating
+function:
+\begin{align}
+ G_\xi(\mu)&=F_\xi(T;0)\exp(q_\xi\mu^2)
+       \prod_{p\in\Gamma_\xi}
+       (1+\mu^2/|p|^2)\exp(-\mu^2/|p|^2),                 \label{eq:canprod}\\
+ q_\xi&=\vol\int_T(B_\xi(r)-B_T(r))dr,\qquad
+ \Gamma_\xi=\{2\pi((j+\xi_0)/R,(l+\xi_1)/S):j,l\in\Z\}.\notag
+\end{align}
+Indeed odd cycles have vanishing spin trace. For \(j=2h\ge4\),
+the coefficient of \(\mu^{2h}\) in the log after division by
+\(F_\xi(T;0)\) is
+\((-1)^{h-1}\sum_{p\in\Gamma_\xi}|p|^{-2h}/h\), by the two spin
+eigenvalues of \(S_\xi(p)\). Fourier evaluation can first be done
+with heat-smoothed kernels, then by the cycle bound just given.
+The product converges normally on compact \(\mu\)-sets because
+\(\sum |p|^{-4}<\infty\).
+
+We compare its scalar factor with the heat determinant
+\eqref{eq:bessel}. Set \(u=\mu^2>0\),
+\(K_\xi(s)=\sum_{p\in\Gamma_\xi}e^{-s|p|^2}\), and remove the common
+nonanalytic bulk factor by putting
+\(\widehat F_\xi(u)=F_\xi(T;\sqrt u)\exp[-\vol u\log u/(4\pi)]\)
+in fixed length units. Heat differentiation gives
+\[
+ \partial_u\log F_\xi(T;\sqrt u)
+       =\int_0^\infty e^{-us}\{K_\xi(s)-\vol/(4\pi s)\}\,ds .
+\]
+One more derivative shows
+\(\partial_u^2\log\widehat F_\xi(u)
+=-\sum_{p\in\Gamma_\xi}(|p|^2+u)^{-2}\).
+At invertible twists \(\log\widehat F_\xi\) and its first derivative
+have finite limits at zero, by splitting the preceding integral at
+\(s=1\) and subtracting the explicit logarithm. Its value at zero is
+the free spin trace in Section~\ref{sec:charges}. This also follows
+by taking the massless limit in the Fock product of
+Section~\ref{sec:dirac}. Thus it has the same canonical product
+as \eqref{eq:canprod}, with a possibly different quadratic coefficient.
+That difference is independent of spin. Indeed for any two invertible
+twists \(\xi,\xi'\),
+\begin{align*}
+ (\log\widehat F_\xi-\log\widehat F_{\xi'})'(0)
+ &=\lim_{\rho\downarrow0}
+    \left(\sum_{p\in\Gamma_\xi}\frac{e^{-\rho|p|^2}}{|p|^2}
+          -\sum_{p\in\Gamma_{\xi'}}\frac{e^{-\rho|p|^2}}{|p|^2}\right)\\
+ &=\vol\int_T(B_\xi-B_{\xi'})(r)\,dr=q_\xi-q_{\xi'} .
+\end{align*}
+The first equality integrates \(K_\xi-K_{\xi'}\), exponentially
+small as \(s\downarrow0\) by periodization. The second is Parseval
+applied after heat smoothing each chiral inverse for time \(\rho/2\).
+In a disk about zero the common smoothed pole is bounded by
+\(C/(|r|+\sqrt\rho)\), and the smoothed regular parts are bounded.
+This follows by cutting off the local pole and heat averaging on
+the plane, with smooth image errors on the smaller disk. The
+difference of the squared kernels is therefore dominated by an
+integrable \(C(1+|r|^{-1})\). We have proved
+\(G_\xi(\mu)=e^{c_T u}\widehat F_\xi(u)\) with one \(c_T\) for all
+invertible twists.
+
+For the periodic-periodic spin let a nonzero twist momentum \(p_0\)
+tend to zero. The free spin trace is \(O(|p_0|^2)\) by the simple
+zero of \(\theta_o\). Removing this one momentum from the inverse
+leaves chiral poles with uniformly bounded regular parts on a fixed
+small disk and bounded kernels off it. For example this follows by
+integrating the short Dirac heat kernel and removing the soft
+eigenfunction in the long heat integral. The removed matrix kernel
+has rank two and size \(O(|p_0|^{-1})\). To justify passage of the
+integrals to this twist, replace it by \(v\) times the same kernel
+multiplied by \(|p_0|\). Every subtracted Wick moment is a polynomial
+of degree at most two in \(v\), by rank two and the determinant
+expansion on every unmatched subset. For \(|v|\le1\) its coefficients
+have uniform integrable majorants by the two-cycle and longer-cycle
+bounds above (or interpolate at \(v=0,\pm1\)). The common pole stays
+fixed for all three choices. At \(v=|p_0|^{-1}\) the free trace
+cancels both possible inverse powers. This gives convergence of the
+integrals by domination and the unnormalized pointwise theta formula.
+It also gives the correct Taylor series at the odd spin: isolating
+the soft factor in the canonical product for \(\widehat F_\xi\)
+gives \(F_\xi(T;0)(1+u/|p_0|^2)\) times a locally normally convergent
+hard product and exponential. The exponent after removing
+\(|p_0|^{-2}\) converges by the heat derivative calculation with
+the soft mode omitted. The free trace divided by \(|p_0|^2\) has
+a finite limit by the theta formula (equivalently the zero momentum
+mode product). Continuity at real \(u>0\) follows directly from
+\eqref{eq:bessel}. Thus the odd contribution is the same
+\(e^{c_T u}\widehat F_{\rm PP}(u)\), including its saturated zero modes.
+
+The bosonic function is entire by Proposition~\ref{pr:entire} and
+the projected product is entire in \(\mu\) by the preceding calculation.
+Equality of their Taylor coefficients therefore gives, for \(u>0\),
+\[
+ Z_{\rm G}(T;\sqrt\pi)\Phi_T(z)
+     =e^{c_T u-\vol u\log u/(4\pi)}Z_{\rm pr}(T;\mu),
+       \qquad \mu=Az .
+\]
+The shape-dependent quadratic scalar must still be accounted for
+when taking the defect. By \eqref{eq:remainder} the difference
+between the limiting bosonic defect and \(D_{\rm pr}\) is at most
+a polynomial of degree one in \(u\), with zero constant term.
+To determine the linear term write
+\[
+ \log Z_{\rm pr}(T;\sqrt u)=\log Z_{\rm G}(T;\sqrt\pi)
+             +\vol u\log u/(4\pi)+b_T u+O(u^2).
+\]
+Equation~\eqref{eq:bessel} implies
+\(Z_{\rm pr}(2T;\sqrt u)=Z_{\rm pr}(T;2\sqrt u)\).
+The coefficient of \(u\) in its defect is consequently
+\(-2\vol\log 2/\pi\), precisely \eqref{eq:anomaly} in fermionic
+units. This proves equality for all real nonzero \(z\).
+\end{proof}
+
+\begin{corollary}
+\label{cor:periodicproof}
+For fixed \(z\ne0\) there is a two-sided interval about \(4\pi\)
+on which \eqref{eq:test} holds for all sufficiently fine meshes,
+with \(M=40/(A|z|)\). The periodic continuum state on mean-zero
+Weyl tests exists and inherits \eqref{eq:decay}.
+\end{corollary}
+\begin{proof}
+Apply Corollary~\ref{cor:neighborhood} using Proposition~\ref{pr:entire}
+and Theorem~\ref{th:match}. For existence of local torus Weyl limits
+use \eqref{eq:split} with a factor \(e^{i(X+\phi,f)}\).
+Gaussian translation in \(X\) contributes
+\(e^{-(f,C_t^af)/2}\) and multiplies each profile by
+\(e^{-\sigma\sqrt\beta C_t^af(x)}\); the remaining factor is
+\(e^{i(\phi,f)}\). For smooth tests the shifted profiles are uniformly
+bounded, and the change in each neutral-pair scalar is integrable
+because the multiplier for its two positions is \(1+O(|r|)\).
+Use cell integrals for mean-zero tests and use polarization or a
+sum of tests for joint laws. Proposition~\ref{pr:entire} gives
+the fixed-torus limits by its proof, and the uniform dyadic error
+bound in Theorem~\ref{th:fixed} gives the plane limit.
+\end{proof}
+
+\begin{thebibliography}{99}
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
 \bibitem{MG} \emph{A mass-gap criterion from partition-function comparison},
