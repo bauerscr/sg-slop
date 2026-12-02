@@ -3796,33 +3796,257 @@ Its large-distance asymptotic contradicts the displayed bound.
 This proves the support statement.
 \end{proof}
 
-One sufficient additional property at \(2\pi\) is positive
-association of the centered real BW lift. Precisely, suppose every
-finite vector \((\varphi(f_i))\) for smooth compactly supported
-\(f_i\ge0\) has nonnegative covariance between coordinatewise
-nondecreasing real functions with finite second moments. Then
-Theorem~\ref{th:selfdualheight} gives the full OS gap
-\(m_{\rm SG}(2\pi,z)\ge c|z|^{2/3}\). To verify the implication,
-take such coordinates \(X_i,Y_j\) in two separated slabs.
-For real functions \(F(X),G(Y)\) with coordinate Lipschitz
-constants \(a_i,b_j\), set \(U=\sum_i a_iX_i\), \(V=\sum_j b_jY_j\).
-The functions \(U\pm F,V\pm G\) are nondecreasing. Adding the
-two covariance inequalities with matched signs and then those
-with opposite signs gives
+\subsection{From the height covariance to the vacuum gap}
+\label{sec:replicabound}
+
+Write \(X(f)=\sqrt\beta\,\varphi(f)\) for the angular field in
+the centered real lift. Let \(v\ge0\) be smooth, compactly supported
+with integral one, and put \(v_R(u)=R^{-2}v(u/R)\).
+We work first at positive activity. The finite-support massless
+reference with uniform common angle also admits the bounded
+observable \(e^{i\theta(v_R)}\), since its total angular coefficient
+is one. Use the fixed-support limits followed by \(Q\uparrow\R^2\)
+for its expectation. We will need
+\begin{equation}
+            \lim_{R\to\infty}\lim_{Q\uparrow\R^2}
+                       \E_{Q}\cos\theta(v_R)=1.              \label{eq:macrophase}
+\end{equation}
+For clarity, the inner limit exists by support monotonicity.
+At \(z_b\) compare this observable with the core field by
+Lemma~\ref{lem:stablecells} and \cite[Eq.~(3.27)]{BW}.
+On a finite free torus use both fields centered there and adjoin
+the same Gaussian constant before taking its variance to infinity.
+Integral-one angular tests survive this limit. At fixed support,
+pass to the plane by convergence of the neutral Gaussian
+expectations and to the stable vertex limit as in
+Theorem~\ref{th:stableloc}. This bounds the target cosine expectation
+from below by that of the comparison field.
+
+On the latter field the sum of the cell remainders against \(v_R\)
+has tilted second moment at most \(C_b\|v_R\|_2^2\), by the
+Gaussian translation estimate in the proof of Theorem~\ref{th:stableloc}.
+The remaining angular test on the coarse lattice has weights
+\(t_B=\int_Bv_R\) of sum one. For each fixed \(R\) its cosine
+has the same finite-support and periodic plane limits. The
+identification used in Proposition~\ref{pr:vortexpair} applies:
+real coefficients with integer sum define a bounded local Weyl
+function on a lifted patch modulo the common period, to which
+the same monotonicity and two-sided source estimates apply.
+In the auxiliary periodic plane state let \(Y_B\) be the
+\(\ell^2\)-continuous real extension of the coarse height on
+sum-zero tests, obtained in Theorem~\ref{th:stableloc}. Since
+\(Y_B-Y_{B'}=\psi_B-\psi_{B'}\), the angle
+\(\psi_B-Y_B\bmod 2\pi\) is independent of \(B\) and invariant
+under translations. The auxiliary state is mixing by
+Theorem~\ref{th:fixed} on bounded local functions, hence ergodic
+on their generated probability space. This angle is therefore a
+constant. Reflection of heights makes it zero or \(\pi\).
+Now \(\E|\sum t_BY_B|^2\le C_b\sum t_B^2\to0\), and the
+expectation of the coarse cosine is nonnegative by its Gaussian
+charge expansion before integrating the cell fields. This selects
+zero and proves \eqref{eq:macrophase} at \(z_b\).
+Dilation gives it at every positive activity.
+
+\begin{proposition}[Covariance bound for local Weyl observables]
+\label{pr:replicabound}
+Let \(0<\beta<4\pi\), \(z\ne0\). For real smooth compactly
+supported mean-zero tests \(f,g\), take smooth nonnegative
+compact envelopes \(p\ge |f|\), \(q\ge |g|\). If \(F,G\) are
+bounded real functions on the line with Lipschitz constants at
+most one, then
+\begin{equation}
+ |\Cov(F(X(f)),G(X(g)))|\le \E[X(p)X(q)] .                  \label{eq:replicabound}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the nearest-neighbor regulator in a periodic square with both
+windings zero, one common period, and interaction on a finite
+plane square \(Q\). Exhaust the free square at each lattice
+spacing, take its calibrated fixed-support continuum limit, and
+then exhaust \(Q\). The mean-zero coordinates and their second
+moments have the BW limits, by the fixed-support comparison in
+Proposition~\ref{pr:ident} and Gaussian domination. The angular
+cosine with integral one has the limit used in \eqref{eq:macrophase}
+by the same neutral expansion. A half-period shift accounts for
+negative activity on the mean-zero coordinates. We use \(z>0\)
+in what follows.
+
+Take two independent samples in this compact measure. Lattice
+tests have coefficients given by cell integrals. Use \(v_R\) as
+a probability weight on the sites and denote its average by an
+overbar. Initially choose representatives \(h_1,h_2\) of the
+angular heights with means \(u_i=\bar h_i\in[-\pi,\pi)\).
+Write \(h_i^\circ=h_i-u_i\) and
 \[
- |\Cov(F,G)|\le \Cov(U,V)
-                 =\sum_{i,j}a_i b_j\Cov(X_i,Y_j).
+                  T_R=\overline{h_1^\circ h_2^\circ}.
 \]
-Equation~\eqref{eq:massmix} and the positive lower end of the mass
-support bound the right side exponentially in the slab separation.
-Real and imaginary parts of Weyl functions obey the Lipschitz
-bound, since any real smooth test in a slab is the difference of
-two nonnegative smooth tests there. Their dense linear span gives
-the OS assertion as in Theorem~\ref{th:fixed}. Association of
-this particular real lift is the unproved hypothesis in this
-argument. The construction in Theorem~\ref{th:stableloc} takes
-limits on mean-zero tests and then extends in \(L^2\), using
-differences of nonnegative tests to recover the common height.
+In the successive limits above followed by \(R\to\infty\) one has
+\begin{equation}
+               \E T_R^2\longrightarrow0,\qquad
+               u_i\longrightarrow0\quad\hbox{in probability}.
+                                                               \label{eq:replicaoverlap}
+\end{equation}
+The latter assertion follows from \eqref{eq:macrophase}. For the
+first, independence makes \(\E T_R^2\) the squared Hilbert--Schmidt
+norm of the centered angular covariance on \(L^2(v_R\,du)\),
+viewing lattice heights as constant on their cells. For each fixed
+\(R\) this norm converges to that of the BW covariance centered
+against \(v_R\). We justify the ultraviolet point in this assertion.
+The centered covariances are dominated as positive forms by the
+corresponding centered free covariances, by Gaussian domination on
+mean-zero tests. On the fixed observation region the latter converge
+in Hilbert--Schmidt norm. Indeed the massive plane lattice kernel
+in \eqref{eq:masskernel} is bounded there by
+\(C_R(1+\log_+(1/(|x-y|\vee a)))\), by integration in its one
+Fourier variable, including the diagonal as in \eqref{eq:tuning}.
+The centered massless-minus-massive resolvent is uniformly bounded:
+the two subtractions of the \(v_R\)-mean supply a factor
+\(O_R(\min(|k|^2,1))\) in the Fourier integral of
+\(\mu^2/[\lambda_a(k)(\lambda_a(k)+\mu^2)]\).
+Off-diagonal convergence and the square-integrable logarithm give
+the claim. Exhaustion of the free torus at fixed mesh gives the
+centered plane kernel by the same Fourier subtraction.
+
+More explicitly, if \(0\le A_n\le B_n\), \(B_n\to B\) in
+Hilbert--Schmidt norm, and \(A_n\) converges weakly, then
+\(A_n\) converges in Hilbert--Schmidt norm. For a finite-rank
+spectral truncation \(P\) of \(B\), write \(P'=1-P\). The norm
+of \(P'A_nP'\) in this ideal is bounded by that of \(P'B_nP'\).
+Moreover
+\(\|PA_nP'\|_{\rm HS}^2
+  \le\|PA_nP\|_{\rm HS}\|P'A_nP'\|_{\rm HS}\)
+by trace Cauchy--Schwarz applied to
+\(A_n^{1/2}P A_n^{1/2}\) and \(A_n^{1/2}P'A_n^{1/2}\).
+The finite block converges and the tails can be made arbitrarily
+small. Weak convergence here follows from the mean-zero test
+limits on a dense set. In the BW limit subtraction of the mean
+is orthogonal projection off constants in \(L^2(v_R\,du)\).
+Thus the limiting squared norm is bounded by
+\[
+ \beta^2\iint v_R(x)v_R(y)|C(x-y)|^2\,dx\,dy
+       \le\beta^2\|v_R\|_\infty\|C\|_{L^2(\R^2)}^2.
+\]
+The right side tends to zero, since
+\(q_{\beta,z}(k)\le\min(K_{\beta,z},|k|^{-2})\) gives
+\(C\in L^2(\R^2)\) by Plancherel. This proves \eqref{eq:replicaoverlap}.
+
+We now choose real representatives of the pair in a way that
+permits independent site exchanges. For real representatives
+write \(h=(h_1+h_2)/2\) and \(d=\bar h_1-\bar h_2\).
+Restrict \(\bar h\) to \([-\pi,\pi)\) and multiply the product
+field integral by
+\[
+ w\!\left(\bar h^{\,2}-\overline{h_1h_2}\right),\qquad
+              \bar h^{\,2}-\overline{h_1h_2}=d^2/4-T_R ,
+\]
+where \(0\le w\le1\) equals one on \([-1/16,1/16]\) and is
+supported in \([-1/8,1/8]\). Both the restriction and the weight
+are invariant under exchanging the two heights at any selection
+of sites. Relative to the product of the two compact integrals,
+the sum of weights over representatives is precisely
+\[
+ H_R=\sum_{k\in\Z}w(d_k^2/4-T_R),\qquad d_k=u_1-u_2+2\pi k .
+\]
+For each relative shift \(k\) exactly one common shift places
+\(\bar h\) in its interval. The number of contributing \(k\)'s
+is bounded uniformly in \(T_R\): the possible \(d_k\)'s lie in
+two intervals of uniformly bounded lengths, by the support of \(w\).
+In the limits of \eqref{eq:replicaoverlap}, with probability tending
+to one only \(k=0\) occurs and its weight is one. Hence \(H_R\to1\)
+in probability. In addition
+\begin{equation}
+       \E\sum_k w(d_k^2/4-T_R)d_k^2\longrightarrow0.         \label{eq:replicashift}
+\end{equation}
+Indeed on the preceding event \(d_0\) is bounded and tends to
+zero in probability. On its complement each contributing square is
+bounded by \(4(1/8+|T_R|)\), and \eqref{eq:replicaoverlap} applies.
+
+At finite mesh condition this weighted integral on the site sums
+and on \(r_i=|h_1(i)-h_2(i)|/2\). The signs of the differences
+have the zero-field ferromagnetic Ising weights, with coupling
+\(2r_i r_j/\beta\) on a bond \(ij\), by expanding the two
+nearest-neighbor squares. All site weights are invariant under
+the exchanges. The identity
+\(e^{J\epsilon_i\epsilon_j}
+ =e^{-J}[1+(e^{2J}-1)\mathbf1_{\epsilon_i=\epsilon_j}]\)
+gives a conditional bond graph on which the signs of the connected
+components are independent and uniform. Denote the signed height
+difference by \(D_i=h_1(i)-h_2(i)\). For the two copies set
+\(F_i=F(h_i(f))\), \(G_i=G(h_i(g))\), with the subscripts here
+indexing the copies. Conditioned on the graph and unordered heights,
+\(F_1-F_2\) and \(G_1-G_2\) have mean zero by global exchange.
+Flipping component \(B\) changes the former by at most
+\(2\sum_{i\in B}p_i|D_i|\) and the latter by at most
+\(2\sum_{i\in B}q_i|D_i|\), where \(p_i,q_i\) are cell integrals.
+For independent fair signs the covariance is bounded in absolute
+value by one quarter of the sum of the products of these oscillations:
+reveal the signs in order and pair their martingale differences.
+Since the conditional expectation of \(D_iD_j\) is
+\(|D_i||D_j|\mathbf1_{i\leftrightarrow j}\), integration gives
+\[
+ \big|\E^\sharp[(F_1-F_2)(G_1-G_2)]\big|
+                 \le\E^\sharp[D(p)D(q)] .
+\]
+Here \(\E^\sharp\) divides the weighted real integral by the two
+original compact partition functions, so on compact observables
+it integrates with the factor \(H_R\).
+
+On the left the mean-zero tests eliminate all shifts and the
+bounded factor \(H_R\to1\) gives twice the desired covariance.
+On the right, at relative shift \(k\),
+\[
+ D(p)=(h_1^\circ-h_2^\circ)(p)+d_k\int p .
+\]
+The shift terms vanish by \eqref{eq:replicashift} and Cauchy--Schwarz.
+The remaining products are uniformly integrable in the successive
+limits. Indeed \(h_i^\circ(p)\) uses the mean-zero test
+\(p-v_R\int p\). At fixed \(R\) its joint laws with the analogous
+coordinates converge with second moments by Gaussian domination.
+Their BW limits converge in mean square to \(X(p),X(q)\) as
+\(R\to\infty\) by Theorem~\ref{th:stableloc}. Equivalently one
+may take a diagonal of the finite models approximating each fixed
+\(R\) joint law and its second moments to error tending to zero.
+This gives convergence of second moments and uniform integrability
+of the squares on the diagonal, simultaneously with
+\eqref{eq:replicaoverlap}. Removing \(H_R\) and using independence
+of the original copies now gives \(2\E[X(p)X(q)]\). Division by
+two proves \eqref{eq:replicabound}.
+\end{proof}
+
+\begin{theorem}[Vacuum gap at the self-dual radius]
+\label{th:selfdualvacuum}
+For \(0<\beta<4\pi\) the centered BW lift is mixing and its
+vacuum gap equals \(m_\varphi=\sqrt{\inf\operatorname{supp}\sigma}\).
+In particular there exists \(c>0\) such that, for every \(z\ne0\),
+\begin{equation}
+                         m_{\rm SG}(2\pi,z)\ge c|z|^{2/3}.
+                                                               \label{eq:selfdualvacuum}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply \eqref{eq:replicabound} to the real and imaginary parts of
+mean-zero Weyl functions in two time slabs, taking the envelopes
+inside the respective slabs. By \eqref{eq:massmix}, their
+covariances tend to zero under separation in any direction.
+Mean-zero Weyl functions span a dense subspace in the real lift
+by the \(L^2\) extension, also within each slab by the same-slab
+approximation following \eqref{eq:lift}. This gives mixing and,
+as there, uniqueness of the symmetric stationary mixing lift.
+If \(m_\varphi>0\), the mixture in \eqref{eq:massmix} bounds
+the envelope covariance by a constant times
+\(K_0(m_\varphi(t-O(1)))\) for large time separation \(t\).
+The positive OS spectral measure argument of Theorem~\ref{th:fixed}
+therefore gives \(m_{\rm SG}\ge m_\varphi\). The converse bound
+also covers \(m_\varphi=0\). For a nonnegative nonzero smooth
+positive-time test, the free covariance at each mass has
+one-particle time energies \(\sqrt{s+k^2}\) with positive weight
+near spatial momentum \(k=0\), by the spatial Fourier transform
+of the heat kernel (equivalently the weight
+\(e^{-|t|\sqrt{s+k^2}}/(2\sqrt{s+k^2})\)). Integrating in
+\(\sigma(ds)\) places OS spectral weight arbitrarily close to
+\(m_\varphi\) in that centered linear field vector. Finally apply
+Theorem~\ref{th:selfdualheight}.
+\end{proof}
 
 \appendix
 \section{The full subcritical interval}
