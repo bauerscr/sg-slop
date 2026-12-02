@@ -66,6 +66,12 @@ Throughout, a continuum gap refers to the Osterwalder--Schrader (OS)
 Hamiltonian in a specified vacuum representation of the \(m\downarrow0\)
 theory.
 
+Theorem~\ref{th:neargap} gives a single \(\eta>0\) such that, for
+\(|\beta-4\pi|<\eta\) and every \(z\ne0\), the gap in the symmetric
+mixing real vacuum is at least
+\((4\pi e^{-\gamma/2}\log 2/40)|z|^{1/y_\beta}\).
+The argument gives the width of the neighborhood by continuity.
+
 The test uses the \emph{full periodic trace} on a flat torus
 \(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
 area \(\vol=RS\). Write \(2T=T(2R,2S)\). A canonical normalization
@@ -1683,8 +1689,154 @@ expectation in both laws. Applying the result to all real linear
 combinations of the tests identifies their joint distributions.
 \end{proof}
 
-\begin{thebibliography}{99}
-\begin{thebibliography}{99}
+\section{The real vacuum and the mass gap}
+\label{sec:gap}
+
+\begin{theorem}
+\label{th:neargap}
+There is an \(\eta>0\) such that, for \(|\beta-4\pi|<\eta\) and
+\(z\in\R\setminus\{0\}\), the BW plane law on mean-zero tests has
+a unique translation-invariant, symmetric, mixing extension to a real
+field on \(\mathcal S'(\R^2)\). It is Euclidean invariant and reflection
+positive. If \(H_{\beta,z}\) generates the OS time translations in
+this vacuum, then
+\begin{equation}
+ \spec\bigl(H_{\beta,z}|_{\Omega^\perp}\bigr)
+ \ \subset\
+ \left[\frac{A\log 2}{40}|z|^{\,1/(2-\beta/(4\pi))},\infty\right),
+ \qquad A=4\pi e^{-\gamma/2}.                              \label{eq:gap}
+\end{equation}
+At \(4\pi\) the extension is the field of BMW, Theorem~1.12.
+\end{theorem}
+\begin{proof}
+First set \(z=1\), let \(M=40/A\), and take the neighborhood and
+conclusions of Corollary~\ref{cor:periodicproof} and
+Proposition~\ref{pr:ident}. We explain how clustering for bounded
+observables on mean-zero tests controls zero momentum. Write
+\(\varphi(f)\) for the real random variable defined by the mean-zero
+field. For real \(f\in C_c^\infty\) with \(\int f=0\),
+\begin{equation}
+ \E e^{s\varphi(f)}
+ \ \le\ \exp\left(\frac{s^2}2
+       \int\frac{|\widehat f(p)|^2}{|p|^2}\frac{d^2p}{(2\pi)^2}\right)
+ \qquad(s\in\R).                                            \label{eq:subg}
+\end{equation}
+In the BW regularization, real Gaussian translation gives the free
+Gaussian moment times the ratio of the partition function with a real
+shift of the field to the unshifted one. Expanding in charges, the
+unshifted weights are nonnegative for \(z>0\), whereas the shift
+multiplies them by phases. This proves the inequality before the
+limits. The variances of the free regularizations are bounded by the
+displayed integral. Apply weak convergence on these tests to bounded
+truncations of the exponential and then increase the truncation.
+
+Height reflection gives mean zero. By \eqref{eq:subg} the covariance
+form is dominated by the massless Gaussian form. By translation
+invariance it has a multiplier \(q\):
+\begin{equation}
+ \E|\varphi(f)|^2=\int |\widehat f(p)|^2q(p)\frac{d^2p}{(2\pi)^2},
+ \qquad 0\le q(p)\le |p|^{-2}\quad\text{a.e.}               \label{eq:q}
+\end{equation}
+Indeed the Fourier transforms of the mean-zero tests are dense in
+\(L^2(|p|^{-2}d^2p)\). Orthogonality even to
+\(\widehat{-\Delta g}\) for all \(g\in C_c^\infty\) forces the
+orthogonal function to vanish as a tempered distribution. The
+bounded positive contraction representing the polarized form on
+this space commutes with all multipliers \(e^{ipx}\). By the
+spectral theorem for coordinate multiplication it is multiplication
+by a measurable function between zero and one. This proves
+\eqref{eq:q}.
+
+Fix a real even \(\rho\in C_c^\infty(\R^2)\) with integral one.
+Let \(X(x)=\varphi((\partial_1\rho)(\,\cdot-x))\) and
+\(C(x)=\E[X(0)X(x)]\). Truncate both variables to \([-K,K]\)
+with \(K=1+|x|\). These bounded continuous functions of individual
+mean-zero coordinates inherit \eqref{eq:decay} by joint weak
+convergence. Use the coordinate axis in which the separation is
+greatest. For large \(|x|\) the two slabs have distance at least
+\(|x|/\sqrt2-O_\rho(1)\). By \eqref{eq:subg} and Cauchy--Schwarz,
+the error of truncation in the covariance is \(O_\rho(e^{-c_\rho K^2})\).
+Thus \(C\) decays exponentially. Its Fourier transform is \(C^2\)
+with bounded second derivatives and it agrees a.e.\ with
+\[
+               \widehat C(p)=p_1^2|\widehat\rho(p)|^2 q(p).
+\]
+For any \(p_2\ne0\), \eqref{eq:q} bounds the right-hand side by
+\(C_{p_2}p_1^2\) in a neighborhood of \((0,p_2)\). The continuous
+representative satisfies the same bound there, so
+\(\widehat C(0,p_2)=\partial_1\widehat C(0,p_2)=0\), also for
+\(p_2=0\) by continuity. Taylor's formula now gives
+\(|\widehat C(p)|\le C_\rho p_1^2\) near the origin. Since
+\(\widehat\rho(0)=1\), this proves \(q\in L^\infty\) near zero.
+Away from zero use \eqref{eq:q}. In particular
+\begin{equation}
+                \E|\varphi(f)|^2\le C_{\beta}\|f\|_2^2 .
+                                                               \label{eq:lift}
+\end{equation}
+
+Mean-zero compact tests are dense also in ordinary \(L^2(\R^2)\).
+The linear map \(f\mapsto\varphi(f)\) therefore extends uniquely to
+that space with values in \(L^2\) of the BW probability space.
+Its characteristic functional restricted to \(\mathcal S\) is
+continuous and positive definite, hence defines a probability law
+on \(\mathcal S'\) by the Bochner--Minlos theorem. Its linear
+coordinates have the joint laws of the extension just constructed.
+It inherits height reflection and Euclidean invariance by continuity.
+For a test \(f\) supported in a time slab, choose smooth unit-integral
+bumps \(g_0,g_1\) on the line with \(g_0\) supported in that time
+interval. Then
+\[
+ f_R(x)=f(x)-\left(\int f\right)g_0(x_0)R^{-1}g_1(x_1/R)
+\]
+has zero integral, is supported in the same time slab, and converges
+to \(f\) in \(L^2\). The corresponding Weyl functions converge in
+\(L^2\) of the field by \eqref{eq:lift}. Applying this construction
+in each of two slabs passes \eqref{eq:decay} to their local Weyl
+functions. The same approximation proves OS reflection positivity,
+first for finite linear combinations of positive-time Weyl functions.
+Here the mean-zero law has reflection positivity by the positive
+lattice transfer and local joint convergence.
+
+Finite linear combinations of Weyl functions of real compact tests
+are dense in the local \(L^2\) space. For finitely many coordinates
+this follows by uniqueness of the Fourier transform of a finite
+measure, and cylinder functions are dense. Thus the real field is
+mixing, first for Weyl functions by exponential clustering (using
+Euclidean invariance), then for arbitrary \(L^2\) observables by
+approximation. To see the asserted uniqueness, realize the linear
+\(L^2\) extension from the mean-zero coordinates of any other
+symmetric stationary mixing lift \(\widetilde\varphi\). Denote that
+extension by \(X_f\). For any unit-integral test \(g\) the difference
+\(K=\widetilde\varphi(g)-X_g\) is independent of the choice of
+\(g\), almost surely for each pair of tests, because the two maps
+agree on their mean-zero difference. The construction of \(X\) is
+translation equivariant by \(L^2\) continuity. Consequently \(K\)
+is invariant a.s.\ under unit spatial translation. Mixing implies
+ergodicity for this translation, hence \(K\) is constant. Symmetry
+forces that constant to be zero. This proves uniqueness and gives
+the identification at the endpoint with BMW.
+
+The OS norm is bounded by the ordinary \(L^2\) norm, so positive-time
+Weyl vectors have dense linear span in the OS Hilbert space. Their
+centered time correlations obey the exponential bound just proved,
+with exponent \((\log 2)/M\). Translation is strongly continuous
+on these vectors by \eqref{eq:lift}, and hence on the OS space by
+contractivity. Reflection positivity and the spectral argument in
+Theorem~\ref{th:fixed} now give \eqref{eq:gap} at unit activity.
+
+Finally the change \(x=\ell x'\) in \eqref{eq:bw} sends the parameters
+to \(z\ell^{2-d_\beta},\,\Lambda/\ell,\,\ell m,\,\varepsilon/\ell\).
+It respects the three successive BW limits. Choosing
+\(\ell=|z|^{-1/(2-d_\beta)}\) gives unit absolute activity in the
+rescaled coordinates, and a time separation \(s\) becomes \(s/\ell\).
+The mean-zero BW characteristic functional is even in \(z\)
+\cite[Theorem~1.6]{BW}; equivalently the uniform phase in its
+finite-support massless construction absorbs a half-period shift.
+The uniqueness of the lift carries both scaling and this symmetry
+to the real field. This proves \eqref{eq:gap} on one two-sided
+neighborhood independent of \(z\).
+\end{proof}
+
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
 \bibitem{MG} \emph{A mass-gap criterion from partition-function comparison},
