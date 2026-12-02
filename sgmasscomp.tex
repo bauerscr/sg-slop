@@ -464,6 +464,7 @@ aspect ratio.
 \(|\mu|M\)& \(T(M,M)\)& \(T(M/2,M)\)& \(T(2M,M/2)\)\\
 \midrule
 20 & \(5.9933\,10^{-8}\)& \(9.4976\,10^{-4}\)& \(1.8995\,10^{-3}\)\\
+22 & \(8.4924\,10^{-9}\)& \(3.6531\,10^{-4}\)& \(7.3062\,10^{-4}\)\\
 24 & \(1.1988\,10^{-9}\)& \(1.4000\,10^{-4}\)& \(2.8000\,10^{-4}\)\\
 32 & \(4.6259\,10^{-13}\)& \(2.9394\,10^{-6}\)& \(5.8788\,10^{-6}\)\\
 40 & \(1.7310\,10^{-16}\)& \(5.9924\,10^{-8}\)& \(1.1985\,10^{-7}\)\\
@@ -593,7 +594,9 @@ retains odd \(p\). Both give \(\nu\in\Z\).
 
 For an invertible spin structure, the massless complex Dirac trace is
 \(|\theta_{\alpha b}(0)|^2/|\eta|^2\), by the fermion mode product
-and Jacobi's triple product. Its chiral kernel, with the other chirality
+and Jacobi's triple product. The characteristics are
+\(\alpha=\xi_1-1/2,\ b=1/2-\xi_0\) modulo integers. Its chiral
+kernel, with the other chirality
 given by the conjugate up to the argument order, is
 \[
  \frac1{2\pi}\frac{\theta_{\alpha b}(x/S)}
@@ -1061,9 +1064,14 @@ in each summand is
        \sum_{i\in B,j\in C}\beta\sigma_i\sigma_j p_s^a(x_i-x_j).
                                                                \label{eq:shortrec}
 \end{equation}
-This is the coefficient recursion obtained by applying the Gaussian
-heat equation to the exponential moment and taking its logarithm
-\cite[Eqs.~(2.15)--(2.19)]{BH}. Its initial first kernel is
+In fact, for the short logarithm \(U_s\) the Gaussian heat equation
+reads \(2\partial_s U_s=\Delta_{p_s^a}U_s+
+(\nabla U_s,p_s^a\nabla U_s)\), with the first term denoting the
+Hessian contracted with \(p_s^a\). On a charge monomial the first
+term integrates to the displayed exponential. Differentiating the
+two monomials in the second term gives the signed attachment, with
+the two orders canceling the factor \(1/2\)
+\cite[Eqs.~(2.15)--(2.19)]{BH}. The initial first kernel is
 \(\kappa_a\) and all other initial kernels vanish. The exponential
 has modulus at most one by covariance positivity. Direct Gaussian
 integration gives the stated two-point kernel.
@@ -1150,8 +1158,10 @@ physical derivative, are bounded by a summable deterministic sequence
 times the absolute normals, by \(\lambda_a(p)\asymp |p|^2\).
 This gives convergence on grid points, uniform exponential moments
 of every linear multiple of the gradient supremum, and the same
-properties in the continuum. Windings have Gaussian tails uniformly
-on \(J\). The phase difference uses periodic lifts across each seam.
+properties in the continuum. The free winding weights depend
+continuously on \(d\) and have Gaussian tails uniformly on \(J\).
+One may take \(U=P_\beta U_0\) with \(U_0\) uniform on \([0,1)\)
+throughout. The phase difference uses periodic lifts across each seam.
 
 The remaining scalar \(I_a(v)-J_a(v)\) converges in absolute-kernel
 norm. Indeed, writing \(B\) for the covariance of \(Y\), its kernel is
@@ -1354,10 +1364,17 @@ Gaussian translation in \(X\) contributes
 \(e^{i(\phi,f)}\). For smooth tests the shifted profiles are uniformly
 bounded, and the change in each neutral-pair scalar is integrable
 because the multiplier for its two positions is \(1+O(|r|)\).
-Use cell integrals for mean-zero tests and use polarization or a
-sum of tests for joint laws. Proposition~\ref{pr:entire} gives
-the fixed-torus limits by its proof, and the uniform dyadic error
-bound in Theorem~\ref{th:fixed} gives the plane limit.
+Indeed convolution with the short heat covariance bounds the first
+differences of \(C_t^af\) by \(t\|\nabla f\|_\infty\), up to a
+coordinate norm constant, using cell averages as densities. Use cell
+integrals as coefficients of the heights to preserve zero total
+weight. The proof of Proposition~\ref{pr:entire} now gives a limiting
+characteristic function continuous at zero for any finite list of
+tests, by applying the estimates to their real linear combinations.
+The dyadic error in Theorem~\ref{th:fixed} is uniform in those real
+coefficients since every Weyl function has modulus one. The plane
+limit is therefore continuous at zero as well. The continuity
+theorem for characteristic functions gives joint weak convergence.
 \end{proof}
 
 \section{Identification of the periodic plane state}
@@ -1537,7 +1554,8 @@ Use \(F=\cos((h,f))\), with cell integrals as coefficients at mesh
 \(a\). Put its support in the interior of a square tile of side
 \(b\), a dyadic multiple of \(M\), and tile \(T_L\). Write \(F_C\)
 for the copy in tile \(C\) obtained by successive reflections, and
-\(N=L^2/b^2\). Tile boundaries lie between lattice sites. Take
+\(N=L^2/b^2\). Center lattice sites in their cells so the tile
+boundaries lie between sites at every mesh. Take
 \(M_f=2^jM\) sufficiently large that \(M_f/(2b)\) is divisible
 by four and at least sixteen, and take \(L\) a dyadic multiple of
 \(M_f\). Define \(p_E^\lambda\) as \(p_E\) with the additional
