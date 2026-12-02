@@ -593,9 +593,20 @@ given by the conjugate up to the argument order, is
  \frac1{2\pi}\frac{\theta_{\alpha b}(x/S)}
                         {\theta_{\alpha b}(0)E_T(x)}.
 \]
-It is determined by its pole and its two spin multipliers.
-The elliptic Cauchy determinant \cite[Cor.~4.7]{RS} applied to
-the two chiral blocks gives, after multiplication by the free trace,
+It is determined by its pole and its two spin multipliers. The
+elliptic Cauchy identity for the kernel without \(1/(2\pi)\) has
+determinant
+\[
+ \frac{\theta_{\alpha b}(v)}{\theta_{\alpha b}(0)}
+ \frac{\prod_{i<j}E_T(x_i-x_j)E_T(y_j-y_i)}
+      {\prod_{i,j}E_T(x_i-y_j)} .
+\]
+Indeed both sides have the same multipliers in \(x_k\) and their
+residues at \(x_k=y_j\) agree by induction from \(k=1\).
+Their difference is entire with periodic modulus, hence constant.
+A nontrivial spin multiplier forces that constant to vanish
+\cite[Cor.~4.7]{RS}. Applying the identity to the two chiral blocks
+and multiplying by the free trace gives
 \[
        (2\pi)^{-2k}Q_T\,|\theta_{\alpha b}(v)|^2/|\eta|^2 .
 \]
@@ -828,8 +839,8 @@ test in Section~\ref{sec:dirac} uses the full trace at nonzero activity.
 \section{What would prove a neighborhood of the free fermion point}
 \label{sec:next}
 
-Fix \(z\ne0\) and \(M=40/(A|z|)\). An endpoint comparison at this
-scale would, for example, follow from
+Fix \(z\ne0\) and \(M=40/(A|z|)\). A finite-volume form of the
+Coleman correspondence sufficient at this scale is
 \begin{equation}
  \lim_{a\downarrow0}D_{a,4\pi,z}(T_u(M))=D_{\rm pr}(T_u(M);Az)
                        \qquad(u\in\U).                       \label{eq:endpoint}
@@ -854,7 +865,7 @@ Continuity on three shapes makes their change less than \(\gamma_0/3\).
 At each such \(\beta\), take the mesh small enough that the three cutoff
 errors are less than \(\gamma_0/3\). Proposition~\ref{pr:margin}
 and Theorem~\ref{th:fixed} apply. Even \eqref{eq:endpoint} can be
-weakened to an endpoint comparison with error less than
+weakened to a comparison at \(4\pi\) with error less than
 \(\gamma_0/3\) in each defect.
 \end{proof}
 
@@ -880,8 +891,8 @@ the aspect ratio and its oscillator factor is independent of \(\beta\).
 Thus it suffices to control the last difference at the one value of
 \(z\) on the three pairs of tori and to match its value at \(4\pi\).
 Controlling the six functions separately would also suffice if their
-limits are continuous and positive at real \(z\) and the endpoint
-matches. BW, Theorem~5.1, proves convergence and entire dependence on
+limits are continuous and positive at real \(z\) and the value at
+\(4\pi\) matches. BW, Theorem~5.1, proves convergence and entire dependence on
 the activity after a quadratic subtraction for compactly supported
 interactions in the plane. Its geometry and zero-mode prescription
 enter the comparison with \(\Phi_{a,\beta,T}\).
@@ -940,8 +951,11 @@ normalization in \eqref{eq:endpoint} remains necessary here.
 Finally the plane observable identification in Theorem~\ref{th:fixed}
 has a useful simplification for the BMW vacuum. On a bounded patch
 the smeared height \((\varphi,f)\) for \(\int f=0\) is independent
-of the choice of lift. Suppose the periodic plane limits give the
-target joint laws on these tests, and the target real field is
+of the choice of lift. At mesh \(a\), weighting the heights by the
+integrals of \(f\) over lattice cells enforces zero total weight
+exactly and gives a Weyl observable of absolute value one. Suppose
+the periodic plane limits give the target joint laws on these tests,
+and the target real field is
 translation invariant, symmetric, mixing and has finite second moments
 on tests. Then their Weyl observables suffice for the gap in the
 full vacuum. Indeed choose \(g\) of integral one in the same time
