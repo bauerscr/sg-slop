@@ -34,11 +34,13 @@
 
 \begin{abstract}
 We prove a mass gap for the symmetric mixing continuum sine-Gordon
-field for sufficiently small \(\beta>0\), at \(\beta=2\pi\), and
-in a two-sided neighborhood of \(\beta=4\pi\). Three periodic partition-function
+field for sufficiently small \(\beta>0\), in neighborhoods of \(\pi/2\)
+and \(4\pi\), and at \(\beta=2\pi\). Three periodic partition-function
 inequalities at one physical length suffice. As \(\beta\downarrow0\)
 at activity \(1/(2\beta)\) the defects converge to those of a real
 Gaussian field of mass one, and the vacuum gap tends to one.
+At \(\beta=\pi/2\) a Gaussian comparison on one square gives
+\(m_{\rm SG}\ge (|z|/5)^{8/15}/8\).
 At \(4\pi\) the limiting defects equal those of a parity-projected
 Dirac determinant. The finite-size criterion applies throughout
 \(0<\beta<6\pi\). On the full interval \(0<\beta<8\pi\) we obtain
@@ -88,7 +90,7 @@ theory, let \(H_{\beta,z}\) be the Osterwalder--Schrader (OS)
 Hamiltonian, \(\Omega\) its vacuum vector, and
 \(m_{\rm SG}(\beta,z)=\inf\spec(H_{\beta,z}|_{\Omega^\perp})\).
 
-\begin{theorem}[Small-frequency gap and its asymptotic value]
+\begin{theorem}[Mass gap at small frequency and near \(\pi/2\)]
 \label{th:main-smallgap}
 There is a \(\beta_{\rm s}>0\) such that, for every
 \(0<\beta<\beta_{\rm s}\) and every \(z\ne0\), the BW plane law on
@@ -100,12 +102,18 @@ real lift. In this vacuum,
 For each \(z\ne0\),
 \(\displaystyle\lim_{\beta\downarrow0}
  m_{\rm SG}(\beta,z)/(2\beta|z|)^{1/y_\beta}=1\).
+There is an open interval containing \(\pi/2\) on which the same
+lift exists for every \(z\ne0\) and satisfies
+\[
+ m_{\rm SG}(\beta,z)\ge\frac18\left(\frac{|z|}{5}\right)^{1/y_\beta}.
+\]
 \end{theorem}
 
 Proposition~\ref{pr:semiclassical} gives the mass-one Gaussian
 comparison at activity \(1/(2\beta)\). Theorem~\ref{th:smallgap}
 deduces the bound and its asymptotic value in the BW vacuum and
-rescales to every \(z\ne0\).
+rescales to every \(z\ne0\). Theorem~\ref{th:pihalf} proves the
+bound near \(\pi/2\) by testing a square at activity \(5\).
 
 \begin{theorem}[Mass gap near the free fermion point]
 \label{th:main-neargap}
@@ -1174,8 +1182,8 @@ at every \(z\ne0\). Rescaling time in its OS semigroup yields
    \label{eq:gapscaling}
 \end{equation}
 
-\part{Mass gap at small frequency $\beta<\beta_{\rm s}$}
-\section{The small-frequency Gaussian limit}
+\part{Mass gap at small frequency and near $\pi/2$}
+\section{The small-frequency limit and the square test at \texorpdfstring{\(\pi/2\)}{pi/2}}
 \label{sec:small}
 
 Put \(z_\beta=1/(2\beta)\) in fixed length units. The curvature of
@@ -1631,7 +1639,7 @@ the matching upper limit. Finally \eqref{eq:gapscaling} with \(z_0=z_\beta\)
 multiplies the gap by \((2\beta|z|)^{1/y_\beta}\) at activity \(z\).
 \end{proof}
 
-This proves Theorem~\ref{th:main-smallgap}.
+This proves the small-frequency assertions of Theorem~\ref{th:main-smallgap}.
 
 \part{Mass gap near the free fermion point $\beta \in [4\pi-\eta,4\pi+\eta]$}
 \section{A bosonic calculation across \texorpdfstring{\(4\pi\)}{4 pi}}
@@ -4182,7 +4190,8 @@ For the bound, split \(\int_Q(|u-x||u-y|)^{-1}du\) at
 \(c_{Q,x,t}r^{2t}\), by restricting \(u,v\) to two disjoint disks
 away from \(x\). This proves the claimed sign and rules out the
 finite-square electric--vortex identity at every \(\beta_k\), \(k\ge2\).
-Independently, \eqref{eq:smallmass} gives a gap for all sufficiently
+For \(k=2\), Theorem~\ref{th:pihalf} proves a gap by the square
+criterion. Equation~\eqref{eq:smallmass} gives a gap for all sufficiently
 large \(k\), with \(m_{\rm SG}(\beta_k,z)\sim 2\sqrt{\pi|z|}/k\)
 for fixed \(z\ne0\).
 
@@ -6393,7 +6402,10 @@ where these defects exist. In \(0<\beta<6\pi\) define
 \[
  \mathcal G=\{\beta:\ E(\beta,M)<\delta_0\ \hbox{for some }M>0\}.
 \]
-This set contains both intervals proved above. A bounded reference
+This set contains the intervals at small frequency, near \(\pi/2\),
+and near \(4\pi\). For the interval near \(\pi/2\) use the implication
+from one square to three rectangles in Theorem~\ref{th:onesquare}.
+A bounded reference
 length along a sequence is enough to continue it through the limit.
 
 \begin{proposition}
