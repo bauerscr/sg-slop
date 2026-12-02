@@ -73,8 +73,9 @@ Hamiltonian, \(\Omega\) its vacuum vector, and
 \begin{theorem}[Small-frequency gap and its asymptotic value]
 \label{th:main-smallgap}
 There is a \(\beta_{\rm s}>0\) such that, for every
-\(0<\beta<\beta_{\rm s}\) and every \(z\ne0\), the symmetric mixing
-BW real vacuum exists and
+\(0<\beta<\beta_{\rm s}\) and every \(z\ne0\), the BW plane law on
+mean-zero tests has a unique symmetric, translation-invariant, mixing
+real lift. In this vacuum,
 \[
  m_{\rm SG}(\beta,z)\ge\frac{\log 2}{40}(2\beta|z|)^{1/y_\beta}.
 \]
@@ -86,8 +87,8 @@ For each \(z\ne0\),
 \begin{theorem}[Mass gap near the free fermion point]
 \label{th:main-neargap}
 There is an \(\eta>0\) such that, for all \(\beta\) with
-\(|\beta-4\pi|<\eta\) and all \(z\ne0\), the BW plane law on mean-zero tests has a unique
-translation-invariant, symmetric, mixing real extension to
+\(|\beta-4\pi|<\eta\) and all \(z\ne0\), the BW plane law on
+mean-zero tests has a unique translation-invariant, symmetric, mixing real extension to
 \(\mathcal S'(\R^2)\). This extension is Euclidean invariant and
 reflection positive, and its vacuum gap satisfies
 \[
@@ -473,6 +474,9 @@ is at least \((\log 2)/M\).
 \begin{proof}
 Propositions~\ref{pr:quadratic} and~\ref{pr:entire} give the
 fixed-torus limits in \eqref{eq:remainder} and their continuity.
+For \(d_\beta<1\), the neutral-pair singularity \(|x|^{-2d_\beta}\)
+is locally integrable in two dimensions, so the quadratic coefficient
+itself converges before taking the defect.
 Strictness then gives \eqref{eq:test} on fine meshes. Theorem~\ref{th:fixed}
 gives the periodic lattice plane limit and \eqref{eq:decay}.
 Section~\ref{sec:identify} constructs the continuum limit on mean-zero
@@ -660,8 +664,10 @@ of covariance \((-\Delta+1)^{-1}\).
 Write \(d=d_\beta\). Split the free field at heat time \(t\) as in
 \eqref{eq:split}. The short Gaussian field \(X\) is independent of
 the smooth mean-zero long field \(Y_t\), the common height and the
-windings. For \(0<d\le1/4\) the unweighted neutral pair has rooted
-norm \(O(t^{1-d})\) in the continuum by integration of \(r^{1-2d}\)
+windings. Their sum, with the windings represented by their affine
+heights, is the remaining field \(\phi\). For \(0<d\le1/4\), the
+absolute integral of the neutral pair kernel with one point fixed
+is \(O(t^{1-d})\) in the continuum by integration of \(r^{1-2d}\)
 up to distance \(\sqrt t\). On the lattice the same bound holds
 with \(\sqrt{t+a^2}\) in place of \(\sqrt t\), by Lemma~\ref{lem:short}.
 The higher cumulants satisfy \eqref{eq:tree}. Hence the ordinary
@@ -671,8 +677,9 @@ range. Equivalently, one can restore the convergent quadratic
 coefficient in Proposition~\ref{pr:entire}. The free reference trace
 in the limit is \(Z_{\rm G}(T;P_\beta)\) from \eqref{eq:free}.
 
-Let \(t=\beta^4<1\). The short conditional log at \(z_\beta\)
-satisfies, uniformly in the remaining field,
+Let \(t=\beta^4<1\), and write \(V_T\) for the integrated cosine
+interaction at activity \(z_\beta\) in the BW normalization.
+Uniformly in the remaining field,
 \begin{align*}
  \log \E_X e^{V_T(X+\phi)}
    &=\frac{b_{t,T}}{\beta}\int_T\cos(\sqrt\beta\,\phi)\,dx
@@ -680,7 +687,8 @@ satisfies, uniformly in the remaining field,
  b_{t,T}&=t^{-d/2}\exp\left[-\frac\beta2
           \int_0^t\sum_{v\in\Gamma_T\setminus\{0\}}p_s^\infty(v)\,ds\right],
 \end{align*}
-where \(\Gamma_T=R\Z\times S\Z\) is the period lattice. The
+where \(\Gamma_T=R\Z\times S\Z\) is the period lattice and
+\(p_s^\infty(v)=(4\pi s)^{-1}e^{-|v|^2/(4s)}\). The
 coefficient comes from the plane diagonal heat integral from
 \(\varepsilon^2\) to \(t\), and the remaining heat images. For the
 error, sum \eqref{eq:tree} from \(n=3\) and use the unweighted
@@ -802,8 +810,8 @@ the assertion for the full smeared heights.
 \begin{theorem}[Small-frequency gap and its leading constant]
 \label{th:smallgap}
 There is a \(\beta_{\rm s}>0\) such that, for \(0<\beta<\beta_{\rm s}\)
-and every \(z\ne0\), the symmetric mixing BW real vacuum has a
-positive OS gap \(m_{\rm SG}(\beta,z)\). In BW units,
+and every \(z\ne0\), the BW plane law on mean-zero tests has a unique
+symmetric stationary mixing real lift. Its OS gap in BW units satisfies
 \begin{equation}
   m_{\rm SG}(\beta,z)\ge\frac{\log 2}{40}
                            (2\beta|z|)^{1/y_\beta},\qquad
@@ -992,12 +1000,10 @@ An independent evaluation uses the Fock product at fixed \(\xi_1\),
 Both formulas give the displayed digits. At \(|\mu|M=20\) the
 square passes the test while the most elongated rectangle fails.
 
-\section{What matches on the bosonic torus}
+\section{Bosonic charge coefficients at the free fermion point}
 \label{sec:charges}
 
-\subsection{Separated charge coefficients at the free fermion point}
-
-Use the Jacobi functions with periods \(1,\tau\),
+Use the Jacobi functions with periods \(1,\tau\), where \(\tau=iR/S\),
 \[
  \theta_{\alpha b}(v)=
   \sum_{m\in\Z}e^{\pi i\tau(m+\alpha)^2+2\pi i(m+\alpha)(v+b)},
@@ -1907,8 +1913,9 @@ limit is therefore continuous at zero as well. The continuity
 theorem for characteristic functions gives joint weak convergence.
 Passing \eqref{eq:decay} to these tests gives the same clustering
 bound in the continuum. We identify the resulting mean-zero
-characteristic functional with BW, Theorem~1.6. A half-period shift permits \(z>0\). All estimates on
-enlarging squares below are uniform in sufficiently small \(a\).
+characteristic functional with BW, Theorem~1.6. A half-period shift
+permits \(z>0\). All estimates on enlarging squares below are uniform
+in sufficiently small \(a\).
 Write \(T_L=T(L,L)\). Use its \emph{free probability} as reference
 in this section. For a union \(E\) of lattice cells let
 \[
