@@ -29,11 +29,11 @@
 We prove a mass gap for the symmetric mixing continuum sine-Gordon
 field for sufficiently small \(\beta>0\) and in a two-sided
 neighborhood of \(\beta=4\pi\). Three periodic partition-function
-inequalities at one physical length suffice. At \(4\pi\) the
-limiting defects equal those of a parity-projected Dirac determinant.
-As \(\beta\downarrow0\) at activity \(1/(2\beta)\) they converge
-to the defects of a real Gaussian field of mass one, and the vacuum
-gap tends to one. The finite-size criterion applies throughout
+inequalities at one physical length suffice. As \(\beta\downarrow0\)
+at activity \(1/(2\beta)\) the defects converge to those of a real
+Gaussian field of mass one, and the vacuum gap tends to one.
+At \(4\pi\) the limiting defects equal those of a parity-projected
+Dirac determinant. The finite-size criterion applies throughout
 \(0<\beta<6\pi\). On the full interval \(0<\beta<8\pi\) we obtain
 the plane law modulo constants in the Bauerschmidt--Webb order of
 limits. For every \(0<\beta<4\pi\) we prove a bounded height
@@ -98,11 +98,12 @@ where \(\gamma\) is Euler's constant. At \(\beta=4\pi\) the extension
 is the BMW real field \cite[Theorem~1.12]{BMW}.
 \end{theorem}
 
-Theorem~\ref{th:neargap} proves Theorem~\ref{th:main-neargap} using
-the identity between the bosonic and projected Dirac defects at \(4\pi\)
-in Theorem~\ref{th:match}. Theorem~\ref{th:smallgap} proves
-Theorem~\ref{th:main-smallgap} by comparison with the mass-one Gaussian
-field in Proposition~\ref{pr:semiclassical}.
+Theorem~\ref{th:smallgap} proves Theorem~\ref{th:main-smallgap}
+by comparing the cosine interaction with the mass-one Gaussian field
+at activity \(1/(2\beta)\). For Theorem~\ref{th:main-neargap}, the
+proof in Theorem~\ref{th:neargap} uses the identity between the
+bosonic and projected Dirac defects at \(4\pi\) from
+Theorem~\ref{th:match}.
 
 \begin{theorem}[Height susceptibility below \(4\pi\)]
 \label{th:main-susceptibility}
@@ -823,9 +824,8 @@ is positive for sufficiently small \(p\ne0\). A compact band with
 \(c(s)\ge c_\epsilon e^{-(1+\epsilon/2)s}\). The Gaussian sine
 correlation is \(e^{-\operatorname{Var}\varphi(f)}\sinh c(s)\),
 contradicting the proposed upper bound for large \(s\). This gives
-the matching upper limit. Finally dilation in \eqref{eq:bw} and
-activity-sign symmetry as in Theorem~\ref{th:neargap} multiply the
-gap at \(z_\beta\) by \((2\beta|z|)^{1/y_\beta}\).
+the matching upper limit. Finally \eqref{eq:gapscaling} with \(z_0=z_\beta\)
+multiplies the gap by \((2\beta|z|)^{1/y_\beta}\) at activity \(z\).
 \end{proof}
 
 \section{The free fermion trace at \texorpdfstring{\(\beta=4\pi\)}{beta = 4 pi}}
@@ -1855,7 +1855,16 @@ Weyl tests exists and inherits \eqref{eq:decay}.
 \end{corollary}
 \begin{proof}
 Apply Corollary~\ref{cor:neighborhood} using Proposition~\ref{pr:entire}
-and Theorem~\ref{th:match}. For existence of local torus Weyl limits
+and Theorem~\ref{th:match}. The construction at the start of
+Section~\ref{sec:identify} gives the stated continuum limit and its
+clustering bound at every passing parameter.
+\end{proof}
+
+\section{Identification of the periodic plane state}
+\label{sec:identify}
+
+Fix \(0<\beta<6\pi,\ z\ne0\) and a length \(M\) at which
+\eqref{eq:test} holds. For existence of local torus Weyl limits
 use \eqref{eq:split} with a factor \(e^{i(X+\phi,f)}\).
 Gaussian translation in \(X\) contributes
 \(e^{-(f,C_t^af)/2}\) and multiplies each profile by
@@ -1874,17 +1883,9 @@ The dyadic error in Theorem~\ref{th:fixed} is uniform in those real
 coefficients since every Weyl function has modulus one. The plane
 limit is therefore continuous at zero as well. The continuity
 theorem for characteristic functions gives joint weak convergence.
-\end{proof}
-
-\section{Identification of the periodic plane state}
-\label{sec:identify}
-
-Fix \(0<\beta<6\pi,\ z\ne0\) and a length \(M\) at which
-\eqref{eq:test} holds. The proof of Corollary~\ref{cor:periodicproof}
-after the finite-size test gives the periodic continuum plane limit
-at any such parameter.
-We identify its mean-zero characteristic functional with BW,
-Theorem~1.6. A half-period shift permits \(z>0\). All estimates on
+Passing \eqref{eq:decay} to these tests gives the same clustering
+bound in the continuum. We identify the resulting mean-zero
+characteristic functional with BW, Theorem~1.6. A half-period shift permits \(z>0\). All estimates on
 enlarging squares below are uniform in sufficiently small \(a\).
 Write \(T_L=T(L,L)\). Use its \emph{free probability} as reference
 in this section. For a union \(E\) of lattice cells let
@@ -2149,8 +2150,8 @@ short neutral scalar \(z^2 J_a(\mathbf1_Q)\) (or its heat analogue)
 in numerator and denominator of the Weyl expectation. The regular
 terms converge on the fixed compact support. The neutral term with
 its phase difference converges with the first-moment bound. The
-Gaussian translation for the Weyl test in
-Corollary~\ref{cor:periodicproof} changes the neutral scalar by an
+Gaussian translation for the Weyl test at the start of this section
+changes the neutral scalar by an
 absolutely convergent integral because \(C_t f\) has bounded first
 derivatives. These arguments apply also to the sharp indicator
 of \(Q\), whose boundary has area zero.
@@ -2529,7 +2530,7 @@ Now \(\sum_B t_B^2\le b^2\|f\|_2^2\). Apply \((u+v)^2\le
 The left side tends to the BW variance by Gaussian domination and
 the BW limit. This proves the \(L^2\) bound at \(z_b\) for every
 mean-zero \(f\), using \(\theta=\sqrt\beta\,\varphi\).
-The dilation at the end of Theorem~\ref{th:neargap} proves
+The dilation following Corollary~\ref{cor:sixcriterion} proves
 \eqref{eq:stablesusc} for all \(z\ne0\).
 
 Extend the field by \(L^2\)-density and Minlos as after
@@ -2812,8 +2813,8 @@ square of side \(64M\) and its dyadic doubles. At width
 \]
 Since \(64\cdot5\cdot10^{-6}<e^{-8}\), this gives a physical
 decay rate at least \(1/(8M)\) on these cylinders. The identified
-plane limit and the same-slab real-lift approximation of
-Theorem~\ref{th:neargap} carry this rate to the OS Hamiltonian.
+plane limit and the same-slab real-lift approximation in the proof of
+Corollary~\ref{cor:sixcriterion} carry this rate to the OS Hamiltonian.
 \end{proof}
 
 For \(0<\beta<4\pi\) let \(\Xi=\Xi_{T(1,1)}\) be the single
