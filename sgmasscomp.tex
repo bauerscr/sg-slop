@@ -4116,6 +4116,73 @@ sign sum would require
 \((4/3)^t+(3/4)^t-12^{-t}=2\). The left side is strictly increasing
 for \(t>0\) and equals two at \(t=1\).
 
+\paragraph{Integer multiples of the self-dual radius.}
+Let \(\beta_k=2\pi/k^2\) for an integer \(k\ge2\) and write
+\(\theta=\sqrt{\beta_k}\varphi\). Then \(k\theta=\sqrt{2\pi}\varphi\).
+The self-dual interaction in these variables is
+\(2z\varepsilon^{-1/2}\cos(k\theta)\). The interaction in
+\eqref{eq:bw} is \(2z\varepsilon^{-1/(2k^2)}\cos\theta\),
+which changes under \(\theta\mapsto\theta+2\pi/k\).
+Its signed-charge density uses the fundamental sine insertion.
+Also, by \eqref{eq:free}, the free scaling dimensions of an electric
+charge \(q\) and a winding \(w\) are
+\(q^2\beta/(4\pi)\) and \(\pi w^2/\beta\), respectively.
+At \(\beta_k\) unit winding matches electric charge \(k^2\) in
+dimension, whereas charge \(k\) has dimension \(1/2\).
+
+The obstruction to \eqref{eq:selfdualpair} persists after integration
+in a square \(Q\) with constant activity. Put \(t=\beta/(2\pi)\).
+For a positive integer \(q\), insert the BW-normalized
+\(\varepsilon^{-q^2d_\beta}\sin(q\sqrt\beta\,\varphi)\) at distinct
+\(x,y\in Q\). Denote by \([z^2]E_q\) the quadratic coefficient of their
+normalized expectation divided by its free value, computed at cutoff
+and then passed to the massless continuum at fixed \(Q\). For two
+interaction positions \(u,v\) set
+\[
+ U=\frac{(u-x)(v-y)}{(u-y)(v-x)},\qquad B=\frac{|1-U|^2}{|U|}.
+\]
+For \(0<t<1,\ qt\le1\) and \(w\in\Z\), the difference from the
+quadratic coefficient of the magnetic ratio is
+\[
+ [z^2]E_q-[z^2]{\cal R}_Q(wA_{xy})
+ = b_*^t\int_{Q^2}|u-v|^{-t}
+ \left[\cosh(qt\log|U|)-\tfrac12\mathbf1_{\{q=1\}}B^t
+                         -\cos(w\arg U)\right]\,du\,dv .
+\]
+Indeed, opposite marked charges require opposite interaction charges.
+Their two relative orientations give \(|U|^{qt}\) and \(|U|^{-qt}\).
+Equal marked charges can be neutralized by two unit charges only for
+\(q=1\). Their sine coefficients have the opposite sign, and their
+weight relative to the two free pairs is \(B^t\). The partition
+denominator contributes the same subtraction to both coefficients.
+These neutral Gaussian integrals are locally integrable at separated
+marks: in disjoint neighborhoods of \(x,y\) a mobile charge has at
+worst a factor \(|u-x|^{-qt}\) or \(|u-y|^{-qt}\). When two opposite
+mobile charges approach the same mark, only one has this singularity
+and their mutual factor \(|u-v|^{-t}\) is integrable. These bounds
+also dominate the cutoff integrands.
+
+For \(q=k\) or \(k^2\) at \(\beta_k\) the difference is strictly
+positive: \(\cosh(qt\log|U|)>1\) on a set of positive measure.
+For \(q=1\) and every \(0<t<1\) the difference is strictly negative
+when \(y\) is sufficiently close to a fixed interior \(x\).
+Indeed, \(\cosh(t\log|U|)\le\cosh(\log|U|)\) and
+\(1-\cos(w\phi)\le w^2(1-\cos\phi)\). Thus the difference of the
+hyperbolic cosine and the cosine is at most \(\max(1,w^2)B/2\).
+Writing \(r=|x-y|\) gives
+\[
+ B=\frac{r^2|u-v|^2}{|u-x||u-y||v-x||v-y|},\qquad
+ \int_{Q^2}|u-v|^{-t}B\,du\,dv=O_Q\big(r^2(1+|\log r|)^2\big).
+\]
+For the bound, split \(\int_Q(|u-x||u-y|)^{-1}du\) at
+\(|u-x|=2r\). In contrast the integral with \(B^t\) is at least
+\(c_{Q,x,t}r^{2t}\), by restricting \(u,v\) to two disjoint disks
+away from \(x\). This proves the claimed sign and rules out the
+finite-square electric--vortex identity at every \(\beta_k\), \(k\ge2\).
+Independently, \eqref{eq:smallmass} gives a gap for all sufficiently
+large \(k\), with \(m_{\rm SG}(\beta_k,z)\sim 2\sqrt{\pi|z|}/k\)
+for fixed \(z\ne0\).
+
 \part{Further slop}
 \section{Further estimates for the neutral mass gap}
 \label{sec:furtherneutral}
