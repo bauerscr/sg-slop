@@ -36,8 +36,10 @@ to the defects of a real Gaussian field of mass one, and the vacuum
 gap tends to one. The finite-size criterion applies throughout
 \(0<\beta<6\pi\). On the full interval \(0<\beta<8\pi\) we obtain
 the plane law modulo constants in the Bauerschmidt--Webb order of
-limits. The infrared estimate needed for a gap throughout this
-interval remains open here.
+limits. For every \(0<\beta<4\pi\) we prove a bounded height
+covariance on \(L^2(\R^2)\) and the quadratic small-momentum
+screening law for the charge gas. A spectral gap in the intervening
+range of frequencies remains open here.
 \end{abstract}
 
 \section{The field and the partition function}
@@ -79,6 +81,9 @@ At small positive \(\beta\), Theorem~\ref{th:smallgap} gives
 \(m_{\rm SG}(\beta,z)\sim(2\beta|z|)^{1/y_\beta}\).
 Section~\ref{sec:full} treats the full subcritical plane law and the
 remaining question of bounding the scale at which the three traces pass.
+Section~\ref{sec:stable} proves an infrared bound on the height
+throughout \(0<\beta<4\pi\) by comparing the block averages with a
+model inside the free-fermion neighborhood.
 
 The test uses the \emph{full periodic trace} on a flat torus
 \(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
@@ -2458,12 +2463,337 @@ subtractions and of the normalizations on the two tori.
 The full-interval plane law in Proposition~\ref{pr:fullplane}
 does not estimate these defects.
 
-The mass-gap result here covers the small-frequency interval and
-the neighborhood of \(4\pi\). A proof on all of \((0,8\pi)\) still
-requires an infrared bound on the reference lengths. From \(6\pi\)
-upwards this method also requires a comparison of the normalized
-plane and compact torus observables across the additional ultraviolet
-subtractions.
+From \(6\pi\) upwards the reference-length argument also requires
+a comparison of the normalized plane and compact torus observables
+across the additional ultraviolet subtractions.
+
+\section{Height susceptibility throughout the stable range}
+\label{sec:stable}
+
+\begin{theorem}[Localization below the first collapse threshold]
+\label{th:stableloc}
+For every \(0<\beta<4\pi\) there is a finite \(K_\beta\) such that,
+for \(z\ne0\) and every real mean-zero \(f\in C_c^\infty(\R^2)\),
+the BW plane field satisfies
+\begin{equation}
+  \E_{\beta,z}|\varphi(f)|^2
+       \le K_\beta |z|^{-2/y_\beta}\|f\|_{L^2(\R^2)}^2 .
+  \label{eq:stablesusc}
+\end{equation}
+It has a centered, Euclidean-invariant, reflection-positive real
+lift characterized by \(L^2(\R^2)\)-continuity of its linear field.
+In particular its covariance multiplier satisfies, almost everywhere,
+\[
+  0\le q_{\beta,z}(p)\le
+     \min\{|p|^{-2},\,K_\beta |z|^{-2/y_\beta}\}.
+\]
+\end{theorem}
+
+Write \(\theta=\sqrt\beta\,\varphi\), so the height period is always
+\(2\pi\). Fix a second frequency \(\beta<\beta'<4\pi\) sufficiently
+close to \(4\pi\) that the strict three-rectangle tests in
+Corollary~\ref{cor:periodicproof} hold at \((\beta',1)\).
+The following Gaussian comparison retains the short-distance
+logarithmic coefficient of \(\theta\) at \(\beta\).
+
+\begin{lemma}[Comparison by cell averages]
+\label{lem:stablecells}
+Tile the plane by squares \(B\) of side \(b\). On each \(B\), in
+coordinates \(\xi=(x-x_B)/b\) from its lower left corner, let
+\(\Pi_B\) be the \(L^2(B;\R^2)\) orthogonal projection onto the
+gradients of \(\xi_1,\xi_1^2,\xi_2,\xi_2^2\). Take independent
+centered Gaussian fields \(\eta_B\) of spatial average zero on
+their cells with Cameron--Martin squared norm
+\[
+  {\cal A}_B(u)=\beta^{-1}\|\nabla u\|_2^2
+                    -(\beta')^{-1}\|\Pi_B\nabla u\|_2^2 ,
+  \qquad u\in H^1(B),\quad \int_Bu=0.
+\]
+Independently take a nearest-neighbor lattice GFF \(\psi_B\) on the
+cells, modulo a common constant, with squared norm
+\((\beta')^{-1}\sum_{B,j}(s_{B+be_j}-s_B)^2\).
+The covariance of the field \(\Theta|_B=\psi_B+\eta_B\) dominates
+that of \(\theta\) under its free massless law as quadratic forms
+on integral-zero tests. The same holds on square tori tiled by
+these cells for periodic Gaussians of average zero.
+\end{lemma}
+\begin{proof}
+For a global \(H^1\) function \(h\) use the decomposition \(s_B\)
+equal to its cell average and \(u_B=h-s_B\). For the edge
+\(e=(B,B+be_j)\), the difference of the two averages equals
+\(b^{-1}\int w_e\partial_jh\), where \(w_e=\xi_j\) on \(B\),
+\(1-\xi_j\) in the coordinates of the next cell, and zero elsewhere.
+This follows by integrating the difference along the \(j\)-direction.
+The integral is unchanged on replacing \(\nabla h\) by its
+cellwise projection. Since \(\int w_e=b^2\), Cauchy--Schwarz
+bounds the squared difference by
+\(\int w_e|(\Pi_B\nabla h)_j|^2\), with the projection taken on
+the cell containing each point. The weights on all edges in
+one direction sum to one. Hence
+\[
+ \sum_{B,j}(s_{B+be_j}-s_B)^2
+          \le\sum_B\|\Pi_B\nabla h\|_2^2.
+\]
+The sum of the comparison squared norms on this decomposition is
+at most \(\beta^{-1}\|\nabla h\|_2^2\).
+Taking the supremum of twice a linear test minus the squared norm
+proves covariance domination. On a torus the global mean condition
+is exactly the zero-sum condition on the \(s_B\)'s. Exhausting the
+plane by tori gives the plane statement, since free mean-zero
+covariances converge by their Fourier representations. In cell
+coordinates each \(\eta_B\) has the same law. Its covariance is
+that of a Neumann GFF of stiffness \(1/\beta\) on the unit square
+with its average removed, plus a smooth, positive, finite-rank
+covariance. Indeed the change of squared norm acts only on the
+four polynomial directions in the Dirichlet inner product.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:stableloc}]
+Choose \(0\le v\le1\) smooth, nonzero, compactly supported inside
+the unit square. We first keep interaction only on the corresponding
+cores of a finite union of cells, with profile \(v\) in cell
+coordinates. The Gaussian comparison in Lemma~\ref{lem:stablecells}
+and the positive-cosine inequalities \cite[Eq.~(3.27)]{BW} give
+\begin{equation}
+ \E_{\theta,\mathrm{full}\ Q}|\theta(f)|^2
+       \le \E_{\Theta,\mathrm{cores}\ Q}|\Theta(f)|^2 ,
+ \qquad \int f=0 .                                          \label{eq:stableorder}
+\end{equation}
+Here \(Q\) is the union, the activities on the two sides have the
+same positive numerical value \(z_b\) in the short-distance
+normalization at \(\beta\), and the free reference on each side has
+one uniform common phase. To apply the inequalities before removing
+the cutoffs, start with the two zero-winding periodic Gaussians of
+average zero, add the same independent Gaussian constant in law,
+and smear both fields with the same mollifier. The covariance order
+holds jointly on the smeared insertion and observable tests. Removing
+the constant's variance cutoff leaves a uniform phase for periodic
+observables and does not change \(f\). First sending the free torus
+to the plane at fixed mollifier and fixed \(Q\) is justified by
+convergence of Gaussian increments. Equivalently, one can pin the
+free representative by subtracting an average on a fixed cell before
+adjoining the uniform phase. Neutral moments are identical in the two
+representations.
+
+We give the ultraviolet details of \eqref{eq:stableorder} and the
+effective one-cell weight. Use a smooth nonnegative compactly supported
+unit-mass mollifier \(\rho\). Put
+\[
+ L_\rho=\iint \rho(u)\rho(v')\log|u-v'|\,du\,dv',\qquad
+ k_{\rho,\beta}=\exp[d_\beta(\log b_*-L_\rho)] .
+\]
+The factor \(k_{\rho,\beta}\varepsilon^{-d_\beta}\) for the mollified
+vertex matches the BW heat convention. The mean log distance of
+the two heat displacements at unit cutoff is \(\log b_*\), as in
+Proposition~\ref{pr:separated}. In a cell, let \(r=\varepsilon/b\)
+and, on the unit square, define
+\[
+   X=\lim_{r\downarrow0} k_{\rho,\beta}r^{-d_\beta}
+             \int v(u)e^{i\eta_r(u)}\,du,\qquad c=\E X>0 .
+\]
+On a neighborhood of the core the covariance of \(\eta\) is
+\(-2d_\beta\log|u-u'|+h(u,u')\) with smooth \(h\). This follows
+by interior regularity of the Neumann Green function after its
+logarithmic singularity is removed. Thus
+\(c=b_*^{d_\beta}\int v(u)e^{-h(u,u)/2}\,du\).
+The limit exists in \(L^2\), since the mixed opposite-charge
+singularity \(|u-u'|^{-2d_\beta}\) is integrable. Moreover
+\(\E e^{t|X|}<\infty\) for every finite \(t\), by the imaginary-chaos
+moment estimate \cite[Theorem~3.12 and Corollary~3.13]{JSW} with
+squared frequency \(2d_\beta<2\) in their unit-log convention.
+These exponential moments are uniformly bounded for the mollified
+integrals on a fixed core. To see the uniformity, first Wick order
+the mollified vertices. In the neutral \(2n\)-point integrand their
+off-diagonal covariances are averages over independent displacements
+of each of the \(2n\) positions. Jensen bounds the exponential
+by the averaged unmollified integrand. Integrating the displacements
+enlarges the core by a fixed small collar. The deterministic Wick
+conversion is bounded at each point. Thus the same moment bound
+\(C^n n^{d_\beta n}\) applies, using a smooth majorant of the
+enlarged core. It sums against every exponential series.
+
+At fixed plane interaction support the same \(L^2\) comparison of
+mixed cutoffs identifies the calibrated mollified vertices with the
+heat vertices in \eqref{eq:bw}. One can pin the massless Gaussian
+by a smooth unit-average test outside that support and then adjoin
+the uniform phase. The regular part of its covariance is smooth
+on the support. The preceding moment bound gives uniform
+integrability for the real-exponential tilt, including with a
+smeared mean-zero height squared by Gaussian moments and
+Hölder's inequality. It applies also to bounded profiles by a
+smooth majorant. The finite-support massless reference with uniform
+phase is the BW limit in the stated order, by the fixed-support
+comparison in the proof of Proposition~\ref{pr:ident}. These facts
+justify \eqref{eq:stableorder} after cutoff removal.
+
+The cores lie in the interior, so for small mollifier radius the
+coarse variable in a core is exactly its own \(\psi_B\).
+Integrating \(\eta_B\) gives the single-site weight
+\[
+  w_\lambda(s)=\E\exp\{\lambda(e^{is}X+e^{-is}\overline X)\},
+  \qquad \lambda=z_b b^{\,2-d_\beta}.
+\]
+It is even, strictly positive, and has nonnegative Fourier
+coefficients. In fact every mixed moment \(\E X^p\overline X^q\)
+is an integral of nonnegative Gaussian charge weights, and the
+expansion converges absolutely by the exponential moments.
+Taylor's formula at zero gives, uniformly in the angle \(s\),
+\[
+  |\log w_\lambda(s)-2c\lambda\cos s|\le C\lambda^2
+                \qquad(0\le\lambda\le\lambda_0).             \label{eq:stableweight}\tag{*}
+\]
+Here \(c,C,\lambda_0\) depend on the fixed cell law and \(v\).
+
+Let \(g_b'\) be \eqref{eq:tuning} at mesh \(b\) and parameters
+\((\beta',1)\). Choose
+\(\lambda_b=g_b'/c\), \(z_b=\lambda_b b^{d_\beta-2}\).
+The auxiliary lattice on cell means has parameter \(\beta'\),
+period \(2\pi\) in the \(\psi\) coordinate, and site weight
+\(w_{\lambda_b}\). Give its trace precisely the Gaussian normalization
+and winding sum of \eqref{eq:lattice} after changing to that
+coordinate. On each fixed reference rectangle the difference of its
+log trace from that with site weight \(e^{2g_b'\cos s}\) is bounded by
+\begin{equation}
+ C |T|b^{-2}(g_b')^2=O_{\beta,\beta',T}(b^{\,2-2d_{\beta'}})
+                         \longrightarrow 0 .                 \label{eq:stablecost}
+\end{equation}
+This is a pointwise action bound. The same bound on the doubled
+rectangle controls the defect. Since \(d_{\beta'}<1\), we may fix
+one sufficiently small admissible \(b\) at which all three auxiliary
+tests pass with strict margin. From now on both \(b\) and \(z_b>0\)
+are fixed. Only this one physical activity at \(\beta\) will be
+needed for the scaling argument.
+
+We detail why the coarse variance on the right of
+\eqref{eq:stableorder} can be estimated in the plane state obtained
+from the periodic tests. At the fixed mesh, multiplication by
+\(w_{\lambda_b}^{1/2}\) on either side of the Gaussian row
+convolution gives the positive transfer. The nonnegative Fourier
+coefficients give the winding bound in \eqref{eq:coulomb} just as
+for the Bessel coefficients. Theorem~\ref{th:fixed} therefore gives
+exponential clustering in the auxiliary periodic plane limit.
+For each fixed sum-zero coarse Weyl test this limit also agrees
+with the limit of interactions restricted to squares \(Q\) in
+the massless lattice plane with uniform phase. Here are the inputs
+to the identification of Section~\ref{sec:identify} at fixed \(b\).
+The strip bound holds with an error at most
+\(2\|\log w_{\lambda_b}\|_\infty\) times the number of omitted
+sites by pointwise comparison. The shift bound \(Z_D(h)\le Z_D(0)\)
+in Lemma~\ref{lem:entropy} follows by the nonnegative Fourier
+expansion, so its buffered entropy estimate applies. The reflected
+tile proof of Lemma~\ref{lem:weaksource} uses the positive transfer,
+the strict margin, and boundedness of the tile source. Finally
+the coarse Weyl expectation is monotone under addition of whole
+interacting cells by \cite[Eq.~(3.27)]{BW} \emph{before} integrating
+their independent \(\eta_B\)'s. These four estimates give the
+two-sided source inequality at the end of Proposition~\ref{pr:ident}
+for every finitely supported sum-zero coarse test. Its limits
+\(L\to\infty,\ \delta\downarrow0,\ \lambda_{\rm source}\to0\)
+identify the two characteristic functionals. At fixed \(b\) there
+is no ultraviolet limit in this identification.
+
+Write \(t_B=\int_B f\). The coarse linear observable
+\(\sum_B t_B\psi_B\) has, in this plane limit, variance at most
+\(C_b\sum_B t_B^2\). For clarity, positive charge weights give
+Gaussian domination on mean-zero tests and on all their real
+exponential moments, as in \eqref{eq:subg}. Thus fixed-test
+variances also converge from the restricted supports. The
+translation-invariant covariance multiplier on the lattice dual
+torus is bounded by \(\beta'/[4\sum_j\sin^2(p_j/2)]\).
+Truncation using the same Gaussian bound and the slab estimate
+\eqref{eq:decay} show that discrete first-difference covariances
+decay exponentially. Their Fourier transforms have bounded second
+derivatives. In direction \(1\) the transform equals
+\(4\sin^2(p_1/2)\) times the height multiplier. For \(p_2\ne0\)
+it vanishes to second order at \(p_1=0\) by the free bound.
+Continuity of its value and first derivative extends their
+vanishing to \(p_2=0\). Taylor's formula gives boundedness of
+the height multiplier also at low momentum. Parseval proves the
+claimed estimate.
+
+The remaining term in \(\Theta(f)\) is \(\sum_B\eta_B(f|_B)\).
+Its tilted variance on every finite union of cores is at most its
+free variance. Gaussian translation in just the independent
+\(\eta_B\)'s multiplies charge terms by phases, and the unshifted
+terms are nonnegative after the common-phase integration. This is
+the moment bound used in \eqref{eq:phaseinc}. By the cell
+Poincaré inequality and
+\({\cal A}_B(u)\ge(\beta^{-1}-(\beta')^{-1})\|\nabla u\|_2^2\),
+the free variance is at most \(C_{\beta,\beta'}b^2\|f\|_2^2\).
+Now \(\sum_B t_B^2\le b^2\|f\|_2^2\). Apply \((u+v)^2\le
+2u^2+2v^2\) in \eqref{eq:stableorder} and let \(Q\uparrow\R^2\).
+The left side tends to the BW variance by Gaussian domination and
+the BW limit. This proves the \(L^2\) bound at \(z_b\) for every
+mean-zero \(f\), using \(\theta=\sqrt\beta\,\varphi\).
+The dilation at the end of Theorem~\ref{th:neargap} proves
+\eqref{eq:stablesusc} for all \(z\ne0\).
+
+Extend the field by \(L^2\)-density and Minlos as after
+\eqref{eq:lift}. The extension is unique with this continuity
+and inherits all Euclidean and height-reflection symmetries.
+For reflection positivity on mean-zero positive-time observables
+one may use the nearest-neighbor plane regularization on
+reflection-symmetric interaction squares at positive Gaussian
+mass. The Gaussian bond transfer and the two reflected halves of
+the site weight give reflection positivity. Taking the Gaussian
+mass to zero at fixed lattice spacing yields the uniform-phase
+reference on periodic insertions and mean-zero Weyl tests. The
+fixed-support lattice comparison of Proposition~\ref{pr:ident}
+then gives the BW finite-support law, and the squares exhaust
+the plane. The same-slab \(L^2\) approximation following
+\eqref{eq:lift} proves reflection positivity for all real tests
+in the lift. The two bounds on the multiplier follow from
+\eqref{eq:q} and \eqref{eq:stablesusc}.
+\end{proof}
+
+\begin{corollary}[Long-wavelength charge screening]
+\label{cor:stablescreen}
+Let \(\rho_{\rm ch}=\sum_i\sigma_i\delta_{x_i}\) be the signed
+unit-charge measure of the neutral plasma expansion at
+\(0<\beta<4\pi\). Its plane covariance on compact smooth tests
+has structure factor \(S_{\rm ch}\), with
+\begin{equation}
+ 0\le \frac{|p|^2}{\beta}-S_{\rm ch}(p)
+       =\frac{|p|^4}{\beta}q_{\beta,z}(p)
+       \le \frac{K_\beta}{\beta}|z|^{-2/y_\beta}|p|^4
+       \quad\text{a.e.}                                     \label{eq:stablescreen}
+\end{equation}
+\end{corollary}
+\begin{proof}
+At finite interaction support expand in charges. For a real smooth
+compact \(h\), tilt by \(e^{t\varphi(-\Delta h)}\). Completing the
+Gaussian square yields the free factor
+\(e^{t^2\|\nabla h\|_2^2/2}\) and multiplies each neutral charge
+configuration by \(e^{it\sqrt\beta\,\rho_{\rm ch}(h)}\).
+The identity follows first for smeared insertions with the same
+smearing on \(h\) in the phase, and then by the integrable moment
+expansion below the first threshold. A constant in the Gaussian
+shift cancels by neutrality. Twice differentiating the logarithm
+gives
+\(\beta\operatorname{Var}(\rho_{\rm ch}(h))
+=\|\nabla h\|_2^2-\operatorname{Var}(\varphi(-\Delta h))\).
+Positive charge weights at larger fixed activity give all
+particle-number moments on the fixed support. Hence the
+differentiation is legitimate. Passing to the BW plane variance
+defines the limiting charge covariance, also for pairs of tests
+by polarization. Fourier transformation and
+Theorem~\ref{th:stableloc} give \eqref{eq:stablescreen}.
+\end{proof}
+
+The spectral distinction can be seen even for a reflection-positive
+scalar Gaussian field. Take its covariance multiplier to be
+\[
+        q_*(p)=\int_0^1 \frac{2s\,ds}{|p|^2+s}.
+\]
+It obeys \(q_*(p)\le\min(2,|p|^{-2})\), and its positive mixture
+of free covariances has spectral weight at masses arbitrarily
+close to zero. Thus a bounded height susceptibility is compatible
+with a zero OS gap. Estimate~\eqref{eq:stablecost} makes the three
+defects small for the auxiliary lattice. Inequality
+\eqref{eq:stableorder} transfers a variance to the target.
+A bound on the target defects, or exponential clustering for a
+dense set of its local OS vectors, is still needed between the
+small-\(\beta\) and free-fermion intervals.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
@@ -2502,6 +2832,10 @@ subtractions.
   \emph{Elliptic determinant evaluations and the Macdonald identities
   for affine root systems},
   \href{https://arxiv.org/abs/math/0505213}{arXiv:math/0505213}.
+\bibitem{JSW} J. Junnila, E. Saksman and C. Webb,
+  \emph{Imaginary multiplicative chaos: moments, regularity and
+  connections to the Ising model},
+  \href{https://arxiv.org/abs/1806.02118}{arXiv:1806.02118}.
 \bibitem{Yang} W.-S. Yang,
   \emph{Debye screening for two-dimensional Coulomb systems at high
   temperatures}, J. Statist. Phys. \textbf{49} (1987), 1--32.
