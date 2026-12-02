@@ -2803,6 +2803,177 @@ Proposition~\ref{pr:stablepositive} controls the error at arbitrary
 order. A passing bound on the full ratios at the intervening
 couplings remains to be proved.
 
+\subsection{Separation by a half-period level}
+\label{sec:dirichletlevel}
+
+Use the nearest-neighbor regulator \eqref{eq:lattice} with fixed
+boundary angular height zero and the activity \(g_a\) of
+\eqref{eq:tuning} at \(|z|\). For \(z<0\) the angular coordinate here
+is \(\sqrt\beta\,\varphi-\pi\), so the boundary always selects a
+minimum of the potential. Join adjacent vertex values by conditionally
+independent Brownian bridges with variance parameter \(\beta\) on
+the edge time interval \([0,1]\). This interpolation leaves the vertex
+law unchanged. A domain \(D\) may have cuts inside edges, with zero
+boundary values at the cuts. Write \(\E^0_{D,a}\) for its expectation
+and extend the vertex field by zero off \(D\). For a real smooth
+compactly supported \(f\), let \(f_{a,x}\) be its integral over the
+mesh cell centered at \(x\) and put
+\(\theta_a(f)=\sum_x f_{a,x}\theta_x\).
+
+\begin{proposition}[Dirichlet susceptibility and half-period levels]
+\label{pr:dirichletlevel}
+Fix \(0<\beta<4\pi\), \(z\ne0\), and set
+\(K^\theta_{\beta,z}=\beta K_\beta |z|^{-2/y_\beta}\) as in
+\eqref{eq:stablesusc}. For every fixed bounded square \(B\),
+\begin{equation}
+ \limsup_{a\downarrow0}\ \sup_{D\subset B}
+           \E^0_{D,a}\theta_a(f)^2
+       \le K^\theta_{\beta,z}\|f\|_2^2 .                    \label{eq:dirichletsusc}
+\end{equation}
+The domains in the supremum are cable domains with finitely many
+boundary points. The test \(f\) may have nonzero integral.
+
+Let \(v\ge0\) be smooth with integral one and support in \((-1,1)^2\),
+and let \(v_R(x)=R^{-2}v(x/R)\). Take a square \(D=(-L,L)^2\)
+with zero boundary values on its lattice approximation, where \(L>R\).
+For \(u\in\pi\mathbb Z\setminus\{0\}\), let \(E_u\) be the event
+that every cable path from the boundary to any vertex with
+\((v_R)_{a,x}>0\) meets the level \(\theta=u\). Then
+\begin{equation}
+ \limsup_{a\downarrow0}\Pr^0_{D,a}(E_u)
+       \le \frac{K^\theta_{\beta,z}\|v\|_2^2}{u^2 R^2}.
+                                                               \label{eq:levelshield}
+\end{equation}
+If \(L>3R\), let \(p_a(L,R)\) be the probability of a left-to-right
+crossing of \([-3R,3R]\times[R,3R]\) on which \(|\theta|\ge\pi\).
+Use rectangles with endpoints rounded symmetrically to the mesh.
+Then
+\begin{equation}
+ \limsup_{a\downarrow0}p_a(L,R)
+       \le \left(\frac{2K^\theta_{\beta,z}\|v\|_2^2}
+                            {\pi^2R^2}\right)^{1/4}.
+                                                               \label{eq:highcrossing}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose a smooth \(w\) of integral one supported at positive distance
+from \(B\) and from \(\operatorname{supp} f\), outside both.
+Put \(f_0=f-w\int f\). At all sufficiently small meshes
+\(\theta_a(f_0)=\theta_a(f)\) in every \(D\subset B\).
+First give the free lattice plane a mass \(m>0\). Its Dirichlet
+restriction to \(D\) has smaller covariance as a quadratic form
+on all the vertex tests. Indeed, extending by zero embeds its
+Cameron--Martin space isometrically in the plane cable energy
+space, including the mass term on vertices. Minimizing the cable
+energy between consecutive specified values gives the usual lattice
+energy, with conductance divided by the remaining edge fraction at
+a cut.
+
+Compare these two Gaussians with identical positive cosine activities
+on a finite square \(Q\supset B\). Vertices outside \(D\) contribute
+only a constant on the Dirichlet side. The cosine comparison
+\cite[Eq.~(3.27)]{BW} for the test \(t f_0\), expanded at \(t=0\),
+bounds the Dirichlet second moment by the plane second moment.
+Send \(m\downarrow0\) at fixed \(Q,a\). The right side has the
+massless, uniform-phase limit on the mean-zero test \(f_0\).
+It is independent of \(D\), so the same bound holds for the
+supremum in \eqref{eq:dirichletsusc}. The fixed-support regulator
+comparison in the proof of Proposition~\ref{pr:ident} gives the
+BW second moment as \(a\downarrow0\) at fixed \(Q\). Gaussian
+domination \eqref{eq:subg} on \(f_0\) gives uniform integrability
+in these limits and as \(Q\uparrow\R^2\).
+Theorem~\ref{th:stableloc} now bounds the result by
+\(K^\theta_{\beta,z}(\|f\|_2^2+|\int f|^2\|w\|_2^2)\).
+Broadening and translating \(w\) outside the two fixed supports
+makes its squared norm tend to zero.
+
+For \(u>0\), explore the component of \(\{\theta<u\}\) reachable
+from the boundary, stopping each cable branch when it first hits
+\(u\). Start from every boundary vertex. The event \(E_u\) is
+measurable in this exploration. On it all the test vertices are
+behind the stopped branches or have value \(u\). Conditional on
+the exploration, each remaining component has the original
+interaction and boundary value \(u\). To see this, expose an edge
+from a known endpoint. At a first hit, Brownian strong Markov
+factorization leaves the heat kernel on the remaining segment
+started at \(u\). Reaching a new vertex exposes its value and
+leaves the other incident segments with that endpoint. The vertex
+weights at all unrevealed vertices stay in the remaining integral.
+This procedure takes at most two explorations from the endpoints
+of each edge. Reflection \(\theta\mapsto2u-\theta\) preserves the
+remaining density since \(2u\in2\pi\mathbb Z\). Thus on \(E_u\)
+the conditional expectation of \(\theta_a(v_R)\) is \(u\).
+Conditional Jensen gives
+\(u^2\Pr^0_{D,a}(E_u)\le\E^0_{D,a}\theta_a(v_R)^2\).
+Equation~\eqref{eq:dirichletsusc} proves \eqref{eq:levelshield}.
+Height reflection gives the result for \(u<0\).
+
+For \eqref{eq:highcrossing}, the absolute heights on the cables
+are positively associated under zero boundary values. Here is a
+finite-dimensional verification. Subdivide the edges, denote the
+absolute values at the observed points by \(r_i\), and let \(J_{ij}>0\)
+be the Gaussian bond coefficient in the term \(J_{ij}\theta_i\theta_j\).
+Summing the signs gives a product of one-site factors times the
+Ising partition function with couplings \(J_{ij}r_i r_j\).
+For \(i\ne j\) the mixed \(r_i,r_j\) derivative of its logarithm is
+a sum with nonnegative coefficients of Ising bond expectations
+and covariances of two bonds. These are nonnegative by the two
+Griffiths inequalities. The absolute-value density therefore
+satisfies the FKG lattice condition. Increasing dyadic subdivisions
+detect the minimum of the continuous absolute height on each edge,
+which gives the association for the crossing events.
+
+Take long-way crossings in the four rotations of the stated
+rectangle. Their probability of simultaneous occurrence is at
+least \(p_a(L,R)^4\) by association and rotation invariance.
+In each corner square the horizontal and vertical crossings
+intersect. Their union contains a circuit around \((-R,R)^2\)
+on which the height has one sign and absolute value at least \(\pi\).
+A path from the zero boundary to the support of \(v_R\) must
+therefore hit \(\pi\) or, for the opposite sign of the circuit,
+\(-\pi\). The union bound and \eqref{eq:levelshield} prove the claim.
+\end{proof}
+
+There is an exponential version for a long rectangle with grounded
+sides. At fixed mesh let \(G_{D,a}\) be the vertex covariance at
+unit angular variance under the free Dirichlet law. For nonnegative
+vertex weights \(v_a\) of sum one in \(D\), the same exploration
+and Gaussian translation give, for real \(t\),
+\[
+ e^{tu}\Pr^0_{D,a}(E_u)
+ \le \E^0_{D,a}e^{t\sum_x v_{a,x}\theta_x}
+ \le \exp\!\left(\tfrac12\beta t^2(v_a,G_{D,a}v_a)\right).
+\]
+The last inequality follows by taking absolute values in the
+positive Gaussian charge expansion after translation. In a rectangle
+of width \(w\) and length \(\ell\ge w\), take equal weights on a
+central rectangle of side lengths \(\ell/2,w/2\). The transverse
+Dirichlet Poincaré inequality gives \(\|G_{D,a}\|\le C(w/a)^2\)
+and \(\sum_x v_{a,x}^2\le Ca^2/(\ell w)\) for \(a\le w/8\).
+Optimizing in \(t\) bounds the separation probability by
+\(\exp[-c u^2\ell/(\beta w)]\).
+
+The neutral covariance involves the level zero. In the same finite
+Dirichlet model there is the exact identity
+\[
+ \E^0_{D,a}[\theta_x\theta_y]
+ =\E^0_{D,a}\!\left[|\theta_x\theta_y|\,
+      \mathbf1_{\{x\ \mathrm{connected\ to}\ y\
+                         \mathrm{in}\ \{\theta\ne0\}\}}\right].
+\]
+Indeed, condition on the absolute vertex heights. Given the signs,
+a bridge between vertices of equal sign avoids zero with probability
+\(1-e^{-2|\theta_i\theta_j|/\beta}\) on a full edge, by Brownian
+reflection. These are the bond probabilities in the Ising expansion
+used in Proposition~\ref{pr:replicabound}, so the signs of the
+resulting components are independent and fair. Already at fixed
+mesh a path can remain in \(0<\theta<\pi\) with positive probability.
+Consequently \eqref{eq:highcrossing} leaves the connectivity in this
+identity uncontrolled. The strip estimate also loses its rate when
+the grounded sides recede. A bound on the neutral plane covariance
+with a positive exponential rate independent of the infrared boundary
+is still needed.
+
 \section{A single square suffices for the mass-gap test}
 \label{sec:onesquare}
 
