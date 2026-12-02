@@ -3064,15 +3064,14 @@ Brownian reflection gives the two marginal probabilities, and
 endpoints the confinement probability is zero. Thus, conditional
 on arbitrary vertex heights, the probability that a specified bond
 offers any confined bridge is at most \(q_N=\pi^4/(4N\beta^2)\).
-Choose \(N\) so that \(\rho=6\sqrt{q_N}<1\). Starting at a
-specified vertex there are at most \(4\cdot3^{n-1}\) simple
-lattice paths of \(n\) bonds. Choosing at least half the bonds to
-offer a confined bridge and using independence across bonds gives
+Choose \(N\) so that \(\rho=6\sqrt{q_N}<1\). Let \(A_n(x)\) be the
+event that a simple \(n\)-bond path starting at \(x\) offers a
+confined bridge on at least half its bonds. There are at most
+\(4\cdot3^{n-1}\) paths and at most \(2^n\) choices of bonds on
+each. Independence across bonds gives
 \[
- \Pr\big(\text{some such path of length }n
-       \text{ offers confined bridges on at least } n/2
-       \text{ bonds}\mid\text{vertex heights}\big)
-          \le \tfrac43\,\rho^n .
+ \Pr(A_n(x)\mid\text{vertex heights})
+      \le 4\cdot 3^{n-1}2^n q_N^{n/2}=\tfrac43\,\rho^n .
 \]
 In a fixed box even the sum over starting vertices and
 \(n\ge R/a\) tends to zero exponentially in \(R/a\) at fixed
