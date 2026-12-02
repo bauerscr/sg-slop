@@ -243,6 +243,8 @@ Corollary~\ref{cor:sixcriterion} proves the three-rectangle criterion
 from Theorem~\ref{th:fixed}. Theorem~\ref{th:onesquare} proves the
 single-square criterion. Below \(4\pi\), Proposition~\ref{pr:squarepressure}
 gives an equivalent test using the pressure of the neutral plane gas.
+Proposition~\ref{pr:integergap} expresses the same test in terms of
+finite-range integer Gaussian sums.
 
 For the full range \(0<\beta<8\pi\) and \(z\in\R\),
 Proposition~\ref{pr:fullplane} in Appendix~\ref{sec:full} constructs
@@ -253,8 +255,15 @@ the finite-size criteria.
 \section{Transfer matrix representation}
 \label{sec:lattice}
 
-Let \(a\) be a lattice spacing, \(n=R/a,\ w=S/a\) integers. On the
-universal cover take real heights \(h_{ij}\), with
+We now switch from the continuum heat cutoff in \eqref{eq:bw} to a
+nearest-neighbor square-lattice regularization of the sine-Gordon
+model. This gives a positive transfer matrix at every mesh. The field
+\(h_x\) has the normalization of \(\varphi(x)\), with angular variable
+\(\sqrt\beta\,h_x\). In two dimensions the factors of \(a\) from the
+area element and the two derivatives cancel in the Dirichlet energy.
+For the trace we also change the geometry from the plane to the flat
+torus \(T(R,S)\). Let \(a\) be the mesh, with \(n=R/a,\ w=S/a\)
+integers. On the universal cover take real heights \(h_{ij}\), with
 \[
  h_{i+n,j}=h_{ij}+k_0P_\beta,\qquad
  h_{i,j+w}=h_{ij}+k_1P_\beta,\qquad (k_0,k_1)\in\Z^2.
@@ -272,8 +281,8 @@ Every elementary plaquette has zero circulation. Local observables
 include bounded functions of the lifted differences on a patch and
 of the phase \(e^{i\sqrt\beta h}\).
 
-For specificity one can calibrate the activity to the heat cutoff
-by matching a single Gaussian vertex at an auxiliary mass \(m_*>0\).
+We calibrate the activity to the BW heat cutoff by matching a single
+Gaussian vertex per unit physical area at an auxiliary mass \(m_*>0\).
 Define
 \begin{align}
  G^{\rm nn}_{a,m_*}(0)
@@ -296,9 +305,80 @@ integrating the square-lattice symbol gives
        g_a=z\,a^{y_\beta}
                (4\sqrt2\,e^{\gamma/2})^{d_\beta}(1+o(1)).
 \]
-This calibration fixes a vertex convention. Convergence of interacting
-traces across regulators is a further estimate. The auxiliary \(m_*\)
-enters only the calibration in \eqref{eq:tuning}.
+The leading constant is independent of \(m_*\). This mass enters only
+in \eqref{eq:tuning}; the Gaussian energy in \eqref{eq:lattice} is
+massless.
+
+\paragraph{Comparison on the plane.}
+Fix a bounded interaction square \(Q\) and \(0<\beta<6\pi\).
+For \(m>0\), let \(\langle\cdot\rangle^{\rm pl}_{a,m,Q}\) be the
+Gaussian law on \(a\Z^2\) with precision given by the bond energy
+plus \(\tfrac12a^2m^2\sum_x h_x^2\), tilted by
+\(\exp(2g_a\sum_{x\in Q}\cos(\sqrt\beta\,h_x))\) and normalized.
+For real \(f\in C_c^\infty(\R^2)\) with \(\int f=0\), put
+\(h_a(f)=\sum_x h_x\int_{x+[-a/2,a/2)^2}f(u)\,du\).
+Writing \(B_{Q,m}(f)\) for the BW characteristic function at fixed
+support and mass after heat-cutoff removal, we have
+\begin{align*}
+ \lim_{a\downarrow0}\langle e^{ih_a(f)}\rangle^{\rm pl}_{a,m,Q}
+ &= B_{Q,m}(f)
+  =\lim_{\varepsilon\downarrow0}
+    \langle e^{i\varphi(f)}\rangle_{
+                \mathrm{SG}(\beta,z\mid Q,m,\varepsilon)},\\
+ \lim_{a\downarrow0}\lim_{m\downarrow0}
+          \langle e^{ih_a(f)}\rangle^{\rm pl}_{a,m,Q}
+ &=\lim_{m\downarrow0}B_{Q,m}(f).
+\end{align*}
+Real linear combinations give the joint law of any finite list of
+such tests. The proof of Proposition~\ref{pr:ident} gives this
+fixed-support comparison independently of the finite-size criterion.
+Splitting the two Gaussian covariances at the same positive heat
+time gives convergent short-distance kernels after \eqref{eq:tuning}.
+For \(4\pi\le\beta<6\pi\), the scalar from a neutral pair is subtracted
+from both log integrals defining each normalized expectation.
+At fixed \(m\) the remaining smooth fields have the same continuum
+covariance. As \(m\downarrow0\), their increments converge and the
+common height modulo \(P_\beta\) becomes an independent uniform
+variable. This gives the second equality with the lattice mass
+removed first. Taking \(Q\uparrow\R^2\) last recovers the BW plane
+law on mean-zero tests.
+
+\paragraph{Comparison on the torus.}
+The corresponding continuum trace has the same common-height
+period and the same two winding sums as \eqref{eq:lattice}.
+Explicitly, let \(H_{T,\varepsilon}\) be the sum of an independent
+uniform height in \([0,P_\beta)\), a mean-zero torus Gaussian field
+of covariance \(e^{\varepsilon^2\Delta_T}(-\Delta_T)^{-1}\) on
+nonconstant modes, and the affine height
+\(P_\beta(k_0x_0/R+k_1x_1/S)\). The winding probabilities are
+proportional to \(e^{-P_\beta^2(Sk_0^2/R+Rk_1^2/S)/2}\).
+With the absolute free trace \(Z_{\rm G}(T;P_\beta)\) in
+\eqref{eq:free}, set
+\[
+ Z^{\rm heat}_\varepsilon(T)=Z_{\rm G}(T;P_\beta)\,
+    \E\exp\!\left(2z\varepsilon^{-d_\beta}
+       \int_T\cos(\sqrt\beta\,H_{T,\varepsilon}(x))\,dx\right).
+\]
+For each fixed admissible rectangle and \(0<\beta<6\pi\),
+\[
+ \lim_{a\downarrow0}\log\frac{Z_a(T)^4}{Z_a(2T)}
+   =\lim_{\varepsilon\downarrow0}
+        \log\frac{Z^{\rm heat}_\varepsilon(T)^4}
+                       {Z^{\rm heat}_\varepsilon(2T)}
+   = D_{\beta,z}(T).
+\]
+The free trace calculation below and
+Propositions~\ref{pr:quadratic} and~\ref{pr:entire} prove this
+identity. Regulator-dependent bulk terms cancel because
+\(|2T|=4|T|\). Passing from these compact traces to a vacuum of
+the plane model also requires infrared control. When the finite-size
+criterion of Theorem~\ref{th:main-trace} holds,
+Proposition~\ref{pr:ident} identifies the local plane limit of the
+dyadic periodic tori with the BW law on mean-zero tests. The
+full-subcritical construction in Appendix~\ref{sec:full} concerns
+the heat-regularized plane law.
+
+\paragraph{The transfer operator.}
 
 \begin{proposition}
 Equation~\eqref{eq:lattice} is the trace of powers of positive
@@ -3969,9 +4049,11 @@ the omitted tail to the \(j=1\) term gives
                        +\frac{\rho}{(1-\rho)^2}\right).
 \]
 For a positive definite precision \(B\) in \(V-1\) coordinates,
-Poisson summation shows that
-\(\sum_n e^{-(1+\delta)(n,Bn)/2}\ge
- (1+\delta)^{-(V-1)/2}\sum_n e^{-(n,Bn)/2}\) for \(\delta\ge0\),
+Poisson summation gives, for \(\delta\ge0\),
+\[
+ \sum_n e^{-(1+\delta)(n,Bn)/2}\ge
+ (1+\delta)^{-(V-1)/2}\sum_n e^{-(n,Bn)/2},
+\]
 since the dual Gaussian sum increases. Apply this on the rooted
 coordinates. The change in \(\log H_a(T)\) is between zero and
 \((V-1)\log(1+\delta_r)/2\) when the tail is removed.
