@@ -314,3 +314,250 @@ at fixed \(M\) to values strictly below \(\delta_0\) suffices.
 Equivalently it suffices to compare the six full log traces modulo
 a common area term with errors tending to zero. No rate on growing
 rectangles is required on this route. The next sections test it.
+
+\section{The free fermion trace at \texorpdfstring{\(\beta=4\pi\)}{beta = 4 pi}}
+\label{sec:dirac}
+
+In BW coordinates \(x=x_1+ix_0\),
+\(\partial=(\partial_1-i\partial_0)/2\),
+\(\bar\partial=(\partial_1+i\partial_0)/2\), the Dirac operator and
+its signed mass are
+\begin{equation}
+ \not\!\partial+\mu=
+ \begin{pmatrix}\mu&2\bar\partial\\ 2\partial&\mu\end{pmatrix},
+ \qquad \mu=Az,\quad A=4\pi e^{-\gamma/2},                 \label{eq:mu}
+\end{equation}
+where \(\gamma\) is Euler's constant. This is the mass in the plane
+correspondence of BW, Theorem~1.1. On the torus let
+\(\xi=(\xi_0,\xi_1)\), with \(0=\mathrm P\) (periodic) and
+\(1/2=\mathrm A\) (antiperiodic), and use time as the first index.
+The determinant of one complex Dirac field in spin structure \(\xi\),
+with the common plane bulk term removed, is \(F_\xi=\exp H_\xi\), where
+\begin{align}
+ H_\xi(T;\mu)
+ &=-\frac{\vol |\mu|}{\pi}\!
+ \sum_{(k,l)\in\Z^2\setminus\{0\}}
+ \frac{\cos(2\pi(k\xi_0+l\xi_1))}{d_{kl}}\,
+ K_1(|\mu|d_{kl}),\qquad d_{kl}=\sqrt{k^2R^2+l^2S^2}.
+                                                               \label{eq:bessel}
+\end{align}
+Indeed the determinant in each momentum mode is \(p^2+\mu^2\).
+In its heat-kernel logarithm, Poisson summation gives the zero image
+as a common area term. Each remaining image contributes
+\(-\vol\cos(2\pi(k\xi_0+l\xi_1))/(4\pi)\) times
+\(\int_0^\infty s^{-2}e^{-\mu^2s-d_{kl}^2/(4s)}ds
+=4|\mu|K_1(|\mu|d_{kl})/d_{kl}\).
+This also gives the convergent formula in \cite[Eq.~(80)]{DMW}.
+
+The candidate for the one-period boson is the ordinary trace
+\begin{equation}
+ Z_{\rm pr}(T;\mu)=
+ \tfrac12\big(F_{\rm AA}+F_{\rm PA}+F_{\rm AP}-F_{\rm PP}\big).
+                                                               \label{eq:project}
+\end{equation}
+For fixed space spin \(\xi_1\), time \(\mathrm A\) takes the Fock trace
+and time \(\mathrm P\) inserts fermion parity. With positive massive
+determinants and even Fock vacua, \eqref{eq:project} keeps even
+particle number in the spatially antiperiodic sector and odd particle
+number in the spatially periodic sector. This is the massive
+projection proposed by Klassen--Melzer \cite[\S4.3]{KM}. The sum is
+positive and symmetric under exchanging the axes. All four
+\(F_\xi\) tend to one as both periods grow at fixed aspect ratio.
+The sign in \eqref{eq:project} consequently leaves one vacuum.
+Changing it to a plus would leave two and would give a limiting
+defect \(3\log 2\). Section~\ref{sec:charges} derives this sign on
+the bosonic side at the level of separated insertions.
+
+\begin{proposition}[A certified margin]
+\label{pr:margin}
+Write \(D_{\rm pr}=4\log Z_{\rm pr}(T;\mu)-\log Z_{\rm pr}(2T;\mu)\).
+For \(|\mu|M\ge40\),
+\begin{equation}
+       \max_{u\in\U}|D_{\rm pr}(T_u(M))|<1.1\,10^{-5}<2^{-16}.
+                                                               \label{eq:margin}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put \(t=|\mu|\min(R,S)\). On the six rectangles the aspect ratio
+is at most four, \(\vol|\mu|^2\le4t^2\), and \(t\ge20\).
+From \(K_1(v)=v\int_1^\infty e^{-vx}\sqrt{x^2-1}\,dx\) and
+\(\sqrt{2s+s^2}\le\sqrt{2s}+s\) one gets
+\[
+ K_1(v)\le e^{-v}\big(\sqrt{\pi/(2v)}+1/v\big)\le2e^{-v}
+ \qquad(v\ge2).
+\]
+There are \(8j\) images with \(\max(|k|,|l|)=j\), each at scaled
+distance at least \(jt\). Hence for every spin
+\begin{equation}
+ |H_\xi|\le h(t):=\frac{64}{\pi}\frac{t e^{-t}}{1-e^{-t}}
+                 \le h(20)<10^{-6}.                         \label{eq:shell}
+\end{equation}
+The coefficients in \eqref{eq:project} sum to one and have absolute
+sum two. Consequently \(|Z_{\rm pr}-1|\le2(e^{h(t)}-1)\) and
+\(|\log Z_{\rm pr}|\le-\log(1-2(e^{h(t)}-1))<2.1\,10^{-6}\).
+Use this bound four times on \(T\) and once on \(2T\).
+\end{proof}
+
+The following values of \(D_{\rm pr}\) show the size of the three
+effects. The proof of \eqref{eq:margin} uses no numerical determinant.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(|\mu|M\)& \(T(M,M)\)& \(T(M/2,M)\)& \(T(2M,M/2)\)\\
+\midrule
+20 & \(5.9933\,10^{-8}\)& \(9.4976\,10^{-4}\)& \(1.8995\,10^{-3}\)\\
+24 & \(1.1988\,10^{-9}\)& \(1.4000\,10^{-4}\)& \(2.8000\,10^{-4}\)\\
+32 & \(4.6259\,10^{-13}\)& \(2.9394\,10^{-6}\)& \(5.8788\,10^{-6}\)\\
+40 & \(1.7310\,10^{-16}\)& \(5.9924\,10^{-8}\)& \(1.1985\,10^{-7}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproduction one may sum \eqref{eq:bessel} over
+\(\max(|k|,|l|)\le16\). The discarded absolute tail is bounded by
+\((64/\pi)t e^{-17t}/(1-e^{-t})\). Small differences can be retained
+by summing \(F_\xi-1=\operatorname{expm1}(H_\xi)\) and evaluating
+\(\log Z_{\rm pr}=\operatorname{log1p}(Z_{\rm pr}-1)\).
+An independent evaluation uses the Fock product at fixed
+\(\xi_1\):
+\begin{align*}
+ E_{\xi_1}^{\rm vac}(S)&=\frac{2|\mu|}{\pi}
+    \sum_{l\ge1}\frac{\cos(2\pi l\xi_1)}{l}K_1(lS|\mu|),\\
+ H_\xi&=-R E_{\xi_1}^{\rm vac}(S)
+   +2\sum_{j\in\Z}\log\!\left(1-e^{2\pi i\xi_0}
+     e^{-R\sqrt{\mu^2+(2\pi(j+\xi_1)/S)^2}}\right).
+\end{align*}
+Both formulas give the displayed digits. At \(|\mu|M=20\) the
+square passes the test while the most elongated rectangle fails.
+
+\section{What matches on the bosonic torus}
+\label{sec:charges}
+
+\subsection{Absolute free trace}
+
+Write \(\tau=it,\ t=R/S\), and
+\(\eta(\tau)=e^{\pi i\tau/12}\prod_{j\ge1}(1-e^{2\pi i j\tau})\).
+The compact Gaussian partition function at period \(P=P_\beta\)
+in the trace normalization of Section~\ref{sec:lattice} is, modulo
+a bulk density,
+\begin{equation}
+ Z_{\rm G}(T;P)=\frac{1}{|\eta(\tau)|^2}
+     \sum_{p,\nu\in\Z}
+       \exp\!\left(-\tfrac t2
+          \big(P^2p^2+(2\pi\nu/P)^2\big)\right).
+                                                               \label{eq:free}
+\end{equation}
+Here \(p\) is spatial winding and \(2\pi\nu/P\) is the common-height
+momentum. One can fix the absolute factor directly from
+\eqref{eq:lattice} at \(g_a=0\). After removing the spatial affine
+slope, the orthonormal constant row coordinate has period \(P\sqrt w\)
+and one-step Gaussian convolution. The other \(w-1\) real normal modes
+have frequencies \(b_j=2\operatorname{arsinh}(\sin(\pi j/w))\).
+Their \(n\)-step traces are \((2\sinh(nb_j/2))^{-1}\), by the
+Gaussian oscillator kernel (or the cyclic Gaussian determinant).
+Thus the lattice result is exactly the sum in \eqref{eq:free} times
+the product of those traces. Writing \(b(s)=2\operatorname{arsinh}
+(\sin\pi s)\), Euler--Maclaurin gives
+\[
+ \sum_{j=1}^{w-1}b_j=w\int_0^1 b(s)\,ds-\frac{\pi}{3w}+O(w^{-3}).
+\]
+After removal of the bulk \(-nw\int_0^1 b(s)\,ds/2\) in the logarithm,
+the vacuum factor tends to \(e^{\pi t/6}\).
+The thermal factors tend to
+\(\prod_{j\ge1}(1-e^{-2\pi tj})^{-2}\) since
+\(wb_j\gtrsim\min(j,w-j)\). This proves \eqref{eq:free}, including
+the common-mode trace and the normalization of the winding sum.
+
+\subsection{Separated charge coefficients at \(4\pi\)}
+
+Use the Jacobi functions with periods \(1,\tau\),
+\[
+ \theta_{\alpha b}(v)=
+  \sum_{m\in\Z}e^{\pi i\tau(m+\alpha)^2+2\pi i(m+\alpha)(v+b)},
+ \qquad \theta_o=\theta_{1/2,1/2},\qquad
+ E_T(x)=S\,\frac{\theta_o(x/S)}{\theta_o'(0)} .
+\]
+Thus \(E_T(x)=x+O(x^3)\). Consider distinct positive insertions
+\(x_1,\ldots,x_k\) and negative insertions \(y_1,\ldots,y_k\), in
+complex coordinates as in \eqref{eq:mu}. Put
+\[
+ v=S^{-1}\sum_{i=1}^k(x_i-y_i),\qquad
+ Q_T=
+ \frac{\prod_{i<j}|E_T(x_i-x_j)E_T(y_i-y_j)|^2}
+      {\prod_{i,j}|E_T(x_i-y_j)|^2},\qquad b_*=2e^{-\gamma/2}.
+\]
+
+\begin{proposition}
+\label{pr:separated}
+At \(P=\sqrt\pi\), the unnormalized compact Gaussian trace with the
+\(2k\) BW vertices is
+\begin{equation}
+ \frac{b_*^{2k}Q_T}{2|\eta(\tau)|^2}
+   \left(|\theta_{00}(v)|^2+|\theta_{0,1/2}(v)|^2
+        +|\theta_{1/2,0}(v)|^2-|\theta_o(v)|^2\right).        \label{eq:theta}
+\end{equation}
+It equals \(A^{2k}\) times the projected unnormalized massless
+Dirac trace with \(k\) insertions of each chiral density at these
+points. This includes \(k=0\). Unbalanced bosonic insertions vanish
+by the common-height integral.
+\end{proposition}
+
+\begin{proof}
+The mean-zero periodic Green function of \(-\Delta\) is
+\[
+ G_T(x)=-\frac1{2\pi}\log|E_T(x)|
+               +\frac{(\Im(x/S))^2}{2t}+c_T .
+\]
+The theta quasi-periods, logarithmic singularity and
+\(-\Delta G_T=\delta_0-1/\vol\) determine it up to \(c_T\).
+At the diagonal its heat regularization
+\(G_{T,\varepsilon}=e^{\varepsilon^2\Delta}G_T\) is
+\(-(\log\varepsilon+\log b_*)/(2\pi)+c_T+o(1)\).
+Indeed a planar heat step of time \(\varepsilon^2\) has mean log
+radius \(\log\varepsilon+\log2-\gamma/2\). In the neutral Gaussian
+moment the \(c_T\)'s cancel, giving
+\(b_*^{2k}Q_T e^{2\pi(\Im v)^2/t}\).
+The spatial and temporal windings multiply this moment by their
+characters. In \eqref{eq:free} Poisson summation replaces the momentum
+sum by the sum over temporal windings, with prefactor \(1/\sqrt{2t}\).
+Aside from \(b_*^{2k}Q_T/|\eta|^2\), the result is
+\begin{align*}
+ &\frac{e^{2\pi(\Im v)^2/t}}{\sqrt{2t}}
+ \sum_{p,l\in\Z}e^{-\pi(tp^2+l^2/t)/2}
+                 e^{2\pi i(p\Re v+l\Im v/t)}\\
+ &\hspace{12mm}=\sum_{p,\nu\in\Z}
+  e^{-\pi t(p^2/2+2\nu^2)+2\pi i p\Re v-4\pi\nu\Im v}.
+\end{align*}
+This is the half-sum of four squared theta functions in
+\eqref{eq:theta}. Indeed, in \(|\theta_{\alpha b}|^2\) set
+\(p=m-m'\), \(\nu=(m+m'+2\alpha)/2\). The sum over \(b\) for
+\(\alpha=0\) retains even \(p\), and the difference for \(\alpha=1/2\)
+retains odd \(p\). Both give \(\nu\in\Z\).
+
+For an invertible spin structure, the massless complex Dirac trace is
+\(|\theta_{\alpha b}(0)|^2/|\eta|^2\), by the fermion mode product
+and Jacobi's triple product. Its chiral kernel, with the other chirality
+given by the conjugate up to the argument order, is
+\[
+ \frac1{2\pi}\frac{\theta_{\alpha b}(x/S)}
+                        {\theta_{\alpha b}(0)E_T(x)}.
+\]
+It is determined by its pole and its two spin multipliers.
+The elliptic Cauchy determinant \cite[Cor.~4.7]{RS} applied to
+the two chiral blocks gives, after multiplication by the free trace,
+\[
+       (2\pi)^{-2k}Q_T\,|\theta_{\alpha b}(v)|^2/|\eta|^2 .
+\]
+For the periodic-periodic spin take the limit of nonzero flat twists
+in this unnormalized formula. This retains the saturated zero modes
+even though the free trace itself vanishes at zero mass. The odd
+characteristic is precisely this spin structure. Multiplying by
+\((2\pi b_*)^{2k}=A^{2k}\) and projecting gives \eqref{eq:theta}.
+\end{proof}
+
+In the expansion of \(e^{z\int(V_++V_-)}\), the common weight for
+these configurations is \(z^{2k}/(k!)^2\). Thus the sign and the mass
+conversion in \eqref{eq:project} agree at every order away from
+coincident points. For \(k=1\) the odd term is already nonzero at
+generic separation. To identify the full trace one must integrate
+through collisions, control the contact terms in one common bulk
+scheme, and sum at the prescribed \(z\).
