@@ -34,8 +34,8 @@
 
 \begin{abstract}
 We prove a mass gap for the symmetric mixing continuum sine-Gordon
-field for sufficiently small \(\beta>0\), in neighborhoods of \(\pi/2\)
-and \(4\pi\), and at \(\beta=2\pi\). Three periodic partition-function
+field for \(0<\beta\le\pi\), at \(\beta=2\pi\), and in a neighborhood
+of \(4\pi\). Three periodic partition-function
 inequalities at one physical length suffice. As \(\beta\downarrow0\)
 at activity \(1/(2\beta)\) the defects converge to those of a real
 Gaussian field of mass one, and the vacuum gap tends to one.
@@ -90,12 +90,17 @@ theory, let \(H_{\beta,z}\) be the Osterwalder--Schrader (OS)
 Hamiltonian, \(\Omega\) its vacuum vector, and
 \(m_{\rm SG}(\beta,z)=\inf\spec(H_{\beta,z}|_{\Omega^\perp})\).
 
-\begin{theorem}[Mass gap at small frequency and near \(\pi/2\)]
+\begin{theorem}[Mass gap for \(0<\beta\le\pi\)]
 \label{th:main-smallgap}
-There is a \(\beta_{\rm s}>0\) such that, for every
-\(0<\beta<\beta_{\rm s}\) and every \(z\ne0\), the BW plane law on
+For every \(0<\beta\le\pi\) and \(z\ne0\), the BW plane law on
 mean-zero tests has a unique symmetric, translation-invariant, mixing
-real lift. In this vacuum,
+real lift. In this vacuum, with \(d_\beta=\beta/(4\pi)\) and
+\(y_\beta=2-d_\beta\),
+\[
+ m_{\rm SG}(\beta,z)\ge
+       \frac{(2\beta e^{\gamma d_\beta/2}|z|)^{1/y_\beta}}{144}.
+\]
+There is a \(\beta_{\rm s}>0\) such that for \(0<\beta<\beta_{\rm s}\)
 \[
  m_{\rm SG}(\beta,z)\ge\frac{\log 2}{40}(2\beta|z|)^{1/y_\beta}.
 \]
@@ -114,7 +119,9 @@ comparison at activity \(1/(2\beta)\). Theorem~\ref{th:smallgap}
 deduces the bound and its asymptotic value in the BW vacuum and
 rescales to every \(z\ne0\). In Section~\ref{sec:pihalf},
 Theorem~\ref{th:pihalf} proves the bound near \(\pi/2\) by testing
-a square at activity \(5\).
+a square at activity \(5\). Theorem~\ref{th:quarterrange} proves the
+bound on the entire interval \(0<\beta\le\pi\) by comparing the
+unit-square trace with a Gaussian lower bound on the square of side eight.
 
 \begin{theorem}[Mass gap near the free fermion point]
 \label{th:main-neargap}
@@ -224,6 +231,9 @@ also proves existence of the magnetic inverse correlation length and
 bounds it above by \(8\sqrt{n_{\beta,z}/\beta}\), where \(n_{\beta,z}\)
 is the total particle intensity. Proposition~\ref{pr:magneticdipoles}
 identifies the vacuum mass in a correlation of two magnetic dipoles.
+For \(0<\beta\le\pi\), inequality~\eqref{eq:quartermagnetic} bounds
+this response at large separation by the single-pair expectation
+raised to the positive power \(\beta/(384\pi)\).
 
 \begin{theorem}[Mass gap at the self-dual radius]
 \label{th:main-selfdual}
@@ -1189,7 +1199,7 @@ at every \(z\ne0\). Rescaling time in its OS semigroup yields
    \label{eq:gapscaling}
 \end{equation}
 
-\part{Mass gap at small frequency and near \texorpdfstring{\(\pi/2\)}{pi/2}}
+\part{Mass gap for \texorpdfstring{\(0<\beta\le\pi\)}{0 < beta <= pi}}
 \section{The small-frequency Gaussian limit}
 \label{sec:small}
 
@@ -1648,8 +1658,9 @@ multiplies the gap by \((2\beta|z|)^{1/y_\beta}\) at activity \(z\).
 
 This proves the small-frequency assertions of Theorem~\ref{th:main-smallgap}.
 
-\section{The square test at \texorpdfstring{\(\beta=\pi/2\)}{beta = pi/2}}
+\section{Square tests up to \texorpdfstring{\(\beta=\pi\)}{beta = pi}}
 \label{sec:pihalf}
+\subsection{The unit square at \texorpdfstring{\(\beta=\pi/2\)}{beta = pi/2}}
 
 \begin{theorem}[A passing square at \(\pi/2\)]
 \label{th:pihalf}
@@ -1955,8 +1966,220 @@ field and the Gaussian winding weights vary continuously.
 The strict inequality therefore persists. Finally
 \eqref{eq:gapscaling} rescales the bound from \(5\) to every
 \(z\ne0\), with passing square of side \((5/|z|)^{1/y_\beta}\).
-At \(\pi/2\) one has \(1/y_\beta=8/15\). This finishes the proof of
-Theorem~\ref{th:main-smallgap}.
+At \(\pi/2\) one has \(1/y_\beta=8/15\).
+\end{proof}
+
+\subsection{A passing square throughout \texorpdfstring{\(0<\beta\le\pi\)}{0 < beta <= pi}}
+
+\begin{theorem}[Uniform interval of passing squares]
+\label{th:quarterrange}
+Let \(0<d=\beta/(4\pi)\le1/4\), \(y=2-d\), and set
+\[
+ \mu=9/2,\qquad \lambda=\mu^2/(4\pi),\qquad
+ z_d=\frac{\mu^{2-d}e^{-\gamma d/2}}{8\pi d}.
+\]
+At activity \(z_d\), at least one of the squares of side \(1,2,4\)
+has defect strictly below \(\log(5/4)\). For every \(z\ne0\) the
+symmetric mixing real BW lift therefore satisfies
+\begin{equation}
+ m_{\rm SG}(\beta,z)\ge
+ \frac{(2\beta e^{\gamma d/2}|z|)^{1/y}}{144}.
+ \label{eq:quartergap}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write \(L(S)=L_{\beta,z_d}(S)\) and
+\(p_{\rm G}=\lambda(1/d-1/2)\) by \eqref{eq:squaregausslower}.
+We will show that
+\begin{equation}
+                    L(1)-p_{\rm G}<0.072.                    \label{eq:quarterexcess}
+\end{equation}
+Indeed, writing \(D(S)=4L(S)-L(2S)\), we have
+\[
+ \sum_{j=0}^2 4^{-j-1}D(2^j)=L(1)-L(8)/64\le L(1)-p_{\rm G}.
+\]
+The weights sum to \(21/64\) and \((21/64)\log(5/4)>0.072\).
+Theorem~\ref{th:onesquare} then gives mass at least \(1/32\) at
+\(z_d\), with the same BW identification as in Theorem~\ref{th:pihalf}.
+Dilation by \eqref{eq:gapscaling} gives \eqref{eq:quartergap}.
+
+Use \(c=d/\pi\), \(r_p=\max(1,|p|^2)\) for \(p\in\Z^2\), including
+the auxiliary constant mode of variance \(c\), and \(\eta=\eta(i)\).
+For a cutoff in covariance eigenvalues \(q=c/K\), put
+\[
+ H_K=\sum_p(1/r_p-1/K)_+-1,\qquad
+ f_K=\log(4\pi\eta^2/\mu)-\gamma+H_K/(2\pi),\qquad
+ A=\frac{\lambda}{d}e^{d f_K}.
+\]
+This \(A\) is the limiting amplitude \(A_\varepsilon(q)\) of the
+high-mode integration above, by \eqref{eq:pihalfvertex}. The
+free trace in the sector of zero winding in both directions is
+\(G^0=\eta^{-2}/\sqrt{2d}\) by \eqref{eq:free}. Relative to it, the
+other sectors have total free weight
+\[
+ W_d=\sum_{w\in\Z^2\setminus\{0\}}e^{-\pi|w|^2/(2d)}
+ \le \frac{4e^{-\pi/(2d)}}{(1-e^{-\pi/(2d)})^2}<0.0075 .
+\]
+
+\emph{The interval \(0<d\le1/32\).}
+Take \(K=32\). A uniform bound down to \(d=0\) requires controlling
+the maximum and the curvature of the effective cosine together.
+At heat cutoff \(\varepsilon\), let \(N(s)=N_\varepsilon(s)\) be
+the rank of \(\Pi_s\) and \(A(s)=A_\varepsilon(s)\) the linear
+amplitude in the proof of Theorem~\ref{th:pihalf}, with initial
+value \(2z_d\varepsilon^{-d}\). Define
+\[
+ J(s)=\int_0^s A(t)\,dt,\quad b(s)=A(s)/(1+J(s)),\quad
+ h(s)=\int_0^s b(t)^2\,dt,\quad M(s)=h(s)+b(s).
+\]
+After integration up to \(s\) the weight at angle field \(v\) is
+bounded above by \(\exp\{M(s)-b(s)\int_T(1-\cos v)\}\).
+Indeed \(b'=-Nb/2-b^2\) and \(h'=b^2\). In the Hessian identity
+of Lemma~\ref{lem:pihalfband}, use
+\(\langle\sin v,\Pi_s\sin v\rangle\le\int_T\sin^2v
+\le2\int_T(1-\cos v)\). This gives a Gaussian supersolution
+with the correct initial weight. In particular
+\[
+ M(q)-A(q)=\tfrac12\int_0^q N(s)A(s)
+                              \frac{J(s)}{1+J(s)}\,ds .
+\]
+Here and in this identity only, \(A(q)\) denotes the cutoff amplitude.
+The rank estimate preceding \eqref{eq:pihalftail} gives, for \(s\le q\),
+\[
+ N(s)\le\frac d s(1+1/\sqrt{2K})^2,\qquad
+ A(s)\le A(q)h_K(q/s)^{d/2},\qquad
+ h_K=\exp\{d(\sqrt{2/K}+1/(4K))\}.
+\]
+The second inequality follows by integrating the sharper bound
+\(N(s)\le\pi(\sqrt{c/s}+1/\sqrt2)^2\).
+Integrate these bounds and pass to the fixed residual covariance
+as in \eqref{eq:pihalftail}. With \(U=d A=\lambda e^{df_K}\), the
+bounds at \(q\) are
+\begin{align*}
+ J_*&=\frac{U h_K}{\pi K(1-d/2)},&
+ C_*&=\frac{U^2 h_K^2(1+1/\sqrt{2K})^2}
+                 {2\pi K(1-d/2)(1-d)},\\
+ d b(q)&\ge U/(1+J_*),&
+ M(q)-p_{\rm G}&\le\lambda\left(\frac{e^{df_K}-1}{d}
+                                  +\frac12\right)+C_* .
+\end{align*}
+In particular the bound on the maximum after subtracting the
+trial pressure stays finite as \(d\downarrow0\).
+
+Integrate the remaining covariance in order of increasing \(s\)
+from \(q\) to \(c\). For successive distinct radii \(r<r'\) in
+\(\{r_p:r_p<K\}\cup\{K\}\), the projection has constant rank
+\(n=\#\{p:r_p\le r\}\) on \((c/r',c/r)\). Put
+\(k=n(1/r-1/r')/(2\pi)\). If the incoming weight has maximum
+at most \(e^M\) and is bounded by
+\(\exp\{M-(u/d)\int_T(1-\cos v)\}\), the same supersolution
+on this shell gives the outgoing bound with
+\begin{equation}
+ T=1+\frac{2u}{n}\frac{1-e^{-kd}}d,\qquad
+ M'=M-\frac n2\log T,\qquad u'=u e^{-kd}/T .               \label{eq:quartershell}
+\end{equation}
+This follows by integrating \(b'=-nb/2-b^2\) and \(M'_{s}=-nb/2\)
+over the shell. A smaller incoming \(u\) weakens the pointwise upper
+bound and can be used throughout. At the end, write \(u\) for the
+final scaled amplitude. The angle average at zero winding is
+\(e^{-u/d}I_0(u/d)\) after factoring out \(e^M\). A nonzero
+winding gives \(e^{-u/d}\) since its spatial average of the cosine
+vanishes.
+
+For \(b>0\),
+\[
+ e^{-b}I_0(b)\le\frac{1+1/(4b)}{\sqrt{2\pi b}}+\tfrac12 e^{-b}.
+\]
+On \(|v|\le\pi/2\), set \(t=2\sqrt b\sin(v/2)\) and use
+\((1-t^2/(4b))^{-1/2}\le1+t^2/(4b)\). Integrate this Gaussian
+bound on the line. The complementary half circle gives the last term.
+The shell calculation below gives \(u/d>16\). Since
+\((1/2+W_d)\sqrt{2\pi b}e^{-b}<10^{-4}\) for \(b\ge16\), we obtain
+\begin{equation}
+ L(1)-p_{\rm G}\le M-p_{\rm G}
+       +\log\frac{1+d/(4u)+10^{-4}}{2\eta^2\sqrt{\pi u}} .
+                                                               \label{eq:quarterlow}
+\end{equation}
+
+\emph{The interval \(1/32\le d\le1/4\).}
+Take \(K=65536\) and extend the nine thresholds in the proof of
+Theorem~\ref{th:pihalf} by
+\(2048,4096,8192,16384,32768,65536\). With the same
+\(n_i=5\cdot2^{i-1}\), let
+\[
+ v_i=c\sum_p\big(\min(1/r_p,1/\ell_{i-1})-1/\ell_i\big)_+ .
+\]
+The shell counts give \(v_i\ge n_i c(1/\ell_{i-1}-1/\ell_i)\).
+Put \(F_{15}=P_{v_{15}}e^{(A/n_{15})\cos}\) and
+\(F_i=P_{v_i}(F_{i+1}^2)\) for \(i=14,\ldots,1\).
+Write \([F]_0\) for normalized Haar average. With \(B\) the
+high-mode error from \eqref{eq:pihalftail}, this gives
+\begin{align}
+ B&=\frac{A^2 d}{2\pi K(1-d)}
+                \exp\{d(2\sqrt{2/K}+1/(2K))\},\notag\\
+ L(1)&\le {\cal L}(d):=\log G^0+B+
+       \log\big([F_1^5]_0+0.0075[F_1]_0^5\big).             \label{eq:quarterhigh}
+\end{align}
+Indeed at nonzero winding the residual affine angle has Haar
+distribution under area measure, even with its constant part fixed.
+The resulting factor is \(\exp(5[\log F_1]_0)\le[F_1]_0^5\).
+
+The function \({\cal L}\) is convex in \(d\). The Fourier coefficients
+of the initial exponential are sums of nonnegative multiples of powers
+of \(A=\lambda e^{df_K}/d\), which is log-convex. Heat multiplies
+each coefficient by an exponential of a linear function of \(d\).
+Products of functions on the circle convolve their coefficients.
+Products and sums of positive log-convex functions are log-convex,
+the latter by Hölder. This proves convexity of the last logarithm
+in \eqref{eq:quarterhigh}. Also \(\log G^0\) is convex and \(B\) is
+a positive multiple of \(e^{ad}/(d(1-d))\) for a fixed \(a\).
+Thus, between any nodes \(d_0<d_1\), an upper bound on
+\({\cal L}-p_{\rm G}\) is the larger of its two endpoint bounds plus
+\begin{equation}
+                   \lambda(d_0^{-1/2}-d_1^{-1/2})^2.         \label{eq:quarterchord}
+\end{equation}
+This is the maximum difference between the chord of \(p_{\rm G}\)
+and \(p_{\rm G}\), attained at \(d=\sqrt{d_0d_1}\).
+
+\emph{Arithmetic bounds.}
+The table gives outward upper bounds with \(\mu=9/2\) and the
+enclosures for \(\pi,\gamma,\eta(i)\) used in Theorem~\ref{th:pihalf}.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Frequency cells & Upper bound used & \(L(1)-p_{\rm G}\)\\
+\midrule
+\([j,j+1]/2048,\ 0\le j<64\) & \eqref{eq:quarterlow} & \(<0.05610\)\\
+\([j,j+1]/1024,\ 32\le j<256\) &
+\eqref{eq:quarterhigh}, \eqref{eq:quarterchord} & \(<0.07070\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row includes arbitrarily small positive \(d\). To reproduce
+it on a cell \([a,b]\), initialize the lower \(u\) with
+\(\lambda e^{a f_K}/(1+J_*(b))\), and initialize \(M-p_{\rm G}\)
+with the upper bound at \(b\). Here \(f_{32}>0\). In
+\eqref{eq:quartershell} use the lower \(u\) and \(d=b\) in both the
+decrement of \(M\) and the update of \(u\). This bounds the decrement
+and the outgoing \(u\) from below since \((1-e^{-kd})/d\) decreases
+and \(1/u'=e^{kd}/u+(2/n)(e^{kd}-1)/d\) increases with \(d\).
+Use this final lower \(u\) and \(d=b\) in \eqref{eq:quarterlow}.
+
+For the second row, at each node group Fourier indices modulo \(64\)
+and use the cyclic upper convolution from Theorem~\ref{th:pihalf}
+in units of \(10^{-22}\). With \(a=A/n_{15}\), keep Taylor degrees
+\(0,\ldots,8\) in \(e^{a\cos}\) and add one unit per class for the
+tail, whose total mass is at most \(a^9/(9!(1-a/10))<10^{-22}\).
+In class \(j\) the heat multiplier is bounded above by
+\(e^{-v_i\min(j,64-j)^2/2}\). After the last heat step the zero
+class bounds \([F_1]_0\), and the zero class of the fifth cyclic
+power bounds \([F_1^5]_0\). The accompanying
+\texttt{sgmasscomp-frequency-check.py} computes both rows. It
+counts every shell point with integer coordinates in
+\([-\sqrt K,\sqrt K]^2\), uses exact integers for the convolutions,
+and encloses scalar operations by outward rounding. This proves
+\eqref{eq:quarterexcess}.
 \end{proof}
 
 \part{Mass gap near the free fermion point \texorpdfstring{\(\lvert\beta-4\pi\rvert<\eta\)}{|beta - 4 pi| < eta}}
@@ -4695,10 +4918,11 @@ For the bound, split \(\int_Q(|u-x||u-y|)^{-1}du\) at
 \(c_{Q,x,t}r^{2t}\), by restricting \(u,v\) to two disjoint disks
 away from \(x\). This proves the claimed sign and rules out the
 finite-square electric--vortex identity at every \(\beta_k\), \(k\ge2\).
-For \(k=2\), Theorem~\ref{th:pihalf} proves a gap by the square
-criterion. Equation~\eqref{eq:smallmass} gives a gap for all sufficiently
-large \(k\), with \(m_{\rm SG}(\beta_k,z)\sim 2\sqrt{\pi|z|}/k\)
-for fixed \(z\ne0\).
+Theorem~\ref{th:quarterrange} proves a gap for every \(k\ge2\) by the
+square criterion. At \(k=2\), Theorem~\ref{th:pihalf} gives the stronger
+bound from a single prescribed square. For fixed \(z\ne0\),
+\eqref{eq:smallmass} gives
+\(m_{\rm SG}(\beta_k,z)\sim 2\sqrt{\pi|z|}/k\) as \(k\to\infty\).
 
 \part{Further slop}
 \section{Further estimates for the neutral mass gap}
@@ -6513,6 +6737,32 @@ exponent strictly above it fails. By dilation, any positive
 exponent at unit activity would prove a vacuum gap at all
 \(z\ne0\) for that \(\beta\). The identity \eqref{eq:selfdualpair}
 gives \(\alpha_{2\pi}=1\).
+
+For \(0<\beta\le\pi\), the square estimate gives a comparison of the
+two magnetic observables at every activity. In the notation of
+Proposition~\ref{pr:magneticdipoles}, for \(e=(e_1+e_2)/\sqrt2\),
+\begin{equation}
+ D^e(r)\le {\cal R}(A_{0,re_1})^{\beta/(384\pi)}
+       \qquad(r\ \text{ sufficiently large at fixed }\beta,z,f).
+                                                               \label{eq:quartermagnetic}
+\end{equation}
+Indeed, put \(d=\beta/(4\pi)\), \(y=2-d\), and use \(z_d,\lambda\)
+of Theorem~\ref{th:quarterrange}. By \eqref{eq:stablepressure} and
+\eqref{eq:quarterexcess},
+\(p_{\beta,z_d}\le L_{\beta,z_d}(1)<\lambda y/(2d)+0.072\).
+The vacuum mass at \(z_d\) is at least \(1/32\), while
+\eqref{eq:planemagneticrate} bounds the magnetic mass at any \(z\ne0\)
+by \(8\sqrt{2p_{\beta,z}/(\beta y)}\).
+Scaling the pressure and the vacuum mass gives
+\[
+ \frac{m_{\rm SG}(\beta,z)}{m_{\rm mag}(\beta,z)}
+ >\frac{d}{256}\sqrt{\frac{4\pi}{\lambda+0.144\,d/y}}
+ >\frac d{96}.
+\]
+The last inequality uses \(d/y\le1/7\) and \(\lambda=81/(16\pi)\).
+Taking the two logarithmic rates proves \eqref{eq:quartermagnetic}.
+In particular \(\alpha_\beta>d/96\) throughout this interval.
+
 The axial asymptotics rule out such a bound in absolute value
 for either axial response separately. In both four-point ratios
 of \eqref{eq:magneticdipoles} each disk of insertions contains
@@ -6524,8 +6774,8 @@ The form-factor calculation of \v Samaj and Jancovici
 neutral mass \(2M\sin(\pi\beta/(2(8\pi-\beta)))\), with \(M\)
 the soliton mass in that calculation. The ratio to \(M\) equals
 one at \(2\pi\) and tends to zero as \(\beta\downarrow0\).
-Establishing a positive \(\beta\)-dependent lower comparison for
-the BW field would suffice without identifying this ratio.
+A positive lower comparison at the remaining frequencies would
+suffice without identifying this ratio.
 
 \paragraph{Testing a direct two-point comparison.}
 One can also test the inequality
@@ -7333,8 +7583,8 @@ where these defects exist. In \(0<\beta<6\pi\) define
 \[
  \mathcal G=\{\beta:\ E(\beta,M)<\delta_0\ \hbox{for some }M>0\}.
 \]
-This set contains the intervals at small frequency, near \(\pi/2\),
-and near \(4\pi\). For the interval near \(\pi/2\) use the implication
+This set contains \((0,\pi]\) and an open interval about \(4\pi\).
+For \((0,\pi]\) use Theorem~\ref{th:quarterrange} and the implication
 from one square to three rectangles in Theorem~\ref{th:onesquare}.
 A bounded reference
 length along a sequence is enough to continue it through the limit.
