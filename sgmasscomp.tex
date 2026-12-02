@@ -6382,6 +6382,22 @@ Dirichlet boundary conditions \cite[Theorem~1.1]{Marg}. Neither
 comparison supplies the three subcritical trace inequalities for
 arbitrary \(\beta\).
 
+The small-frequency asymptotic rules out subharmonicity of the plane
+gap in the real variable \(\beta\). Fix \(z\ne0\) and write
+\(m_z(\beta)=m_{\rm SG}(\beta,z)\). By \eqref{eq:smallmass},
+\(m_z(t)\sim\sqrt{2|z|t}\), since \(1/y_t=1/2+O(t)\). Hence
+\[
+ \lim_{t\downarrow0}
+ \frac{2m_z(2t)-m_z(t)-m_z(3t)}{\sqrt{2|z|t}}
+       =2\sqrt2-1-\sqrt3>0 .
+\]
+Subharmonicity on a real interval is convexity and requires the
+opposite midpoint inequality. For a complex squared frequency,
+nonnegative subharmonic functions can have interior zeros, as
+\(\zeta\mapsto|\zeta-\beta_*|^2\) illustrates. To propagate a
+positive gap we instead use an upper bound on the logarithm of the
+absolute value of a finite-volume defect.
+
 \begin{proposition}[A quantitative analytic continuation criterion]
 \label{pr:complex}
 Let \(I\) be a closed interval of positive length about \(4\pi\)
@@ -6439,6 +6455,97 @@ The entire-activity result at fixed volume in Proposition~\ref{pr:entire}
 controls a different variable. A complex squared-frequency estimate
 of the stated size on a domain joining the whole interval has yet
 to be established.
+
+\begin{proposition}[A zero-free condition for the continuum square traces]
+\label{pr:zerosquares}
+Let \(0<a<c<b<4\pi\), \(J=[a,b]\), and use unit activity.
+Suppose the square defect is strictly below \(\delta_0\) uniformly
+on \([c,b]\) at one length \(M_0\). Such an interval exists by
+Corollary~\ref{cor:periodicproof}. Put \(M_j=2^jM_0\), \(j\ge0\).
+In the free bulk normalization of \eqref{eq:stablepressure}, the
+continuum square traces \(Z_j(\beta)=Z_{\beta,1}(T(M_j,M_j))\)
+extend holomorphically to the strip \(\mathcal B=\{0<\Re\zeta<4\pi\}\).
+Fix \(0<r_*<\min\{a,4\pi-b,b-c\}\) and put
+\[
+ r_j=\min\bigl\{r_*,\operatorname{dist}\bigl(J,
+       \{\zeta\in\mathcal B: Z_j(\zeta)Z_{j+1}(\zeta)=0\}\bigr)\bigr\},
+ \qquad \operatorname{dist}(J,\varnothing)=+\infty .
+\]
+If \(\sum_{j\ge0}r_j=\infty\), one square passes
+\eqref{eq:onesquare} throughout \(J\). In particular
+\(\inf_{\beta\in J}m_{\rm SG}(\beta,1)>0\).
+\end{proposition}
+\begin{proof}
+On the unit square write \(d=\zeta/(4\pi)\) and
+\(X_n=b_*^{2n}Q_T e^{2\pi(\Im v)^2}\) in the \(n\)-pair
+coefficient of \eqref{eq:stablepositive}. The charge factor is
+\(X_n^d\), defined off the collision diagonals by the real logarithm.
+Poisson summation in \eqref{eq:free} cancels the denominator of the
+winding factor \eqref{eq:pair}. The remaining multiplier is
+\[
+ \frac{\sqrt{2\pi/\zeta}}{|\eta(i)|^2}
+ \sum_{p,l\in\Z} e^{-2\pi^2(p^2+l^2)/\zeta}
+                    e^{2\pi i(p\Re v+l\Im v)} ,
+\]
+with the square root positive on the real axis. On each compact
+\(K\subset\mathcal B\) this is holomorphic and bounded uniformly in
+the insertion positions. Choose \(\max_K\Re d<q<q_1<1\). Then
+\(|X_n^d|\le1+X_n^q\). The determinant bound in the proof of
+Proposition~\ref{pr:stablepositive}, applied at \(q,q_1\) before
+inserting the winding factor, bounds the integral of this majorant
+divided by \((n!)^2\) by \(C B^n/n!\) for constants depending on \(K\).
+Dilation contributes \(M_j^{2n(2-d)}\), of modulus at most
+\(\max(1,M_j^4)^n\). Dominated integration gives holomorphic
+coefficients, and the series converges locally uniformly with
+\[
+ \sup_K\log^+|Z_j|\le C_K(1+M_j^4).
+\]
+On \(J\), the positive series starts with the free square trace,
+which has a positive minimum independent of \(j\).
+
+Write \(F_j=64(4\log Z_j-\log Z_{j+1})\) on \(J\), using real
+logarithms. In the disk \(B(x,r_j)\), \(x\in J\), both logarithms
+have holomorphic branches with these values at \(x\). The disks
+lie in a fixed compact subset of \(\mathcal B\). The preceding
+upper bound on the real parts and lower bound at \(x\) give,
+by the Borel--Carath\'eodory inequality on the concentric half-disk,
+\[
+       \sup_{B(x,r_j/2)}\log^+|F_j|\le C(j+1).
+\]
+The constant is uniform in \(x,j\), since the ratio of disk radii
+is fixed. On the real interval the one-step estimate in
+\eqref{eq:iteration} gives \(0\le F_{j+1}\le F_j^2\) whenever
+\(F_j<64\delta_0\), by taking the continuum limit at these two
+fixed lengths. On \([c,b]\) it gives \(F_j\le2^{-2^j}\).
+
+Choose \(L>C+1\). Suppose \(\log|F_j|\le-L(j+1)\) on \([x,b]\)
+for \(x\in[a,c]\), interpreting \(\log0=-\infty\). Slit the disk
+\(B(x,r_j/2)\) along its real radius to the right of \(x\), which
+lies in \([x,b]\). At \(s\in[x-r_j/128,x)\) the harmonic measure
+of the outer semicircle after the map
+\(w\mapsto\sqrt{2(x-w)/r_j}\) to the right half of the unit disk is
+\((4/\pi)\arctan\sqrt{2(x-s)/r_j}<1/4\). Indeed
+\((4/\pi)\Re\arctan u\) has boundary values zero on the diameter
+and one on the semicircle. The maximum principle for
+\(\log|F_j|\) therefore gives
+\[
+ \log|F_j|\le-\tfrac14(3L-C)(j+1)
+       \quad\text{on }[\max(a,x-r_j/128),b].
+\]
+For all sufficiently large \(j\) this puts \(F_j\) below
+\(64\delta_0\), and \((3L-C)(j+1)/2\ge L(j+2)\).
+The one-step estimate thus restores
+\(\log|F_{j+1}|\le-L(j+2)\) on the extended interval.
+Start at \(x=c\) with \(j\) sufficiently large for the bound on
+\([c,b]\). Divergence of \(\sum_j r_j\) makes the left endpoint
+reach \(a\) after finitely many steps. Theorem~\ref{th:main-trace}
+at that length gives the uniform gap.
+\end{proof}
+
+In particular \(r_j\ge c_J/(j+1)\) at all sufficiently large \(j\),
+with any \(c_J>0\), suffices. A gapless frequency in \(J\) would
+force \(\sum_j r_j<\infty\). Excluding this approach of complex
+zeros to the real segment remains open here.
 
 \subsection{A boundary divergence at the second threshold}
 
