@@ -561,3 +561,339 @@ coincident points. For \(k=1\) the odd term is already nonzero at
 generic separation. To identify the full trace one must integrate
 through collisions, control the contact terms in one common bulk
 scheme, and sum at the prescribed \(z\).
+
+\section{A bosonic calculation across \texorpdfstring{\(4\pi\)}{4 pi}}
+\label{sec:cross}
+
+Fix a unit of length when varying \(\beta\) at fixed numerical \(z\).
+Let \(\mathcal C_{\beta,T}(r)\) be the free, \emph{normalized}
+two-point function of \(V_+(r),V_-(0)\) with one height period and
+both windings. In terms of the Green function above it is
+\begin{align}
+ \mathcal C_{\beta,T}(r)&=B_\beta e^{\beta(G_T(r)-c_T)}
+      W_{\beta,T}(r),\qquad B_\beta=b_*^{2d_\beta},           \label{eq:pair}\\
+ W_{\beta,T}(r)&=
+ \frac{\sum_{p,l\in\Z}e^{-P_\beta^2(tp^2+l^2/t)/2}
+           e^{2\pi i(pr_1/S+lr_0/R)}}
+      {\sum_{p,l\in\Z}e^{-P_\beta^2(tp^2+l^2/t)/2}} .\notag
+\end{align}
+In particular \(W_{\beta,T}(r)=1+O(|r|^2)\) near the origin by
+symmetry of the winding sums. The same Gaussian calculation as in
+Proposition~\ref{pr:separated} proves \eqref{eq:pair} at every
+\(0<\beta<8\pi\). It gives both
+\begin{equation}
+ \mathcal C_{\beta,T}(r)=B_\beta |r|^{-2d_\beta}(1+O(|r|^2)),
+ \qquad
+ \mathcal C_{\beta,2T}(2r)=2^{-2d_\beta}\mathcal C_{\beta,T}(r).
+                                                               \label{eq:pairope}
+\end{equation}
+For the second identity use \(G_{2T}(2r)=G_T(r)\) and
+\(c_{2T}=c_T+(\log 2)/(2\pi)\).
+
+\begin{proposition}[The quadratic term of the doubling defect]
+\label{pr:quadratic}
+Let \(c_2(\beta,T)\) denote the cutoff limit of the coefficient of
+\(z^2\) in \(D(T)\), where the derivative at \(z=0\) is taken
+\emph{before} removing the cutoff. It exists for the heat cutoff
+on the compact Gaussian torus and for \eqref{eq:lattice}--\eqref{eq:tuning}.
+The convergence, also of the first \(\beta\)-derivative, is locally
+uniform for \(0<\beta<8\pi\). Choose \(s_0>0\) smaller than the
+injectivity radius of \(T\), use the Euclidean disk about zero, and set
+\[
+ h=2-2d_\beta,\qquad
+ J_T(\beta)=\int_T
+ \left(\mathcal C_{\beta,T}(r)
+      -\mathbf1_{\{|r|<s_0\}}B_\beta |r|^{h-2}\right)d^2r .
+\]
+Then
+\begin{align}
+ c_2(\beta,T)
+   &=4\vol\left((1-2^h)J_T(\beta)
+            +2\pi B_\beta s_0^h\,\frac{1-2^h}{h}\right),      \label{eq:c2}\\
+ c_2(4\pi,T)&=-8\pi b_*^2\,\vol\log 2
+               =-\frac{2A^2}{\pi}\,\vol\log 2 .               \label{eq:anomaly}
+\end{align}
+In particular the coefficient per unit area at \(4\pi\) is the same
+for all three shapes. The continuation in \eqref{eq:c2} is through
+the first charge-pair collapse threshold.
+\end{proposition}
+
+\begin{proof}
+The first activity coefficient vanishes by neutrality. The second
+coefficient of \(\log Z(T)\) is
+\(\vol\int_T\mathcal C_{\beta,T}(r)\,d^2r\) with the appropriate
+regulator on the integrand. The two orderings of the neutral pair
+cancel the factorial \(2!\). Use first a point separation \(\rho\)
+and omit \(|r|<\rho\) on each torus. By \eqref{eq:pairope} the
+coefficient in the defect divided by \(4\vol\) is
+\[
+ \int_{T\setminus B_\rho}\mathcal C_{\beta,T}
+       -2^h\int_{T\setminus B_{\rho/2}}\mathcal C_{\beta,T}.
+\]
+Subtract the power kernel in \(J_T\) in both integrals.
+The terms containing \(\rho^h\) cancel exactly, giving
+\eqref{eq:c2}. At \(h=0\), the difference is the negative integral
+over \(\rho/2<|r|<\rho\), with limit \(-2\pi b_*^2\log 2\).
+The subtracted kernel and its first \(\beta\)-derivative are bounded
+locally by \(C |r|^{2-2d_\beta}(1+|\log|r||)\) on compact
+\(\beta\)-intervals. This proves the claimed regularity of the formula.
+The individual logarithmic divergence at \(4\pi\), including \(z^2\),
+is \(\vol\,\mu^2(2\pi)^{-1}\log(1/\rho)\), in agreement with
+the plane density of Dirac modes.
+
+We verify that the two actual cutoffs give this finite part. In a
+common disk around zero compare the two tori at the \emph{same}
+physical displacement \(r\). Off that disk the free correlations
+converge uniformly. For the heat cutoff the exact pair kernel is
+\[
+ \varepsilon^{-2d_\beta}
+ e^{-\beta(G_{T,\varepsilon}(0)-G_{T,\varepsilon}(r))}
+ W_{\beta,T}(r).
+\]
+The identity
+\(G_{T,\varepsilon}(x)=\sum_{\sigma}G_{2T,\varepsilon}(x+\sigma)\),
+where \(\sigma\in\{0,R\}\times\{0,S\}\), follows by periodization.
+Each nonzero image is smooth with uniformly bounded second
+derivatives near its half-period and is even about that point.
+The difference between the two covariance increments is \(O(|r|^2)\).
+Heat averaging the logarithmic singularity bounds the pair kernel by
+\(C(|r|+\varepsilon)^{-2d_\beta}\). For example the average of
+\(\log|r-x|\) over a heat step of time \(\varepsilon^2\) equals
+\(\log(|r|+\varepsilon)+O(1)\) by scaling and the integrability
+of the logarithm. The difference of the two kernels therefore has
+an integrable bound \(C|r|^{2-2d_\beta}\) on the disk. Its
+\(\beta\)-derivative costs at most \(C(1+|\log|r||)\).
+This proves convergence to the common point-separation answer.
+
+Here are details for the nearest-neighbor cutoff. Use physical
+arguments in \(G_{a,T}(r)=G_{n,w}(r/a,0)\), writing the periodic
+inverse Laplacian as a kernel. The exact coefficient uses the
+Riemann sum \(a^2\sum_r\) and pair kernel
+\begin{equation}
+ \left(\frac{g_a}{za^2}\right)^2
+ e^{-\beta(G_{a,T}(0)-G_{a,T}(r))} W_{\beta,T}(r),            \label{eq:latpair}
+\end{equation}
+where \(g_a/z\) denotes the factor in \eqref{eq:tuning}.
+We give the estimates connecting this expression to \eqref{eq:pair}.
+Let \(m_*>0\) be as in \eqref{eq:tuning}, and write
+\(\lambda_a(p)=4a^{-2}\sum_j\sin^2(ap_j/2)\). On the fundamental
+frequency rectangle \(\lambda_a(p)\asymp |p|^2\). Subtracting the
+massive torus inverse from \(G_{a,T}\) gives the constant
+\(-1/(\vol m_*^2)\) and Fourier coefficients
+\[
+ \frac{m_*^2}{\vol\,\lambda_a(p)(\lambda_a(p)+m_*^2)},\qquad p\ne0 .
+\]
+These are summably dominated by \(C_T(1+|p|)^{-4}\), so their
+position-space sum converges uniformly. The massive torus inverse
+is the image sum of its plane kernel. For reference, if \(i,j\) are
+the two integer displacements, this latter kernel equals
+\begin{equation}
+ \int_{-\pi}^{\pi}\frac{du}{2\pi}\,
+   e^{iju}\frac{e^{-|i|b_a(u)}}{2\sinh b_a(u)},\qquad
+ b_a(u)=2\operatorname{arsinh}
+       \left(\tfrac12\sqrt{a^2m_*^2+4\sin^2(u/2)}\right).      \label{eq:masskernel}
+\end{equation}
+This follows by integrating the other Fourier variable. Choose the
+larger displacement for \(i\) and put \(u=av\). Then
+\(b_a(av)/a\asymp\sqrt{m_*^2+v^2}\), uniformly for small \(a\).
+Away from the origin, the integral, with up to two physical
+derivatives, is bounded by an exponentially decaying function of
+the displacement. This follows by absorbing two powers of
+\(\sqrt{m_*^2+v^2}\) in the exponential. In particular the massive
+image tails are uniformly summable and the kernel converges off
+the diagonal to \((2\pi)^{-1}K_0(m_*|r|)\).
+
+Together these identities give \(G_{a,T}(r)\to G_T(r)\) locally
+uniformly off the diagonal, and
+\[
+ G_{a,T}(0)-G^{\rm nn}_{a,m_*}(0)\longrightarrow c_T-c_{m_*},
+ \qquad c_{m_*}=\frac{\log(2/m_*)-\gamma}{2\pi}.
+\]
+Indeed the massive images other than the zero image and the resolvent
+difference converge even at zero. Their sum there is the regular part
+of the difference of the two continuum kernels. Using
+\(C_a^{(m_*)}(0,0)=-(\log a+\log b_*)/(2\pi)+c_{m_*}+o(1)\)
+in \eqref{eq:tuning} proves convergence of \eqref{eq:latpair} to
+\eqref{eq:pair} off the diagonal.
+
+For uniform integrability, the same periodic image identity holds for
+\(G_{a,T}\) and \(G_{a,2T}\). At a nonzero half-period the massive
+part has a centered second difference \(O(|r|^2)\) by
+\eqref{eq:masskernel}. For the resolvent difference the bound is
+\[
+ C\sum_{p\ne0}(1+|p|)^{-4}\min\{1,|p|^2|r|^2\}
+           \le C_T |r|^2(1+|\log |r||).
+\]
+Evenness about each half-period turns these centered differences into
+bounds on the corresponding increments. Also on the common disk
+\[
+ G_{a,T}(0)-G_{a,T}(r)
+       =\frac{1}{2\pi}\log(1+|r|/a)+O(1).
+\]
+To see this, the massive-image remainder and the resolvent difference
+are bounded. In the plane potential increment replacing the mass
+\(am_*\) by zero costs \(O(1)\), using
+\(1-\cos(p\cdot r/a)\le\min(2,|p|^2|r|^2/(2a^2))\).
+Replacing the massless inverse symbol by
+\(\mathbf1_{\{|p|<1\}}|p|^{-2}\) costs another \(O(1)\) because
+the difference is integrable. The polar integral of the latter
+increment is \((2\pi)^{-1}\log(1+|r|/a)+O(1)\), by the angular
+integral for \(J_0\) and its \(O(v^{-1/2})\) bound at infinity.
+Thus \eqref{eq:latpair} is \(O((|r|+a)^{-2d_\beta})\).
+At \(r=0\) its value is identical on both tori. At \(r\ne0\) the
+difference, including up to one \(\beta\)-derivative, is at most
+\(C |r|^{2-2d_\beta}(1+|\log |r||)^2\).
+Dyadic annuli of radius \(s\ge a\) have lattice area \(O(s^2)\).
+Their innermost contributions are therefore uniformly summable on
+every compact \(\beta\)-interval below \(8\pi\). Passing to the
+Riemann integral proves the lattice assertion.
+\end{proof}
+
+\section{What would prove a neighborhood of the free fermion point}
+\label{sec:next}
+
+Fix \(z\ne0\) and \(M=40/(A|z|)\). There are two separate finite-volume
+questions at this scale. The first is an endpoint comparison, for example
+\begin{equation}
+ \lim_{a\downarrow0}D_{a,4\pi,z}(T_u(M))=D_{\rm pr}(T_u(M);Az)
+                       \qquad(u\in\U).                       \label{eq:endpoint}
+\end{equation}
+The second is stability under changing \(\beta\) with the cutoff removed.
+The following gives quantitative tolerances for both.
+
+\begin{corollary}
+\label{cor:neighborhood}
+Suppose \eqref{eq:endpoint} holds and the three limits
+\(D_{\beta,z}(T_u(M))=\lim_{a\downarrow0}D_{a,\beta,z}(T_u(M))\)
+exist for each \(\beta\) in an interval about \(4\pi\) and are
+continuous at \(4\pi\). Then \eqref{eq:test} holds for every \(\beta\)
+in a possibly smaller two-sided interval, for meshes sufficiently
+fine for that \(\beta\). With the local continuum identification in
+Theorem~\ref{th:fixed}, the physical gap is at least
+\(A|z|(\log2)/40\) there.
+\end{corollary}
+\begin{proof}
+Set \(\gamma_0=2^{-10}-1.1\,10^{-5}>0\).
+Continuity on three shapes makes their change less than \(\gamma_0/3\).
+At each such \(\beta\), take the mesh small enough that the three cutoff
+errors are less than \(\gamma_0/3\). Proposition~\ref{pr:margin}
+and Theorem~\ref{th:fixed} apply. Even \eqref{eq:endpoint} can be
+weakened to an endpoint comparison with error less than
+\(\gamma_0/3\) in each defect.
+\end{proof}
+
+Alternatively one can work entirely with the cutoff defects. An
+explicit sufficient estimate, together with \eqref{eq:endpoint}, is
+\(\sup_{a,u,\ |\beta-4\pi|\le\eta}
+ |\partial_\beta D_{a,\beta,z}(T_u(M))|\le L<\infty\) for the fine
+meshes. Then \(|\beta-4\pi|<\min(\eta,\gamma_0/(2L))\) works with one
+cutoff bound throughout (for \(L=0\), use \(\eta\)). This derivative
+has a direct bosonic observable. Change variables to
+\(\theta=\sqrt\beta\,h\) in \eqref{eq:lattice}, so the common height
+period becomes \(2\pi\). For \(N_T=\vol/a^2\), differentiation gives
+\begin{align}
+ \partial_\beta\log Z_a(T)&=-\frac{N_T}{2\beta}
+     +\left\langle \frac1{2\beta^2}\sum_e(\nabla_e\theta)^2
+               +2(\partial_\beta g_a)\sum_x\cos\theta_x
+       \right\rangle_{a,T},                                  \label{eq:response}\\
+ \partial_\beta g_a&=g_a\left[-\frac{\log a}{4\pi}
+           +\tfrac12(G^{\rm nn}_{a,m_*}(0)-C_a^{(m_*)}(0,0))\right].
+ \notag
+\end{align}
+The Jacobian cancels in \(4\partial_\beta\log Z_a(T)
+-\partial_\beta\log Z_a(2T)\). The target is a difference of the
+two expectations, including the activity derivative. A bound on
+each extensive expectation separately loses the cancellation.
+Proposition~\ref{pr:quadratic} controls this difference through
+order \(z^2\), with the zeroth order given by \eqref{eq:free}.
+
+At fixed \(M=40/(A|z|)\), \(zM\) has magnitude \(40/A\) at
+\(\beta=4\pi\), independently of how small \(|z|\) is. Thus a Taylor
+coefficient at zero activity cannot by itself decide the test at this
+size. Collision power counting explains which extensions of the
+calculation are needed. For a cluster of \(N\ge2\) unit charges of
+total charge \(Q\), the radial scaling degree \emph{including the
+relative integration volume} is
+\[
+       2(N-1)+d_\beta(Q^2-N).
+\]
+For \(\beta<6\pi\) it is positive for every cluster except possibly
+a neutral pair. This follows from \(|Q|\ge1\) for charged clusters
+and \(N\ge4\) for the other neutral clusters. A proof of
+\eqref{eq:endpoint} along the expansion must handle nested and disjoint
+pair collisions, with uniform control sufficient for summation at the
+fixed activity. BW prove a plane correlation correspondence. BMW's
+twists around insertion points describe fractional correlations in
+the plane. Neither identity fixes the absolute finite-torus trace.
+Related constructions control a finite-support Coleman correspondence
+\cite{BFM}, a massive finite-volume torus field \cite{Pel}, and
+ultraviolet renormalization on bounded convex domains \cite{BRV}.
+Matching the regulator, the global winding sum and the common bulk
+normalization in \eqref{eq:endpoint} remains necessary here.
+
+Finally the plane observable identification in Theorem~\ref{th:fixed}
+has a useful simplification for the BMW vacuum. On a bounded patch
+the smeared height \((\varphi,f)\) for \(\int f=0\) is independent
+of the choice of lift. Suppose the periodic plane limits give the
+target joint laws on these tests, and the target real field is
+translation invariant, symmetric, mixing and has finite second moments
+on tests. Then their Weyl observables suffice for the gap in the
+full vacuum. Indeed choose \(g\) of integral one in the same time
+slab as \(f\), and set \(g_N=N^{-1}\sum_{j=1}^N g(\,\cdot-je_1)\)
+using spatial translations. Symmetry gives mean zero and mixing gives
+\(\E|(\varphi,g_N)|^2\to0\) by Ces\`aro summation of the covariances.
+The mean-zero tests \(f-(\int f)g_N\) are still in that time slab.
+Their Weyl observables have norm one and tend in \(L^2\) to
+\(e^{i(\varphi,f)}\). Thus the separated-slab bound on these exponentials
+passes to all local Weyl observables. Their linear span is dense in
+the local \(L^2\) space by uniqueness of Fourier transforms of finite
+dimensional laws and cylinder approximation, hence also in the OS
+space by reflection positivity and Cauchy--Schwarz. BMW,
+Theorem~1.12 supplies the stated real-field properties at \(4\pi\).
+For a nearby \(\beta\), the vacuum and its identification on mean-zero
+tests are additional continuum inputs.
+
+The unconditional results of the test are the projected-trace
+bound \eqref{eq:margin}, the bosonic coefficient identity
+\eqref{eq:theta}, and the cutoff calculation
+\eqref{eq:c2}--\eqref{eq:anomaly}. A uniform comparison at the
+prescribed nonzero activity would turn the finite-volume margin into
+a neighborhood theorem. Extension throughout \(0<\beta<8\pi\) would
+require suitable reference estimates beyond that neighborhood.
+
+\begin{thebibliography}{99}
+\bibitem{MG} \emph{A mass-gap criterion from partition-function comparison},
+  companion note \texttt{massgap.tex}, Sections 2--3.
+\bibitem{BW} R. Bauerschmidt and C. Webb,
+  \emph{The Coleman correspondence at the free fermion point},
+  J. Eur. Math. Soc. \textbf{26} (2024), 3137--3241.
+  \href{https://arxiv.org/abs/2010.07096}{arXiv:2010.07096}.
+\bibitem{BMW} R. Bauerschmidt, S. Mason and C. Webb,
+  \emph{Twisted Dirac operators and fractional correlations of the
+  massless sine-Gordon model at the free fermion point},
+  \href{https://arxiv.org/abs/2508.14806}{arXiv:2508.14806},
+  Sections 1.4, 2 and 9.
+\bibitem{KM} T. R. Klassen and E. Melzer,
+  \emph{Sine-Gordon \(\ne\) massive Thirring, and related heresies},
+  Int. J. Mod. Phys. A \textbf{8} (1993), 4131--4174.
+  \href{https://arxiv.org/abs/hep-th/9206114}{arXiv:hep-th/9206114}.
+\bibitem{DMW} M. Downing, S. Murthy and G. M. T. Watts,
+  \emph{Modular symmetry of massive free fermions},
+  \href{https://arxiv.org/abs/2302.01251}{arXiv:2302.01251}.
+\bibitem{RS} H. Rosengren and M. Schlosser,
+  \emph{Elliptic determinant evaluations and the Macdonald identities
+  for affine root systems},
+  \href{https://arxiv.org/abs/math/0505213}{arXiv:math/0505213}.
+\bibitem{BFM} G. Benfatto, P. Falco and V. Mastropietro,
+  \emph{Massless sine-Gordon and massive Thirring models:
+  proof of Coleman's equivalence},
+  \href{https://arxiv.org/abs/0711.5010}{arXiv:0711.5010}.
+\bibitem{Pel} J. Pelai\v c, \emph{The subcritical finite-volume massive
+  sine-Gordon model},
+  \href{https://arxiv.org/abs/2508.13778}{arXiv:2508.13778}.
+\bibitem{BRV} B. Bonnefont, H. Rajam\"aki and V. Vargas,
+  \emph{Probabilistic ultraviolet renormalization of the
+  two-dimensional Sine-Gordon model},
+  \href{https://arxiv.org/abs/2610.32927}{arXiv:2610.32927}.
+\end{thebibliography}
+\end{document}
