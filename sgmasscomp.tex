@@ -474,9 +474,9 @@ is at least \((\log 2)/M\).
 Propositions~\ref{pr:quadratic} and~\ref{pr:entire} give the
 fixed-torus limits in \eqref{eq:remainder} and their continuity.
 Strictness then gives \eqref{eq:test} on fine meshes. Theorem~\ref{th:fixed}
-gives the periodic lattice plane limit and \eqref{eq:decay}. The
-continuum limit on mean-zero tests and its identification with BW
-are proved in Section~\ref{sec:identify}, Proposition~\ref{pr:ident}.
+gives the periodic lattice plane limit and \eqref{eq:decay}.
+Section~\ref{sec:identify} constructs the continuum limit on mean-zero
+tests, and Proposition~\ref{pr:ident} identifies it with BW.
 A half-period shift makes the torus traces even in \(z\), and
 \cite[Theorem~1.6]{BW} gives the same symmetry for the mean-zero
 plane law. We may take \(z>0\).
@@ -597,7 +597,6 @@ Translation is strongly continuous on Weyl vectors by
 Reflection positivity and the spectral argument in
 Theorem~\ref{th:fixed} now give
 \(\spec(H_{\beta,z}|_{\Omega^\perp})\subset[(\log2)/M,\infty)\).
-
 \end{proof}
 
 The dependence on activity follows directly from \eqref{eq:bw}.
@@ -618,14 +617,33 @@ at every \(z\ne0\). Rescaling time in its OS semigroup yields
 \label{sec:small}
 
 Put \(z_\beta=1/(2\beta)\) in fixed length units. The curvature of
-\(-2z_\beta\cos(\sqrt\beta\,h)\) at a minimum is one. Let
-\[
- L_{\rm sc}(T;m)=-\tfrac12 H_{\rm PP}(T;m),\qquad
- D_{\rm sc}(T;m)=4 L_{\rm sc}(T;m)-L_{\rm sc}(2T;m).
-\]
-Here \(H_{\rm PP}\) is the periodic heat determinant in
-\eqref{eq:bessel}. The factor \(-1/2\) is the determinant power of
-one real massive Gaussian field.
+\(-2z_\beta\cos(\sqrt\beta\,h)\) at a minimum is then one. We compare
+the three fixed-torus defects with those of a real Gaussian field of
+mass one and apply Corollary~\ref{cor:sixcriterion}.
+
+Let \(L_{\rm sc}(T;m)\) be the logarithm of the partition function of
+one periodic real Gaussian field of mass \(m>0\), with the plane bulk
+term removed. Write \(K_T(s)=\Tr e^{s\Delta_T}\) for the heat trace.
+The determinant power \(-1/2\) and Poisson summation give
+\begin{align}
+ L_{\rm sc}(T;m)
+ &=\frac12\int_0^\infty \frac{e^{-m^2s}}s
+                \left(K_T(s)-\frac{\vol}{4\pi s}\right)ds \notag\\
+ &=\frac{\vol m}{2\pi}\sum_{(k,l)\in\Z^2\setminus\{0\}}
+       \frac{K_1(md_{kl})}{d_{kl}},\qquad
+       d_{kl}=\sqrt{k^2R^2+l^2S^2}.                         \label{eq:scalardet}
+\end{align}
+Here \(D_{\rm sc}(T;m)=4L_{\rm sc}(T;m)-L_{\rm sc}(2T;m)\).
+On the three rectangles and their doubles,
+\(\vol m^2\le4t^2\) with \(t=m\min(R,S)\). The integral
+\(K_1(v)=v\int_1^\infty e^{-vx}\sqrt{x^2-1}\,dx\) gives
+\(K_1(v)\le e^{-v}(\sqrt{\pi/(2v)}+1/v)\le2e^{-v}\) for \(v\ge2\).
+There are \(8j\) images with \(\max(|k|,|l|)=j\), each with
+\(md_{kl}\ge jt\). Summing the resulting geometric series gives
+\begin{equation}
+ 2L_{\rm sc}(T;m)\le h(t):=\frac{64}{\pi}\frac{t e^{-t}}{1-e^{-t}}
+        \le h(20)<10^{-6}\qquad(t\ge20).                     \label{eq:shell}
+\end{equation}
 
 \begin{proposition}[Massive Gaussian comparison]
 \label{pr:semiclassical}
@@ -639,15 +657,19 @@ in these successive limits are those of the periodic Gaussian field
 of covariance \((-\Delta+1)^{-1}\).
 \end{proposition}
 \begin{proof}
-For \(0<d\le1/4\) the unweighted neutral pair has rooted norm
-\(O(\ell_t^{2-2d})\), by the integral of \(r^{1-2d}\) at short
-distance. Thus the interacting trace after removal of the free
-lattice bulk term has an ordinary limit \(\mathcal Z_\beta(T)\).
-In \eqref{eq:split} the reference massless trace is
-\(Z_{\rm G}(T;P_\beta)\), and the short potential can be integrated
-without a scalar subtraction. This follows also from
-Proposition~\ref{pr:entire}, since \(I_a(1)\) converges for \(d<1\).
-In what follows take this limit at each fixed \(\beta\).
+Write \(d=d_\beta\). Split the free field at heat time \(t\) as in
+\eqref{eq:split}. The short Gaussian field \(X\) is independent of
+the smooth mean-zero long field \(Y_t\), the common height and the
+windings. For \(0<d\le1/4\) the unweighted neutral pair has rooted
+norm \(O(t^{1-d})\) in the continuum by integration of \(r^{1-2d}\)
+up to distance \(\sqrt t\). On the lattice the same bound holds
+with \(\sqrt{t+a^2}\) in place of \(\sqrt t\), by Lemma~\ref{lem:short}.
+The higher cumulants satisfy \eqref{eq:tree}. Hence the ordinary
+interacting trace, after removal of the free lattice bulk term,
+has a limit \(\mathcal Z_\beta(T)\) at each fixed \(\beta\) in this
+range. Equivalently, one can restore the convergent quadratic
+coefficient in Proposition~\ref{pr:entire}. The free reference trace
+in the limit is \(Z_{\rm G}(T;P_\beta)\) from \eqref{eq:free}.
 
 Let \(t=\beta^4<1\). The short conditional log at \(z_\beta\)
 satisfies, uniformly in the remaining field,
@@ -742,17 +764,28 @@ uniformly in \(w\), by summable domination of the nonzero mode
 errors by \((1-e^{-t|p|^2})/|p|^4\). The resulting sum is
 \(e^{tw}\int_t^\infty e^{-ws}\mathcal D K_T(s)\,ds\).
 In the derivative of \(-2\mathcal D L_{\rm sc}\) the same integral
-runs from zero without the prefactor, by the heat formula for
-\eqref{eq:bessel}. Poisson summation cancels the zero image in
+runs from zero without the prefactor, by \eqref{eq:scalardet}.
+Poisson summation cancels the zero image in
 \(\mathcal D K_T\), leaving \(O_T(s^{-1}e^{-c_T/s})\) at zero,
 and \(\mathcal D K_T(s)\) is bounded at infinity.
 The derivative difference therefore tends uniformly to zero even
 as \(w\downarrow0\), using \(e^{tw}-1=O(tw)\).
-The integration constants at \(w=0\) agree after extracting the
-zero mode. Indeed the periodic Fock product in Section~\ref{sec:dirac}
-gives \(e^{H_{\rm PP}(T;m)}\sim(Rm)^2|\eta(iR/S)|^4\) as
-\(m\downarrow0\), while \(Rm\,G_t(T;m)\to|\eta(iR/S)|^{-2}\).
-Integration in \(w\) proves \eqref{eq:smallref}.
+To fix the integration constant at \(w=0\), take the images of zero
+time winding in \eqref{eq:scalardet} separately. For nonzero time
+winding keep the spatial Fourier modes in the heat trace. Integrating
+in heat time and summing the time windings gives
+\[
+ e^{L_{\rm sc}(T;m)}
+ =\exp\!\left[\frac{Rm}{\pi}\sum_{l\ge1}\frac{K_1(lSm)}{l}\right]
+     \prod_{j\in\Z}\left(1-e^{-R\sqrt{m^2+(2\pi j/S)^2}}\right)^{-1}.
+\]
+Since \(uK_1(u)\) decreases from one, the exponent tends to
+\(\pi R/(6S)\). The \(j=0\) factor is asymptotic to \(1/(Rm)\),
+and the remaining factors converge to the massless oscillator
+product. Thus \(Rm\,e^{L_{\rm sc}(T;m)}\to|\eta(iR/S)|^{-2}\),
+which also equals \(\lim_{m\downarrow0}Rm\,G_t(T;m)\) at fixed \(t\).
+The integration constants agree. Integration in \(w\) proves
+\eqref{eq:smallref}.
 
 In the quadratic comparison the nonzero-mode covariance of the low
 field is \((|p|^2 e^{t|p|^2}+b)^{-1}\), which converges to the
