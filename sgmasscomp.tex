@@ -5151,6 +5151,8 @@ If a square of side \(M\) passes, then
 \(\gamma_0(S)\ge1/(8M)\) for every \(S\ge64M\).
 If every square fails, then for any fixed \(S_0>0\),
 \(\gamma_0(S)=O_{\beta,z,S_0}((1+\log(S/S_0))/S)\) as \(S\to\infty\).
+Along some sequence \(S_j\to\infty\) the sharper bound
+\(S_j\gamma_0(S_j)\le3+\pi/3-\pi^2y^2J_\beta+o(1)\) holds.
 In particular \(\liminf_{S\to\infty}S\gamma_0(S)\ge3+\pi/3\)
 suffices for a passing square and a positive plane gap, since \(J_\beta>0\).
 \end{theorem}
@@ -5280,10 +5282,10 @@ The use of odd derivatives under inversion has a precedent in
 finite-size spectral bounds for conformal field theory
 \cite{Hellerman}. Here the inversion identity follows from rotation
 after averaging the circumference. To deduce \eqref{eq:scaledneutral}
-from a positive gap in the BW plane vacuum, it now suffices to find
-a sequence \(S_j\to\infty\) along which \(\gamma_0(S_j)\) stays bounded
-away from zero. This comparison remains open even at \(\beta=2\pi\),
-where Theorem~\ref{th:selfdualheight} gives a positive plane mass.
+from a positive gap in the BW plane vacuum, it suffices to show that
+\(S\gamma_0(S)/(1+\log(S/S_0))\) is unbounded as \(S\to\infty\).
+This comparison remains open here even at \(\beta=2\pi\), where
+Theorem~\ref{th:selfdualheight} gives a positive plane mass.
 
 \paragraph{Canonical coefficients on the square.}
 The logarithmic bound also controls the large-particle asymptotics
@@ -5624,6 +5626,12 @@ the support gives the density in \eqref{eq:chargecylrate}. Since
 subtracted free winding energy. The last bound is
 Theorem~\ref{th:windinggap}.
 \end{proof}
+
+The signed-charge insertion \(V_+-V_-\) is odd under height reflection.
+The neutral cylinder vacuum is even by positivity and simplicity. Thus
+the decay rate in \eqref{eq:chargecylrate} gives no bound on the energies
+of even neutral excitations, all of which have zero vacuum matrix element
+with this insertion.
 
 \subsection{An integer Gaussian sum for the zero-winding test}
 \label{sec:integergap}
