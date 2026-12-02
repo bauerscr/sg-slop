@@ -154,7 +154,7 @@ every sector of nonzero spatial winding lies at least
 \(c_\beta|z|^{1/y_\beta}\) above the vacuum. The sector of zero
 spatial winding has a positive transfer gap \(\gamma_0(S)\) at
 each fixed \(S\). A sufficient estimate at the intervening
-frequencies is \(\liminf_{S\to\infty}S\gamma_0(S)>3+\pi/3\).
+frequencies is \(\liminf_{S\to\infty}S\gamma_0(S)\ge3+\pi/3\).
 
 For distinct \(x,y\in\mathbb C\simeq\R^2\), the phase
 \(A_{xy}(u)=\arg((u-x)/(u-y))\) modulo \(2\pi\) has winding \(+1\)
@@ -4709,7 +4709,7 @@ factorial moment limits used in Corollary~\ref{cor:chargemoments}.
 The linear terms agree since \(n_{\rm ch}=r p_{\beta,z}\). Comparison
 of the quadratic terms gives the count variance bound for \(f\ge0\).
 
-At finite support, differentiating \(F[z e^{tf}]\) twice at zero
+At finite support, differentiating \(F[z\mathbf1_Q e^{tf}]\) twice at zero
 gives the exact decomposition of the count variance into
 \(\E N(f^2)+z^2\operatorname{Var}((V_++V_-)(f))\). The stable
 expansion justifies both derivatives. The second covariance kernel
@@ -4874,15 +4874,16 @@ For \(0<\beta<4\pi\) and \(z\ne0\), a sufficient condition for a
 square to pass \eqref{eq:onesquare}, and hence for \(m_{\rm SG}(\beta,z)>0\),
 is
 \begin{equation}
-          \liminf_{S\to\infty} S\,\gamma_0(S)>3+\frac{\pi}{3}.
+     \liminf_{S\to\infty} S\,\gamma_0(S)>
+           3+\frac{\pi}{3}-\pi^2 y^2 J_\beta .
                                                         \label{eq:scaledneutral}
 \end{equation}
-Equivalently, if every square fails the strict test, then for every
+In particular \(\liminf_{S\to\infty}S\gamma_0(S)\ge3+\pi/3\)
+suffices, since \(J_\beta>0\). If every square fails the strict test,
+then for every
 \(\epsilon>0\) there are arbitrarily large \(S\) with a neutral
-excitation of energy at most \((3+\pi/3+\epsilon)/S\) above the vacuum.
-The same sufficient condition holds with the right-hand side of
-\eqref{eq:scaledneutral} replaced by
-\(3+\pi/3-\pi^2 y^2 J_\beta\).
+excitation of energy at most
+\((3+\pi/3-\pi^2y^2J_\beta+\epsilon)/S\) above the vacuum.
 \end{theorem}
 \begin{proof}
 Write \(E_j(S)\) for the energies of the full trace in increasing
@@ -4908,13 +4909,14 @@ winding sectors uniformly for large \(S\).
 Let \(\kappa\ge0\) be an upper bound on \(Sg(S)\) for all
 sufficiently large \(S\). One may take \(\kappa=\pi/6\) or any
 \(\kappa>\pi/6-\pi^2 y^2J_\beta/2\) by
-\eqref{eq:densitymomentcasimir}. Under either strict hypothesis
+\eqref{eq:densitymomentcasimir}. Under \eqref{eq:scaledneutral}
 choose such a \(\kappa\) and a \(c\) with
 \(3+2\kappa<c<\liminf_{S\to\infty}S\gamma_0(S)\).
 Set \(d_j(S)=S(E_j(S)-E_0(S))\), \(a(S)=Sg(S)\), and
 \(s_S(t)=\sum_{j\ge1}e^{-t d_j(S)}\).
 All \(d_j(S)\) for \(j\ge1\) are at least \(c\) at sufficiently large
-\(S\), by the winding bound. Also \(0\le a(S)\le\kappa\) at large \(S\). The trace with the plane bulk removed is
+\(S\), by the winding bound. Also \(0\le a(S)\le\kappa\) at large \(S\).
+The trace with the plane bulk removed is
 \[
  W_S(t)=e^{-p_{\beta,z}tS^2}Z(T(tS,S))
        =e^{ta(S)}(1+s_S(t)),\qquad W_S(t)=W_{tS}(1/t).
