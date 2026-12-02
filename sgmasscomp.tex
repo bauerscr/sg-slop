@@ -3616,16 +3616,39 @@ be absorbed in the common angle.
 
 \begin{proposition}[A separated vortex pair]
 \label{pr:vortexpair}
-Let \(0<\beta<4\pi\) and
-\(A_{xy}(u)=\arg((u-x)/(u-y))\) in complex plane coordinates.
-There are constants \(c_\beta,C_\beta>0\) such that, for \(z\ne0\),
+Let \(0<\beta<4\pi\), \(z\in\R\setminus\{0\}\), and let
+\(x,y\in\mathbb C\) be distinct. Put
+\(A_{xy}(u)=\arg((u-x)/(u-y))\) modulo \(2\pi\). In the
+regularization of \cite[(1.29)--(1.31)]{BMW}, set
+\[
+ F_{xy}^{\Lambda,\varepsilon}(\varphi)=
+ \exp\!\left(2z\varepsilon^{-\beta/(4\pi)}\!
+       \int_\Lambda\!\big[\cos(\sqrt\beta\,\varphi(u)+A_{xy}(u))
+                       -\cos(\sqrt\beta\,\varphi(u))\big]\,du\right).
+\]
+There are constants \(c_\beta,C_\beta>0\) depending only on \(\beta\)
+such that the following limit exists and satisfies
 \begin{equation}
- \lim_{Q\uparrow\R^2}{\cal R}_Q(A_{xy})\le
-      C_\beta\exp[-c_\beta |z|^{1/y_\beta}|x-y|] .
+ 0\le \lim_{\Lambda\uparrow\R^2}\lim_{m\downarrow0}
+       \lim_{\varepsilon\downarrow0}
+       \big\langle F_{xy}^{\Lambda,\varepsilon}\big\rangle_{
+                       \mathrm{SG}(\beta,z\mid\Lambda,m,\varepsilon)}
+ \le C_\beta\exp\!\left[-c_\beta
+             |z|^{1/(2-\beta/(4\pi))}|x-y|\right].
                                                                \label{eq:vortexpair}
 \end{equation}
 \end{proposition}
 \begin{proof}
+Multiplying the density in \eqref{eq:bw} by
+\(F_{xy}^{\Lambda,\varepsilon}\) replaces its cosine by the one with
+phase \(A_{xy}\). The expectation is therefore the ratio of the two
+Gaussian partition integrals. At fixed \(\Lambda\) the inner two
+limits give \({\cal R}_\Lambda(A_{xy})\). Indeed, in the fixed-support
+comparison of Proposition~\ref{pr:ident} the two vertex activities
+acquire factors \(e^{\pm iA_{xy}(u)}\) of modulus one. The stable
+charge integrals converge absolutely, and the uniform common phase
+selects the neutral terms.
+
 First use \(z=z_b\) and the auxiliary lattice from
 \eqref{eq:stablecost}. Write \(D=|x-y|\), and let \(r\) be the
 nearest integer to \(D/b\). It suffices to consider \(r\ge2\).
