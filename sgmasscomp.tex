@@ -112,10 +112,12 @@ proof in Theorem~\ref{th:neargap} uses the identity between the
 bosonic and projected Dirac defects at \(4\pi\) from
 Theorem~\ref{th:match}.
 
-\begin{theorem}[Height susceptibility below \(4\pi\)]
+\begin{theorem}[Height susceptibility and the vacuum gap below \(4\pi\)]
 \label{th:main-susceptibility}
-For each \(0<\beta<4\pi\) there is a finite \(K_\beta\) such that,
-for all \(z\ne0\) and real \(f\in C_c^\infty(\R^2)\) with \(\int f=0\),
+Let \(0<\beta<4\pi\) and \(z\ne0\).
+\begin{enumerate}
+\item[\textup{(i)}] There is a finite \(K_\beta\), depending only on \(\beta\),
+such that for every real \(f\in C_c^\infty(\R^2)\) with \(\int f=0\),
 \[
  \E_{\beta,z}|\varphi(f)|^2
         \le K_\beta |z|^{-2/y_\beta}\|f\|_{L^2(\R^2)}^2.
@@ -125,14 +127,26 @@ real lift uniquely determined by \(L^2(\R^2)\)-continuity of
 \(f\mapsto\varphi(f)\) in mean square. Its covariance multiplier satisfies
 \(0\le q_{\beta,z}(p)\le\min\{|p|^{-2},K_\beta |z|^{-2/y_\beta}\}\)
 almost everywhere.
+\item[\textup{(ii)}] This lift is the unique symmetric stationary mixing
+real lift of the BW law on mean-zero tests. Its vacuum gap satisfies
+\(m_{\rm SG}(\beta,z)=m_\varphi(\beta,z)\), where \(m_\varphi\) is the
+lower mass threshold of the height two-point function in \eqref{eq:massmix}.
+\end{enumerate}
 \end{theorem}
 
-Theorem~\ref{th:stableloc} proves Theorem~\ref{th:main-susceptibility}
-by comparison with an auxiliary lattice at a frequency close to \(4\pi\).
+Theorem~\ref{th:stableloc} proves part~(i) by comparison with an
+auxiliary lattice at a frequency close to \(4\pi\).
+Theorem~\ref{th:selfdualvacuum} proves part~(ii) using the two-copy
+covariance inequality of Proposition~\ref{pr:replicabound}.
+
 Corollary~\ref{cor:stablescreen} deduces the small-momentum law
 \(S_{\rm ch}(p)=|p|^2/\beta+O_{\beta,z}(|p|^4)\) for the structure
 factor of the signed charge.
-Theorem~\ref{th:windinggap} also gives an energy separation of at
+Theorem~\ref{th:selfdualvacuum} identifies the height mass with the
+exponential decay rate of the off-diagonal signed-charge covariance.
+Thus, at each \(0<\beta<4\pi\), exponential decay at unit activity
+suffices for a positive vacuum gap at every \(z\ne0\) by dilation.
+Theorem~\ref{th:windinggap} gives an energy separation of at
 least \(c_\beta |z|^{1/y_\beta}\) between the vacuum and all sectors
 of nonzero spatial winding on sufficiently wide periodic cylinders,
 for every \(0<\beta<4\pi\).
@@ -175,21 +189,6 @@ from Theorem~\ref{th:fixed}. Theorem~\ref{th:onesquare} proves the
 single-square criterion. Below \(4\pi\), Proposition~\ref{pr:squarepressure}
 gives an equivalent test using the pressure of the neutral plane gas.
 
-\begin{theorem}[The vacuum gap and the height mass below \(4\pi\)]
-\label{th:main-heightmass}
-For \(0<\beta<4\pi\) and \(z\ne0\), the centered real BW lift
-of Theorem~\ref{th:main-susceptibility} is the unique symmetric
-stationary mixing real lift. Its vacuum gap satisfies
-\(m_{\rm SG}(\beta,z)=m_\varphi(\beta,z)\), where \(m_\varphi\) is the
-lower mass threshold of the height two-point function in \eqref{eq:massmix}.
-\end{theorem}
-Theorem~\ref{th:selfdualvacuum} proves this identification using the
-two-copy covariance inequality of Proposition~\ref{pr:replicabound}.
-It also identifies the height mass with the exponential decay rate
-of the off-diagonal signed-charge covariance. Thus at each
-\(0<\beta<4\pi\), exponential decay at unit activity suffices for
-a positive vacuum gap at every \(z\ne0\) by dilation.
-
 \begin{theorem}[Mass gap at the self-dual radius]
 \label{th:main-selfdual}
 At \(\beta=2\pi\) there is a constant \(c>0\) such that for every
@@ -198,10 +197,10 @@ At \(\beta=2\pi\) there is a constant \(c>0\) such that for every
                       m_{\rm SG}(2\pi,z)\ge c|z|^{2/3}.
 \]
 \end{theorem}
-The proof at the end of Section~\ref{sec:replicabound} combines
-Theorem~\ref{th:main-heightmass} with the positive height-mass bound
-of Theorem~\ref{th:selfdualheight}, obtained from the vortex-pair
-identity \eqref{eq:selfdualpair}.
+The proof at the end of Section~\ref{sec:replicabound} combines the
+gap identity in Theorem~\ref{th:main-susceptibility}(ii) with the
+positive height-mass bound of Theorem~\ref{th:selfdualheight},
+obtained from the vortex-pair identity \eqref{eq:selfdualpair}.
 
 For the full range \(0<\beta<8\pi\) and \(z\in\R\),
 Proposition~\ref{pr:fullplane} in Appendix~\ref{sec:full} constructs
