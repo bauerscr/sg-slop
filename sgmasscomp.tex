@@ -219,6 +219,11 @@ throughout \(0<\beta<6\pi\). At \(\beta=2\pi\) an exact identity expresses
 \(h_{\rm ch}(|x-y|)\) as the product of this expectation and
 \(4e^{-\gamma/2}z^2/|x-y|\). This gives a positive height mass
 and hence a positive vacuum gap by Theorem~\ref{th:main-susceptibility}.
+For every \(0<\beta<4\pi\), Proposition~\ref{pr:planemagneticrate}
+also proves existence of the magnetic inverse correlation length and
+bounds it above by \(8\sqrt{n_{\beta,z}/\beta}\), where \(n_{\beta,z}\)
+is the total particle intensity. Proposition~\ref{pr:magneticdipoles}
+identifies the vacuum mass in a correlation of two magnetic dipoles.
 
 \begin{theorem}[Mass gap at the self-dual radius]
 \label{th:main-selfdual}
@@ -6602,6 +6607,21 @@ integral of \(\cos(A(a)-A(a+v))-1\) against this restricted
 intensity, by symmetry of the endpoints. It lies in \((0,1]\)
 and decreases as the square grows. The superposed gas therefore
 satisfies \({\cal R}(A_{xy})\le C_{\beta_0} e^{-c_{\beta_0}|x-y|}\).
+In fact its magnetic inverse correlation length is exactly
+\(m_{\rm mag}(\beta_0,1)\). To see this, write \(W_r=e^{iA_{0,ir}}\)
+as a sum of a function of bounded \(L^2\) norm supported on the two
+radius-two endpoint disks and a function of squared gradient norm
+\(O(1+\log r)\), by smooth cutoff as in the proof of
+Proposition~\ref{pr:planemagneticrate}. Hence
+\[
+ \int |W_r(a+v)-W_r(a)|^2\,da\le C\big(1+|v|^2(1+\log r)\big)
+ \qquad(r\ge2).
+\]
+Half the integral of the left side over the displacement and mark
+intensity equals the negative logarithm of the plane Poisson factor.
+The displacement second moment at fixed \(s\) is \(4/s\), by the
+Fourier transform of \(sG_s\). Its integral over the mark intensity
+is finite, so this logarithmic cost divided by \(r\) tends to zero.
 
 On compact charge tests the added covariance converges by dominated
 convergence, since the intensity of endpoints in a compact set is finite.
