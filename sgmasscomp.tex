@@ -3291,9 +3291,10 @@ expansion. Retaining zero winding in the denominator thus gives
 \(\pi W(k)/(2d)\) with \(W(k)=Sk_0^2/R+Rk_1^2/S\).
 It follows that \(\langle |k|^2\rangle<90\), using
 \((6/e)(1+\sqrt{6\pi})^2<90\) to bound the Gaussian sum.
-Consequently \(\langle|\cos(b(x+r)-b(x))-1|\rangle\le5w_t(r)\):
-in the disk use the long-field increment and
-\(\pi\langle|k|\rangle |r|\), and outside use \(2\).
+In the disk the phase difference is bounded in mean by the
+long-field increment times \(\sqrt{4\pi d}\) plus
+\(\pi\langle|k|\rangle |r|\). Using \(2\) outside the disk gives
+\(\langle|\cos(b(x+r)-b(x))-1|\rangle\le5w_t(r)\).
 The expected absolute \(d\)-derivative of this phase factor is at
 most \(16w_t(r)\), since \((\sqrt{4\pi d})'<2\). For a regular
 term of order \(n\) the phase derivative costs at most \(8n\).
@@ -7372,9 +7373,9 @@ by \(\sqrt{1+v/2}\le1+v/4\) in
 The shorter side is at least \(M_*/2\) and at most \(M_*\), and
 the longer side lies between \(M_*\) and \(2M_*\). With
 \(b(m)=4mM_*[2k(mM_*/2)+k(mM_*)]/\pi\), the sum is therefore
-bounded by \(3b(5.5)+b(9.5)<5.71\,10^{-4}\). In particular, proving
-the following one-sided error bound would give the optimal value
-\(\eta_{\rm rect}=2\pi\):
+bounded by \(3b(5.5)+b(9.5)<5.71\,10^{-4}\). In particular the
+optimal value \(\eta_{\rm rect}=2\pi\) would follow from the
+one-sided error bound
 \[
  \sup_{\substack{1/2\le d<3/2\\u\in\U}}
  \left[D_{4\pi d,1}(T_u(M_*))-D^{(1)}_d(T_u(M_*))\right]
@@ -7401,8 +7402,9 @@ use \(R=2M_*,\ S=M_*/2\).
 \bottomrule
 \end{tabular}
 \end{center}
-The two numerical crossings of \(2^{-10}\) on this rectangle occur
-at \(\beta/\pi=1.7946953\) and \(1.7946897\), respectively.
+Solving each numerical equation for a crossing of \(2^{-10}\)
+between \(1.76\pi\) and \(1.80\pi\) gives
+\(\beta/\pi=1.7946953\) and \(1.7946897\), respectively.
 Both lie below the left endpoint \(2\pi\) needed for the candidate
 radius. The file \texttt{sgmasscomp-eta-check.py} reproduces the
 interval enclosure and the two numerical calculations, including a
