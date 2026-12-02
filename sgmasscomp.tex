@@ -6641,6 +6641,71 @@ along a subsequence would supply such zeros at sides \(M_j\) or
 limit point in \(J\) after extraction.
 \end{proof}
 
+\begin{corollary}[Zero-free disks on an interval passing the square test]
+\label{cor:seedzeros}
+Suppose \(D_{x,1}(T(M_0,M_0))<\delta_0\) uniformly on an open
+interval \(I\subset(0,4\pi)\). For every compact interval \(K\)
+in its interior there is an \(\alpha>0\) such that
+\(\inf_{x\in K}\rho_{M_j}(x)\ge\alpha/\sqrt{M_j}\) for all large \(j\).
+\end{corollary}
+\begin{proof}
+Put \(A_j=M_j^2\), \(L_j(x)=\log Z(M_j;x)\) and
+\(D_j=4L_j-L_{j+1}\). On \(I\), \eqref{eq:iteration} gives
+\(0\le D_j\le C e^{-cM_j}\). We first show
+\(\ell_{M_j}''\le C' A_j\) on every compact subinterval of \(I\).
+The disk bounds in the proof of Proposition~\ref{pr:zerosquares}
+give a holomorphic continuation of \(D_j\) to \(B(x,d/A_j)\)
+with \(\log^+|D_j|\le C(1+j)\), locally uniformly in \(x\).
+The real diameter has the exponential bound. In either half-disk
+the harmonic measure of the diameter is bounded below on the
+concentric half-radius disk by a universal positive constant,
+by scaling and the minimum principle. Applying these bounds to
+\(\log|D_j|\) and then Cauchy's estimate at \(x\) gives
+\(|D_j''(x)|\le C A_j^2 e^{-c' M_j}\).
+The identity
+\(L_{j+1}/A_{j+1}=L_j/A_j-D_j/(4A_j)\)
+now bounds the second derivatives of \(L_j/A_j\) by a convergent
+series. The factor relating \(Z\) and \(\mathcal L\) gives the
+claimed bound for \(\ell_{M_j}''\).
+
+Write \(s_j=\alpha/\sqrt{M_j}\), initially with \(0<\alpha\le1\).
+For all sufficiently large \(j\), the interval \(K_j\) obtained by
+enlarging \(K\) by \(\sum_{l\ge j}s_l\) at each end lies inside
+a fixed compact subinterval of \(I\), with room for an additional
+\(s_j\) at both ends. Suppose \(Z(M_j;\cdot)\) is zero-free in the
+disks \(B(y,s_j)\) centered on \(K_j\). In each disk take the
+logarithm of \(\mathcal L_{M_j}(y+w)/\mathcal L_{M_j}(y)\)
+vanishing at \(w=0\) and subtract \(w\ell_{M_j}'(y)\).
+The real part is at most \(C A_js_j^2\), by the Laplace bound at
+\(y+\Re w\) and the second derivative estimate. The
+Borel--Carath\'eodory inequality therefore gives
+\[
+ \log|\mathcal L_{M_j}(y+iv)|\ge
+             \ell_{M_j}(y)-C_1 A_j s_j^2,\qquad |v|\le 9s_j/10 .
+\]
+For \(x\in K_{j+1}\) apply this at \(y=\Re\zeta\) throughout
+\(B(x,9s_j/10)\). For the numerator use
+\(|\mathcal L_{M_{j+1}}(y+iv)|\le\mathcal L_{M_{j+1}}(y)\).
+Since the real trace ratio is \(e^{-D_j(y)}\le1\), and the square
+root factors are bounded above and away from zero here, the function
+\[
+             G_j(\zeta)=Z(M_{j+1};\zeta)/Z(M_j;\zeta)^4-1
+\]
+satisfies \(\log|G_j|\le C_2+C_3\alpha^2 M_j\) in this disk.
+On the real diameter \(|G_j|\le C e^{-cM_j}\).
+At radius \(s_{j+1}=s_j/\sqrt2<9s_j/10\) the harmonic measure of
+the diameter in either half-disk is again bounded below by a
+universal \(\omega>0\). Hence throughout this smaller disk
+\(\log|G_j|\le C_4+(-\omega c+C_3\alpha^2)M_j\).
+Choose \(\alpha\) so that \(C_3\alpha^2<\omega c/2\).
+For large \(j\) the bound is negative, so \(Z(M_{j+1};\cdot)\)
+is zero-free on \(B(x,s_{j+1})\) for every \(x\in K_{j+1}\).
+Fix such a starting index and decrease \(\alpha\) once if necessary
+to fit its disks inside the known zero-free neighborhood at that
+single size. The constants above were uniform for \(0<\alpha\le1\).
+Induction proves the claim on \(K\subset K_j\).
+\end{proof}
+
 \begin{corollary}[A finite cumulant test for divergence]
 \label{cor:cumulantzeros}
 Let \(J\) be as in Proposition~\ref{pr:zerosquares}, let \(K\Subset(0,4\pi)\)
@@ -6674,8 +6739,9 @@ maximum principle after division by \(w^{N+1}\). Thus the trace is
 zero-free there. Applying this also at \(j+1\) gives the claim.
 \end{proof}
 
-Bounds at fixed cumulant orders and exponential smallness of real
-square defects alone allow summable radii. For example, fix
+The \(M^{-1/2}\) scale can already occur for square traces with
+exponentially small real defects and bounded cumulants per unit area
+at every fixed order. For example, fix
 \(x_*\in(a,b)\) and consider the square traces
 \(\widetilde Z(M;\zeta)=e^{M^2(\zeta-x_*)^2}+e^{-M}\).
 At real \(x\) these are positive Laplace transforms (a tilted
