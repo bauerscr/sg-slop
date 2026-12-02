@@ -888,12 +888,12 @@ with the common plane bulk term removed, is \(F_\xi=\exp H_\xi\), where
                                                                \label{eq:bessel}
 \end{align}
 Indeed the determinant in each momentum mode is \(p^2+\mu^2\).
-In its heat-kernel logarithm, Poisson summation gives the zero image
-as a common area term. Each remaining image contributes
-\(-\vol\cos(2\pi(k\xi_0+l\xi_1))/(4\pi)\) times
-\(\int_0^\infty s^{-2}e^{-\mu^2s-d_{kl}^2/(4s)}ds
-=4|\mu|K_1(|\mu|d_{kl})/d_{kl}\).
-This also gives the convergent formula in \cite[Eq.~(80)]{DMW}.
+In periodic spin the heat formula \eqref{eq:scalardet} therefore
+gives \(H_{\rm PP}(T;\mu)=-2L_{\rm sc}(T;|\mu|)\).
+Twisting the two periods multiplies each heat image by its character.
+Pairing opposite images gives the cosine in \eqref{eq:bessel}
+and the bound \(|H_\xi(T;\mu)|\le 2L_{\rm sc}(T;|\mu|)\).
+See also \cite[Eq.~(80)]{DMW}.
 
 The candidate for the one-period boson is the ordinary trace
 \begin{equation}
@@ -924,20 +924,9 @@ For \(|\mu|M\ge40\),
 \end{equation}
 \end{proposition}
 \begin{proof}
-Put \(t=|\mu|\min(R,S)\). On the six rectangles the aspect ratio
-is at most four, \(\vol|\mu|^2\le4t^2\), and \(t\ge20\).
-From \(K_1(v)=v\int_1^\infty e^{-vx}\sqrt{x^2-1}\,dx\) and
-\(\sqrt{2s+s^2}\le\sqrt{2s}+s\) one gets
-\[
- K_1(v)\le e^{-v}\big(\sqrt{\pi/(2v)}+1/v\big)\le2e^{-v}
- \qquad(v\ge2).
-\]
-There are \(8j\) images with \(\max(|k|,|l|)=j\), each at scaled
-distance at least \(jt\). Hence for every spin
-\begin{equation}
- |H_\xi|\le h(t):=\frac{64}{\pi}\frac{t e^{-t}}{1-e^{-t}}
-                 \le h(20)<10^{-6}.                         \label{eq:shell}
-\end{equation}
+Put \(t=|\mu|\min(R,S)\). On the six rectangles \(t\ge20\), so
+\eqref{eq:shell} gives \(|H_\xi|\le h(t)\le h(20)<10^{-6}\) for
+every spin.
 The coefficients in \eqref{eq:project} sum to one and have absolute
 sum two. Consequently \(|Z_{\rm pr}-1|\le2(e^{h(t)}-1)\) and
 \(|\log Z_{\rm pr}|\le-\log(1-2(e^{h(t)}-1))<2.1\,10^{-6}\).
@@ -958,7 +947,7 @@ all shells \(j\ge2\). The signed spin average of each image character
 is \(1\) if both image indices are even and \(-1\) otherwise. Thus
 the linear part of \(Z_{\rm pr}-1\) has absolute value at most
 \(H_*\), and its nonlinear remainder is at most \(e^{H_*}H_*^2\).
-At \(t\ge11\) the Bessel upper bound above gives \(H_*<2.2\,10^{-4}\)
+At \(t\ge11\) the Bessel upper bound used in \eqref{eq:shell} gives \(H_*<2.2\,10^{-4}\)
 on the nonsquares. At \(t\ge22\) the bound \eqref{eq:shell} gives
 \(H_*<1.26\,10^{-7}\) on any of the shapes. Applying the latter to
 the square and to every double gives
