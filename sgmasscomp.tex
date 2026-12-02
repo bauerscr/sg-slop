@@ -14,6 +14,7 @@
 \newcommand{\spec}{\operatorname{spec}}
 \newcommand{\dd}{\,d}
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
@@ -981,6 +982,235 @@ prescribed nonzero activity would turn the finite-volume margin into
 a neighborhood theorem. Extension throughout \(0<\beta<8\pi\) would
 require suitable reference estimates beyond that neighborhood.
 
+\section{Summing the renormalized finite-volume expansion}
+\label{sec:allorders}
+
+In the rest of the proof restrict \(d=d_\beta=\beta/(4\pi)\) to
+\(J=[7/8,9/8]\). The upper endpoint is strictly below \(4/3\).
+This allows a shorter short-distance estimate than the one needed
+up to \(6\pi\) in Bauerschmidt--Bodineau and Bauerschmidt--Hofstetter
+\cite{BB,BH}. We use their heat-kernel expansion. The estimates below
+include its additive constant, the global windings, and the dependence
+on \(d\). Write \(dx=a^2\sum_x\) at mesh \(a\).
+
+\subsection{Integration up to a fixed heat time}
+
+Put \(p_s^a=e^{s\Delta_a}\), where the kernel is relative to \(dx\),
+\(C_s^a=\int_0^s p_v^a\,dv\), and \(\ell_s=(a^2+s)^{1/2}\).
+The short field \(X\) has covariance \(C_t^a\), \emph{including}
+the constant Fourier mode. Independently let \(Y\) have multiplier
+\(e^{-t\lambda_a(p)}/\lambda_a(p)\) for \(p\ne0\) and zero at \(p=0\).
+Let \(U\) be uniform on one height period and let \(k_0,k_1\) have
+their free winding probabilities from \eqref{eq:coulomb}. The free
+torus law for invariant observables is exactly that of
+\begin{equation}
+ X+\phi,\qquad
+ \phi(x)=Y(x)+U+P_\beta(k_0x_0/R+k_1x_1/S).                \label{eq:split}
+\end{equation}
+The constant Fourier component of \(X\) is absorbed by the independent
+uniform \(U\). Write \(\kappa_a=g_a/(za^2)\).
+
+We allow bounded complex profiles \(v_\sigma(x)\), \(\sigma=\pm1\),
+in \(\int\sum_\sigma v_\sigma(x)\kappa_a e^{i\sigma\sqrt\beta
+ (X+\phi)(x)}dx\). The choice \(v_+=v_-=z\mathbf1_E\) will localize
+the interaction to \(E\). In the logarithm of its conditional
+exponential moment over \(X\), the \(n\)-point kernel \(L_{n,t}^a\)
+multiplies \(\prod_j v_{\sigma_j}(x_j)e^{i\sqrt\beta\sigma_j\phi(x_j)}\)
+with weight \(1/n!\), integrated and summed over the labels. For a
+translation-invariant kernel let \(\|\cdot\|_*\) be its absolute
+integral in \(n-1\) positions with one fixed, maximized over the
+anchor and sign assignments. We state bounds on rectangular tori
+of bounded aspect ratio with shortest side at least \(s_*>0\), and
+on the plane. Constants can depend on \(s_*,J\). We take
+\(0<t<\min(1,s_*^2/16)\), \(a\le\sqrt t\) when summing at time \(t\).
+
+\begin{lemma}
+\label{lem:short}
+With \(b_s^a=\kappa_a e^{-\beta C_s^a(0)/2}\), the first kernel is
+\(b_s^a\) and the second is
+\((b_s^a)^2(e^{-\beta\sigma_1\sigma_2 C_s^a(r)}-1)\).
+Denote its neutral part by \(S_s^a(r)\). For \(n\ge3\),
+\begin{equation}
+ \|L_{n,s}^a\|_*
+    \le n^{n-2} K^n\ell_s^{\,2(n-1)-nd}\qquad(0<s\le t).  \label{eq:tree}
+\end{equation}
+At fixed \(t\) the regular kernels (all except the neutral pair)
+converge in the anchored \(L^1\) norm on a fixed torus along
+\(a\downarrow0,\ d\to d_0\in J\), after cell extension and alignment
+of the root. The same holds for
+\((1\wedge |r|/\ell_t)S_t^a(r)\), interpreting the product at a
+lattice coincidence as zero. On the plane the convergence holds on
+compact sets. In all these statements the limit uses the continuum
+heat kernel and the BW vertex normalization.
+\end{lemma}
+
+\begin{proof}
+We detail the bounds since the absolute integral of the unweighted
+neutral pair diverges at the point of interest. For \(s\le t\),
+\[
+ |b_s^a|\le C\ell_s^{-d},\quad
+ C_s^a(r)\le (2\pi)^{-1}\log_+\frac{\ell_s}{a+|r|}+C,\quad
+ \int |\nabla_a^j p_s^a(r)|\,dr\le C_j\ell_s^{-j}\quad(j=0,1,2).
+\]
+Here \(|r|\) is periodic distance. For \(|r|\ge\ell_s\),
+\(C_s^a(r)\le C_N(1+|r|/\ell_s)^{-N}\) for any fixed \(N\).
+These follow from the lattice heat estimates in \cite[Appendix A]{BH}:
+periodize the plane kernel and its differences on the two periods,
+using \(|\nabla_a^j p_v^{a,\infty}(x)|
+\le C_{j,N}\ell_v^{-2-j}(1+|x|/\ell_v)^{-N}\).
+The zero-image diagonal is \((4\pi v)^{-1}+O(a^2/v^2)\) for
+\(v\ge a^2\). Integration below \((a+|r|)^2\) uses the tail estimate,
+and integration above it uses \(p_v^{a,\infty}(r)\le p_v^{a,\infty}(0)\).
+In particular \(C_s^a(0)=(2\pi)^{-1}\log(\ell_s/a)+O(1)\).
+All image bounds are uniform at the stated shortest side.
+At each fixed \(s>0\), \(b_s^a\) tends to the corresponding BW
+heat-cutoff limit. To check the constant, subtract \(C_s^a(0)\)
+from \(G^{\rm nn}_{a,m_*}(0)\) in \eqref{eq:tuning}. The three
+remaining heat integrals are the massive plane tail above \(s\), the
+plane integral below \(s\) with factor \(e^{-m_*^2v}-1\), and the
+negative of the nonzero image integral below \(s\). Each converges
+by the displayed bounds. The identical subtraction for the continuum
+heat cutoff has these same limits.
+
+Put \(w_s(r)=1\wedge(|r|/\ell_s)\). The preceding estimates give
+\begin{align*}
+ \int w_s(r)(e^{\beta C_s^a(r)}-1)\,dr&\le C\ell_s^2,&
+ \int |e^{-\beta C_s^a(r)}-1|\,dr&\le C\ell_s^2 .
+\end{align*}
+Indeed the first radial integral at short distances is controlled
+by \(\int_0^1 u^{2-2d}\,du\). Also
+\(\|\delta_r p_s^a\|_1\le Cw_s(r)\) and
+\(\|\delta_r\delta_{r'}p_s^a\|_1\le Cw_s(r)w_s(r')\), where
+\(\delta_r\) is a translation difference. These follow from the
+first and second difference bounds and the triangle inequality.
+
+For clarity, the recursion for \(n\ge2\) is a sum over unordered
+bipartitions \(B,C\) of the labels, integrated over \(0<s<t\).
+Its integrand, up to the overall sign, is
+\begin{equation}
+ e^{-\frac{\beta}{2}\sum_{i,j}\sigma_i\sigma_j(C_t^a-C_s^a)(x_i-x_j)}
+ L_{|B|,s}^a(B)L_{|C|,s}^a(C)
+       \sum_{i\in B,j\in C}\beta\sigma_i\sigma_j p_s^a(x_i-x_j).
+                                                               \label{eq:shortrec}
+\end{equation}
+This is the coefficient recursion obtained by applying the Gaussian
+heat equation to the exponential moment and taking its logarithm
+\cite[Eqs.~(2.15)--(2.19)]{BH}. Its initial first kernel is
+\(\kappa_a\) and all other initial kernels vanish. The exponential
+has modulus at most one by covariance positivity. Direct Gaussian
+integration gives the stated two-point kernel.
+
+In a split containing a neutral pair, sum over its two signs on
+the attachment \emph{before} taking absolute values. This replaces
+the connecting heat kernel by \(\delta_r p_s^a\), and by
+\(\delta_r\delta_{r'}p_s^a\) if both children are neutral pairs.
+Integrate the relative translation of the children first, keeping
+their internal displacements fixed. The resulting \(L^1\) bounds
+give exactly one factor \(w_s\) for each exceptional child. We can
+therefore use the anchored bound of degree \(2(j-1)-jd\) for every
+child of size \(j\), with the weighted bound at \(j=2\). For \(n\ge3\)
+the remaining scale integral is bounded by
+\[
+ \int_0^t(a^2+s)^{n(1-d/2)-2}ds
+ \le\frac{\ell_t^{\,2(n-1)-nd}}{n(1-d/2)-1}.
+\]
+The denominator is bounded below by \(c_J n\) since
+\(\max J<4/3\). The sum of
+\(|B|^{|B|-2}|C|^{|C|-2}|B||C|\) over unordered splits equals
+\((n-1)n^{n-2}\), by cutting a distinguished edge of a labelled
+tree. Induction with constants \(K_0^n K_1^{n-1}\), increasing
+\(K_1\) once to absorb the attachment and scale constants, proves
+\eqref{eq:tree}. This argument also covers \(n=3,4\).
+
+For convergence, start with the one- and two-point formulas. On a
+ball of radius \(\rho\) at fixed positive \(s\), the weighted neutral
+integral is \(O_s(\rho^{3-2\max J})\) for \(a\le\rho\), with zero
+diagonal contribution. Away from the ball use uniform convergence of
+the heat kernels. In \eqref{eq:shortrec} first remove \(s<\delta\):
+its limiting upper bound in norm is
+\(C_n\delta^{n(1-\max J/2)-1}\). For \(s\ge\delta\), regular
+children converge in anchored \(L^1\) by induction. Remove a
+\(\rho\)-neighborhood for each exceptional child using the same weighted
+estimate and the translation differences. The remaining factors,
+including the common exponential, converge by heat-kernel convergence
+at positive time and dominated integration. Let \(\rho,\delta\downarrow0\).
+On the plane tails of attachments at positive time are uniformly
+integrable by the heat bounds. This proves the joint sequential
+convergence in the lemma. Starting the continuum heat integration at
+\(\varepsilon^2\) gives the same proof with \(\ell_s=\sqrt s\).
+\end{proof}
+
+\subsection{Entire functions and the scalar subtraction}
+
+For fixed \(T\), let \(I_a(v)\) be the quadratic coefficient of the
+free exponential moment with profiles \(zv_\sigma\), using \(z\) as
+the expansion variable. Explicitly it is the integral of
+\(v_+(x)v_-(y)\mathcal C_{\beta,T,a}(x-y)\), with the pair kernel
+\eqref{eq:latpair}. Define the normalized exponential moment
+\(\Phi_{a,T}(zv)\) by division by the free trace and multiplication
+by \(e^{-z^2I_a(v)}\), as in \eqref{eq:remainder}. We allow bounded
+piecewise continuous profiles with boundary of area zero. All profiles
+in the proof are of this type.
+
+\begin{proposition}
+\label{pr:entire}
+On each fixed torus \(\Phi_{a,T}(zv)\) has a limit, locally uniformly
+in complex \(z\) and jointly along \(d\to d_0\in J,\ a\downarrow0\).
+The limit is entire in \(z\), continuous in \(d\), and strictly
+positive for real conjugate profiles and real \(z\).
+Its polarized Taylor coefficients are integrals of \(L^1\) kernels
+in all insertion positions. Off the diagonals these kernels are the
+free vertex moments with all partial matchings of opposite pairs
+subtracted by expansion of \(e^{-z^2 I_a(v)}\).
+\end{proposition}
+\begin{proof}
+On any prescribed activity disk choose \(t>0\) so small that
+\(2eK\sup |zv_\sigma|\ell_t^{2-d}<1/2\) at all sufficiently fine
+meshes and all \(d\in J\). By \eqref{eq:tree} the sum of regular
+terms in the short logarithm is absolutely bounded by \(C_t|T|\).
+For finite \(a\) the exponential of the sum agrees with the
+conditional moment by its Taylor expansion at zero and the identity
+theorem. The neutral quadratic term can be written as its value with
+phase one, \(z^2 J_a(v)=z^2\int v_+(x)v_-(y)S_t^a(x-y)dxdy\),
+plus the same integral with the additional factor
+\(e^{i\sqrt\beta(\phi(x)-\phi(y))}-1\). Its absolute value after
+subtraction is bounded by \(C_{t,T}(1+\|\nabla_aY\|_\infty+|k_0|+|k_1|)\).
+The Gaussian Fourier series of \(Y\) at fixed \(t,T\) can be coupled
+at all meshes by common Fourier normals. The coefficients, with one
+physical derivative, are bounded by a summable deterministic sequence
+times the absolute normals, by \(\lambda_a(p)\asymp |p|^2\).
+This gives convergence on grid points, uniform exponential moments
+of every linear multiple of the gradient supremum, and the same
+properties in the continuum. Windings have Gaussian tails uniformly
+on \(J\). The phase difference uses periodic lifts across each seam.
+
+The remaining scalar \(I_a(v)-J_a(v)\) converges in absolute-kernel
+norm. Indeed, writing \(B\) for the covariance of \(Y\), its kernel is
+\[
+ (b_t^a)^2\{1+e^{\beta C_t^a(r)}
+       [e^{-\beta(B(0)-B(r))}W_{\beta,T}(r)-1]\}.
+\]
+The square bracket is \(O_t(|r|^2)\) at zero, uniformly in the
+cutoff. The formula includes the lattice diagonal by continuity of
+the bracket there. Lemma~\ref{lem:short} and dominated convergence
+in the remaining expectation now prove convergence on the disk.
+For real conjugate profiles the limiting representation integrates
+the exponential of a finite real variable, giving strict positivity.
+Every fixed coefficient in this representation is a finite sum of
+integrals of products of regular kernels, weighted neutral kernels
+and scalar difference kernels on disjoint label sets. The random
+gradient factors have bounded moments of all fixed orders. Their
+integrals converge in \(L^1\) by the same bounds, accounting also for
+cell coincidences. This proves the last assertion and excludes
+additional distributions on coincident positions.
+\end{proof}
+
+Combining Proposition~\ref{pr:entire} with \eqref{eq:free},
+\eqref{eq:c2} and \eqref{eq:remainder} proves existence and continuity
+of \(D_{\beta,z}(T)\) through \(4\pi\) at \emph{every fixed real}
+\(z\). This removes the stability hypothesis of
+Corollary~\ref{cor:neighborhood}.
+
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
 \bibitem{MG} \emph{A mass-gap criterion from partition-function comparison},
@@ -989,6 +1219,12 @@ require suitable reference estimates beyond that neighborhood.
   \emph{The Coleman correspondence at the free fermion point},
   J. Eur. Math. Soc. \textbf{26} (2024), 3137--3241.
   \href{https://arxiv.org/abs/2010.07096}{arXiv:2010.07096}.
+\bibitem{BB} R. Bauerschmidt and T. Bodineau,
+  \emph{Log-Sobolev inequality for the continuum sine-Gordon model},
+  \href{https://arxiv.org/abs/1907.12308}{arXiv:1907.12308}.
+\bibitem{BH} R. Bauerschmidt and M. Hofstetter,
+  \emph{Maximum and coupling of the sine-Gordon field},
+  \href{https://arxiv.org/abs/2009.09664}{arXiv:2009.09664}.
 \bibitem{BMW} R. Bauerschmidt, S. Mason and C. Webb,
   \emph{Twisted Dirac operators and fractional correlations of the
   massless sine-Gordon model at the free fermion point},
