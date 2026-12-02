@@ -276,7 +276,8 @@ integers. On the universal cover take real heights \(h_{ij}\), with
 \]
 Integrate one representative with \(0\le h_{00}<P_\beta\), integrate
 the other \(nw-1\) heights over \(\R\), and sum over \(k_0,k_1\).
-With one positive bond per site in each coordinate direction, set
+For an oriented bond \(e=(x,y)\) let \(\nabla_eh=h_y-h_x\) on
+the cover. With one positive bond per site in each direction, set
 \begin{equation}
  Z_a(T)=\sum_{k_0,k_1}\int
  \exp\!\left(-\tfrac12\sum_e(\nabla_e h)^2
@@ -314,7 +315,14 @@ integrating the square-lattice symbol gives
 \]
 The leading constant is independent of \(m_*\). This mass enters only
 in \eqref{eq:tuning}. The Gaussian energy in \eqref{eq:lattice} is
-massless.
+massless. For any fixed plane mass \(m>0\), the same diagonal
+asymptotics give the common vertex normalization
+\[
+ \lim_{a\downarrow0}a^{-2}g_a e^{-\beta G^{\rm nn}_{a,m}(0)/2}
+ = z(me^{\gamma/2})^{d_\beta}
+ = \lim_{\varepsilon\downarrow0}
+   z\varepsilon^{-d_\beta}e^{-\beta C_\varepsilon^{(m)}(0,0)/2}.
+\]
 
 \paragraph{Comparison on the plane.}
 Fix a bounded interaction square \(Q\) and \(0<\beta<6\pi\).
@@ -396,9 +404,10 @@ identity. Regulator-dependent bulk terms cancel because
 the plane model also requires infrared control. When the finite-size
 criterion of Theorem~\ref{th:main-trace} holds,
 Proposition~\ref{pr:ident} identifies the local plane limit of the
-dyadic periodic tori with the BW law on mean-zero tests. The
-full-subcritical construction in Appendix~\ref{sec:full} concerns
-the heat-regularized plane law.
+dyadic periodic tori with the BW law on mean-zero tests. For
+\(6\pi\le\beta<8\pi\), Appendix~\ref{sec:full} constructs the
+heat-regularized plane law and describes the additional neutral
+subtractions required to compare periodic traces.
 
 \begin{proposition}
 Equation~\eqref{eq:lattice} is the trace of powers of positive
@@ -4405,8 +4414,16 @@ on compact parameter sets. The same moment argument gives
 continuity of the first two eigenvalues and hence of their ratio.
 \end{proof}
 
-For the plane gap the physical circumference must also tend to
-infinity. A positive lower bound on the neutral energy difference
+In particular, let \(Z^0(R,S)\) retain all temporal windings and
+zero spatial winding. The directional doubling defect satisfies
+\[
+ 2\log Z^0(kS,S)-\log Z^0(2kS,S)
+       =O_S\big((u_2/u_1)^{k-2}\big)\qquad(k\to\infty).
+\]
+Indeed \(\sum_{j\ge2}(u_j/u_1)^k\le
+(u_2/u_1)^{k-2}\sum_{j\ge2}(u_j/u_1)^2\).
+For the plane gap the circumference must also tend to infinity.
+A positive lower bound on the neutral energy difference
 \(S^{-1}\log(u_1/u_2)\) uniform as \(S\to\infty\) remains open
 at the intervening frequencies.
 
