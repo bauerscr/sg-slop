@@ -2767,16 +2767,19 @@ This proves Theorem~\ref{th:main-neargap}.
 
 \begin{corollary}[Periodic trace estimates near the free fermion point]
 \label{cor:periodicproof}
-For fixed \(z\ne0\) there is a two-sided interval about \(4\pi\)
-on which \eqref{eq:test} holds for all sufficiently fine meshes,
-with \(M=40/(A|z|)\). The periodic continuum state on mean-zero
-Weyl tests exists and inherits \eqref{eq:decay}.
+Fix \(z\ne0\) and \(M=40/(A|z|)\). There are \(\rho>0\) and an open
+interval \(I\) containing \(4\pi\) such that, for every \(\beta\in I\)
+and every sufficiently fine mesh at that \(\beta\), the maximum in
+\eqref{eq:test} is at most \(\delta_0-\rho\). The periodic continuum
+state on mean-zero Weyl tests exists and inherits \eqref{eq:decay}.
 \end{corollary}
 \begin{proof}
-Apply Corollary~\ref{cor:neighborhood} using Proposition~\ref{pr:entire}
-and Theorem~\ref{th:match}. Proposition~\ref{pr:ident} and the
-plane estimate \eqref{eq:decay} give the continuum limit and its
-clustering bound at every passing parameter.
+Theorem~\ref{th:match} gives \eqref{eq:endpoint}. The continuity and
+cutoff bounds in the proof of Corollary~\ref{cor:neighborhood} each
+use at most one third of the margin \(\delta_0-1.1\,10^{-5}\) from
+Proposition~\ref{pr:margin}. Take \(\rho=(\delta_0-1.1\,10^{-5})/3\).
+Proposition~\ref{pr:ident} and \eqref{eq:decay} then give the plane
+limit and its clustering bound.
 \end{proof}
 
 \part{Tightness below the free fermion point}
