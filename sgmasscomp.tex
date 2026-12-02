@@ -94,8 +94,7 @@ Hamiltonian, \(\Omega\) its vacuum vector, and
 \label{th:main-smallgap}
 For every \(0<\beta\le\pi\) and \(z\ne0\), the BW plane law on
 mean-zero tests has a unique symmetric, translation-invariant, mixing
-real lift. In this vacuum, with \(d_\beta=\beta/(4\pi)\) and
-\(y_\beta=2-d_\beta\),
+real lift. Writing \(\gamma\) for Euler's constant, its vacuum gap satisfies
 \[
  m_{\rm SG}(\beta,z)\ge
        \frac{(2\beta e^{\gamma d_\beta/2}|z|)^{1/y_\beta}}{144}.
@@ -2026,11 +2025,11 @@ other sectors have total free weight
 Take \(K=32\). A uniform bound down to \(d=0\) requires controlling
 the maximum and the curvature of the effective cosine together.
 At heat cutoff \(\varepsilon\), let \(N(s)=N_\varepsilon(s)\) be
-the rank of \(\Pi_s\) and \(A(s)=A_\varepsilon(s)\) the linear
+the rank of \(\Pi_s\) and \(A_\varepsilon(s)\) the linear
 amplitude in the proof of Theorem~\ref{th:pihalf}, with initial
 value \(2z_d\varepsilon^{-d}\). Define
 \[
- J(s)=\int_0^s A(t)\,dt,\quad b(s)=A(s)/(1+J(s)),\quad
+ J(s)=\int_0^s A_\varepsilon(t)\,dt,\quad b(s)=A_\varepsilon(s)/(1+J(s)),\quad
  h(s)=\int_0^s b(t)^2\,dt,\quad M(s)=h(s)+b(s).
 \]
 After integration up to \(s\) the weight at angle field \(v\) is
@@ -2041,21 +2040,23 @@ of Lemma~\ref{lem:pihalfband}, use
 \le2\int_T(1-\cos v)\). This gives a Gaussian supersolution
 with the correct initial weight. In particular
 \[
- M(q)-A(q)=\tfrac12\int_0^q N(s)A(s)
+ M(q)-A_\varepsilon(q)=\tfrac12\int_0^q N(s)A_\varepsilon(s)
                               \frac{J(s)}{1+J(s)}\,ds .
 \]
-Here and in this identity only, \(A(q)\) denotes the cutoff amplitude.
 The rank estimate preceding \eqref{eq:pihalftail} gives, for \(s\le q\),
 \[
  N(s)\le\frac d s(1+1/\sqrt{2K})^2,\qquad
- A(s)\le A(q)h_K(q/s)^{d/2},\qquad
+ A_\varepsilon(s)\le A_\varepsilon(q)h_K(q/s)^{d/2},\qquad
  h_K=\exp\{d(\sqrt{2/K}+1/(4K))\}.
 \]
 The second inequality follows by integrating the sharper bound
 \(N(s)\le\pi(\sqrt{c/s}+1/\sqrt2)^2\).
-Integrate these bounds and pass to the fixed residual covariance
-as in \eqref{eq:pihalftail}. With \(U=d A=\lambda e^{df_K}\), the
-bounds at \(q\) are
+These estimates bound \(J(s)\) by
+\(A_\varepsilon(q)h_K q^{d/2}s^{1-d/2}/(1-d/2)\).
+Insert this into the integral for \(M(q)-A_\varepsilon(q)\) and
+use \(A_\varepsilon(q)\to A\). The residual field has finitely many
+modes, as in \eqref{eq:pihalftail}. With \(U=d A=\lambda e^{d f_K}\),
+one may use the following bounds for its incoming weight:
 \begin{align*}
  J_*&=\frac{U h_K}{\pi K(1-d/2)},&
  C_*&=\frac{U^2 h_K^2(1+1/\sqrt{2K})^2}
