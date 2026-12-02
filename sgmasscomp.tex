@@ -84,6 +84,8 @@ remaining question of bounding the scale at which the three traces pass.
 Section~\ref{sec:stable} proves an infrared bound on the height
 throughout \(0<\beta<4\pi\) by comparing the block averages with a
 model inside the free-fermion neighborhood.
+Section~\ref{sec:onesquare} reduces the mass-gap test to a single
+square at one physical length.
 
 The test uses the \emph{full periodic trace} on a flat torus
 \(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
@@ -2493,11 +2495,22 @@ In particular its covariance multiplier satisfies, almost everywhere,
 \end{theorem}
 
 Write \(\theta=\sqrt\beta\,\varphi\), so the height period is always
-\(2\pi\). Fix a second frequency \(\beta<\beta'<4\pi\) sufficiently
-close to \(4\pi\) that the strict three-rectangle tests in
-Corollary~\ref{cor:periodicproof} hold at \((\beta',1)\).
-The following Gaussian comparison retains the short-distance
-logarithmic coefficient of \(\theta\) at \(\beta\).
+\(2\pi\). The infrared input to Theorem~\ref{th:stableloc} is the
+strict partition-function estimate of Corollary~\ref{cor:periodicproof}
+at a frequency \(\beta<\beta'<4\pi\) sufficiently close to \(4\pi\),
+at activity one. That corollary uses the free-fermion margin of
+Proposition~\ref{pr:margin}, the interacting trace identity of
+Theorem~\ref{th:match}, and continuity from
+Proposition~\ref{pr:entire} and \eqref{eq:remainder}. Here
+\eqref{eq:stablecost} transfers the margin to an auxiliary lattice.
+Theorem~\ref{th:fixed} gives clustering on that lattice, and the
+identification argument of Section~\ref{sec:identify} gives its
+plane susceptibility. The cell comparison then gives
+\eqref{eq:stablesusc} at \(\beta\). The target traces at \(\beta\)
+enter separately in Section~\ref{sec:positivecharges}.
+
+Fix such a \(\beta'\). The following Gaussian comparison retains
+the short-distance logarithmic coefficient of \(\theta\) at \(\beta\).
 
 \begin{lemma}[Comparison by cell averages]
 \label{lem:stablecells}
@@ -2937,6 +2950,114 @@ at any activity. For \(n\ge1\), one has \(b_n\ge4a_n\). Hence
 Proposition~\ref{pr:stablepositive} controls the error at arbitrary
 order. A passing bound on the full ratios at the intervening
 couplings remains to be proved.
+
+\section{A single square suffices for the mass-gap test}
+\label{sec:onesquare}
+
+\begin{theorem}[One square at one physical length]
+\label{th:onesquare}
+Let \(0<\beta<6\pi\), \(z\ne0\), and \(T=T(M,M)\). If
+\begin{equation}
+             D_{\beta,z}(T)<\log(5/4),                       \label{eq:onesquare}
+\end{equation}
+then the symmetric mixing BW real vacuum has an OS gap at least
+\(1/(8M)\). At the cutoff it suffices to have the single directional
+inequality \(2\log Z_a(M,2M)-\log Z_a(2M,2M)\le\log(5/4)\) on all
+sufficiently fine admissible meshes. These tests use the canonical
+partition functions of Section~\ref{sec:lattice}.
+\end{theorem}
+\begin{proof}
+Use the positive transfers of Section~\ref{sec:lattice} and the
+directional defects \(p,q\) of Theorem~\ref{th:fixed}. If the
+normalized eigenvalue weights of a cylinder are \(t_i\ge0\),
+\(\sum_i t_i=1\), its directional defect is \(p=-\log\sum_i t_i^2\).
+After doubling the propagation length, its defect \(p'\) obeys
+\[
+  1-e^{-p'}=
+  \frac{2\sum_{i<j}(t_it_j)^2}{(\sum_i t_i^2)^2}
+  \le \frac{(e^p-1)^2}{2}.
+\]
+Here we used \(\sum_{i<j}t_it_j=(1-\sum_i t_i^2)/2\).
+Thus, writing \(U(s)=s^2/(2-s^2)\), one has
+\(e^{p'}-1\le U(e^p-1)\) when \(e^p-1<\sqrt 2\).
+Also \(p'\le p\) at every \(p\), since Hölder gives
+\((\sum_i t_i^2)^3\le(\sum_i t_i)^2\sum_i t_i^4\).
+
+Write \(m=2^k M/a\), \(A_k=p(m,m)\), \(B_k=p(m,2m)\).
+Rotation gives \(B_k=q(2m,m)\) and
+\(\Delta(m,m)=2A_k+B_k\). Thus the strict continuum bound
+\eqref{eq:onesquare} implies the stated cutoff bound on \(B_0\)
+by convergence of the square defect. At fixed mesh \(A_{k+1}\)
+is the time doubling of \(B_k\). To control \(B_{k+1}\), note
+that it is the space doubling of \(q(4m,m)\), and exactly
+\[
+            q(4m,m)=2B_k-2p(2m,m)+A_{k+1}.
+\]
+Consequently, if \(s_k=e^{B_k}-1\), then
+\begin{align*}
+ e^{A_{k+1}}-1&\le U(s_k),\\
+ s_{k+1}&\le U\big((1+s_k)^2(1+U(s_k))-1\big).
+\end{align*}
+Starting from \(s_0\le1/4\), the successive upper bounds on \(s_k\)
+for \(1\le k\le6\) are
+\[
+ 0.231262012,\quad 0.184121575,\quad 0.099958288,\quad
+ 0.023881363,\quad 0.001183940,\quad 0.000002809 .
+\]
+Each number is obtained by substituting the preceding rational
+upper bound and rounding upwards to nine decimal places.
+All uses of \(U\) are on its increasing branch below \(\sqrt2\).
+Also \(U(0.001183940)<0.000000701\). Hence
+\(\Delta(64M/a,64M/a)=2A_6+B_6<5\cdot10^{-6}\).
+
+To supply the three shapes for the plane-state identification,
+use the identity
+\[
+ \Delta(2n,w)=2\Delta(n,w)-4p(n,w)+p(2n,2w).
+\]
+Here \(p(2n,2w)\le p(n,2w)\le\Delta(n,w)\).
+Thus doubling either one of the two periods multiplies a defect by
+at most three. From the square of side \(64M\) each rectangle in
+\eqref{eq:shapes} at reference length \(128M\) takes at most two
+such doublings. Their defects are bounded by
+\(9\cdot5\cdot10^{-6}<\delta_0\), uniformly in the fine mesh.
+Corollary~\ref{cor:sixcriterion} and its proof identify the real
+vacuum.
+
+For the stated rate, apply \eqref{eq:iteration} directly to the
+square of side \(64M\) and its dyadic doubles. At width
+\(w=2^j64M/a\) the proof of Theorem~\ref{th:fixed} gives
+\[
+  (\lambda_2(w)/\lambda_1(w))^w
+   \le \Delta(w,w)\le 64^{-1}(64\cdot5\cdot10^{-6})^{2^j}.
+\]
+Since \(64\cdot5\cdot10^{-6}<e^{-8}\), this gives a physical
+decay rate at least \(1/(8M)\) on these cylinders. The identified
+plane limit and the same-slab real-lift approximation of
+Theorem~\ref{th:neargap} carry this rate to the OS Hamiltonian.
+\end{proof}
+
+For \(0<\beta<4\pi\) let \(\Xi=\Xi_{T(1,1)}\) be the single
+positive series of Section~\ref{sec:positivecharges}, \(G=
+Z_{\rm G}(T(1,1);P_\beta)\), and \(x=|z|M^{y_\beta}\).
+The sufficient condition \eqref{eq:onesquare} is exactly
+\begin{equation}
+            \frac{\Xi(2^{y_\beta}x)}{\Xi(x)^4}>
+                              \frac45 G^3 .                  \label{eq:onesquarerat}
+\end{equation}
+The finite upper and lower sums in Proposition~\ref{pr:stablepositive}
+apply directly. For example, at \(\beta=2\pi\) one has \(G=2\)
+exactly. Indeed at \(\tau=i\), modular symmetry gives
+\(\theta_{1/2,0}(0)=\theta_{0,1/2}(0)\). Jacobi's identities
+\(\theta_{00}^4=\theta_{1/2,0}^4+\theta_{0,1/2}^4\) and
+\(2\eta^3=\theta_{00}\theta_{1/2,0}\theta_{0,1/2}\)
+then give \(\theta_{00}(0)^2/\eta(i)^2=2\). The remaining square
+comparison at this frequency is
+\[
+                       \Xi(\sqrt8\,x)>\tfrac{32}{5}\Xi(x)^4.
+\]
+The elongated-rectangle obstruction of Section~\ref{sec:positivecharges}
+is bypassed by Theorem~\ref{th:onesquare}.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
