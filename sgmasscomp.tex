@@ -6394,9 +6394,9 @@ gap in the real variable \(\beta\). Fix \(z\ne0\) and write
 Subharmonicity on a real interval is convexity and requires the
 opposite midpoint inequality. For a complex squared frequency,
 nonnegative subharmonic functions can have interior zeros, as
-\(\zeta\mapsto|\zeta-\beta_*|^2\) illustrates. To propagate a
-positive gap we instead use an upper bound on the logarithm of the
-absolute value of a finite-volume defect.
+\(\zeta\mapsto|\zeta-\beta_*|^2\) illustrates. An upper bound on
+the logarithm of the absolute value of a finite-volume defect gives
+a lower bound on the physical gap through the square criterion.
 
 \begin{proposition}[A quantitative analytic continuation criterion]
 \label{pr:complex}
@@ -6471,6 +6471,7 @@ Fix \(0<r_*<\min\{a,4\pi-b,b-c\}\) and put
        \{\zeta\in\mathcal B: Z_j(\zeta)Z_{j+1}(\zeta)=0\}\bigr)\bigr\},
  \qquad \operatorname{dist}(J,\varnothing)=+\infty .
 \]
+There is a constant \(c_*>0\) such that \(r_j\ge c_* /(1+M_j^2)\).
 If \(\sum_{j\ge0}r_j=\infty\), one square passes
 \eqref{eq:onesquare} throughout \(J\). In particular
 \(\inf_{\beta\in J}m_{\rm SG}(\beta,1)>0\).
@@ -6496,12 +6497,27 @@ inserting the winding factor, bounds the integral of this majorant
 divided by \((n!)^2\) by \(C B^n/n!\) for constants depending on \(K\).
 Dilation contributes \(M_j^{2n(2-d)}\), of modulus at most
 \(\max(1,M_j^4)^n\). Dominated integration gives holomorphic
-coefficients, and the series converges locally uniformly with
-\[
- \sup_K\log^+|Z_j|\le C_K(1+M_j^4).
-\]
-On \(J\), the positive series starts with the free square trace,
-which has a positive minimum independent of \(j\).
+coefficients and the series converges locally uniformly.
+
+Choose a compact real interval \(J'\subset(0,4\pi)\) containing
+\([a-r_*,b+r_*]\) in its interior. Let \(Y_j(x)\) be the series at
+real \(x\) with the displayed winding multiplier replaced by one.
+For \(x\in J'\) the multiplier is bounded above and bounded away
+from zero uniformly in \(v\), by Poisson summation in both windings.
+Hence \(Z_j(x)\ge c_1Y_j(x)\), and on \(J'+i[-r_*,r_*]\) we have
+\(|Z_j(\zeta)|\le C_1Y_j(\Re\zeta)\) by taking absolute values
+termwise. The positive trace inequality of Proposition~\ref{pr:squarepressure}
+gives \(Z_j(x)\le Z_{x,1}(T(1,1))^{M_j^2}\) for \(M_j\ge1\).
+Thus \(0\le\log Y_j(x)\le C_2(1+M_j^2)\) on \(J'\), using its
+constant term one. Also \(\log Y_j\) is convex by H\"older, since
+the exponent \((x/(4\pi))\log X_n+2n(2-x/(4\pi))\log M_j\) is
+affine in \(x\). The secant bounds on \(J'\) give
+\(|(\log Y_j)'|\le C_3(1+M_j^2)\) on \([a-r_*,b+r_*]\).
+Consequently, for \(x\in J\) and \(h_j=\min\{r_*,(1+M_j^2)^{-1}\}\),
+\(\sup_{B(x,h_j)}|Z_j|\le C_4 Z_j(x)\). Cauchy's derivative estimate
+on the half-disk gives \(|Z_j(\zeta)-Z_j(x)|<Z_j(x)/2\) for
+\(|\zeta-x|<c_2 h_j\) with a fixed \(c_2>0\). Applying this also
+at \(j+1\) gives the asserted lower bound on \(r_j\).
 
 Write \(F_j=64(4\log Z_j-\log Z_{j+1})\) on \(J\), using real
 logarithms. In the disk \(B(x,r_j)\), \(x\in J\), both logarithms
@@ -6543,9 +6559,10 @@ at that length gives the uniform gap.
 \end{proof}
 
 In particular \(r_j\ge c_J/(j+1)\) at all sufficiently large \(j\),
-with any \(c_J>0\), suffices. A gapless frequency in \(J\) would
-force \(\sum_j r_j<\infty\). Excluding this approach of complex
-zeros to the real segment remains open here.
+with any \(c_J>0\), suffices. The proved lower bound
+\(c_* /(1+M_j^2)\) is summable at the dyadic lengths. A gapless
+frequency in \(J\) would force \(\sum_j r_j<\infty\). Excluding
+this approach of complex zeros to the real segment remains open here.
 
 \subsection{A boundary divergence at the second threshold}
 
