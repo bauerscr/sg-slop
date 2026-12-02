@@ -167,6 +167,7 @@ def fourier_node(d, f, bands):
     tail = amplitude*amplitude*d/(2*PI*limit*(1-d))
     tail *= (d*(2*(Box(2)/limit).sqrt()+Box(1)/(2*limit))).exp()
     a = Q(amplitude.hi)/bands[-1][0]
+    assert 0 < a < 1
     assert a**9/(factorial(9)*(1-a/10)) < Q(1, SCALE)
     poly = [Q(0)]*SIZE
     for n in range(9):
@@ -201,7 +202,7 @@ def main():
     assert ((32*PI).sqrt()*Box(-16).exp()).hi < D(".0001")
     low = small_cells()
     print("0 < d <= 1/32, upper bound on the excess", low)
-    assert low < D(".060")
+    assert low < D(".05610")
     f, bands = fourier_data()
     nodes = [fourier_node(Box(j)/1024, f, bands) for j in range(32,257)]
     worst = D(0)
@@ -211,7 +212,7 @@ def main():
         chord = LAM*difference*difference
         worst = max(worst, (Box(max(left,right))+chord).hi)
     print("1/32 <= d <= 1/4, upper bound on the excess", worst)
-    assert worst < D(".072")
+    assert worst < D(".07070")
     assert ((Box(5)/4).log()*63/192).lo > D(".072")
     print("A square of side 1, 2, or 4 passes for every 0 < beta <= pi.")
 
