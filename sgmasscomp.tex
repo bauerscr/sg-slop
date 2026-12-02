@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Continuum sine-Gordon mass gaps at small frequency and near the free fermion point}}
+\hypersetup{pdftitle={Mass gaps for the continuum sine-Gordon model}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\E}{\mathbb E}
@@ -18,8 +18,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
-\title{Continuum sine-Gordon mass gaps at small frequency\\
-       and near the free fermion point}
+\title{Mass gaps for the continuum sine-Gordon model}
 \author{}
 \date{}
 \begin{document}
@@ -27,8 +26,8 @@
 
 \begin{abstract}
 We prove a mass gap for the symmetric mixing continuum sine-Gordon
-field for sufficiently small \(\beta>0\) and in a two-sided
-neighborhood of \(\beta=4\pi\). Three periodic partition-function
+field for sufficiently small \(\beta>0\), at \(\beta=2\pi\), and
+in a two-sided neighborhood of \(\beta=4\pi\). Three periodic partition-function
 inequalities at one physical length suffice. As \(\beta\downarrow0\)
 at activity \(1/(2\beta)\) the defects converge to those of a real
 Gaussian field of mass one, and the vacuum gap tends to one.
@@ -40,9 +39,10 @@ limits. For every \(0<\beta<4\pi\) we prove a bounded height
 covariance on \(L^2(\R^2)\) and the quadratic small-momentum
 screening law for the charge gas. On sufficiently wide cylinders
 every sector of nonzero spatial winding has a positive energy cost
-uniform in the width. At \(\beta=2\pi\) the height two-point
-function has positive mass. The full vacuum gap remains open in
-the intervening range.
+uniform in the width. Throughout this interval the vacuum gap equals
+the mass threshold of the height two-point function. At \(\beta=2\pi\)
+a charge identity and a vortex-pair estimate bound it below by
+\(c|z|^{2/3}\). Positivity at all intervening frequencies remains open.
 \end{abstract}
 
 \setcounter{tocdepth}{1}
@@ -136,9 +136,6 @@ Theorem~\ref{th:windinggap} also gives an energy separation of at
 least \(c_\beta |z|^{1/y_\beta}\) between the vacuum and all sectors
 of nonzero spatial winding on sufficiently wide periodic cylinders,
 for every \(0<\beta<4\pi\).
-At \(\beta=2\pi\), Theorem~\ref{th:selfdualheight} shows that
-the mass threshold in the plane height two-point function is at
-least \(c|z|^{2/3}\).
 
 The finite-size criteria use the \emph{full periodic trace} on a flat torus
 \(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
@@ -177,6 +174,21 @@ Corollary~\ref{cor:sixcriterion} proves the three-rectangle criterion
 from Theorem~\ref{th:fixed}. Theorem~\ref{th:onesquare} proves the
 single-square criterion. Below \(4\pi\), Proposition~\ref{pr:squarepressure}
 gives an equivalent test using the pressure of the neutral plane gas.
+
+\begin{theorem}[The height mass and the gap at the self-dual radius]
+\label{th:main-selfdual}
+For \(0<\beta<4\pi\) and \(z\ne0\), the centered real BW lift
+of Theorem~\ref{th:main-susceptibility} is the unique symmetric
+stationary mixing real lift. Its vacuum gap is the lower mass
+threshold of its height two-point function. At \(\beta=2\pi\)
+there is a constant \(c>0\), independent of \(z\), such that
+\[
+                      m_{\rm SG}(2\pi,z)\ge c|z|^{2/3}.
+\]
+\end{theorem}
+Theorem~\ref{th:selfdualheight} obtains the height mass from the
+signed-charge covariance at \(2\pi\). Theorem~\ref{th:selfdualvacuum}
+identifies it with the vacuum gap by a two-copy covariance inequality.
 
 For the full range \(0<\beta<8\pi\) and \(z\in\R\),
 Proposition~\ref{pr:fullplane} in Appendix~\ref{sec:full} constructs
@@ -2639,9 +2651,9 @@ close to zero. Thus a bounded height susceptibility is compatible
 with a zero OS gap. Estimate~\eqref{eq:stablecost} makes the three
 defects small for the auxiliary lattice. Inequality
 \eqref{eq:stableorder} transfers a variance to the target.
-A bound on the target defects, or exponential clustering for a
-dense set of its local OS vectors, is still needed between the
-small-\(\beta\) and free-fermion intervals.
+Section~\ref{sec:replicabound} shows that exponential decay of the
+height two-point function suffices for the target vacuum gap.
+Section~\ref{sec:selfdualheight} supplies this decay at \(2\pi\).
 
 \subsection{A positive charge test for the target traces}
 \label{sec:positivecharges}
@@ -3796,6 +3808,13 @@ Its large-distance asymptotic contradicts the displayed bound.
 This proves the support statement.
 \end{proof}
 
+The marked-pair identity is specific to this frequency. For example,
+take the four ordered positions \(0,1,2,3\), marking the first two.
+The two unmarked phases vanish. With \(t=2d\), the same electric
+sign sum would require
+\((4/3)^t+(3/4)^t-12^{-t}=2\). The left side is strictly increasing
+for \(t>0\) and equals two at \(t=1\).
+
 \subsection{From the height covariance to the vacuum gap}
 \label{sec:replicabound}
 
@@ -4016,7 +4035,13 @@ two proves \eqref{eq:replicabound}.
 \begin{theorem}[Vacuum gap at the self-dual radius]
 \label{th:selfdualvacuum}
 For \(0<\beta<4\pi\) the centered BW lift is mixing and its
-vacuum gap equals \(m_\varphi=\sqrt{\inf\operatorname{supp}\sigma}\).
+vacuum gap satisfies
+\[
+ m_{\rm SG}(\beta,z)=m_\varphi=\sqrt{\inf\operatorname{supp}\sigma}
+      =-\lim_{r\to\infty}r^{-1}\log h_{\rm ch}(r),
+\]
+where \(h_{\rm ch}\) is the positive off-diagonal density in
+\eqref{eq:chargemix}, written as a radial function.
 In particular there exists \(c>0\) such that, for every \(z\ne0\),
 \begin{equation}
                          m_{\rm SG}(2\pi,z)\ge c|z|^{2/3}.
@@ -4044,7 +4069,15 @@ near spatial momentum \(k=0\), by the spatial Fourier transform
 of the heat kernel (equivalently the weight
 \(e^{-|t|\sqrt{s+k^2}}/(2\sqrt{s+k^2})\)). Integrating in
 \(\sigma(ds)\) places OS spectral weight arbitrarily close to
-\(m_\varphi\) in that centered linear field vector. Finally apply
+\(m_\varphi\) in that centered linear field vector. For the last
+limit, the integral representation
+\(K_0(v)=\int_0^\infty e^{-v\cosh t}\,dt\) in
+\eqref{eq:chargemix} gives
+\(h_{\rm ch}(r)\le e^{-m_\varphi(r-1)}h_{\rm ch}(1)\) for \(r\ge1\).
+Every compact interval of positive \(\sigma\)-mass contributes a
+positive multiple of the kernel at its upper endpoint as a lower
+bound. Such endpoints can approach the bottom of the support,
+which gives the reverse exponential rate. Finally apply
 Theorem~\ref{th:selfdualheight}.
 \end{proof}
 
