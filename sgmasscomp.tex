@@ -6574,8 +6574,123 @@ at that length gives the uniform gap.
 In particular \(r_j\ge c_J/(j+1)\) at all sufficiently large \(j\),
 with any \(c_J>0\), suffices. The proved lower bound
 \(c_* /(1+M_j^2)\) is summable at the dyadic lengths. A gapless
-frequency in \(J\) would force \(\sum_j r_j<\infty\). Excluding
-this approach of complex zeros to the real segment remains open here.
+frequency in \(J\) would force \(\sum_j r_j<\infty\).
+
+\begin{proposition}[Pressure bounds on the distance to a trace zero]
+\label{pr:pressurezeros}
+Write \(p(x)=p_{x,1}\) and let \(\rho_M(x)\) be the distance from
+\(x\) to the complex zeros of \(Z(M;\cdot)\) in \(\mathcal B\).
+For \(M\ge2\), \([x-h,x+h]\subset K\Subset(0,4\pi)\), \(h>0\),
+and \(\Delta_h^2 f(x)=f(x+h)+f(x-h)-2f(x)\),
+\[
+ \rho_M(x)\ \ge\
+ \frac{h\log 2}{\log 2+\tfrac12\Delta_h^2\ell_M(x)}
+ \ \ge\ \frac{c_K h}{1+\log M+M^2\Delta_h^2 p(x)} .
+\]
+For almost every \(x\in(0,4\pi)\) this gives
+\(\rho_M(x)\ge c_x/(M\sqrt{1+\log M})\) for all sufficiently large \(M\).
+If \(M_\nu\to\infty\) and trace zeros \(\zeta_\nu\) satisfy
+\(\Re\zeta_\nu\to x\in(0,4\pi)\) and \(M_\nu^2|\Im\zeta_\nu|\to t<\infty\),
+then
+\[
+                   t\,[p'_+(x)-p'_-(x)]\ge\pi .
+\]
+In particular \(M_j^2r_j\to\infty\) if \(p\) is differentiable at
+every point of \(J\).
+\end{proposition}
+\begin{proof}
+Normalize the positive weights in \(\mathcal L_M(x)\) to a probability
+with expectation \(\E_{M,x}\). Then
+\(\mathcal L_M(x+w)/\mathcal L_M(x)=\E_{M,x}e^{wH_M}\).
+For \(s=(\ell_M(x+h)-\ell_M(x-h))/(2h)\), summing the exponential
+moments at \(h\) and \(-h\) gives
+\(\E_{M,x}e^{h|H_M-s|}\le 2\exp(\Delta_h^2\ell_M(x)/2)\).
+For \(|w|\le h\), Jensen's inequality for the power \(|w|/h\) gives
+\[
+  \big|\E_{M,x}e^{w(H_M-s)}-1\big|
+  \le \big(2e^{\Delta_h^2\ell_M(x)/2}\big)^{|w|/h}-1 .
+\]
+The right side is less than one inside the first stated radius.
+By \eqref{eq:stablepressure} and \eqref{eq:logsquareexcess},
+\(\ell_M=M^2p+O_K(1+\log M)\) on \(K\). Indeed the square excess at
+side one is bounded there by continuity of \(Z(1;\cdot)\) and
+\(p\ge0\). In particular \(p\) is convex as the limit of
+\(\ell_M/M^2\). This proves the second bound. The positive measure
+\(p''\) is locally finite. At almost every \(x\) its mass on
+\([x-h,x+h]\) is \(O_x(h)\) by the differentiation theorem for measures.
+Integrating the triangular kernel \((h-|u-x|)_+\) against \(p''\)
+gives \(\Delta_h^2p(x)=O_x(h^2)\). Take \(h=\sqrt{1+\log M}/M\).
+
+For the assertion about zeros put \(x_\nu=\Re\zeta_\nu\) and \(A_\nu=M_\nu^2\).
+Under \(\E_{M_\nu,x_\nu}\), the variables \(H_{M_\nu}/A_\nu\)
+concentrate in every open neighborhood of \([p'_-(x),p'_+(x)]\).
+Indeed, for \(u>p'_+(x)\) choose fixed \(h>0\) with
+\(p(x+h)-p(x)<hu\). The exponential Markov bound on the upper tail
+has logarithm at most
+\(\ell_{M_\nu}(x_\nu+h)-\ell_{M_\nu}(x_\nu)-h A_\nu u\),
+which is \(\le-c A_\nu\) for large \(\nu\) by the compact-uniform
+pressure bound. A negative tilt treats \(u<p'_-(x)\).
+Every subsequential weak limit is therefore supported on this interval.
+The zero gives \(\E_{M_\nu,x_\nu}\exp(i\Im\zeta_\nu H_{M_\nu})=0\).
+Along a subsequence \(A_\nu\Im\zeta_\nu\to\pm t\), tightness passes
+this equality to the characteristic function of the limit at \(\pm t\).
+If \(t(p'_+-p'_-)<\pi\), all the phases lie in an open semicircle and
+their average cannot vanish. Finally, boundedness of \(M_j^2r_j\)
+along a subsequence would supply such zeros at sides \(M_j\) or
+\(2M_j\), with bounded rescaled imaginary parts and a common real
+limit point in \(J\) after extraction.
+\end{proof}
+
+\begin{corollary}[A finite cumulant test for divergence]
+\label{cor:cumulantzeros}
+Let \(J\) be as in Proposition~\ref{pr:zerosquares}, let \(K\Subset(0,4\pi)\)
+be a compact interval containing \(J\) in its interior, and put
+\(A_j=M_j^2,\ b_j=j+1,\ N_j=\lceil A_j/b_j^2\rceil\).
+Write \(\kappa_{M,k}(x)=\ell_M^{(k)}(x)\) for the \(k\)-th cumulant
+of \(H_M\) under \(\E_{M,x}\).
+Suppose that for some \(B\ge1\) and all sufficiently large \(j\),
+\[
+  \sup_{x\in K}\frac{|\kappa_{M_j,k}(x)|}{k!}
+             \le A_j B^k b_j^{\,k-2},\qquad 2\le k\le N_j .
+\]
+Then \(r_j\ge 1/(8B(j+2))\) for all sufficiently large \(j\).
+\end{corollary}
+\begin{proof}
+Fix \(x\in J\), suppress the index \(j\), and set \(R=1/(4Bb)\).
+On \(|w|\le R\) put \(T(w)=\sum_{k=2}^N\kappa_{M,k}(x)w^k/k!\).
+Then \(|T(w)|\le A/(12b^2)\). Since \(\ell_M''\le2AB^2\) on \(K\),
+the Laplace bound at \(x+\Re w\) gives
+\[
+ \left|e^{-w\ell_M'(x)}
+       \frac{\mathcal L_M(x+w)}{\mathcal L_M(x)}\right|
+              \le e^{AB^2(\Re w)^2}\le e^{A/(16b^2)} .
+\]
+Multiply the expression inside the absolute value by \(e^{-T(w)}\)
+and subtract one. The resulting holomorphic function vanishes to
+order at least \(N+1\) at zero by the definition of the cumulants.
+Its supremum on the half-radius disk is at most
+\(2^{-N-1}(1+\exp(7A/(48b^2)))<1\) for all large \(j\), by the
+maximum principle after division by \(w^{N+1}\). Thus the trace is
+zero-free there. Applying this also at \(j+1\) gives the claim.
+\end{proof}
+
+Bounds at fixed cumulant orders and exponential smallness of real
+square defects alone allow summable radii. For example, fix
+\(x_*\in(a,b)\) and consider the square traces
+\(\widetilde Z(M;\zeta)=e^{M^2(\zeta-x_*)^2}+e^{-M}\).
+At real \(x\) these are positive Laplace transforms (a tilted
+Gaussian measure plus an atom). Their pressure is \((x-x_*)^2\)
+and their real square defects are between zero and \(4e^{-M}\),
+since \(e^{-2M-4M^2(x-x_*)^2}\le(e^{-M-M^2(x-x_*)^2})^2\).
+For each fixed \(k\) the \(k\)-th derivative of the excess
+\(\log(1+e^{-M-M^2(x-x_*)^2})\) is \(O_k(M^k e^{-M})\),
+by Cauchy's bound on disks of radius \(1/M\).
+Nevertheless the zeros with \(M^2(\zeta-x_*)^2=-M+i\pi\)
+have distance asymptotic to \(M^{-1/2}\) from \(J\).
+For the sine-Gordon traces, the almost-everywhere bound above is
+still summable at dyadic sizes. The required control at growing
+cumulant orders, or another estimate proving \(\sum_j r_j=\infty\),
+remains open.
 
 \subsection{A boundary divergence at the second threshold}
 
