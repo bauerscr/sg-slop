@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage[a4paper,margin=22mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={A finite-volume test for a continuum sine-Gordon mass gap}}
 \newcommand{\R}{\mathbb R}
@@ -312,11 +313,10 @@ Subtracting on a rectangle and its double proves exactly
                                                                \label{eq:compare}
 \end{equation}
 If both terms tend to zero one fixes a single coarse mesh and its
-\(M_a\) for all finer meshes. If the comparison also holds on one
-fixed normalization torus \(T_0\), the quantities
-\(\log Z_a(T)-(\vol/|T_0|)\log Z_a(T_0)\) differ between these
-cutoffs by at most \(2\delta(a)\vol\) wherever both comparisons
-apply. The mixing input must control the trace prefactor as well
+\(M_a\) for all finer meshes. One can fix a normalization torus
+\(T_0\) and set \(F_a(T)=\log Z_a(T)-(\vol/|T_0|)\log Z_a(T_0)\).
+Then \(|F_b(T)-F_a(T)|\le2\delta(a)\vol\) whenever the comparison
+holds at \(T\) and \(T_0\). The mixing input must control the trace prefactor as well
 as a correlation length.
 For example, if \(B_a\) is polynomially bounded in \(a^{-1}\),
 \(X_a=O(|g_a|^{-p})\), \(p\ge0\), and \(\delta(a)=O(a^s)\),
@@ -982,6 +982,7 @@ a neighborhood theorem. Extension throughout \(0<\beta<8\pi\) would
 require suitable reference estimates beyond that neighborhood.
 
 \begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
 \bibitem{MG} \emph{A mass-gap criterion from partition-function comparison},
   companion note \texttt{massgap.tex}, Sections 2--3.
 \bibitem{BW} R. Bauerschmidt and C. Webb,
