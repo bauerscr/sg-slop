@@ -2934,24 +2934,87 @@ therefore hit \(\pi\) or, for the opposite sign of the circuit,
 \(-\pi\). The union bound and \eqref{eq:levelshield} prove the claim.
 \end{proof}
 
-There is an exponential version for a long rectangle with grounded
-sides. At fixed mesh let \(G_{D,a}\) be the vertex covariance at
-unit angular variance under the free Dirichlet law. For nonnegative
-vertex weights \(v_a\) of sum one in \(D\), the same exploration
-and Gaussian translation give, for real \(t\),
+\begin{proposition}[Opposite height levels in the plane regulator]
+\label{pr:oppositelevels}
+Take two disjoint boxes containing nonnegative smooth tests \(v_+,v_-\)
+of integral one in their interiors. Fix \(u_+>u_-\) in \(\pi\mathbb Z\).
+In the first box let \(C_+\) be the event of a nearest-neighbor vertex
+circuit of heights at least \(u_+\) surrounding the test vertices.
+Define \(C_-\) in the second box with heights at most \(u_-\).
+Use the fixed-support plane lattice approximation from the proof of
+Proposition~\ref{pr:ident}, choosing the real representative by a
+unit average in the exterior of both boxes, taken modulo \(2\pi\)
+in \([-\pi,\pi)\). Write \(\limsup_{\rm reg}\) for the successive
+upper limits as the zero-winding free torus exhausts the plane,
+\(a\downarrow0\) at fixed interaction square \(Q\), and then
+\(Q\uparrow\R^2\), in that order. For \(0<\beta<4\pi\) one has
+\begin{equation}
+ \limsup_{\rm reg}\Pr(C_+\cap C_-)
+ \le \exp\!\left[-\frac{(u_+-u_-)^2}
+           {2\beta\|v_+-v_-\|_{\dot H^{-1}(\R^2)}^2}\right],
+                                                               \label{eq:oppositelevels}
+\end{equation}
+where \(\|f\|_{\dot H^{-1}}^2=(f,(-\Delta)^{-1}f)\).
+In particular, for parallel test strips of length \(\ell\), width
+\(w\), and transverse separation of order \(w\), one can take
+translated unit averages for which the upper bound at
+\(u_\pm=\pm\pi\) is \(\exp[-c\ell/(\beta w)]\) with \(c>0\)
+independent of \(\ell,w,\beta,z\).
+\end{proposition}
+\begin{proof}
+Condition on the exterior, which fixes the representative without
+restricting the real heights in the boxes. Reveal both box boundaries.
+From the first boundary explore through vertices of height \(<u_+\),
+revealing their neighbors and stopping each branch at heights
+\(\ge u_+\). In the second box reverse the inequalities. Every
+remaining component in the first box has boundary heights at least
+\(u_+\). Its conditional mean at each vertex is at least \(u_+\).
+Indeed, for constant boundary \(u_+\) the mean is \(u_+\) by
+reflection. Increasing the boundary values tilts this law by the
+exponential of a linear form with nonnegative coefficients, and the
+nearest-neighbor Gaussian bonds give the FKG lattice condition.
+The same argument bounds the remaining means in the second box
+from above by \(u_-\).
+
+On \(C_+\cap C_-\) no test vertex can have been reached through
+the respective strict sublevel or superlevel from the boundary.
+The exploration-measurable event that every test vertex is either
+unrevealed or stopped at the prescribed inequality thus contains
+\(C_+\cap C_-\). On this larger event the conditional mean of
+\(\theta_a(v_+-v_-)\) is at least \(u_+-u_-\).
+For \(t>0\), conditional Jensen bounds
+\(e^{t(u_+-u_-)}\Pr(C_+\cap C_-)\) by
+\(\E e^{t\theta_a(v_+-v_-)}\). The test has sum zero, so this last
+observable is independent of the representative. Gaussian domination
+\eqref{eq:subg} bounds it by the free exponential moment, uniformly
+in \(Q\). The free quadratic form converges to
+\(\beta\|v_+-v_-\|_{\dot H^{-1}}^2\) by the mean-zero Fourier
+formula. Optimizing \(t\) proves \eqref{eq:oppositelevels}.
+
+For the strips take \(v_+(x_1,x_2)=(\ell w)^{-1}
+v(x_1/\ell,x_2/w)\) with a fixed smooth unit average supported
+inside the unit square. Translate it by \(3w\) in the second
+coordinate to obtain \(v_-\). Their difference is the derivative
+in that coordinate of the integral of the translates along the
+segment. Consequently
+\(\|v_+-v_-\|_{\dot H^{-1}}\le 3w\|v_+\|_2
+=3\|v\|_2\sqrt{w/\ell}\), as claimed.
+\end{proof}
+
+There is also a one-circuit bound in this plane approximation.
+For \(u_+>0\) choose the exterior average against
+\(w_S(x)=S^{-2}w(x/S)\) with \(w\) a smooth, nonnegative unit
+average supported in \(1<|x|<2\). Denote its principal value by
+\(b_S\). In the limits \(\limsup_{\rm reg}\) followed by
+\(S\to\infty\), \(\E b_S^2\to0\) by \eqref{eq:macrophase} and
+boundedness of \(b_S\). The one-box exploration and conditional
+Jensen give \(u_+^2\Pr(C_+)\le\E\theta_a(v_+)^2\). Since
+\(\theta_a(v_+)=\theta_a(v_+-w_S)+b_S\), the triangle inequality
+in mean square and Theorem~\ref{th:stableloc} yield
 \[
- e^{tu}\Pr^0_{D,a}(E_u)
- \le \E^0_{D,a}e^{t\sum_x v_{a,x}\theta_x}
- \le \exp\!\left(\tfrac12\beta t^2(v_a,G_{D,a}v_a)\right).
+ \limsup_{S\to\infty}\limsup_{\rm reg}\Pr(C_+)
+          \le K^\theta_{\beta,z}\|v_+\|_2^2/u_+^2 .
 \]
-The last inequality follows by taking absolute values in the
-positive Gaussian charge expansion after translation. In a rectangle
-of width \(w\) and length \(\ell\ge w\), take equal weights on a
-central rectangle of side lengths \(\ell/2,w/2\). The transverse
-Dirichlet Poincaré inequality gives \(\|G_{D,a}\|\le C(w/a)^2\)
-and \(\sum_x v_{a,x}^2\le Ca^2/(\ell w)\) for \(a\le w/8\).
-Optimizing in \(t\) bounds the separation probability by
-\(\exp[-c u^2\ell/(\beta w)]\).
 
 The neutral covariance involves the level zero. In the same finite
 Dirichlet model there is the exact identity
@@ -2969,10 +3032,9 @@ used in Proposition~\ref{pr:replicabound}, so the signs of the
 resulting components are independent and fair. Already at fixed
 mesh a path can remain in \(0<\theta<\pi\) with positive probability.
 Consequently \eqref{eq:highcrossing} leaves the connectivity in this
-identity uncontrolled. The strip estimate also loses its rate when
-the grounded sides recede. A bound on the neutral plane covariance
-with a positive exponential rate independent of the infrared boundary
-is still needed.
+identity uncontrolled. Equation~\eqref{eq:oppositelevels} requires
+two circuits at distinct heights. A bound on the neutral plane
+covariance with a positive exponential rate is still needed.
 
 \section{A single square suffices for the mass-gap test}
 \label{sec:onesquare}
