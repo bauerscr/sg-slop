@@ -313,27 +313,11 @@ Define
 \end{align}
 Indeed \(a^{-2}g_a e^{-\beta G^{\rm nn}_{a,m_*}(0)/2}
 =z a^{-d_\beta}e^{-\beta C_a^{(m_*)}(0,0)/2}\). Here we set
-\(\varepsilon=a\) only to match the two one-vertex means. More explicitly,
-integrating the square-lattice symbol gives
-\(G^{\rm nn}_{a,m_*}(0)=2\mathbf K(4/(4+s))/(\pi(4+s))\), where
-\(s=a^2m_*^2\) and \(\mathbf K(k)=\int_0^{\pi/2}
-(1-k^2\sin^2 v)^{-1/2}dv\). Using
-\(\mathbf K(k)=\log(4/\sqrt{1-k^2})+o(1)\) as \(k\uparrow1\) and
-\(4\pi C_a^{(m_*)}(0,0)=-\gamma-\log s+o(1)\) gives
-\[
-       g_a=z\,a^{y_\beta}
-               (4\sqrt2\,e^{\gamma/2})^{d_\beta}(1+o(1)).
-\]
-The leading constant is independent of \(m_*\). This mass enters only
-in \eqref{eq:tuning}. The Gaussian energy in \eqref{eq:lattice} is
-massless. For any fixed plane mass \(m>0\), the same diagonal
-asymptotics give the common vertex normalization
-\[
- \lim_{a\downarrow0}a^{-2}g_a e^{-\beta G^{\rm nn}_{a,m}(0)/2}
- = z(me^{\gamma/2})^{d_\beta}
- = \lim_{\varepsilon\downarrow0}
-   z\varepsilon^{-d_\beta}e^{-\beta C_\varepsilon^{(m)}(0,0)/2}.
-\]
+\(\varepsilon=a\) only to match the two one-vertex means. The Gaussian energy in
+\eqref{eq:lattice} is massless. At fixed \(z\ne0\) we have
+\(\lvert g_a\rvert\asymp a^{y_\beta}\), since both diagonal
+covariances in \eqref{eq:tuning} equal
+\((2\pi)^{-1}\log(1/a)+O_{m_*}(1)\).
 
 \begin{proposition}
 Equation~\eqref{eq:lattice} is the trace of powers of positive
@@ -426,88 +410,6 @@ The thermal factors tend to
 \(\prod_{j\ge1}(1-e^{-2\pi tj})^{-2}\) since
 \(wb_j\gtrsim\min(j,w-j)\). This proves \eqref{eq:free}, including
 the common-mode trace and the normalization of the winding sum.
-
-\subsection{Comparison with the heat cutoff at fixed volume}
-
-\paragraph{Comparison on the plane.}
-Fix a bounded interaction square \(Q\) and \(0<\beta<6\pi\).
-For \(m>0\), let \(\langle\cdot\rangle^{\rm pl}_{a,m,Q}\) denote
-expectation in the Gaussian law on \(a\Z^2\) of covariance
-\((L+a^2m^2 I)^{-1}\), tilted by
-\(\exp(2g_a\sum_{x\in Q}\cos(\sqrt\beta\,h_x))\) and normalized.
-Here \((Lh)_x=\sum_{y\sim x}(h_x-h_y)\) and the covariance matrix
-uses counting measure.
-For real \(f\in C_c^\infty(\R^2)\) with \(\int f=0\), put
-\(h_a(f)=\sum_x h_x\int_{x+[-a/2,a/2)^2}f(u)\,du\).
-Writing \(B_{Q,m}(f)\) for the BW characteristic function at fixed
-support and mass after heat-cutoff removal, we have
-\begin{align}
- \lim_{a\downarrow0}\langle e^{ih_a(f)}\rangle^{\rm pl}_{a,m,Q}
- &= B_{Q,m}(f)
-  =\lim_{\varepsilon\downarrow0}
-    \langle e^{i\varphi(f)}\rangle_{
-                \mathrm{SG}(\beta,z\mid Q,m,\varepsilon)},\notag\\
- \lim_{a\downarrow0}\lim_{m\downarrow0}
-          \langle e^{ih_a(f)}\rangle^{\rm pl}_{a,m,Q}
- &=\lim_{m\downarrow0}B_{Q,m}(f). \label{eq:regulatorplane}
-\end{align}
-Real linear combinations give the joint law of any finite list of
-such tests. This fixed-support identity holds independently of the
-finite-size criterion.
-Splitting the two Gaussian covariances at the same positive heat
-time gives convergent short-distance kernels after \eqref{eq:tuning}.
-For \(4\pi\le\beta<6\pi\), the same neutral-pair scalar is removed
-from the exponent in the numerator and denominator of each
-normalized expectation.
-At fixed \(m\) the remaining smooth fields have the same continuum
-covariance. As \(m\downarrow0\), their increments converge and the
-common height modulo \(P_\beta\) becomes an independent uniform
-variable. This gives the second equality with the lattice mass
-removed first. Taking \(Q\uparrow\R^2\) last recovers the BW plane
-law on mean-zero tests.
-
-\paragraph{Comparison on the torus.}
-The corresponding continuum trace has the same common-height
-period and the same two winding sums as \eqref{eq:lattice}.
-Explicitly, let \(H_{T,\varepsilon}\) be the sum of an independent
-uniform height in \([0,P_\beta)\), a mean-zero torus Gaussian field
-of covariance \(e^{\varepsilon^2\Delta_T}(-\Delta_T)^{-1}\) on
-nonconstant modes, and the affine height
-\(P_\beta(k_0x_0/R+k_1x_1/S)\). The winding probabilities are
-proportional to \(e^{-P_\beta^2(Sk_0^2/R+Rk_1^2/S)/2}\).
-With the absolute free trace \(Z_{\rm G}(T;P_\beta)\) in
-\eqref{eq:free}, set
-\[
- Z^{\rm heat}_\varepsilon(T)=Z_{\rm G}(T;P_\beta)\,
-    \E\exp\!\left(2z\varepsilon^{-d_\beta}
-       \int_T\cos(\sqrt\beta\,H_{T,\varepsilon}(x))\,dx\right).
-\]
-For \(r=\mathrm{nn}(a)\) or \(r=\mathrm{heat}(\varepsilon)\),
-denote its trace divided by its own free
-trace by \(\Xi_{r,T}(z)=Z_{r,z}(T)/Z_{r,0}(T)\), and set
-\(I_{r,T}=\tfrac12(\log\Xi_{r,T})''(0)\), with derivatives in
-the activity. For \(0<\beta<4\pi\), the two normalized traces
-\(\Xi_{r,T}(z)\) have the same finite positive limit as the
-respective cutoffs are removed. For \(4\pi\le\beta<6\pi\),
-the two subtracted functions
-\(e^{-z^2 I_{r,T}}\Xi_{r,T}(z)\) have a common finite positive limit.
-The canonical defect retains the shape-dependent part of the
-quadratic coefficient. Thus on each fixed admissible
-rectangle and throughout \(0<\beta<6\pi\),
-\begin{equation}
- \lim_{a\downarrow0}\log\frac{Z_a(T)^4}{Z_a(2T)}
-   =\lim_{\varepsilon\downarrow0}
-        \log\frac{Z^{\rm heat}_\varepsilon(T)^4}
-                       {Z^{\rm heat}_\varepsilon(2T)}
-   = D_{\beta,z}(T). \label{eq:regulatortorus}
-\end{equation}
-Regulator-dependent bulk terms cancel because
-\(|2T|=4|T|\). Passing from these compact traces to a vacuum of
-the plane model also requires infrared control. When the finite-size
-criterion of Theorem~\ref{th:main-trace} holds, the local limit
-along dyadic periodic tori agrees with the BW law on mean-zero tests.
-For \(6\pi\le\beta<8\pi\), comparing periodic traces requires further
-neutral subtractions.
 
 \section{The three-rectangle reduction}
 \label{sec:reduction}
@@ -747,19 +649,128 @@ of Theorem~\ref{th:fixed}.
 \end{proof}
 
 \part{Equivalence of torus and free boundary limit}
+\section{Heat kernel and lattice regularizations at fixed volume}
+\label{sec:regularizations}
+
+For \(0<\beta<6\pi\), the lattice and heat kernel cutoffs give the same
+characteristic functional at fixed interaction support on the plane
+and the same partition-function defect on each fixed torus. Readers
+interested only in the periodic lattice limit and its correlation decay
+in Theorem~\ref{th:fixed} may skip this part.
+
+\paragraph{Vertex normalization.}
+Integrating the square-lattice symbol in \eqref{eq:tuning} gives
+\(G^{\rm nn}_{a,m_*}(0)=2\mathbf K(4/(4+s))/(\pi(4+s))\), where
+\(s=a^2m_*^2\) and \(\mathbf K(k)=\int_0^{\pi/2}
+(1-k^2\sin^2 v)^{-1/2}dv\). Using
+\(\mathbf K(k)=\log(4/\sqrt{1-k^2})+o(1)\) as \(k\uparrow1\) and
+\(4\pi C_a^{(m_*)}(0,0)=-\gamma-\log s+o(1)\) gives
+\[
+       g_a=z\,a^{y_\beta}
+               (4\sqrt2\,e^{\gamma/2})^{d_\beta}(1+o(1)).
+\]
+The leading constant is independent of \(m_*\). For any fixed
+plane mass \(m>0\), the same diagonal
+asymptotics give the common vertex normalization
+\[
+ \lim_{a\downarrow0}a^{-2}g_a e^{-\beta G^{\rm nn}_{a,m}(0)/2}
+ = z(me^{\gamma/2})^{d_\beta}
+ = \lim_{\varepsilon\downarrow0}
+   z\varepsilon^{-d_\beta}e^{-\beta C_\varepsilon^{(m)}(0,0)/2}.
+\]
+
+\paragraph{Comparison on the plane.}
+Fix a bounded interaction square \(Q\) and \(0<\beta<6\pi\).
+For \(m>0\), let \(\langle\cdot\rangle^{\rm pl}_{a,m,Q}\) denote
+expectation in the Gaussian law on \(a\Z^2\) of covariance
+\((L+a^2m^2 I)^{-1}\), tilted by
+\(\exp(2g_a\sum_{x\in Q}\cos(\sqrt\beta\,h_x))\) and normalized.
+Here \((Lh)_x=\sum_{y\sim x}(h_x-h_y)\) and the covariance matrix
+uses counting measure.
+For real \(f\in C_c^\infty(\R^2)\) with \(\int f=0\), put
+\(h_a(f)=\sum_x h_x\int_{x+[-a/2,a/2)^2}f(u)\,du\).
+Writing \(B_{Q,m}(f)\) for the BW characteristic function at fixed
+support and mass after heat-cutoff removal, we have
+\begin{align}
+ \lim_{a\downarrow0}\langle e^{ih_a(f)}\rangle^{\rm pl}_{a,m,Q}
+ &= B_{Q,m}(f)
+  =\lim_{\varepsilon\downarrow0}
+    \langle e^{i\varphi(f)}\rangle_{
+                \mathrm{SG}(\beta,z\mid Q,m,\varepsilon)},\notag\\
+ \lim_{a\downarrow0}\lim_{m\downarrow0}
+          \langle e^{ih_a(f)}\rangle^{\rm pl}_{a,m,Q}
+ &=\lim_{m\downarrow0}B_{Q,m}(f). \label{eq:regulatorplane}
+\end{align}
+Real linear combinations give the joint law of any finite list of
+such tests. This fixed-support identity holds independently of the
+finite-size criterion.
+Splitting the two Gaussian covariances at the same positive heat
+time gives convergent short-distance kernels after \eqref{eq:tuning}.
+For \(4\pi\le\beta<6\pi\), the same neutral-pair scalar is removed
+from the exponent in the numerator and denominator of each
+normalized expectation.
+At fixed \(m\) the remaining smooth fields have the same continuum
+covariance. As \(m\downarrow0\), their increments converge and the
+common height modulo \(P_\beta\) becomes an independent uniform
+variable. This gives the second equality with the lattice mass
+removed first. Taking \(Q\uparrow\R^2\) last recovers the BW plane
+law on mean-zero tests.
+
+\paragraph{Comparison on the torus.}
+The corresponding continuum trace has the same common-height
+period and the same two winding sums as \eqref{eq:lattice}.
+Explicitly, let \(H_{T,\varepsilon}\) be the sum of an independent
+uniform height in \([0,P_\beta)\), a mean-zero torus Gaussian field
+of covariance \(e^{\varepsilon^2\Delta_T}(-\Delta_T)^{-1}\) on
+nonconstant modes, and the affine height
+\(P_\beta(k_0x_0/R+k_1x_1/S)\). The winding probabilities are
+proportional to \(e^{-P_\beta^2(Sk_0^2/R+Rk_1^2/S)/2}\).
+With the absolute free trace \(Z_{\rm G}(T;P_\beta)\) in
+\eqref{eq:free}, set
+\[
+ Z^{\rm heat}_\varepsilon(T)=Z_{\rm G}(T;P_\beta)\,
+    \E\exp\!\left(2z\varepsilon^{-d_\beta}
+       \int_T\cos(\sqrt\beta\,H_{T,\varepsilon}(x))\,dx\right).
+\]
+For \(r=\mathrm{nn}(a)\) or \(r=\mathrm{heat}(\varepsilon)\),
+denote its trace divided by its own free
+trace by \(\Xi_{r,T}(z)=Z_{r,z}(T)/Z_{r,0}(T)\), and set
+\(I_{r,T}=\tfrac12(\log\Xi_{r,T})''(0)\), with derivatives in
+the activity. For \(0<\beta<4\pi\), the two normalized traces
+\(\Xi_{r,T}(z)\) have the same finite positive limit as the
+respective cutoffs are removed. For \(4\pi\le\beta<6\pi\),
+the two subtracted functions
+\(e^{-z^2 I_{r,T}}\Xi_{r,T}(z)\) have a common finite positive limit.
+The canonical defect retains the shape-dependent part of the
+quadratic coefficient. Thus on each fixed admissible
+rectangle and throughout \(0<\beta<6\pi\),
+\begin{equation}
+ \lim_{a\downarrow0}\log\frac{Z_a(T)^4}{Z_a(2T)}
+   =\lim_{\varepsilon\downarrow0}
+        \log\frac{Z^{\rm heat}_\varepsilon(T)^4}
+                       {Z^{\rm heat}_\varepsilon(2T)}
+   = D_{\beta,z}(T). \label{eq:regulatortorus}
+\end{equation}
+Regulator-dependent bulk terms cancel because
+\(|2T|=4|T|\). Passing from these compact traces to a vacuum of
+the plane model also requires infrared control. When the finite-size
+criterion of Theorem~\ref{th:main-trace} holds, the local limit
+along dyadic periodic tori agrees with the BW law on mean-zero tests.
+For \(6\pi\le\beta<8\pi\), comparing periodic traces requires further
+neutral subtractions.
+
 \section{Identification of the periodic plane state}
 \label{sec:identify}
 
-Section~\ref{sec:lattice} compares the lattice and heat cutoffs at fixed
-volume. Here we identify the two infinite-volume laws on mean-zero tests.
+Section~\ref{sec:regularizations} compares the cutoffs at fixed volume.
+Here we identify the two infinite-volume laws on mean-zero tests.
 On the periodic side we take the continuum limit on each lattice torus
 and then let the tori grow along dyadic sizes. In the free-boundary
 construction of Bauerschmidt--Webb the Gaussian field lives on the whole
 plane and the interaction is restricted to a square \(Q\). One removes
 the ultraviolet cutoff, then sends the Gaussian mass to zero, and finally
 takes \(Q\uparrow\R^2\). The identification gives the real BW field and
-its vacuum gap bound. Readers interested only in the periodic limit and
-its correlation decay in Theorem~\ref{th:fixed} may skip this part.
+its vacuum gap bound.
 
 Fix \(0<\beta<6\pi\), \(z\ne0\) and a length \(M\) at which the
 three lattice defects satisfy \eqref{eq:test} on fine meshes.
