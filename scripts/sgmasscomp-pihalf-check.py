@@ -2,7 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction as Q
-from math import ceil, comb, factorial
+from math import ceil, comb, factorial, floor
 
 
 def exp_bounds(x):
@@ -71,7 +71,7 @@ def band_data(pi_lo, pi_hi, gamma_lo):
                        for r, mult in shells.items() if r < right)
         rank = 5 * 2**i
         assert variance >= rank * (high - low)
-        lower = (10**6 * c_lo * variance).__floor__()
+        lower = floor(10**6 * c_lo * variance)
         bands.append((rank, Q(lower, 10**6)))
     return amplitude, bands
 
@@ -108,9 +108,10 @@ def haar_bound(amplitude, bands):
 if __name__ == "__main__":
     amplitude, bands = band_data(*constants())
     bound = haar_bound(amplitude, bands)
-    assert bound < 37420 * SCALE
-    assert Q("3.389") * 37420 < exp_bounds(Q("11.706") + Q(".212")/4 - Q(".0081"))[0]
-    assert exp_bounds(Q(".212"))[1] < Q(5, 4)
+    assert bound == 373887114943563586619
+    assert bound < 37389 * SCALE
+    assert Q("3.389") * 37389 < exp_bounds(Q("11.706") + Q(".208")/4 - Q(".0081"))[0]
+    assert exp_bounds(Q(".208"))[1] < Q(5, 4)
     print("Band variance lower bounds in millionths:", [int(10**6*v) for _, v in bands])
     print("Upper bound for the Haar integral:", Q(bound, SCALE))
-    print("Square defect < 0.212 < log(5/4)")
+    print("Square defect < 0.208 < log(5/4)")
