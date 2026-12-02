@@ -1353,8 +1353,10 @@ multipliers have the extra factor \(e^{ipx}-e^{ipo}\) at zero and
 exponential damping at large momentum. The variance at \(o\) diverges
 while its covariances with fixed increments stay bounded.
 The Gaussian characteristic function therefore leaves an independent
-uniform phase there, as in the massless lattice law. At fixed \(m>0\)
-the smooth massive fields converge by the same Fourier comparison.
+uniform phase there. Taking \(m\downarrow0\) first at fixed lattice
+spacing gives the same uniform phase, independent of the lattice
+increments. At fixed \(m>0\) the smooth massive fields converge by
+the same Fourier comparison.
 The absolute short-series bound and dominated convergence for the
 remaining expectation give both limits in \eqref{eq:regulatorplane}.
 
@@ -1965,10 +1967,9 @@ and in the plane use the tail estimates. These arguments include
 the lattice coincidences.
 
 In the recursion \eqref{eq:shortrec}, when a child is a neutral pair,
-add the two terms obtained by attaching
-at either one of its opposite charges \emph{before} taking absolute
-values. This replaces
-the connecting heat kernel by \(\delta_r p_s^a\), and by
+sum the two attachments to its opposite charges \emph{before}
+taking absolute values. This replaces the connecting heat kernel by
+\(\delta_r p_s^a\), and by
 \(\delta_r\delta_{r'}p_s^a\) if both children are neutral pairs.
 Integrate the relative translation of the children first, keeping
 their internal displacements fixed. The resulting \(L^1\) bounds
@@ -1981,12 +1982,10 @@ the remaining scale integral is bounded by
  \le\frac{\ell_t^{\,2(n-1)-nd}}{n(1-d/2)-1}.
 \]
 The denominator is bounded below by \(c_J n\) since
-\(\max J<3/2\). The sum of
-\(|B|^{|B|-2}|C|^{|C|-2}|B||C|\) over unordered splits equals
-\((n-1)n^{n-2}\), by cutting a distinguished edge of a labelled
-tree. Induction with constants \(K_0^n K_1^{n-1}\), increasing
-\(K_1\) once to absorb the attachment and scale constants, proves
-\eqref{eq:tree} for all \(n\ge4\). All constants in the short-kernel
+\(\max J<3/2\). The labelled-tree count and induction in the proof
+of Lemma~\ref{lem:smallshort}, starting with the weighted pair and
+the three-point bound just proved, give \eqref{eq:tree} for all
+\(n\ge4\). All constants in the short-kernel
 proof can be taken uniformly down to \(d=0\), since the single-charge
 calibration and the pair and tree bounds have that property.
 
