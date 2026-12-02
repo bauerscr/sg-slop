@@ -2638,10 +2638,10 @@ coefficients. In fact every mixed moment \(\E X^p\overline X^q\)
 is an integral of nonnegative Gaussian charge weights, and the
 expansion converges absolutely by the exponential moments.
 Taylor's formula at zero gives, uniformly in the angle \(s\),
-\[
+\begin{equation}
   |\log w_\lambda(s)-2c\lambda\cos s|\le C\lambda^2
-                \qquad(0\le\lambda\le\lambda_0).             \label{eq:stableweight}\tag{*}
-\]
+                \qquad(0\le\lambda\le\lambda_0).             \label{eq:stableweight}
+\end{equation}
 Here \(c,C,\lambda_0\) depend on the fixed cell law and \(v\).
 
 Let \(g_b'\) be \eqref{eq:tuning} at mesh \(b\) and parameters
@@ -2794,6 +2794,103 @@ defects small for the auxiliary lattice. Inequality
 A bound on the target defects, or exponential clustering for a
 dense set of its local OS vectors, is still needed between the
 small-\(\beta\) and free-fermion intervals.
+
+\subsection{A positive charge test for the target traces}
+\label{sec:positivecharges}
+
+There is a direct finite-integral test on the target side of this
+comparison. Put \(d=d_\beta<1,\ y=2-d\), \(T=T_u(1)\),
+\(x=|z|M^y\). With the prime form, \(v\) and \(Q_T\) of
+Section~\ref{sec:charges} and the winding characteristic
+of \eqref{eq:pair}, define \(a_0(T)=1\) and
+\[
+ a_n(T)=\frac{b_*^{2dn}}{(n!)^2}
+ \int_{T^{2n}} Q_T^d\,e^{2\pi d(\Im v)^2/t}W_{\beta,T}(Sv)
+                           \,d\mathbf x\,d\mathbf y,\qquad
+ \Xi_T(x)=\sum_{n\ge0}a_n(T)x^{2n}.
+\]
+The Gaussian calculation in Proposition~\ref{pr:separated} at
+general \(d\) gives this formula before the positions are integrated.
+Poisson summation in the two windings gives \(0<W_{\beta,T}\le1\).
+In particular \(a_n(T)>0\). Below the first threshold the quadratic
+subtraction in Proposition~\ref{pr:entire} is itself integrable.
+Restoring it gives the unrenormalized coefficients above by the
+all-orders convergence in that proposition. Dilation then gives
+\begin{equation}
+ D_{\beta,z}(T_u(M))=
+ 3\log Z_{\rm G}(T;P_\beta)
+       +4\log\Xi_T(x)-\log\Xi_T(2^y x).
+ \label{eq:stablepositive}
+\end{equation}
+In particular only the three unit shapes enter the charge integrals.
+
+\begin{proposition}[A finite upper bound for a target defect]
+\label{pr:stablepositive}
+For the three even theta characteristics \(j\), put
+\[
+ K_j(r)=\frac{\theta_j(r/S)}{\theta_j(0)E_T(r)},\qquad
+ h_t=\min_{v\bmod(\Z+\tau\Z)}
+ e^{-2\pi(\Im v)^2/t}\sum_j|\theta_j(v)/\theta_j(0)|^2,\qquad
+ B=b_*^{2d}|T|\max_j\int_T|K_j(r)|^{2d}\,dr .
+\]
+Then \(h_t>0,\ B<\infty\). Write \(\alpha=\min(1,2-2d)\) and
+\(P_N(x)=\sum_{n=0}^N a_n(T)x^{2n}\). For \(x\ge0\) and
+\(Bx^2<(N+2)^\alpha\), set
+\[
+ R_N(x)=\frac{3h_t^{-d}(Bx^2)^{N+1}}
+ {((N+1)!)^\alpha[1-Bx^2/(N+2)^\alpha]} .
+\]
+For any \(m\ge0\) the right-hand side of \eqref{eq:stablepositive}
+is bounded above by
+\[
+     3\log Z_{\rm G}(T;P_\beta)+4\log(P_N(x)+R_N(x))
+                        -\log P_m(2^y x).
+\]
+The infimum of these bounds over admissible \(N,m\) equals the
+actual defect at \(x\).
+\end{proposition}
+\begin{proof}
+The expression minimized in \(h_t\) is continuous and periodic by
+theta quasiperiodicity. The even theta functions have their zeros
+at distinct half-periods by the Jacobi product, so the minimum is
+positive. The only pole of each kernel on the torus is simple and
+\(2d<2\). The elliptic Cauchy identity from Section~\ref{sec:charges}
+and \((\sum_j u_j)^d\le\sum_j u_j^d\) for \(u_j\ge0\) give
+\[
+ Q_T^d e^{2\pi d(\Im v)^2/t}
+            \le h_t^{-d}\sum_j|\det[K_j(x_i-y_l)]_{i,l=1}^n|^{2d}.
+\]
+For each determinant the permutation expansion bounds its \(2d\)-th
+power by \((n!)^{\max(2d-1,0)}\) times the sum over permutations
+of the products of \(|K_j|^{2d}\). Every product integrates to
+\((|T|\int_T|K_j|^{2d})^n\). Dividing by \((n!)^2\) thus gives
+\(a_n(T)\le3h_t^{-d}B^n/(n!)^\alpha\) for \(n\ge1\).
+The ratio of consecutive terms of this majorant beyond \(N+1\)
+is at most \(Bx^2/(N+2)^\alpha\). Summing the tail bounds the
+numerator in \eqref{eq:stablepositive}, and positivity bounds the
+denominator from below. Both bounds converge at every fixed \(x\).
+\end{proof}
+
+One sufficient large-particle estimate can also be stated without
+a bulk pressure. Set \(b_n(T)=\sum_{k_1+\cdots+k_4=n}
+a_{k_1}(T)\cdots a_{k_4}(T)\), with \(k_i\ge0\). If at a given
+\(\beta\) each of the three shapes satisfies
+\begin{equation}
+   \liminf_{n\to\infty}\frac{2^{2yn}a_n(T)}{b_n(T)}
+             > e^{-\delta_0} Z_{\rm G}(T;P_\beta)^3,         \label{eq:canonicalratio}
+\end{equation}
+then the BW real vacuum has a positive mass gap at that \(\beta\).
+Indeed \(\Xi_T(2^y x)/\Xi_T(x)^4\) is the average of these ratios
+with probability weights \(b_n(T)x^{2n}/\Xi_T(x)^4\).
+Every fixed finite set of indices has vanishing weight as
+\(x\to\infty\), since all coefficients are positive. Thus
+\eqref{eq:canonicalratio} implies the strict test for all three
+shapes at a common finite \(x\); apply Corollary~\ref{cor:sixcriterion}.
+The absolute tail estimate certifies a finite computation at any
+chosen \(x\). It gives no lower bound of the size in
+\eqref{eq:canonicalratio}. Establishing either the three finite
+inequalities or this ratio estimate at the intervening couplings
+remains open.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
