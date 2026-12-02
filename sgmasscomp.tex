@@ -951,11 +951,11 @@ trace and the plane observables, respectively.
 \section{Summing the renormalized finite-volume expansion}
 \label{sec:allorders}
 
-In the rest of the proof restrict \(d=d_\beta=\beta/(4\pi)\) to
-\(J=[7/8,9/8]\). The upper endpoint is strictly below \(4/3\).
-This allows a shorter short-distance estimate than the one needed
-up to \(6\pi\) in Bauerschmidt--Bodineau and Bauerschmidt--Hofstetter
-\cite{BB,BH}. We use their heat-kernel expansion. The estimates below
+In this section \(d=d_\beta=\beta/(4\pi)\) ranges over any compact
+interval \(J\subset(0,3/2)\). We use the heat-kernel expansion of
+Bauerschmidt--Bodineau and Bauerschmidt--Hofstetter \cite{BB,BH}.
+Treating the three-charge cumulant explicitly reaches the second
+collapse threshold from below. The estimates below
 include its additive constant, the global windings, and the dependence
 on \(d\). Write \(dx=a^2\sum_x\) at mesh \(a\).
 
@@ -1008,6 +1008,8 @@ of the root. The same holds for
 lattice coincidence as zero. On the plane the convergence holds on
 compact sets. In all these statements the limit uses the continuum
 heat kernel and the BW vertex normalization.
+The bounds for the short kernels are uniform also for
+\(0<d\le d_+<3/2\).
 \end{lemma}
 
 \begin{proof}
@@ -1030,8 +1032,16 @@ Periodize the plane kernel and its differences on the two periods,
 using \(|\nabla_a^j p_v^{a,\infty}(x)|
 \le C_{j,N}\ell_v^{-2-j}(1+|x|/\ell_v)^{-N}\).
 The zero-image diagonal is \((4\pi v)^{-1}+O(a^2/v^2)\) for
-\(v\ge a^2\). Integration below \((a+|r|)^2\) uses the tail estimate,
-and integration above it uses \(p_v^{a,\infty}(r)\le p_v^{a,\infty}(0)\).
+\(v\ge a^2\). Integration below \((a+|r|)^2\) uses the tail estimate.
+Above that time, replacing \(p_v^{a,\infty}(r)\) by its diagonal costs
+\(O(1)\) in the integral by the first difference bound. In particular
+the logarithmic upper bound for \(C_s^a(r)\) also holds as an equality
+up to \(O(1)\). Integrating the heat-kernel first difference gives, for
+any fixed \(N\),
+\[
+ |\nabla_a C_s^a(r)|\le \frac{C_N}{a+|r|}
+                            (1+|r|/\ell_s)^{-N}.
+\]
 In particular \(C_s^a(0)=(2\pi)^{-1}\log(\ell_s/a)+O(1)\).
 All image bounds are uniform at the stated shortest side.
 At each fixed \(s>0\), \(b_s^a\) tends to the corresponding BW
@@ -1076,6 +1086,43 @@ the two orders canceling the factor \(1/2\)
 has modulus at most one by covariance positivity. Direct Gaussian
 integration gives the stated two-point kernel.
 
+For three insertions put \(g_{ij}=e^{-\beta\sigma_i\sigma_j C_s^a(x_i-x_j)}\).
+In units of \((b_s^a)^3\) the third cumulant is
+\(g_{12}g_{13}g_{23}-g_{12}-g_{13}-g_{23}+2\).
+For equal signs expand in \(g_{ij}-1\). Each term contains a
+spanning tree, and the third edge, if present, has modulus at most
+one. Its rooted integral is \(O(\ell_s^4)\). For mixed signs place
+the odd charge at the origin and write \(r,v\) for the other two
+positions, interchanging them so that \(|r|\le |v|\). Set
+\[
+ A=e^{\beta C_s^a(r)},\qquad B=e^{\beta C_s^a(v)},\qquad
+ D=e^{-\beta C_s^a(v-r)} .
+\]
+The cumulant in these units is exactly
+\((A-1)(BD-1)+(B-1)(D-1)\). The second term has rooted norm at
+most \(C\int (a+|v|)^2(B-1)\,dv=O(\ell_s^4)\), by the logarithmic
+and tail bounds. For \(|v|/4\le|r|\le|v|\), the matching logarithmic
+bounds and \(|v-r|\le2|v|\) give \(BD\le C\). Integrate first in
+\(v\), at cost \(C(a+|r|)^2\), to bound the first term in the same
+way. For \(|r|<|v|/4\) the gradient estimate along a shortest
+coordinate path gives
+\[
+ |BD-1|\le C_N\frac{|r|}{a+|v|}(1+|v|/\ell_s)^{-N}.
+\]
+Integration in \(v\) costs \(C\ell_s |r|\). Now
+\(\int |r|(A-1)\,dr\le C\ell_s^3\) for \(d<3/2\), by the weighted
+pair estimate and the tail. These bounds prove \eqref{eq:tree} at
+\(n=3\). Translation invariance makes the choice of anchor immaterial.
+They also give convergence in the rooted norm at fixed \(s>0\).
+In the last region, \(|r|\le\rho\) contributes at most
+\(C_s\rho^{3-2\max J}\) for \(a\le\rho\). The comparable region with
+\(|r|\le\rho\) contributes at most \(C_s\rho^{4-2\max J}\).
+For the second term first exclude \(|v|\le\rho\) with the latter
+bound. Its kernel is then bounded on compact sets, including at the
+same-sign diagonal. Off the diagonals use heat-kernel convergence,
+and in the plane use the tail estimates. These arguments include
+the lattice coincidences.
+
 When a child is a neutral pair, add the two terms obtained by attaching
 at either one of its opposite charges \emph{before} taking absolute
 values. This replaces
@@ -1085,25 +1132,27 @@ Integrate the relative translation of the children first, keeping
 their internal displacements fixed. The resulting \(L^1\) bounds
 give exactly one factor \(w_s\) for each exceptional child. We can
 therefore use the anchored bound of degree \(2(j-1)-jd\) for every
-child of size \(j\), with the weighted bound at \(j=2\). For \(n\ge3\)
+child of size \(j\), with the weighted bound at \(j=2\). For \(n\ge4\)
 the remaining scale integral is bounded by
 \[
  \int_0^t(a^2+s)^{n(1-d/2)-2}ds
  \le\frac{\ell_t^{\,2(n-1)-nd}}{n(1-d/2)-1}.
 \]
 The denominator is bounded below by \(c_J n\) since
-\(\max J<4/3\). The sum of
+\(\max J<3/2\). The sum of
 \(|B|^{|B|-2}|C|^{|C|-2}|B||C|\) over unordered splits equals
 \((n-1)n^{n-2}\), by cutting a distinguished edge of a labelled
 tree. Induction with constants \(K_0^n K_1^{n-1}\), increasing
 \(K_1\) once to absorb the attachment and scale constants, proves
-\eqref{eq:tree}. This argument also covers \(n=3,4\).
+\eqref{eq:tree} for all \(n\ge4\). All constants in the short-kernel
+proof can be taken uniformly down to \(d=0\), since the single-charge
+calibration and the pair and tree bounds have that property.
 
 For convergence, start with the one- and two-point formulas. On a
 ball of radius \(\rho\) at fixed positive \(s\), the weighted neutral
 integral is \(O_s(\rho^{3-2\max J})\) for \(a\le\rho\), with zero
 diagonal contribution. Away from the ball use uniform convergence of
-the heat kernels. The part of \eqref{eq:shortrec} with
+the heat kernels. For \(n\ge4\) the part of \eqref{eq:shortrec} with
 \(s<\delta\) has limiting upper bound in norm
 \(C_n\delta^{n(1-\max J/2)-1}\). For \(s\ge\delta\), regular
 children converge in anchored \(L^1\) by induction. Remove a
@@ -1380,7 +1429,10 @@ theorem for characteristic functions gives joint weak convergence.
 \section{Identification of the periodic plane state}
 \label{sec:identify}
 
-Fix a parameter in Corollary~\ref{cor:periodicproof}.
+Fix \(0<\beta<6\pi,\ z\ne0\) and a length \(M\) at which
+\eqref{eq:test} holds. The proof of Corollary~\ref{cor:periodicproof}
+after the finite-size test gives the periodic continuum plane limit
+at any such parameter.
 We identify its mean-zero characteristic functional with BW,
 Theorem~1.6. A half-period shift permits \(z>0\). All estimates on
 enlarging squares below are uniform in sufficiently small \(a\).
@@ -1627,9 +1679,9 @@ signs of \(\lambda\).
 
 \begin{proposition}
 \label{pr:ident}
-The periodic continuum plane limit of Corollary~\ref{cor:periodicproof}
-has the characteristic functional of BW, Theorem~1.6, on all
-mean-zero compactly supported smooth tests.
+Under the finite-size hypothesis of this section, the periodic
+continuum plane limit has the characteristic functional of BW,
+Theorem~1.6, on all mean-zero compactly supported smooth tests.
 \end{proposition}
 \begin{proof}
 First record the fixed-volume comparison of regulators on the plane.
