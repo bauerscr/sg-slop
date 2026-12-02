@@ -34,13 +34,15 @@
 
 \begin{abstract}
 We prove a mass gap for the symmetric mixing continuum sine-Gordon
-field for \(0<\beta\le\pi\), at \(\beta=2\pi\), and in a neighborhood
+field for \(0<\beta\le3\pi/2\), at \(\beta=2\pi\), and in a neighborhood
 of \(4\pi\). Three periodic partition-function
 inequalities at one physical length suffice. As \(\beta\downarrow0\)
 at activity \(1/(2\beta)\) the defects converge to those of a real
 Gaussian field of mass one, and the vacuum gap tends to one.
 At \(\beta=\pi/2\) a Gaussian comparison on one square gives
 \(m_{\rm SG}\ge (|z|/5)^{8/15}/8\).
+For \(\pi\le\beta\le3\pi/2\), one of three rectangles of aspect
+ratio two passes a finite-size test.
 At \(4\pi\) the limiting defects equal those of a parity-projected
 Dirac determinant. The finite-size criterion applies throughout
 \(0<\beta<6\pi\). On the full interval \(0<\beta<8\pi\) we obtain
@@ -90,14 +92,17 @@ theory, let \(H_{\beta,z}\) be the Osterwalder--Schrader (OS)
 Hamiltonian, \(\Omega\) its vacuum vector, and
 \(m_{\rm SG}(\beta,z)=\inf\spec(H_{\beta,z}|_{\Omega^\perp})\).
 
-\begin{theorem}[Mass gap for \(0<\beta\le\pi\)]
+\begin{theorem}[Mass gap for \(0<\beta\le3\pi/2\)]
 \label{th:main-smallgap}
-For every \(0<\beta\le\pi\) and \(z\ne0\), the BW plane law on
+For every \(0<\beta\le3\pi/2\) and \(z\ne0\), the BW plane law on
 mean-zero tests has a unique symmetric, translation-invariant, mixing
 real lift. Writing \(\gamma\) for Euler's constant, its vacuum gap satisfies
 \[
- m_{\rm SG}(\beta,z)\ge
-       \frac{(2\beta e^{\gamma d_\beta/2}|z|)^{1/y_\beta}}{144}.
+ m_{\rm SG}(\beta,z)\ge (2\beta e^{\gamma d_\beta/2}|z|)^{1/y_\beta}
+ \begin{cases}
+  1/144, & 0<\beta\le\pi,\\
+  1/264, & \pi<\beta\le3\pi/2.
+ \end{cases}
 \]
 There is a \(\beta_{\rm s}>0\) such that for \(0<\beta<\beta_{\rm s}\)
 \[
@@ -121,6 +126,8 @@ Theorem~\ref{th:pihalf} proves the bound near \(\pi/2\) by testing
 a square at activity \(5\). Theorem~\ref{th:quarterrange} proves the
 bound on the entire interval \(0<\beta\le\pi\) by comparing the
 unit-square trace with a Gaussian lower bound on the square of side eight.
+Theorem~\ref{th:rectanglerange} proves the bound from \(\pi\) to
+\(3\pi/2\) by applying Corollary~\ref{cor:aspecttwo} to an aspect-ratio-two torus.
 
 \begin{theorem}[Mass gap near the free fermion point]
 \label{th:main-neargap}
@@ -133,14 +140,20 @@ reflection positive, and its vacuum gap satisfies
  m_{\rm SG}(\beta,z)\ge
       \frac{4\pi e^{-\gamma/2}\log 2}{40}\,|z|^{1/y_\beta},
 \]
-where \(\gamma\) is Euler's constant. At \(\beta=4\pi\) the extension
+where \(\gamma\) is Euler's constant. On the explicit interval
+\(|\beta-4\pi|\le3.6\,10^{-7}\) the same lift exists and satisfies
+\[
+ m_{\rm SG}(\beta,z)\ge\frac{4\pi e^{-\gamma/2}}{320}|z|^{1/y_\beta}.
+\]
+At \(\beta=4\pi\) the extension
 is the BMW real field \cite[Theorem~1.12]{BMW}.
 \end{theorem}
 
 The proof of Theorem~\ref{th:neargap} uses the projected Dirac trace
 at mass \(4\pi e^{-\gamma/2}z\) and continuity of the finite-size
 defects in \(\beta\). Proposition~\ref{pr:etaradius} gives the
-explicit choice \(\eta=3.3\,10^{-10}\).
+explicit choice \(\eta=3.3\,10^{-10}\) for the first bound.
+The single-rectangle estimate \eqref{eq:endpointrectangle} gives the second bound.
 
 \begin{theorem}[Height susceptibility and the vacuum gap below \(4\pi\)]
 \label{th:main-susceptibility}
@@ -232,7 +245,9 @@ is the total particle intensity. Proposition~\ref{pr:magneticdipoles}
 identifies the vacuum mass in a correlation of two magnetic dipoles.
 For \(0<\beta\le\pi\), inequality~\eqref{eq:quartermagnetic} bounds
 this response at large separation by the single-pair expectation
-raised to the positive power \(\beta/(384\pi)\).
+raised to the positive power \(\beta/(384\pi)\). For
+\(\pi\le\beta\le3\pi/2\), \eqref{eq:rectanglemagnetic} gives this comparison
+with exponent \(\beta/(768\pi)\).
 
 \begin{theorem}[Mass gap at the self-dual radius]
 \label{th:main-selfdual}
@@ -279,12 +294,14 @@ symmetric stationary mixing real lift, with \(m_{\rm SG}(\beta,z)\ge
                     D_{\beta,z}(T(M,M))<\log(5/4)
 \]
 at some \(M>0\) also gives such a lift, with \(m_{\rm SG}(\beta,z)\ge
-1/(8M)\).
+1/(8M)\). The rectangle test \(D_{\beta,z}(T(2M,M))<\log(1+\sqrt{2/5})\)
+gives the same conclusion with \(m_{\rm SG}(\beta,z)\ge1/(16M)\).
 \end{theorem}
 
 Corollary~\ref{cor:sixcriterion} proves the three-rectangle criterion.
 The \hyperlink{proof:main-trace-square}{paragraph following its proof}
-applies Theorem~\ref{th:onesquare} to obtain the single-square bound.
+applies Theorem~\ref{th:onesquare} and Corollary~\ref{cor:aspecttwo}
+to obtain the single-square and single-rectangle bounds.
 
 For \(0<\beta<4\pi\), a passing square of side \(M\) gives
 \(\gamma_0(S)\ge1/(8M)\) for every \(S\ge64M\). Conversely,
@@ -675,6 +692,29 @@ Since \(64\cdot5\cdot10^{-6}<e^{-8}\), this gives a physical
 decay rate at least \(1/(8M)\) on these cylinders. The last assertion follows by taking the identified plane limit of
 the cylinder correlation bound and applying the OS spectral argument
 of Theorem~\ref{th:fixed}.
+\end{proof}
+
+\begin{corollary}[A rectangle of aspect ratio two]
+\label{cor:aspecttwo}
+Suppose that at some \(M>0\) the continuum defect satisfies
+\[
+ D_{\beta,z}(T(2M,M))<\delta_2,\qquad
+ \delta_2=\log(1+\sqrt{2/5}).
+\]
+Then the hypotheses and conclusions of Theorem~\ref{th:onesquare}
+hold at length \(2M\). In particular the plane gap, under the same
+identification, is at least \(1/(16M)\).
+\end{corollary}
+\begin{proof}
+Put \(m=M/a\). On all sufficiently fine nested meshes,
+\(q(4m,m)\le 2p(2m,m)+q(4m,m)=\Delta(2m,m)<\delta_2\).
+Doubling the spatial propagation length in the purity inequality of
+Theorem~\ref{th:onesquare} gives
+\[
+ 1-e^{-q(4m,2m)}\le\tfrac12(e^{q(4m,m)}-1)^2<1/5.
+\]
+Rotation gives \(q(4m,2m)=2L(2m,4m)-L(4m,4m)<\log(5/4)\).
+This is the directional hypothesis of that theorem at \(2M\).
 \end{proof}
 
 \part{Equivalence of torus and free boundary limit}
@@ -1198,7 +1238,7 @@ at every \(z\ne0\). Rescaling time in its OS semigroup yields
    \label{eq:gapscaling}
 \end{equation}
 
-\part{Mass gap for \texorpdfstring{\(0<\beta\le\pi\)}{0 < beta <= pi}}
+\part{Mass gap for \texorpdfstring{\(0<\beta\le3\pi/2\)}{0 < beta <= 3 pi/2}}
 \section{The small-frequency Gaussian limit}
 \label{sec:small}
 
@@ -1657,7 +1697,7 @@ multiplies the gap by \((2\beta|z|)^{1/y_\beta}\) at activity \(z\).
 
 This proves the small-frequency assertions of Theorem~\ref{th:main-smallgap}.
 
-\section{Square tests up to \texorpdfstring{\(\beta=\pi\)}{beta = pi}}
+\section{Finite-size tests up to \texorpdfstring{\(\beta=3\pi/2\)}{beta = 3 pi/2}}
 \label{sec:pihalf}
 \subsection{The unit square at \texorpdfstring{\(\beta=\pi/2\)}{beta = pi/2}}
 
@@ -2182,6 +2222,179 @@ counts every shell point with integer coordinates in
 and encloses scalar operations by outward rounding. This proves
 \eqref{eq:quarterexcess}.
 \end{proof}
+
+\subsection{Rectangles between \texorpdfstring{\(\pi\)}{pi} and
+\texorpdfstring{\(3\pi/2\)}{3 pi/2}}
+
+\begin{theorem}[A passing rectangle]
+\label{th:rectanglerange}
+Let \(1/4\le d=\beta/(4\pi)\le3/8\), \(y=2-d\), and set
+\[
+ \mu=33/8,\qquad \lambda=\mu^2/(4\pi),\qquad
+ z_d=\frac{\mu^{2-d}e^{-\gamma d/2}}{8\pi d}.
+\]
+At activity \(z_d\), at least one of \(T(2S,S)\), \(S=1,2,4\),
+passes the test of Corollary~\ref{cor:aspecttwo}. Consequently the
+symmetric mixing real BW lift at every \(z\ne0\) satisfies
+\begin{equation}
+ m_{\rm SG}(\beta,z)\ge\frac{(2\beta e^{\gamma d/2}|z|)^{1/y}}{264}.
+                                                        \label{eq:rectanglegap}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put \(F(S)=\log Z_{\beta,z_d}(T(2S,S))\) in the free bulk
+normalization. Doubling the short period gives
+\(2F(S)\ge L_{\beta,z_d}(2S)\ge4S^2p_{\rm G}\), where
+\(p_{\rm G}=\lambda(1/d-1/2)\) by Lemma~\ref{lem:squaregausslower}.
+We prove
+\begin{equation}
+                           F(1)-2p_{\rm G}<0.155 .     \label{eq:rectangleexcess}
+\end{equation}
+The weighted sum of the three rectangular defects with weights
+\(4^{-j-1}\), \(S=2^j\), \(0\le j\le2\), is
+\(F(1)-F(8)/64\le F(1)-2p_{\rm G}\).
+The weights sum to \(21/64\) and
+\((21/64)\log(1+\sqrt{2/5})>0.1608\). Thus at least one defect is
+strictly below the threshold. Corollary~\ref{cor:aspecttwo} gives
+mass at least \(1/64\) at \(z_d\), with the plane identification
+used in Theorem~\ref{th:quarterrange}. Scaling proves
+\eqref{eq:rectanglegap}.
+
+\emph{The trace on \(T(2,1)\).}
+Write \(l=2\), \(\eta_l=\eta(il)\), and use normalized area measure
+in Lemma~\ref{lem:pihalfband}. Poisson summation in
+\eqref{eq:free} gives the free weight of zero winding
+\(G^0=\eta_l^{-2}/\sqrt{2ld}\). The relative weight of the other sectors is
+\[
+ W=\sum_{(j,k)\ne(0,0)} e^{-\pi(lj^2+k^2/l)/(2d)} .
+\]
+At fixed common angle the free vertex mean is
+\((4\pi e^{-\gamma/2}\eta_l^2)^d\). Indeed the theta product in
+the proof of \eqref{eq:pihalfvertex} at period \(il\) gives regular
+part \(-\log(2\pi\eta_l^2)/(2\pi)\) for the mean-zero Green
+function. Its quadratic term is \((\Im \zeta)^2/(2l)\), and its
+logarithmic factor has horizontal mean \(\pi\Im\zeta-\pi l/6\).
+
+Set \(K=2^{17}\), \(c=ld/\pi\), \(r_{jk}=\max(1,l^2j^2+k^2)\), and
+\(H_K=\sum_{j,k}(1/r_{jk}-1/K)_+-1\). The angular covariance
+eigenvalues are \(c/r_{jk}\), with the same auxiliary constant
+mode as in Theorem~\ref{th:pihalf}. Integrate up to eigenvalue
+\(c/K\) as in \eqref{eq:pihalftail}. The resulting amplitude and
+additive error bound are
+\begin{align*}
+ A&=\frac{l\lambda}{d}
+     \exp\!\left[d\left(\log(4\pi\eta_l^2/\mu)-\gamma+
+                               lH_K/(2\pi)\right)\right],\\
+ B&=\frac{A^2 c}{2K(1-d)}
+       \exp\!\left[d\left(2\sqrt{(l^2+1)/K}+(l^2+1)/(4K)\right)\right].
+\end{align*}
+For the latter bound, the rectangles of area \(l\) around the
+counted points \((lj,k)\) are contained in the disk of radius
+\(\sqrt{c/s}+\sqrt{l^2+1}/2\). Integrating the resulting rank
+bound gives \(B\). The cutoff removal proceeds on the fixed
+finite set of remaining modes as in Theorem~\ref{th:pihalf}.
+
+Take successive thresholds from the increasing list
+\(2^j(1+k/4)\), \(0\le j<17,\ 0\le k<4\), followed by \(K\).
+On a band with endpoints \(a<b\), set
+\[
+ V_{a,b}=\sum_{j,k}\big(\min(1/r_{jk},1/a)-1/b\big)_+,\qquad
+ v=cV_{a,b},\qquad 0<n\le \frac{V_{a,b}}{1/a-1/b}.
+\]
+Starting at \(h=A\cos\), apply
+\(h\mapsto n\log P_v e^{h/n}\) from the largest to the smallest radius threshold.
+Lemma~\ref{lem:pihalfband} applies for real \(n\). With \(h\) now
+the final function and \([\cdot]_0\) the Haar average, it yields
+\[
+ F(1)\le B+\log G^0+\log\big([e^h]_0+W e^{[h]_0}\big).
+\]
+For each nonzero winding the affine angle has Haar distribution
+under normalized area measure, which gives the second term exactly
+in this upper bound.
+
+\emph{Bounds between frequency nodes.}
+The full trace satisfies convexity of \(F(1)-\tfrac12\log d\) along
+the displayed curve \(z_d\). To see this, fix a neutral configuration
+in the positive charge expansion. Its nonconstant Gaussian and BW
+vertex factors have the form \(e^{dX}\) for a real \(X\) independent
+of \(d\). Write \(u=(u_1,u_2)\) for its signed coordinate sum in unit
+periods. The winding sum with character \(e^{2\pi i(ju_1+ku_2)}\)
+equals, by Poisson summation in both coordinates,
+\[
+ 2d\sum_{j,k\in\Z}
+        e^{-2\pi d((j-u_1)^2/l+l(k-u_2)^2)} .
+\]
+Its prefactor times \(G^0\) is a constant times \(\sqrt d\).
+Also \(z_d^{2m}\) is log-convex in \(d\) for every number \(m\) of
+pairs. Hölder applied to this positive integral and sum proves the
+assertion. The series converges at every real node and interior
+frequency by the fixed-volume stable expansion.
+Consequently on \([a,b]\) an upper bound on \(F(1)-2p_{\rm G}\) is
+its larger endpoint bound plus
+\begin{equation}
+  2\lambda(a^{-1/2}-b^{-1/2})^2+\frac{(b-a)^2}{16a^2}.       \label{eq:rectanglechord}
+\end{equation}
+The first term follows as in \eqref{eq:quarterchord}. The second
+bounds the excess of \(\tfrac12\log d\) above its chord by its
+maximum absolute second derivative times \((b-a)^2/8\).
+
+\emph{Verification of the angle integrals.}
+The file \texttt{sgmasscomp-rectangle-check.py} certifies the
+node bounds in the following table. It uses nodes \(d=j/128\).
+The right column includes the full interpolation error
+\eqref{eq:rectanglechord}.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Frequency cells & Largest endpoint upper bound & Upper bound throughout\\
+\midrule
+\([j,j+1]/128,\quad32\le j<48\) & \(<0.154\) & \(<0.155\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are the error bounds used to reproduce the calculation.
+Enclose \(V_{a,b}\) by summing the contributions of the distinct
+radii, rounding each contribution outwards to multiples of
+\(2^{-50}\). For \(n\) round a lower bound on
+\(V_{a,b}/(1/a-1/b)\) down to a multiple of \(2^{-12}\).
+Use the enclosures of Theorem~\ref{th:pihalf} for \(\pi,\gamma\)
+and the first two factors of the eta product for \(\eta_l\).
+
+At each step choose even real trigonometric polynomials \(P,Q\) of
+degree \(32\) for the incoming and outgoing functions, with Fourier
+coefficients in \(10^{-11}\Z\). To verify the step, put \(b_0=[P]_0\)
+and bound, in the sum of absolute Fourier coefficients,
+\[
+ \epsilon\ \ge\
+       \big\|P_v e^{(P-b_0)/n}-e^{(Q-b_0)/n}\big\|_{\ell^1}.
+\]
+Writing \(u=\|(Q-b_0)/n\|_{\ell^1}\), the outgoing function from
+\(P\) is pointwise at most \(Q+n e^u\epsilon\), by
+\(\log(1+x)\le x\). The log-heat map preserves order and additive
+constants, so these one-step errors add. Include the uniform error
+in the initial \(A\cos\) and apply the same bound on the final
+exponential to its Haar average.
+
+For each exponential \(e^g\), round the Fourier coefficients of \(g\)
+down in units \(1/B_0=10^{-24}\), giving \(\widetilde g\). Compute
+the Taylor terms by convolution with \(\widetilde g/j\) at degree
+\(j\), keeping modes \(|k|\le70\). If the previous term has
+\(\ell^1\) error \(e\) relative to \(\widetilde g^{j-1}/(j-1)!\),
+the new error is bounded by
+\(\|\widetilde g\|_{\ell^1}e/j\) plus the discarded coefficient
+mass and one rounding unit per product coefficient. These are
+ordinary integer convolutions. Sum the term errors, stop when the
+remaining scalar exponential series is at most \(1/B_0\), and
+allow \(\|g-\widetilde g\|_{\ell^1}
+e^{\|\widetilde g\|_{\ell^1}+\|g-\widetilde g\|_{\ell^1}}\)
+for the initial rounding. The heat multipliers \(e^{-vk^2/2}\)
+act diagonally and contract this error. The numerical Fourier
+transform selects the polynomials. The bound just described checks
+their coefficients independently of that selection. Together with
+\eqref{eq:rectanglechord}, it proves \eqref{eq:rectangleexcess}.
+\end{proof}
+
 
 \part{Mass gap near the free fermion point \texorpdfstring{\(\lvert\beta-4\pi\rvert<\eta\)}{|beta - 4 pi| < eta}}
 \section{A bosonic calculation across \texorpdfstring{\(4\pi\)}{4 pi}}
@@ -2833,8 +3046,9 @@ Proposition~\ref{pr:ident} to identify the continuum plane limit.
 The cylinder correlation estimate at rate \(1/(8M)\) passes to
 mean-zero Weyl tests by joint convergence, and to all real local
 OS vectors by the same-slab approximation in the proof of
-Corollary~\ref{cor:periodiclift}. This proves both alternatives
-of Theorem~\ref{th:main-trace}.
+Corollary~\ref{cor:periodiclift}. For the aspect-ratio-two alternative,
+Corollary~\ref{cor:aspecttwo} gives the same cutoff hypotheses at
+length \(2M\). This proves Theorem~\ref{th:main-trace}.
 
 \section{The free fermion trace at \texorpdfstring{\(\beta=4\pi\)}{beta = 4 pi}}
 \label{sec:dirac}
@@ -3343,7 +3557,7 @@ At \(4\pi\) uniqueness identifies the lift with the BMW field
 \cite[Theorem~1.12]{BMW}.
 \end{proof}
 
-This proves Theorem~\ref{th:main-neargap}.
+This proves the first bound of Theorem~\ref{th:main-neargap}.
 
 \paragraph{The radius of the interval.}
 At \(M_*=40/A\), the largest open symmetric interval certified by
@@ -3548,6 +3762,24 @@ between \(T\) and \(2T\), so \eqref{eq:regulatortorus} gives
 \eqref{eq:etavariation}. Applying \eqref{eq:margin} at \(d=1\)
 proves the asserted radius.
 \end{proof}
+
+\paragraph{A larger interval for positivity.}
+Use the rectangle \(T(M_*,M_*/2)\) with \(M_*=40/A\) and
+\(A=4\pi e^{-\gamma/2}\). Its area is \(V=M_*^2/2<9.03\).
+The derivative estimate \(231520V+700\) per trace in the preceding
+proof bounds the variation of its defect by
+\((8V\cdot231520+3500)|d-1|<1.68\,10^7|d-1|\) when \(d\ne1\) and
+\(|d-1|\le1/256\). By rotation, Theorem~\ref{th:match} and
+\eqref{eq:margin} bound its defect at \(d=1\) by \(1.1\,10^{-5}\). Hence
+\begin{equation}
+ D_{\beta,1}(T(M_*,M_*/2))
+ <1.1\,10^{-5}+1.68\,10^7\frac{3.6\,10^{-7}}{4\pi}
+ <\log(1+\sqrt{2/5})\qquad (|\beta-4\pi|\le3.6\,10^{-7}).
+ \label{eq:endpointrectangle}
+\end{equation}
+Corollary~\ref{cor:aspecttwo} at \(M=M_*/2\), the plane identification
+in Corollary~\ref{cor:sixcriterion} and \eqref{eq:gapscaling} prove
+the second bound of Theorem~\ref{th:main-neargap}.
 
 \part{Tightness and exponential decay of magnetic correlations for $\beta <4\pi$}
 \label{part:tightness}
@@ -6229,6 +6461,84 @@ therefore misses the strict excess margin throughout a left
 neighborhood of \(4\pi\).
 \end{proof}
 
+\paragraph{A pressure lower bound with the first collapse singularity.}
+For \(h=1-d\in(0,1)\) put \(c=|z|^2 b_*^{2d}\). The following
+lower bound on the plane pressure holds for every \(R>0\).
+\begin{equation}
+ p_{\beta,z}\ge \frac{\pi c}{h}R^{2h}
+       -\frac{4\pi^3c^2}{(1+h)(1+2h)}R^{2+4h}.             \label{eq:greedypressure}
+\end{equation}
+Optimizing at \(R^{2+2h}=(1+h)/(4\pi^2 c)\) gives, for \(z\ne0\),
+\[
+ p_{\beta,z}\ge
+ \frac{\pi c(1+h)}{h(1+2h)}
+ \left(\frac{1+h}{4\pi^2c}\right)^{h/(1+h)} .
+\]
+In particular at fixed nonzero \(z\) the lower bound is
+\(\pi c/(1-d)+O_z(1)\) as \(d\uparrow1\).
+
+To prove \eqref{eq:greedypressure}, restrict the positive plane
+series \eqref{eq:cellpressure} in a square \(Q\) to configurations
+that admit the following pairing of positive with negative charges.
+A pair has length \(r\le R\). For two pairs of lengths \(r,s\), require
+each distance between their endpoint sets to exceed \(\min(r,s)\).
+Such a pairing is unique except for null sets of ties. Indeed the
+closest two points among all remaining endpoints must be one of
+the prescribed pairs. Remove them and iterate. In the integral
+over labeled positive and negative charges this permits a sum over
+the \(m!\) matchings for \(m\) pairs. The resulting pair integral
+has factorial \(1/m!\).
+
+The restriction is invariant under reversing each pair. The mean
+of the logarithm of every interpair Coulomb factor under independent
+fair reversals is zero. Jensen's inequality bounds the averaged
+product below by one. Thus the original partition function is at
+least the partition function of mutually compatible oriented pairs
+with intensity
+\[
+ \nu_Q(dx\,dv)=c\,|v|^{-2d}{\bf1}_{\{|v|\le R,\ x,x+v\in Q\}}\,dx\,dv .
+\]
+Write \(Z(t)\) for this hard-core partition function at intensity
+\(t\nu_Q\). Differentiating its positive series gives
+\(\partial_t\log Z(t)=\int\nu_Q(dP)\Pr_t(P\text{ can be inserted})\).
+The one-pair intensity is at most \(t\nu_Q\) by the same insertion
+identity. A union bound and integration over \(0\le t\le1\) give
+\[
+ \log Z(1)\ge\nu_Q(1)
+      -\tfrac12\iint {\bf1}_{\{P,P'\text{ incompatible}\}}
+                              \,\nu_Q(dP)\nu_Q(dP').
+\]
+At fixed displacements of lengths \(r,s\), the forbidden relative
+translations lie in four disks of radius \(\min(r,s)\). Divide by
+\(|Q|\) and exhaust the plane. The first term tends to
+\(\pi c R^{2h}/h\). The second is bounded by
+\[
+ 8\pi^3 c^2\int_0^R\!\int_0^R
+            r^{2h-1}s^{2h-1}\min(r,s)^2\,dr\,ds
+ =\frac{4\pi^3c^2 R^{2+4h}}{(1+h)(1+2h)} .
+\]
+Proposition~\ref{pr:squarepressure} identifies the pressure of the
+plane series, proving the bound.
+
+The pole also gives the correct upper asymptotic. Indeed
+\(p_{\beta,z}\le L_{\beta,z}(1)\). On the unit square its quadratic
+coefficient is \(\int_T\mathcal C_{\beta,T}\) by
+Proposition~\ref{pr:quadratic}. By \eqref{eq:pairope} the singular
+part times \(z^2\) integrates on a fixed disk of radius \(r_0\) to
+\(\pi c r_0^{2h}/h=\pi c/h+O_z(1)\). The remainder is uniformly
+integrable there and bounded away from the pole on its complement.
+The free trace and the log of the quadratically subtracted trace
+are bounded at fixed \(z\) by \eqref{eq:free} and
+Proposition~\ref{pr:entire}. Consequently
+\begin{equation}
+ p_{\beta,z}=\frac{\pi |z|^2 b_*^{2d}}{1-d}+O_z(1)
+             \qquad(d\uparrow1).                            \label{eq:pressurecollapse}
+\end{equation}
+Inserting \eqref{eq:greedypressure} in an excess test cancels this
+divergent term at fixed physical size. The bounded remainder still
+enters the strict threshold in Corollary~\ref{cor:aspecttwo}.
+
+
 At the interior value \(\beta=2\pi\) one can test how much
 \eqref{eq:celltest} detects with three pairs in the plane square.
 In fact, for every \(z\ne0\),
@@ -6763,6 +7073,23 @@ Scaling the pressure and the vacuum mass gives
 The last inequality uses \(d/y\le1/7\) and \(\lambda=81/(16\pi)\).
 Taking the two logarithmic rates proves \eqref{eq:quartermagnetic}.
 In particular \(\alpha_\beta>d/96\) throughout this interval.
+
+For \(\pi\le\beta\le3\pi/2\), use the activity \(z_d\) and the
+constant \(\lambda=1089/(256\pi)\) of Theorem~\ref{th:rectanglerange}.
+Doubling the short period gives \(2F(1)\ge L_{\beta,z_d}(2)\ge4p_{\beta,z_d}\).
+Thus \eqref{eq:rectangleexcess} bounds \(p_{\beta,z_d}\) by
+\(\lambda y/(2d)+0.155/2\), and the rectangle test gives vacuum mass
+at least \(1/64\) at this activity. Rescaling as above yields
+\[
+ \frac{m_{\rm SG}(\beta,z)}{m_{\rm mag}(\beta,z)}
+ >\frac{d}{512}\sqrt{\frac{4\pi}{\lambda+0.155\,d/y}}>\frac d{192},
+\]
+where \(d/y\le3/13\). Consequently, for the same diagonal direction \(e\),
+\begin{equation}
+ D^e(r)\le {\cal R}(A_{0,re_1})^{\beta/(768\pi)}
+       \qquad(r\ \text{ sufficiently large at fixed }\beta,z,f).
+ \label{eq:rectanglemagnetic}
+\end{equation}
 
 The axial asymptotics rule out such a bound in absolute value
 for either axial response separately. In both four-point ratios
@@ -7584,9 +7911,11 @@ where these defects exist. In \(0<\beta<6\pi\) define
 \[
  \mathcal G=\{\beta:\ E(\beta,M)<\delta_0\ \hbox{for some }M>0\}.
 \]
-This set contains \((0,\pi]\) and an open interval about \(4\pi\).
-For \((0,\pi]\) use Theorem~\ref{th:quarterrange} and the implication
-from one square to three rectangles in Theorem~\ref{th:onesquare}.
+This set contains \((0,3\pi/2]\) and the closed interval of radius
+\(3.6\,10^{-7}\) about \(4\pi\). Use Theorems~\ref{th:quarterrange}
+and~\ref{th:rectanglerange} for the first interval and
+\eqref{eq:endpointrectangle} for the second. Corollary~\ref{cor:aspecttwo}
+and Theorem~\ref{th:onesquare} give the three required defects.
 A bounded reference
 length along a sequence is enough to continue it through the limit.
 
