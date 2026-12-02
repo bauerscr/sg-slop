@@ -175,23 +175,33 @@ from Theorem~\ref{th:fixed}. Theorem~\ref{th:onesquare} proves the
 single-square criterion. Below \(4\pi\), Proposition~\ref{pr:squarepressure}
 gives an equivalent test using the pressure of the neutral plane gas.
 
-\begin{theorem}[The height mass and the gap at the self-dual radius]
-\label{th:main-selfdual}
+\begin{theorem}[The vacuum gap and the height mass below \(4\pi\)]
+\label{th:main-heightmass}
 For \(0<\beta<4\pi\) and \(z\ne0\), the centered real BW lift
 of Theorem~\ref{th:main-susceptibility} is the unique symmetric
-stationary mixing real lift. Its vacuum gap is the lower mass
-threshold of its height two-point function. At \(\beta=2\pi\)
-there is a constant \(c>0\), independent of \(z\), such that
+stationary mixing real lift. Its vacuum gap satisfies
+\(m_{\rm SG}(\beta,z)=m_\varphi(\beta,z)\), where \(m_\varphi\) is the
+lower mass threshold of the height two-point function in \eqref{eq:massmix}.
+\end{theorem}
+Theorem~\ref{th:selfdualvacuum} proves this identification using the
+two-copy covariance inequality of Proposition~\ref{pr:replicabound}.
+It also identifies the height mass with the exponential decay rate
+of the off-diagonal signed-charge covariance. Thus at each
+\(0<\beta<4\pi\), exponential decay at unit activity suffices for
+a positive vacuum gap at every \(z\ne0\) by dilation.
+
+\begin{theorem}[Mass gap at the self-dual radius]
+\label{th:main-selfdual}
+At \(\beta=2\pi\) there is a constant \(c>0\) such that for every
+\(z\ne0\) the vacuum gap of the centered real BW lift satisfies
 \[
                       m_{\rm SG}(2\pi,z)\ge c|z|^{2/3}.
 \]
 \end{theorem}
-Theorem~\ref{th:selfdualheight} obtains the height mass from the
-signed-charge covariance at \(2\pi\). Theorem~\ref{th:selfdualvacuum}
-identifies it with the vacuum gap by a two-copy covariance inequality.
-Thus, at each remaining \(0<\beta<4\pi\), it suffices to prove
-exponential decay of the off-diagonal signed-charge covariance at
-unit activity. Dilation then gives the result for every \(z\ne0\).
+The proof at the end of Section~\ref{sec:replicabound} combines
+Theorem~\ref{th:main-heightmass} with the positive height-mass bound
+of Theorem~\ref{th:selfdualheight}, obtained from the vortex-pair
+identity \eqref{eq:selfdualpair}.
 
 For the full range \(0<\beta<8\pi\) and \(z\in\R\),
 Proposition~\ref{pr:fullplane} in Appendix~\ref{sec:full} constructs
@@ -4067,21 +4077,16 @@ of the original copies now gives \(2\E[X(p)X(q)]\). Division by
 two proves \eqref{eq:replicabound}.
 \end{proof}
 
-\begin{theorem}[Vacuum gap at the self-dual radius]
+\begin{theorem}[Identification of the vacuum gap below \(4\pi\)]
 \label{th:selfdualvacuum}
-For \(0<\beta<4\pi\) and \(z\ne0\), the centered BW lift is mixing and its
-vacuum gap satisfies
+For \(0<\beta<4\pi\) and \(z\ne0\), the centered BW lift is the
+unique symmetric stationary mixing real lift. Its vacuum gap satisfies
 \[
  m_{\rm SG}(\beta,z)=m_\varphi=\sqrt{\inf\operatorname{supp}\sigma}
       =-\lim_{r\to\infty}r^{-1}\log h_{\rm ch}(r),
 \]
 where the off-diagonal signed-charge covariance in \eqref{eq:chargemix}
 has radial density \(-h_{\rm ch}(r)\).
-In particular there exists \(c>0\) such that, for every \(z\ne0\),
-\begin{equation}
-                         m_{\rm SG}(2\pi,z)\ge c|z|^{2/3}.
-                                                               \label{eq:selfdualvacuum}
-\end{equation}
 \end{theorem}
 \begin{proof}
 Apply \eqref{eq:replicabound} to the real and imaginary parts of
@@ -4112,8 +4117,17 @@ limit, the integral representation
 Every compact interval of positive \(\sigma\)-mass contributes a
 positive multiple of the kernel at its upper endpoint as a lower
 bound. Such endpoints can approach the bottom of the support,
-which gives the reverse exponential rate. Finally apply
-Theorem~\ref{th:selfdualheight}.
+which gives the reverse exponential rate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main-selfdual}]
+At \(\beta=2\pi\), Theorems~\ref{th:selfdualvacuum} and
+\ref{th:selfdualheight} give, respectively, the equality and the
+lower bound in
+\begin{equation}
+ m_{\rm SG}(2\pi,z)=m_\varphi(2\pi,z)\ge c|z|^{2/3}
+ \qquad(z\ne0).                                               \label{eq:selfdualvacuum}
+\end{equation}
 \end{proof}
 
 \appendix
