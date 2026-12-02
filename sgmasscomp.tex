@@ -65,32 +65,67 @@ The regularized plane measure is
 Thus \(V_{\pm,\varepsilon}(x)=\varepsilon^{-d_\beta}
 e^{\pm i\sqrt\beta\varphi(x)}\). The cutoff \(\varepsilon\) is removed
 first, then the Gaussian mass \(m\) tends to zero, then
-\(\Lambda\uparrow\R^2\). At \(4\pi\) these limits on mean-zero tests
-specify the symmetric mixing real field of BMW, Theorem~1.12.
-Throughout, a continuum gap refers to the Osterwalder--Schrader (OS)
-Hamiltonian in a specified vacuum representation of the \(m\downarrow0\)
-theory.
+\(\Lambda\uparrow\R^2\). In a specified real vacuum of this plane
+theory, let \(H_{\beta,z}\) be the Osterwalder--Schrader (OS)
+Hamiltonian, \(\Omega\) its vacuum vector, and
+\(m_{\rm SG}(\beta,z)=\inf\spec(H_{\beta,z}|_{\Omega^\perp})\).
 
-Theorem~\ref{th:neargap} gives a single \(\eta>0\) such that, for
-\(|\beta-4\pi|<\eta\) and every \(z\ne0\), the gap in the symmetric
-mixing real vacuum is at least
-\((4\pi e^{-\gamma/2}\log 2/40)|z|^{1/y_\beta}\).
-The width is determined by the continuity condition in
-Corollary~\ref{cor:neighborhood}.
-At small positive \(\beta\), Theorem~\ref{th:smallgap} gives
-\(m_{\rm SG}(\beta,z)\sim(2\beta|z|)^{1/y_\beta}\).
-Section~\ref{sec:full} treats the full subcritical plane law and the
-remaining question of bounding the scale at which the three traces pass.
-The later sections can be read directly after Section~\ref{sec:small}.
-For their range of frequencies, \cite[Theorem~1.6]{BW} already
-supplies the plane law on mean-zero tests.
-Section~\ref{sec:stable} proves an infrared bound on the height
-throughout \(0<\beta<4\pi\) by comparing the block averages with a
-model inside the free-fermion neighborhood.
-Section~\ref{sec:onesquare} reduces the mass-gap test to a single
-square at one physical length.
+\begin{theorem}[Mass gap near the free fermion point]
+\label{th:main-neargap}
+There is an \(\eta>0\) such that, for every \(|\beta-4\pi|<\eta\)
+and every \(z\ne0\), the BW plane law on mean-zero tests has a unique
+translation-invariant, symmetric, mixing real extension to
+\(\mathcal S'(\R^2)\). This extension is Euclidean invariant and
+reflection positive, and its vacuum gap satisfies
+\[
+ m_{\rm SG}(\beta,z)\ge
+      \frac{4\pi e^{-\gamma/2}\log 2}{40}\,|z|^{1/y_\beta},
+\]
+where \(\gamma\) is Euler's constant. At \(\beta=4\pi\) the extension
+is the field of \cite[Theorem~1.12]{BMW}.
+\end{theorem}
 
-The test uses the \emph{full periodic trace} on a flat torus
+\begin{theorem}[Small-frequency gap and its asymptotic value]
+\label{th:main-smallgap}
+There is a \(\beta_{\rm s}>0\) such that, for every
+\(0<\beta<\beta_{\rm s}\) and every \(z\ne0\), the symmetric mixing
+BW real vacuum exists and
+\[
+ m_{\rm SG}(\beta,z)\ge\frac{\log 2}{40}(2\beta|z|)^{1/y_\beta}.
+\]
+For each \(z\ne0\),
+\(\displaystyle\lim_{\beta\downarrow0}
+ m_{\rm SG}(\beta,z)/(2\beta|z|)^{1/y_\beta}=1\).
+\end{theorem}
+
+The proof of Theorem~\ref{th:main-neargap} is given in
+Theorem~\ref{th:neargap} using the torus identity of Theorem~\ref{th:match}
+at \(4\pi\). The proof of Theorem~\ref{th:main-smallgap} is given in
+Theorem~\ref{th:smallgap} using the mass-one Gaussian comparison of
+Proposition~\ref{pr:semiclassical}.
+
+\begin{theorem}[Height susceptibility below \(4\pi\)]
+\label{th:main-susceptibility}
+For each \(0<\beta<4\pi\) there is a finite \(K_\beta\) such that,
+for all \(z\ne0\) and real \(f\in C_c^\infty(\R^2)\) with \(\int f=0\),
+\[
+ \E_{\beta,z}|\varphi(f)|^2
+        \le K_\beta |z|^{-2/y_\beta}\|f\|_{L^2(\R^2)}^2.
+\]
+The BW law has a centered, Euclidean-invariant, reflection-positive
+real lift uniquely determined by \(L^2(\R^2)\)-continuity of
+\(f\mapsto\varphi(f)\) in mean square. Its covariance multiplier satisfies
+\(0\le q_{\beta,z}(p)\le\min\{|p|^{-2},K_\beta |z|^{-2/y_\beta}\}\)
+almost everywhere.
+\end{theorem}
+
+Theorem~\ref{th:stableloc} proves Theorem~\ref{th:main-susceptibility}
+by comparison with an auxiliary lattice at a frequency close to \(4\pi\).
+Corollary~\ref{cor:stablescreen} deduces the small-momentum law
+\(S_{\rm ch}(p)=|p|^2/\beta+O_{\beta,z}(|p|^4)\) for the structure
+factor of the signed charge.
+
+The finite-size criteria use the \emph{full periodic trace} on a flat torus
 \(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
 area \(\vol=RS\). Write \(2T=T(2R,2S)\). A canonical normalization
 means the ordinary trace on the stated Hilbert space, with freedom to
@@ -106,6 +141,32 @@ the unquotiented, massless periodic height has infinite volume even
 at nonzero \(z\), by the discrete shift \(\varphi\mapsto\varphi+P_\beta\).
 We use one period of the height and sum global windings for an auxiliary
 trace. Matching its local limit to \eqref{eq:bw} is part of the reduction.
+
+\begin{theorem}[Finite-size criteria for the continuum gap]
+\label{th:main-trace}
+Let \(0<\beta<6\pi\) and \(z\ne0\). For each \(M>0\), the defect
+\eqref{eq:defect} of the calibrated trace \eqref{eq:lattice}
+has a cutoff limit \(D_{\beta,z}(T)\) on each of the rectangles
+\(T(M,M),\,T(M/2,M),\,T(2M,M/2)\). If at some \(M\) their maximum
+defect is strictly below \(2^{-10}\), the BW plane law has a unique
+symmetric stationary mixing real lift, with \(m_{\rm SG}(\beta,z)\ge
+(\log 2)/M\). The single inequality
+\[
+                    D_{\beta,z}(T(M,M))<\log(5/4)
+\]
+at some \(M>0\) also gives such a lift, with \(m_{\rm SG}(\beta,z)\ge
+1/(8M)\).
+\end{theorem}
+
+Corollary~\ref{cor:sixcriterion} proves the three-rectangle criterion
+from Theorem~\ref{th:fixed}. Theorem~\ref{th:onesquare} proves the
+single-square criterion.
+
+For the full range \(0<\beta<8\pi\) and \(z\in\R\),
+Proposition~\ref{pr:fullplane} in Appendix~\ref{sec:full} constructs
+the Euclidean-invariant plane law modulo constants in the order of
+limits of \eqref{eq:bw}. The appendix also studies continuation of
+the finite-size criteria.
 
 \section{A positive periodic regulator}
 \label{sec:lattice}
