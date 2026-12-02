@@ -3071,6 +3071,47 @@ therefore misses the strict excess margin throughout a left
 neighborhood of \(4\pi\).
 \end{proof}
 
+At the interior value \(\beta=2\pi\) one can test how much
+\eqref{eq:celltest} detects with three pairs in the plane square.
+In fact, for every \(z\ne0\),
+\begin{equation}
+ \inf_{M,\ell>0}\left[L(M)-\frac{M^2}{\ell^2}F_3(\ell)\right]
+        \ge \frac{\log2}{9}>\frac{\log(5/4)}{3}.
+                                                               \label{eq:threepairpressure}
+\end{equation}
+To see this, identify the positions with complex numbers. At
+\(d=1/2\) the plane integrand in \eqref{eq:cellpressure} is
+\(\left|\det[(x_i-y_j)^{-1}]\right|\) by the Cauchy identity.
+Expanding the determinant and taking absolute values bounds its
+integral by \(n!(J\ell^3)^n\), where
+\[
+ J=\int_{Q_1^2}|x-y|^{-1}\,dx\,dy
+  =4\int_0^1\!\int_0^1\frac{(1-u)(1-v)}{\sqrt{u^2+v^2}}\,du\,dv
+  =4\left[\log(1+\sqrt2)+\frac{1-\sqrt2}{3}\right]<3 .
+\]
+Thus \(F_3(\ell)\le\log Q(b_*J |z|^2\ell^3)\), where
+\(Q(t)=1+t+t^2/2+t^3/6\). For all \(t\ge0\),
+\(\log Q(t)\le4t^{2/3}/3\). For \(t\le2\) use \(Q(t)\le e^t\).
+On \([2,7]\), \(\log Q\) is concave since
+\((Q')^2-QQ''=t^2/2+t^3/3+t^4/12\). Its tangent at four is
+\(A(t)=\log(71/3)+(39/71)(t-4)\). The concave function
+\(4t^{2/3}/3-A(t)\) is positive at both endpoints, using
+\(A(2)<2.07\) and \(A(7)<4.82\). For \(t\ge7\), use
+\(Q'/Q\le3/t\le(8/9)t^{-1/3}\).
+
+It follows from \eqref{eq:gausspressure} that
+\[
+ \frac{\sup_{\ell>0}\ell^{-2}F_3(\ell)}{p_{\rm G}(2\pi,z)}
+ \le \frac89\left(\frac{J^2}{\pi e^{2\gamma}}\right)^{1/3}
+ <\frac89 ,
+\]
+where \(\pi>3\) and \(e^{2\gamma}>3\). Now
+\(L(M)\ge\max(\log2,p_{\rm G}M^2)\). Minimizing this lower bound
+minus \((8/9)p_{\rm G}M^2\) proves \eqref{eq:threepairpressure}.
+Thus even with the exact torus trace, the plane lower sum in
+\eqref{eq:celltest} at this frequency requires at least four pairs.
+Whether the full sum reaches the margin remains open here.
+
 \subsection{What the localization bound implies for the spectrum}
 \label{sec:chargespectrum}
 
