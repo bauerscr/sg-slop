@@ -139,11 +139,14 @@ lower mass threshold of the height two-point function. Explicitly,
 \end{enumerate}
 \end{theorem}
 
-For the signed unit-charge measure of the associated plasma the
-structure factor is \(S_{\rm ch}(p)=|p|^2/\beta+O_{\beta,z}(|p|^4)\)
-at small momentum. Its off-diagonal covariance is \(-h_{\rm ch}(r)\),
-and \(-\lim_{r\to\infty}r^{-1}\log h_{\rm ch}(r)=m_\varphi\).
-Thus exponential decay of this density at unit activity gives a
+For the signed unit-charge measure of the plasma, write
+\(S_{\rm ch}\) for its structure factor and \(-h_{\rm ch}(r)\) for
+its off-diagonal covariance density. Then
+\[
+ S_{\rm ch}(p)=|p|^2/\beta+O_{\beta,z}(|p|^4)\quad(p\to0),
+ \qquad -\lim_{r\to\infty}r^{-1}\log h_{\rm ch}(r)=m_\varphi .
+\]
+Exponential decay of this density at unit activity gives a
 positive vacuum gap at every nonzero activity by dilation.
 
 On periodic cylinders of sufficiently large circumference \(S\),
@@ -646,8 +649,8 @@ at every \(z\ne0\). Rescaling time in its OS semigroup yields
 
 \begin{theorem}[One square at one physical length]
 \label{th:onesquare}
-Use the canonical traces and plane-limit hypotheses of
-Theorem~\ref{th:fixed}. Suppose at some \(M>0\) that
+Let \(Z_a\) be the canonical trace of \eqref{eq:lattice}.
+Suppose at some \(M>0\) that
 \(2\log Z_a(M,2M)-\log Z_a(2M,2M)\le\log(5/4)\) on all
 sufficiently fine admissible meshes. This holds in particular if
 the square defect has a continuum limit satisfying
@@ -656,9 +659,9 @@ the square defect has a continuum limit satisfying
 \end{equation}
 Then the three rectangle hypotheses hold at \(128M\), and the
 periodic cylinder gap along the dyadic widths \(2^j64M\) is at
-least \(1/(8M)\) in physical units. The same lower bound holds
-in an identified plane limit on a dense class of local OS vectors
-to which the cylinder correlation bound passes.
+least \(1/(8M)\) in physical units. If their local correlation
+bound passes to a reflection-positive plane limit on a dense class
+of centered local OS vectors, its vacuum gap is at least \(1/(8M)\).
 \end{theorem}
 \begin{proof}
 Use the positive transfers of Section~\ref{sec:lattice} and the
@@ -4114,6 +4117,120 @@ from below by finite plane integrals. These two limits prove both
 claims about \eqref{eq:celltest}.
 \end{proof}
 
+\subsection{Charge moments and particle density}
+\label{sec:chargemoments}
+
+\begin{corollary}[Screening moments]
+\label{cor:chargemoments}
+Let \(0<\beta<4\pi\) and \(z\ne0\). For the covariances of
+Proposition~\ref{pr:chargespectrum}, the total particle intensity
+\(n_{\rm ch}\) satisfies
+\begin{equation}
+ c_{\rm ch}(dx)=n_{\rm ch}\delta_0(dx)-h_{\rm ch}(x)\,dx,
+ \qquad \beta n_{\rm ch}=\int s\,\sigma(ds)<\infty.           \label{eq:chargecontact}
+\end{equation}
+Moreover,
+\(C(x)=o(|x|^{-2})\) and \(h_{\rm ch}(x)=o(|x|^{-6})\)
+at large separation. The real-space moments are absolutely
+convergent and satisfy
+\begin{equation}
+ \int c_{\rm ch}(dx)=0,\qquad
+ \int |x|^2 c_{\rm ch}(dx)=-4/\beta,\qquad
+ \int |x|^4 c_{\rm ch}(dx)=-64\chi/\beta.                   \label{eq:chargemoments}
+\end{equation}
+\end{corollary}
+\begin{proof}
+In the high-frequency test of Proposition~\ref{pr:chargespectrum},
+Fatou's lemma applied to the second term of \eqref{eq:chargepositive}
+gives \(\|f\|_2^2\int s\,\sigma(ds)<\infty\), with Plancherel
+normalization. Inverting that term as
+\(s-s^2/(|p|^2+s)\) gives the contact coefficient
+\(\beta^{-1}\int s\,\sigma(ds)\) and the integrable density
+\(-h_{\rm ch}\), since \(\int G_s=s^{-1}\).
+
+To identify the coefficient with the particle intensity, the
+one-particle diagonal term in the charge covariance tends to
+\(n(|z|)\delta_0\), with \(n\) as in the proof of
+Proposition~\ref{pr:chargespectrum}. The unsigned second factorial
+moment measures increase under increasing activity support.
+Indeed, the product of two inserted cosines is a positive linear
+combination of cosines of linear tests, so the positive-cosine
+inequality applies before cutoff removal. Stable convergence passes
+the inequality to the moment measures. Their increasing limit on
+each bounded set is finite by the local count bound in that proof,
+and is absolutely continuous since every finite-support measure is.
+It dominates the signed factorial measures in absolute value.
+Their distributional limit after subtracting the one-particle
+term therefore gives no mass to the diagonal. This proves
+\eqref{eq:chargecontact} with \(n_{\rm ch}=n(|z|)\).
+
+The planar heat-kernel representation gives, for integers
+\(k\ge0\),
+\begin{equation}
+ \int_{\R^2}|x|^{2k}h_{\rm ch}(x)\,dx
+     =\frac{4^k(k!)^2}{\beta}\int s^{\,1-k}\,\sigma(ds),
+                                                             \label{eq:allmoments}
+\end{equation}
+allowing infinite values. This follows by integrating the radial
+heat-kernel moment \((4t)^k k!\) against \(e^{-st}dt\).
+For \(k=0,1,2\) this proves
+\eqref{eq:chargemoments}. For the pointwise decay use the finite
+measure \(s^{-1}\sigma(ds)\). The factors multiplying it in
+\(|x|^2 C(x)\) and \(|x|^6 h_{\rm ch}(x)\) are, up to constants,
+\(u^2K_0(u)\) and \(u^6K_0(u)\) with \(u=\sqrt{s}|x|\).
+Both functions are bounded and tend to zero at infinity.
+\end{proof}
+
+\begin{corollary}[Pressure and the local particle density]
+\label{cor:pressureintensity}
+With the pressure normalization of \eqref{eq:stablepressure},
+\[
+ p_{\beta,z}=\frac{y}{2}n_{\rm ch}
+       =\frac{y}{2\beta}\int s\,\sigma(ds)
+       \ge \frac{y}{2\beta\chi},\qquad y=2-\frac{\beta}{4\pi}.
+\]
+For any unit square \(B\), the numbers
+\(\tfrac y2\E_{Q,|z|}N_B\) increase to \(p_{\beta,z}\) as
+interaction squares \(Q\) increase to the plane. Each gives a
+lower bound usable in \eqref{eq:pressuredefects}.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:cellpressure} replace \(|z|\) by \(|z|e^t\).
+The functions \(F(\ell)/\ell^2\) of \(t\) are convex and their
+derivatives at zero equal \(\E_{Q_\ell,|z|}N_{Q_\ell}/\ell^2\).
+They converge pointwise to \(p_{\beta,z}e^{2t/y}\).
+Bounding each derivative between its left and right difference
+quotients shows that the derivatives tend to \(2p_{\beta,z}/y\).
+The increasing limit of the intensity measures in the proof of
+Proposition~\ref{pr:chargespectrum} bounds these mean densities
+above by \(n_{\rm ch}\). For a lower bound fix a square \(Q\)
+containing \(B\). Pack disjoint unit translates of \(B\) into
+\(Q_\ell\) for which the corresponding translate of \(Q\) is
+also inside. Their number divided by \(\ell^2\) tends to one.
+Monotonicity bounds the expected count in each from below by
+\(\E_{Q,|z|}N_B\). Let \(\ell\to\infty\) and then
+\(Q\uparrow\R^2\) to get \(n_{\rm ch}=2p_{\beta,z}/y\).
+Equation~\eqref{eq:chargecontact} identifies the spectral moment.
+Cauchy--Schwarz for the probability \(\sigma\) gives
+\(\int s\,\sigma(ds)\int s^{-1}\,\sigma(ds)\ge1\).
+\end{proof}
+
+The lower mass threshold seen by a single height insertion is
+\(m_\varphi=\sqrt{\inf\operatorname{supp}\sigma}\). Equation
+\eqref{eq:allmoments} gives the exact test
+\[
+ m_\varphi^{-2}=
+ \lim_{k\to\infty}
+ \left(\frac{\beta}{4^k(k!)^2}
+           \int |x|^{2k}h_{\rm ch}(x)\,dx\right)^{1/(k-1)}
+\]
+with value \(+\infty\) allowed, by the limit of \(L^p(\sigma)\)
+norms of \(s^{-1}\). The fourth-moment sum rule controls the first
+such inverse moment. At \(\beta=2\pi\),
+Theorem~\ref{th:selfdualheight} bounds all of them. A bound on
+their growth throughout \(0<\beta<4\pi\) and the full square
+inequality \eqref{eq:onesquarerat} remain open here.
+
 \subsection{The energy cost of spatial winding}
 \label{sec:windinggap}
 
@@ -4386,7 +4503,7 @@ zero spatial winding. The directional doubling defect satisfies
 \]
 Indeed \(\sum_{j\ge2}(u_j/u_1)^k\le
 (u_2/u_1)^{k-2}\sum_{j\ge2}(u_j/u_1)^2\).
-The constants in this bound depend on the circumference.
+The prefactor and the ratio \(u_2/u_1\) depend on the circumference.
 
 \subsection{The cylinder vacuum energy and the square excess}
 \label{sec:cylinderpressure}
@@ -4398,8 +4515,7 @@ Define
  f(S)=\lim_{t\to\infty}\frac{L(t,S)}t,\qquad
  g(S)=f(S)-pS,\qquad \tau(t,S)=L(t,S)-t f(S).
 \]
-The limit exists since
-\(L(t,S)/(tS)\) decreases in each period, by the positive trace
+The limit exists since \(L(t,S)/(tS)\) decreases in each period, by the positive trace
 inequality of Proposition~\ref{pr:squarepressure} and
 fixed-torus continuity. Comparison with a larger square gives
 \[
@@ -4438,42 +4554,31 @@ Consequently, for \(M\ge b>0\),
 \end{equation}
 \end{proposition}
 \begin{proof}
-At a fixed Gaussian cutoff the positive-cosine inequality \cite[Eq.~(3.24)]{BW}
-gives nonnegative covariance between two cosine insertions under
-any nonnegative activity. Integrating the mixed derivative of
-the log partition function along the two nonnegative increments
-\((h-k)_+,(k-h)_+\) from \(h\wedge k\) gives
+Write \(V=V_++V_-\). At a fixed Gaussian cutoff the
+positive-cosine inequality gives \(\Cov(V(x),V(y))\ge0\) under
+nonnegative activity. Thus the first variation of \(F\) increases
+with the activity profile. This comparison passes to nonnegative
+integrated insertions by the stable fixed-support expansion.
+For a profile bounded by \(\alpha>0\), comparison with constant
+activity \(\alpha\) on increasing squares consequently bounds the
+first variation by \(m_\alpha\,dx\), where
 \[
-       F[h]+F[k]\le F[h\wedge k]+F[h\vee k].
+  m_\alpha=\frac{n(\alpha)}{\alpha}
+       =r p_{\beta,1}\alpha^{r-1}
 \]
-One can first take finite quadratures, pass to the integral at
-fixed cutoff, and then use the stable fixed-support limits. The
-uniform common angle is obtained by sending the variance of an
-independent Gaussian constant to infinity. Monotonicity of \(F\)
-also follows from its positive neutral series, and \(F[0]=0\).
-
-First suppose that \(h\) is constant on mesh squares of side
-\(\ell\). Let \(v_1\ge\cdots\ge v_q>0\) list its nonzero cell
-values with multiplicity. Apply the preceding inequality to the
-\(N^2\) translates of \(h\) by \(\ell(i,j)\),
-\(0\le i,j<N\). Successively replacing pairs by their pointwise
-maximum and minimum sorts these functions at every point by the
-same finite sorting procedure. It can only increase the sum of
-their log partition functions. At almost every point, the original
-list of nonzero values is a sublist of \(v_1,\ldots,v_q\), since
-the translates sample distinct mesh cells. The \(k\)-th largest
-sorted profile is therefore bounded above by \(v_k\) on the union
-of all the supports and vanishes outside it, with \(v_k=0\) for
-\(k>q\). That union lies in a square \(Q_N\) of side
-\(N\ell+O_h(1)\). Translation invariance and monotonicity give
+by Corollary~\ref{cor:pressureintensity}. Apply this to
+\(h_\alpha=\min(h,\alpha)\). Integrating its first variation gives
 \[
-       N^2 F[h]\le \sum_{k=1}^q F[v_k\mathbf1_{Q_N}].
+ F[h]=\int_0^\infty \int_{\{h>\alpha\}}
+         \langle V(x)\rangle_{h_\alpha}\,dx\,d\alpha
+ \le \int_0^\infty m_\alpha\,|\{h>\alpha\}|\,d\alpha
+ = p_{\beta,1}\int h^r .
 \]
-Divide by \(N^2\) and use the homogeneous plane pressure limit
-in \eqref{eq:stablepressure} at each of the finitely many values
-\(v_k\). The result is \(F[h]\le p_{\beta,1}\ell^2\sum_k v_k^r\).
-Upper mesh approximations on a fixed containing square prove
-\eqref{eq:profilepressure} for the stated profiles.
+For a step profile the identity follows by differentiation between
+its finitely many levels. For general \(h\) use bounded step
+approximations and the absolutely convergent fixed-support series.
+The positive-cosine comparison used here is that of
+\cite[Eq.~(3.24)]{BW}.
 
 For the cylinder bound take positive activity by shifting the common
 angle if necessary. In the zero spatial winding free cylinder of
@@ -4554,6 +4659,64 @@ Sum over a partition of \([b,M]\) and take its mesh to zero. The
 continuous convex function \(g\) satisfies
 \(2\int_b^M g(s)\dd s\le(\pi/3)\log(M/b)\) by
 \eqref{eq:cylinderpressure}. This proves \eqref{eq:logsquareexcess}.
+\end{proof}
+
+\begin{corollary}[Susceptibility of the total particle density]
+\label{cor:countsusceptibility}
+Write \(N(f)=\sum_i f(x_i)\) for the unsigned plasma count and
+\(r=2/y\). For \(f\in C_c^\infty(\R^2)\), \(f\ge0\), and \(t\ge0\),
+the finite-support plane gas satisfies in the cofinal limit
+\begin{equation}
+ \log \E_{\beta,z} e^{tN(f)}
+      \le p_{\beta,z}\int_{\R^2}(e^{rtf(x)}-1)\,dx .
+                                                        \label{eq:countsource}
+\end{equation}
+For every real \(f\in C_c^\infty(\R^2)\) this gives
+\(\operatorname{Var}_{\beta,z}N(f)\le r n_{\rm ch}\|f\|_2^2\).
+In particular the integrated cosine, with
+\(V_\pm\) in the normalization of \eqref{eq:bw}, satisfies
+\[
+ \operatorname{Var}_{\beta,z}\big((V_++V_-)(f)\big)
+        \le \frac{(r-1)n_{\rm ch}}{|z|^2}\|f\|_2^2 .
+\]
+Here the vertex variance is the limit of finite-support covariances.
+\end{corollary}
+\begin{proof}
+Take \(z>0\) by a half-period shift. For a square \(Q\) containing
+the support of \(f\), put \(h=z(e^{tf}-1)\) and
+\(D_Q=F[z\mathbf1_Q+h]-F[z\mathbf1_Q]\). The nonnegative
+cosine covariances in the proof of \eqref{eq:profilepressure}
+show that \(D_Q\) increases with \(Q\). Place \(n_L\) translates
+of \(Q\) with disjoint interiors on a fixed grid inside a square
+\(Q_L\) of side \(L\), with \(n_L/L^2\) tending to a positive
+constant. Add the translates of \(h\) successively to
+\(z\mathbf1_{Q_L}\). Each increment of \(F\) is at least \(D_Q\)
+by the same covariance inequality. Since the sources have disjoint
+supports, \eqref{eq:profilepressure} gives
+\[
+ n_L D_Q
+ \le p_{\beta,z}L^2-F[z\mathbf1_{Q_L}]
+       +n_L p_{\beta,z}\int(e^{rtf}-1).
+\]
+Divide by \(n_L\) and use \eqref{eq:stablepressure}. Taking the
+increasing limit in \(Q\) proves \eqref{eq:countsource}.
+The local exponential count bounds in Proposition~\ref{pr:chargespectrum}
+justify a Taylor expansion with uniformly bounded third-order
+remainder. The first two moments converge by the intensity and
+factorial moment limits used in Corollary~\ref{cor:chargemoments}.
+The linear terms agree since \(n_{\rm ch}=r p_{\beta,z}\). Comparison
+of the quadratic terms gives the count variance bound for \(f\ge0\).
+
+At finite support, differentiating \(F[z e^{tf}]\) twice at zero
+gives the exact decomposition of the count variance into
+\(\E N(f^2)+z^2\operatorname{Var}((V_++V_-)(f))\). The stable
+expansion justifies both derivatives. The second covariance kernel
+is a positive measure by the positive-cosine inequality, and the
+first term is a positive diagonal measure. Hence the variance on
+a real test is bounded by the variance on its absolute value.
+Approximation of \(|f|\) by nonnegative tests gives the same count
+bound for real \(f\). Subtracting the limiting diagonal term
+\(n_{\rm ch}\|f\|_2^2\) proves the last assertion.
 \end{proof}
 
 \begin{theorem}[A sufficient lower bound on the neutral cylinder energy]
@@ -4850,178 +5013,6 @@ minus \((8/9)p_{\rm G}M^2\) proves \eqref{eq:threepairpressure}.
 Thus even with the exact torus trace, the plane lower sum in
 \eqref{eq:celltest} at this frequency requires at least four pairs.
 Whether the full sum reaches the margin remains open here.
-
-\subsection{Charge moments and particle density}
-\label{sec:chargemoments}
-
-\begin{corollary}[Screening moments]
-\label{cor:chargemoments}
-Let \(0<\beta<4\pi\) and \(z\ne0\). For the covariances of
-Proposition~\ref{pr:chargespectrum}, the total particle intensity
-\(n_{\rm ch}\) satisfies
-\begin{equation}
- c_{\rm ch}(dx)=n_{\rm ch}\delta_0(dx)-h_{\rm ch}(x)\,dx,
- \qquad \beta n_{\rm ch}=\int s\,\sigma(ds)<\infty.           \label{eq:chargecontact}
-\end{equation}
-Moreover,
-\(C(x)=o(|x|^{-2})\) and \(h_{\rm ch}(x)=o(|x|^{-6})\)
-at large separation. The real-space moments are absolutely
-convergent and satisfy
-\begin{equation}
- \int c_{\rm ch}(dx)=0,\qquad
- \int |x|^2 c_{\rm ch}(dx)=-4/\beta,\qquad
- \int |x|^4 c_{\rm ch}(dx)=-64\chi/\beta.                   \label{eq:chargemoments}
-\end{equation}
-\end{corollary}
-\begin{proof}
-In the high-frequency test of Proposition~\ref{pr:chargespectrum},
-Fatou's lemma applied to the second term of \eqref{eq:chargepositive}
-gives \(\|f\|_2^2\int s\,\sigma(ds)<\infty\), with Plancherel
-normalization. Inverting that term as
-\(s-s^2/(|p|^2+s)\) gives the contact coefficient
-\(\beta^{-1}\int s\,\sigma(ds)\) and the integrable density
-\(-h_{\rm ch}\), since \(\int G_s=s^{-1}\).
-
-To identify the coefficient with the particle intensity, the
-one-particle diagonal term in the charge covariance tends to
-\(n(|z|)\delta_0\), with \(n\) as in the proof of
-Proposition~\ref{pr:chargespectrum}. The unsigned second factorial
-moment measures increase under increasing activity support.
-Indeed, the product of two inserted cosines is a positive linear
-combination of cosines of linear tests, so the positive-cosine
-inequality applies before cutoff removal. Stable convergence passes
-the inequality to the moment measures. Their increasing limit on
-each bounded set is finite by the local count bound in that proof,
-and is absolutely continuous since every finite-support measure is.
-It dominates the signed factorial measures in absolute value.
-Their distributional limit after subtracting the one-particle
-term therefore gives no mass to the diagonal. This proves
-\eqref{eq:chargecontact} with \(n_{\rm ch}=n(|z|)\).
-
-The planar heat-kernel representation gives, for integers
-\(k\ge0\),
-\begin{equation}
- \int_{\R^2}|x|^{2k}h_{\rm ch}(x)\,dx
-     =\frac{4^k(k!)^2}{\beta}\int s^{\,1-k}\,\sigma(ds),
-                                                             \label{eq:allmoments}
-\end{equation}
-allowing infinite values. This follows by integrating the radial
-heat-kernel moment \((4t)^k k!\) against \(e^{-st}dt\).
-For \(k=0,1,2\) this proves
-\eqref{eq:chargemoments}. For the pointwise decay use the finite
-measure \(s^{-1}\sigma(ds)\). The factors multiplying it in
-\(|x|^2 C(x)\) and \(|x|^6 h_{\rm ch}(x)\) are, up to constants,
-\(u^2K_0(u)\) and \(u^6K_0(u)\) with \(u=\sqrt{s}|x|\).
-Both functions are bounded and tend to zero at infinity.
-\end{proof}
-
-\begin{corollary}[Pressure and the local particle density]
-\label{cor:pressureintensity}
-With the pressure normalization of \eqref{eq:stablepressure},
-\[
- p_{\beta,z}=\frac{y}{2}n_{\rm ch}
-       =\frac{y}{2\beta}\int s\,\sigma(ds)
-       \ge \frac{y}{2\beta\chi},\qquad y=2-\frac{\beta}{4\pi}.
-\]
-For any unit square \(B\), the numbers
-\(\tfrac y2\E_{Q,|z|}N_B\) increase to \(p_{\beta,z}\) as
-interaction squares \(Q\) increase to the plane. Each gives a
-lower bound usable in \eqref{eq:pressuredefects}.
-\end{corollary}
-\begin{proof}
-In \eqref{eq:cellpressure} replace \(|z|\) by \(|z|e^t\).
-The functions \(F(\ell)/\ell^2\) of \(t\) are convex and their
-derivatives at zero equal \(\E_{Q_\ell,|z|}N_{Q_\ell}/\ell^2\).
-They converge pointwise to \(p_{\beta,z}e^{2t/y}\).
-Bounding each derivative between its left and right difference
-quotients shows that the derivatives tend to \(2p_{\beta,z}/y\).
-The increasing limit of the intensity measures in the proof of
-Proposition~\ref{pr:chargespectrum} bounds these mean densities
-above by \(n_{\rm ch}\). For a lower bound fix a square \(Q\)
-containing \(B\). Pack disjoint unit translates of \(B\) into
-\(Q_\ell\) for which the corresponding translate of \(Q\) is
-also inside. Their number divided by \(\ell^2\) tends to one.
-Monotonicity bounds the expected count in each from below by
-\(\E_{Q,|z|}N_B\). Let \(\ell\to\infty\) and then
-\(Q\uparrow\R^2\) to get \(n_{\rm ch}=2p_{\beta,z}/y\).
-Equation~\eqref{eq:chargecontact} identifies the spectral moment.
-Cauchy--Schwarz for the probability \(\sigma\) gives
-\(\int s\,\sigma(ds)\int s^{-1}\,\sigma(ds)\ge1\).
-\end{proof}
-
-\begin{corollary}[Susceptibility of the total particle density]
-\label{cor:countsusceptibility}
-Write \(N(f)=\sum_i f(x_i)\) for the unsigned plasma count and
-\(r=2/y\). For \(f\in C_c^\infty(\R^2)\), \(f\ge0\), and \(t\ge0\),
-the finite-support plane gas satisfies in the cofinal limit
-\begin{equation}
- \log \E_{\beta,z} e^{tN(f)}
-      \le p_{\beta,z}\int_{\R^2}(e^{rtf(x)}-1)\,dx .
-                                                        \label{eq:countsource}
-\end{equation}
-For every real \(f\in C_c^\infty(\R^2)\) this gives
-\(\operatorname{Var}_{\beta,z}N(f)\le r n_{\rm ch}\|f\|_2^2\).
-In particular the integrated cosine, with
-\(V_\pm\) in the normalization of \eqref{eq:bw}, satisfies
-\[
- \operatorname{Var}_{\beta,z}\big((V_++V_-)(f)\big)
-        \le \frac{(r-1)n_{\rm ch}}{|z|^2}\|f\|_2^2 .
-\]
-Here the vertex variance is the limit of finite-support covariances.
-\end{corollary}
-\begin{proof}
-Take \(z>0\) by a half-period shift. For a square \(Q\) containing
-the support of \(f\), put \(h=z(e^{tf}-1)\) and
-\(D_Q=F[z\mathbf1_Q+h]-F[z\mathbf1_Q]\). The nonnegative
-cosine covariances in the proof of \eqref{eq:profilepressure}
-show that \(D_Q\) increases with \(Q\). Place \(n_L\) translates
-of \(Q\) with disjoint interiors on a fixed grid inside a square
-\(Q_L\) of side \(L\), with \(n_L/L^2\) tending to a positive
-constant. Add the translates of \(h\) successively to
-\(z\mathbf1_{Q_L}\). Each increment of \(F\) is at least \(D_Q\)
-by the same covariance inequality. Since the sources have disjoint
-supports, \eqref{eq:profilepressure} gives
-\[
- n_L D_Q
- \le p_{\beta,z}L^2-F[z\mathbf1_{Q_L}]
-       +n_L p_{\beta,z}\int(e^{rtf}-1).
-\]
-Divide by \(n_L\) and use \eqref{eq:stablepressure}. Taking the
-increasing limit in \(Q\) proves \eqref{eq:countsource}.
-The local exponential count bounds in Proposition~\ref{pr:chargespectrum}
-justify a Taylor expansion with uniformly bounded third-order
-remainder. The first two moments converge by the intensity and
-factorial moment limits used in Corollary~\ref{cor:chargemoments}.
-The linear terms agree since \(n_{\rm ch}=r p_{\beta,z}\). Comparison
-of the quadratic terms gives the count variance bound for \(f\ge0\).
-
-At finite support, differentiating \(F[z e^{tf}]\) twice at zero
-gives the exact decomposition of the count variance into
-\(\E N(f^2)+z^2\operatorname{Var}((V_++V_-)(f))\). The stable
-expansion justifies both derivatives. The second covariance kernel
-is a positive measure by the positive-cosine inequality, and the
-first term is a positive diagonal measure. Hence the variance on
-a real test is bounded by the variance on its absolute value.
-Approximation of \(|f|\) by nonnegative tests gives the same count
-bound for real \(f\). Subtracting the limiting diagonal term
-\(n_{\rm ch}\|f\|_2^2\) proves the last assertion.
-\end{proof}
-
-The lower mass threshold seen by a single height insertion is
-\(m_\varphi=\sqrt{\inf\operatorname{supp}\sigma}\). Equation
-\eqref{eq:allmoments} gives the exact test
-\[
- m_\varphi^{-2}=
- \lim_{k\to\infty}
- \left(\frac{\beta}{4^k(k!)^2}
-           \int |x|^{2k}h_{\rm ch}(x)\,dx\right)^{1/(k-1)}
-\]
-with value \(+\infty\) allowed, by the limit of \(L^p(\sigma)\)
-norms of \(s^{-1}\). The fourth-moment sum rule controls the first
-such inverse moment. At \(\beta=2\pi\),
-Theorem~\ref{th:selfdualheight} bounds all of them. A bound on
-their growth throughout \(0<\beta<4\pi\) and the full square
-inequality \eqref{eq:onesquarerat} remain open here.
 
 \subsection{The vortex pair on an infinite cylinder}
 \label{sec:magneticcylinder}
@@ -5441,7 +5432,7 @@ of the zero-winding trace,
  J(M,M)^2 J(M,2M)=e^{-D^{(0,0)}(M)} .
 \]
 Equation~\eqref{eq:intdefect} now gives the criterion. A lower
-bound on this product at intervening frequencies would control
+bound meeting the displayed threshold at intervening frequencies would control
 the neutral sector. The winding in \(H_k\) is that of a cycle of
 the difference field of two replicas, each with zero field winding.
 \end{proof}
@@ -6096,5 +6087,12 @@ across the additional ultraviolet subtractions.
 \bibitem{Hellerman} S. Hellerman, \emph{A universal inequality for CFT
   and quantum gravity}, J. High Energy Phys. \textbf{2011}, no.~8, 130.
   \href{https://arxiv.org/abs/0902.2790}{arXiv:0902.2790}.
+\bibitem{Jan} B. Jancovici, \emph{A sum rule for the two-dimensional
+  two-component plasma}, J. Statist. Phys. \textbf{100} (2000), 201--207.
+  \href{https://arxiv.org/abs/cond-mat/9907365}{arXiv:cond-mat/9907365}.
+\bibitem{JKS} B. Jancovici, P. Kalinay and L. \v Samaj,
+  \emph{Another derivation of a sum rule for the two-dimensional
+  two-component plasma}, Physica A \textbf{279} (2000), 260--267.
+  \href{https://arxiv.org/abs/cond-mat/9909261}{arXiv:cond-mat/9909261}.
 \end{thebibliography}
 \end{document}
