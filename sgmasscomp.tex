@@ -3059,6 +3059,197 @@ comparison at this frequency is
 The elongated-rectangle obstruction of Section~\ref{sec:positivecharges}
 is bypassed by Theorem~\ref{th:onesquare}.
 
+\subsection{What the localization bound implies for the spectrum}
+\label{sec:chargespectrum}
+
+There is a second way to track the missing infrared estimate. In this
+subsection \(0<\beta<4\pi\), \(z\ne0\), and \(\varphi\) is the
+\(L^2\)-continuous lift of Theorem~\ref{th:stableloc}. Write
+\(G_s(x)=(2\pi)^{-1}K_0(\sqrt{s}\,|x|)\) for the free covariance
+of mass squared \(s>0\). Let \(C(x)\) and \(c_{\rm ch}(x)\) denote
+the translation-invariant height and signed-charge covariance
+distributions in the displacement variable.
+
+\begin{proposition}[Spectral measure and screening moments]
+\label{pr:chargespectrum}
+There is a probability measure \(\sigma\) on \((0,\infty)\) and a
+finite total particle density \(n_{\rm ch}\) such that
+\begin{align}
+ C(x)&=\int G_s(x)\,\sigma(ds),&
+ \chi:=\int_{\R^2} C(x)\,dx
+       &=\int s^{-1}\,\sigma(ds)\le K_\beta |z|^{-2/y_\beta},
+                                                             \label{eq:massmix}\\
+ c_{\rm ch}(dx)&=n_{\rm ch}\delta_0(dx)-h_{\rm ch}(x)\,dx,&
+ h_{\rm ch}(x)&=\beta^{-1}\int s^2G_s(x)\,\sigma(ds),\qquad
+ \beta n_{\rm ch}=\int s\,\sigma(ds).                       \label{eq:chargemix}
+\end{align}
+In particular \(C(x)=o(|x|^{-2})\) and \(h_{\rm ch}(x)=o(|x|^{-6})\)
+at large separation. The following are absolutely convergent
+real-space sum rules:
+\begin{equation}
+ \int c_{\rm ch}(dx)=0,\qquad
+ \int |x|^2 c_{\rm ch}(dx)=-4/\beta,\qquad
+ \int |x|^4 c_{\rm ch}(dx)=-64\chi/\beta.                   \label{eq:chargemoments}
+\end{equation}
+\end{proposition}
+\begin{proof}
+First use only Theorem~\ref{th:stableloc}. Rotation invariance gives
+\(q(p)=Q(|p|^2)\) almost everywhere. The bounded function
+\[
+                g(t)=\frac{1}{2\pi}\int_{\R}
+                       e^{ikt}Q(k^2)\,dk
+\]
+is continuous, even and tends to zero at infinity, since
+\(Q(k^2)\le\min(K_\beta |z|^{-2/y_\beta},k^{-2})\).
+Reflection positivity gives a positive semidefinite kernel
+\(g(t+u)\), \(t,u\ge0\). Indeed, take positive-time tests with a
+common spatial wave packet whose squared Fourier modulus is an
+approximation to a point mass at zero. After integration in temporal
+momentum the integrand is continuous at spatial momentum zero.
+Away from \(k=0\) this follows by translation continuity in
+\(L^1_{\rm loc}\) applied to \(Q(k^2+\ell^2)\) in the variable
+\(k^2\) as \(\ell\to0\). The boundedness of \(Q\) controls the
+omitted neighborhood of zero, and its free bound controls the tails.
+Approximate individual times by smooth tests and use continuity of
+\(g\), including at zero.
+
+Complete the span of symbols \(e_t\), \(t\ge0\), with Gram kernel
+\((e_t,e_u)=g(t+u)\), taking the quotient by null vectors.
+The shifts \(e_t\mapsto e_{t+v}\) extend to a strongly continuous
+symmetric contraction semigroup: on formal finite sums use
+\(\|T_vF\|^2=(F,T_{2v}F)\) iteratively and the uniform bound on
+\(\|T_wF\|\) from boundedness of \(g\). This also proves that the
+shifts respect null vectors. The spectral measure of \(e_0\) gives
+\(g(t)=\int_{[0,\infty)}e^{-m|t|}\,\nu(dm)\), with
+\(\nu(\{0\})=0\) by decay of \(g\). Fourier transforming on the
+line and using rotation invariance back in the plane gives
+\[
+ q(p)=\int_{(0,\infty)}\frac{\sigma(ds)}{|p|^2+s},
+ \qquad
+ \int F(s)\,\sigma(ds)=\int 2m F(m^2)\,\nu(dm)
+\]
+for nonnegative \(F\) in the second identity. The transform
+interchange follows by testing the integrable kernels
+\(2m/(k^2+m^2)\), all of integral \(2\pi\), against bounded
+Fourier tests. Sending \(|p|\) to infinity in \(|p|^2q(p)\)
+and to zero in \(q(p)\), along radii where the bounds hold,
+gives \(\int\sigma\le1\) and the displayed bound on
+\(\int s^{-1}\sigma(ds)\) by monotone convergence. Inverting the
+plane Fourier transform gives the positive mixture in
+\eqref{eq:massmix}. It is locally and globally integrable since
+\(\int G_s=s^{-1}\).
+
+We verify that the plasma covariance is a measure and fix the
+contact term. A half-period shift permits \(z>0\). On a finite
+plane interaction square \(Q_0\) let \(N_B\) count all particles
+in a Borel set \(B\). For constant activity \(A>0\) let
+\(Z_{Q_0}^{\rm pl}(A)\) denote the neutral expansion, normalized to
+one at zero. The bound
+\(0\le\log Z_{Q_0}^{\rm pl}(A)\le C_A |Q_0|\) holds for arbitrarily
+large squares. For its upper bound split at fixed short heat time
+as in Lemma~\ref{lem:short} on the plane. At \(d_\beta<1\) the
+unweighted neutral pair has finite anchored integral, by integration
+of \(|x|^{-2d_\beta}\) near zero. The single vertex has finite
+coefficient, and the anchored bounds \eqref{eq:tree} are summable
+from order three by choosing the time small at fixed \(A\).
+Anchoring the first insertion in \(Q_0\) bounds the conditional
+log moment by \(C_A|Q_0|\), uniformly in the long-field phases.
+Positivity and the empty configuration give the lower bound.
+By Jensen applied to \(2^{N_{Q_0}}\),
+\(\E_{Q_0,A}N_{Q_0}\le C_{2A}|Q_0|/\log2\).
+
+Intensity measures increase on increasing the nonnegative activity
+profile. Before cutoff removal their integrands are the local
+activity times the expectation of the sum of the two vertices.
+The expectation is nonnegative by the charge expansion and increases
+by the positive-cosine correlation inequality \cite[Eq.~(3.24)]{BW}.
+The same holds for the unsigned second factorial moment measure:
+the product of the two inserted cosines is a positive linear
+combination of cosines of linear tests. These inequalities pass
+to the finite-support stable gas, first integrated against
+nonnegative test functions, by convergence of the finite-support
+charge expansion at larger activity. Its moments are absolutely
+continuous in all insertion positions.
+
+The increasing limit of the intensity measures is locally finite.
+For a fixed unit square inside a fixed interaction square, pack
+disjoint translates of the unit square at integer translates in a
+much larger square, leaving room for the translated interaction
+square at each translate. Monotonicity bounds the sum of the
+translated expectations by the large-square count. Dividing by the
+number of translates and using the area bound just obtained gives
+a bound independent of the original interaction square. Cofinality
+and translation invariance now give limiting intensity \(n(A)\,dx\).
+For a bounded \(B\), varying the activity in \(B\) by \(e^t\) gives
+\[
+        \log\E_{Q_0,z} e^{tN_B}
+          \le t\, n(ze^t)|B|,\qquad t\ge0,
+\]
+by integrating the first derivative, the expected local count,
+and comparing at every intermediate profile with homogeneous
+activity \(ze^t\) in the whole plane. Thus the increasing unsigned
+second factorial measures have locally finite limits as well.
+Those limits assign zero mass to every Lebesgue-null set, by
+monotone convergence from absolutely continuous measures. The
+signed factorial measures are dominated in absolute value by the
+unsigned ones. Corollary~\ref{cor:stablescreen} identifies their
+distributional limit after the diagonal term \(n(z)\delta_0\) is
+restored in the displacement variable. In particular that limit
+has a locally integrable off-diagonal density and precisely this
+particle contact term.
+
+For \(x\ne0\), \eqref{eq:stablescreen} gives
+\(c_{\rm ch}(x)=-\beta^{-1}\Delta^2 C(x)=-h_{\rm ch}(x)\),
+since \(\Delta G_s=sG_s\) there. Differentiation under the
+integral is justified away from the origin by the Bessel kernel
+and its derivatives. Local integrability of \(h_{\rm ch}\) now
+implies \(\int s\,\sigma(ds)<\infty\): for large \(s\) the integral
+of \(G_s\) over the unit disk is at least \(c/s\) by dilation.
+The small-\(s\) part is bounded by \(\int\sigma\le1\). Tonelli
+therefore gives \(h_{\rm ch}\in L^1(\R^2)\). The Fourier transform
+of the entire covariance measure is bounded. But by polynomial
+division in \eqref{eq:stablescreen} it equals
+\[
+ \beta S_{\rm ch}(p)=
+  (1-\textstyle\int\sigma)|p|^2+
+  \int s\,\sigma(ds)-\int \frac{s^2}{|p|^2+s}\,\sigma(ds)
+\]
+after multiplication by \(\beta\). Boundedness forces
+\(\int\sigma=1\), and the constant term gives
+\(\beta n(z)=\int s\,\sigma(ds)\).
+
+Finally the planar heat-kernel representation gives, for integers
+\(k\ge0\),
+\begin{equation}
+ \int_{\R^2}|x|^{2k}h_{\rm ch}(x)\,dx
+     =\frac{4^k(k!)^2}{\beta}\int s^{\,1-k}\,\sigma(ds),
+                                                             \label{eq:allmoments}
+\end{equation}
+allowing infinite values. Indeed the \(2k\)-th radial moment of
+a planar heat step of time \(t\) is \((4t)^k k!\); integrate against
+\(e^{-st}dt\). For \(k=0,1,2\) this proves
+\eqref{eq:chargemoments}. For the pointwise decay use the finite
+measure \(s^{-1}\sigma(ds)\). The factors multiplying it in
+\(|x|^2 C(x)\) and \(|x|^6 h_{\rm ch}(x)\) are, up to constants,
+\(u^2K_0(u)\) and \(u^6K_0(u)\) with \(u=\sqrt{s}|x|\).
+Both functions are bounded and tend to zero at infinity.
+\end{proof}
+
+The lower mass threshold seen by a single height insertion is
+\(m_\varphi=\sqrt{\inf\operatorname{supp}\sigma}\). Equation
+\eqref{eq:allmoments} gives the exact test
+\[
+ m_\varphi^{-2}=
+ \lim_{k\to\infty}
+ \left(\frac{\beta}{4^k(k!)^2}
+           \int |x|^{2k}h_{\rm ch}(x)\,dx\right)^{1/(k-1)}
+\]
+with value \(+\infty\) allowed, by the limit of \(L^p(\sigma)\)
+norms of \(s^{-1}\). The fourth-moment sum rule controls the first
+such inverse moment. The all-orders growth bound that would give
+\(m_\varphi>0\) remains open here, as does the square inequality
+\eqref{eq:onesquarerat} for the full OS gap throughout \(0<\beta<4\pi\).
+
 \begin{thebibliography}{99}
 \setlength{\itemsep}{2pt}
 \bibitem{MG} \emph{A mass-gap criterion from partition-function comparison},
