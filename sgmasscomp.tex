@@ -2998,7 +2998,8 @@ coordinate to obtain \(v_-\). Their difference is the derivative
 in that coordinate of the integral of the translates along the
 segment. Consequently
 \(\|v_+-v_-\|_{\dot H^{-1}}\le 3w\|v_+\|_2
-=3\|v\|_2\sqrt{w/\ell}\), as claimed.
+=3\|v\|_2\sqrt{w/\ell}\), as claimed. This estimate also holds
+when the cosine activity is zero, by the same Gaussian calculation.
 \end{proof}
 
 There is also a one-circuit bound in this plane approximation.
@@ -3016,8 +3017,9 @@ in mean square and Theorem~\ref{th:stableloc} yield
           \le K^\theta_{\beta,z}\|v_+\|_2^2/u_+^2 .
 \]
 
-The neutral covariance involves the level zero. In the same finite
-Dirichlet model there is the exact identity
+The neutral covariance involves the level zero. In the finite
+zero-boundary model of Proposition~\ref{pr:dirichletlevel} there
+is the exact identity
 \[
  \E^0_{D,a}[\theta_x\theta_y]
  =\E^0_{D,a}\!\left[|\theta_x\theta_y|\,
@@ -3029,12 +3031,59 @@ a bridge between vertices of equal sign avoids zero with probability
 \(1-e^{-2|\theta_i\theta_j|/\beta}\) on a full edge, by Brownian
 reflection. These are the bond probabilities in the Ising expansion
 used in Proposition~\ref{pr:replicabound}, so the signs of the
-resulting components are independent and fair. Already at fixed
-mesh a path can remain in \(0<\theta<\pi\) with positive probability.
-Consequently \eqref{eq:highcrossing} leaves the connectivity in this
-identity uncontrolled. Equation~\eqref{eq:oppositelevels} requires
-two circuits at distinct heights. A bound on the neutral plane
-covariance with a positive exponential rate is still needed.
+resulting components are independent and fair.
+
+One can exclude a long connection confined between consecutive
+half-period levels in a representation of this same covariance.
+Replace each full edge by \(N\) parallel independent bridges,
+conditional on its endpoints, each of variance parameter \(N\beta\).
+The product of their endpoint heat kernels gives the original bond
+density up to a constant. For endpoints \(s,t>0\), the probability
+that at least one bridge avoids zero is
+\[
+  1-\big(e^{-2st/(N\beta)}\big)^N=1-e^{-2st/\beta}.
+\]
+The edge states are independent conditional on the vertex heights,
+so the entire level-zero connectivity relation on vertices has
+the same conditional law as before, also for negative signs.
+
+Fix an interval of height values of width \(\pi\), translated to
+\((0,\pi)\) in the following calculation. For endpoints
+\(s,t\in(0,\pi)\), the probability that a single bridge stays in
+this interval is at most
+\[
+ (1-e^{-2st/(N\beta)})
+ (1-e^{-2(\pi-s)(\pi-t)/(N\beta)})
+ \le \frac{\pi^4}{4N^2\beta^2}.
+\]
+Indeed, staying above zero is increasing in the bridge and staying
+below \(\pi\) is decreasing. The bridge is positively associated,
+as follows from the Gaussian bond density on every subdivision.
+Brownian reflection gives the two marginal probabilities, and
+\(s(\pi-s),t(\pi-t)\le\pi^2/4\) gives the last bound. For other
+endpoints the confinement probability is zero. Thus, conditional
+on arbitrary vertex heights, the probability that a specified bond
+offers any confined bridge is at most \(q_N=\pi^4/(4N\beta^2)\).
+Choose \(N\) so that \(\rho=6\sqrt{q_N}<1\). Starting at a
+specified vertex there are at most \(4\cdot3^{n-1}\) simple
+lattice paths of \(n\) bonds. Choosing at least half the bonds to
+offer a confined bridge and using independence across bonds gives
+\[
+ \Pr\big(\text{some such path of length }n
+       \text{ offers confined bridges on at least } n/2
+       \text{ bonds}\mid\text{vertex heights}\big)
+          \le \tfrac43\,\rho^n .
+\]
+In a fixed box even the sum over starting vertices and
+\(n\ge R/a\) tends to zero exponentially in \(R/a\) at fixed
+\(R>0\). Thus a long positive connection can be taken to reach
+\(\pi\) on many individual bonds. Those contacts need not form a
+connected path at height at least \(\pi\), as required in
+\eqref{eq:highcrossing}. Equation~\eqref{eq:oppositelevels}
+requires two surrounding circuits at distinct heights. The
+probability of a level-zero connection that visits both height
+ranges remains uncontrolled at the exponential rate needed in
+the plane.
 
 \section{A single square suffices for the mass-gap test}
 \label{sec:onesquare}
