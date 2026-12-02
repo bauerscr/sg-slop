@@ -40,8 +40,10 @@ covariance on \(L^2(\R^2)\) and the quadratic small-momentum
 screening law for the charge gas. On sufficiently wide cylinders
 every sector of nonzero spatial winding has a positive energy cost
 uniform in the width. Throughout this interval the vacuum gap equals
-the mass threshold of the height two-point function. At \(\beta=2\pi\)
-a charge identity and a vortex-pair estimate bound it below by
+the mass threshold of the height two-point function. The magnetic
+vortex-pair expectation decays exponentially throughout this interval
+and in a right neighborhood of \(4\pi\). At \(\beta=2\pi\)
+a charge identity and this estimate bound the vacuum gap below by
 \(c|z|^{2/3}\). Positivity at all intervening frequencies remains open.
 \end{abstract}
 
@@ -172,7 +174,8 @@ Its expectation is the ratio of the partition function with phase
 
 \begin{theorem}[Exponential decay of the magnetic observable]
 \label{th:main-magnetic}
-For every \(0<\beta<4\pi\) there are constants \(c_\beta,C_\beta>0\)
+There is an \(\eta_{\rm mag}>0\) such that for every
+\(0<\beta<4\pi+\eta_{\rm mag}\) there are constants \(c_\beta,C_\beta>0\)
 such that, for every \(z\ne0\) and distinct \(x,y\), the following
 limit exists and satisfies
 \[
@@ -182,9 +185,12 @@ limit exists and satisfies
                     \mathrm{SG}(\beta,z\mid\Lambda,m,\varepsilon)}
  \le C_\beta\exp\!\big[-c_\beta |z|^{1/y_\beta}|x-y|\big].
 \]
+The iterated expectation exists in \([0,1]\) for all \(0<\beta<6\pi\).
 \end{theorem}
-Proposition~\ref{pr:vortexpair} proves Theorem~\ref{th:main-magnetic}
+Proposition~\ref{pr:vortexpair} proves the decay below \(4\pi\)
 using the energy cost of nonzero winding on the auxiliary lattice.
+Proposition~\ref{pr:magacross} extends it across \(4\pi\) by controlling
+the second Fourier harmonic of the effective lattice interaction.
 At \(\beta=2\pi\), the vortex-pair identity \eqref{eq:selfdualpair}
 transfers this decay to the signed-charge covariance and gives the
 height-mass bound of Theorem~\ref{th:selfdualheight}. The gap identity
