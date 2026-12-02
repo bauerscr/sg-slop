@@ -5064,6 +5064,44 @@ Cauchy--Schwarz for the probability \(\sigma\) gives
 \(\int s\,\sigma(ds)\int s^{-1}\,\sigma(ds)\ge1\).
 \end{proof}
 
+\paragraph{An upper bound on the radius for the mass inequality.}
+For \(0<d=\beta/(4\pi)<1\), \(y=2-d\), one has
+\[
+ p_{\beta,z}\le\frac{y}{1-d}|z|(8\pi|z|)^{d/y},\qquad
+ m_{\rm SG}(\beta,z)^2\le
+          \frac{2\beta}{1-d}|z|(8\pi|z|)^{d/y}.
+\]
+To see the first bound, integrate the angular heat covariance on
+a square from \(\varepsilon^2\) up to \(t\), using the supersolution
+in the proof of Theorem~\ref{th:pihalf}. Here the covariance
+derivative is \(\beta e^{s\Delta_T}\), of operator norm \(\beta\).
+Its diagonal is at least \(\beta/(4\pi s)\) by the zero image. Thus
+the amplitude after time \(s\) is at most \(2|z|s^{-d/2}\).
+The gradient term costs at most \(\beta V(2|z|s^{-d/2})^2/2\)
+per unit heat time. Bounding the final cosine by one, removing
+the cutoff and passing to the square pressure limit yields
+\[
+ p_{\beta,z}\le
+ 2|z|t^{-d/2}+\frac{2\beta |z|^2}{1-d}t^{1-d}.
+\]
+The free square trace contributes zero per unit area in this limit.
+Take \(t=(8\pi|z|)^{-2/y}\). For the mass bound use
+\(m_{\rm SG}^2=\inf\operatorname{supp}\sigma\le\int s\,\sigma(ds)
+=2\beta p_{\beta,z}/y\) by Corollary~\ref{cor:pressureintensity}.
+
+In particular let \(\beta_0=4\pi d_0\), where \(d_0\in(0,1)\)
+is the unique solution of
+\[
+ \frac{8\pi d_0}{1-d_0}(8\pi)^{d_0/(2-d_0)}
+   =\left(\frac{4\pi e^{-\gamma/2}\log2}{40}\right)^2 .
+\]
+The left side increases strictly from zero to infinity.
+For \(z=1\) and \(0<\beta<\beta_0\), the mass upper bound is
+strictly below the lower bound in \eqref{eq:gap}.
+Consequently the largest symmetric radius for \eqref{eq:gap} is
+at most \(4\pi-\beta_0\simeq12.55309545\), with
+\(\beta_0\simeq0.01327517\).
+
 The lower mass threshold seen by a single height insertion is
 \(m_\varphi=\sqrt{\inf\operatorname{supp}\sigma}\). Equation
 \eqref{eq:allmoments} gives the exact test
