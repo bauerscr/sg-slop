@@ -6362,6 +6362,13 @@ of \eqref{eq:magneticdipoles} each disk of insertions contains
 opposite windings. The net winding across the strip between the disks
 is zero for both choices of sign. The single-pair winding estimate
 gives no decay estimate for their difference in this strip.
+The form-factor calculation of \v Samaj and Jancovici
+\cite[Eqs.~(2.11), (2.12) and (3.9)--(3.11)]{SJ} predicts the
+neutral mass \(2M\sin(\pi\beta/(2(8\pi-\beta)))\), with \(M\)
+the soliton mass in that calculation. The ratio to \(M\) equals
+one at \(2\pi\) and tends to zero as \(\beta\downarrow0\).
+Establishing a positive \(\beta\)-dependent lower comparison for
+the BW field would suffice without identifying this ratio.
 
 \paragraph{Testing a direct two-point comparison.}
 One can also test the inequality
@@ -6419,9 +6426,51 @@ inequality persists on small disjoint neighborhoods of the marks.
 After smearing there the expansion is analytic near zero, since
 two marked absolute insertions are bounded in the integrated
 series by the second derivative of the positive partition series
-at a larger activity. This disproves the proposed pointwise
-inequality for all small activities and all separations. A comparison
+at a larger activity. Thus the unit-prefactor bound at every
+separation fails at arbitrarily small nonzero activity. A comparison
 restricted to large separations remains possible.
+
+\paragraph{What the two-point estimates allow.}
+There are integer charge processes with both the magnetic bound of
+Proposition~\ref{pr:vortexpair} and the two-point screening and
+spectral bounds \eqref{eq:stablescreen}--\eqref{eq:chargemix},
+whose charge correlations have zero mass. To see this at any fixed
+\(\beta\in(0,4\pi)\), take a sine-Gordon gas at
+\(\beta<\beta_0<4\pi\) in the proved massive neighborhood of \(4\pi\),
+at unit activity. Put \(1/\lambda=1/\beta-1/\beta_0\) and
+\(\nu(ds)=2s{\bf1}_{(0,1)}(s)\,ds\).
+Independently add Poisson pairs with positive endpoint \(a\),
+negative endpoint \(a+v\) and intensity
+\[
+        da\,\frac{s\,\nu(ds)}{2\lambda}\,sG_s(v)\,dv .
+\]
+The displacement density integrates to one. In finite squares keep
+only pairs with both endpoints inside. For every phase \(A\) the
+Poisson factor in \({\cal R}_Q(A)\) is the exponential of the
+integral of \(\cos(A(a)-A(a+v))-1\) against this restricted
+intensity, by symmetry of the endpoints. It lies in \((0,1]\)
+and decreases as the square grows. The superposed gas inherits the
+single-pair magnetic upper bound with the same exponential rate bound.
+
+On compact charge tests the added covariance converges by dominated
+convergence, since the intensity of endpoints in a compact set is finite.
+Its plane structure factor is the integral of
+\(\lvert 1-e^{ip\cdot v}\rvert^2\) over the displacement and mark
+intensity. Since \(\widehat {sG_s}(p)=s/(|p|^2+s)\), this adds
+\(\lambda^{-1}\int s|p|^2/(|p|^2+s)\,\nu(ds)\) to the structure
+factor. By \eqref{eq:chargepositive}, the total has exactly the
+screening representation at \(\beta\) with spectral probability
+\[
+        \widetilde\sigma=(\beta/\beta_0)\sigma_{\beta_0,1}
+                                    +(\beta/\lambda)\nu .
+\]
+Its inverse first moment is finite and its support reaches zero.
+In particular the added off-diagonal charge density in absolute value
+is \(\lambda^{-1}\int_0^1 2s^3G_s(r)\,ds\asymp r^{-8}\) at large
+\(r\), by the substitution \(u=r\sqrt s\).
+The superposition changes the Gibbs weights of the sine-Gordon gas.
+It isolates the extra input needed from those weights to control the
+neutral four-point difference.
 
 \subsection{An integer Gaussian sum for the zero-winding test}
 \label{sec:integergap}
@@ -7781,5 +7830,9 @@ across the additional ultraviolet subtractions.
 \bibitem{Rut} S. B. Rutkevich, \emph{On the ground-state energy of the
   finite sine-Gordon ring},
   \href{https://arxiv.org/abs/2007.06489}{arXiv:2007.06489}.
+\bibitem{SJ} L. \v Samaj and B. Jancovici,
+  \emph{Large-distance behavior of particle correlations in the
+  two-dimensional two-component plasma},
+  \href{https://arxiv.org/abs/cond-mat/0104292}{arXiv:cond-mat/0104292}.
 \end{thebibliography}
 \end{document}
