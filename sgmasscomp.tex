@@ -95,6 +95,10 @@ For each \(z\ne0\),
  m_{\rm SG}(\beta,z)/(2\beta|z|)^{1/y_\beta}=1\).
 \end{theorem}
 
+Theorem~\ref{th:smallgap} proves the lower bound and its sharp
+asymptotic by comparison with the mass-one Gaussian field at
+activity \(1/(2\beta)\).
+
 \begin{theorem}[Mass gap near the free fermion point]
 \label{th:main-neargap}
 There is an \(\eta>0\) such that, for all \(\beta\) with
@@ -110,10 +114,9 @@ where \(\gamma\) is Euler's constant. At \(\beta=4\pi\) the extension
 is the BMW real field \cite[Theorem~1.12]{BMW}.
 \end{theorem}
 
-Both gap bounds follow from a finite-size criterion. At small \(\beta\)
-the reference is the Gaussian field of mass one at activity
-\(1/(2\beta)\). At \(4\pi\) the reference is the projected Dirac
-trace at mass \(4\pi e^{-\gamma/2}z\).
+The proof of Theorem~\ref{th:neargap} uses the projected Dirac trace
+at mass \(4\pi e^{-\gamma/2}z\) and continuity of the finite-size
+defects in \(\beta\).
 
 \begin{theorem}[Height susceptibility and the vacuum gap below \(4\pi\)]
 \label{th:main-susceptibility}
@@ -138,6 +141,11 @@ lower mass threshold of the height two-point function. Explicitly,
 \(q_{\beta,z}(p)=\int (|p|^2+s)^{-1}\,\sigma_{\beta,z}(ds)\).
 \end{enumerate}
 \end{theorem}
+
+Theorem~\ref{th:stableloc} proves part~\textup{(i)}.
+Proposition~\ref{pr:chargespectrum} constructs the spectral measure
+\(\sigma_{\beta,z}\), and Theorem~\ref{th:selfdualvacuum} proves
+part~\textup{(ii)}.
 
 For the signed unit-charge measure of the plasma, write
 \(S_{\rm ch}\) for its structure factor and \(-h_{\rm ch}(r)\) for
@@ -184,8 +192,10 @@ limit exists and satisfies
 \]
 The iterated expectation exists in \([0,1]\) for all \(0<\beta<6\pi\).
 \end{theorem}
-The winding estimate on an auxiliary lattice bounds the vortex-pair
-expectation. At \(\beta=2\pi\) an exact identity expresses
+Proposition~\ref{pr:vortexpair} proves the decay below \(4\pi\) from
+the winding estimate on an auxiliary lattice. Proposition~\ref{pr:magacross}
+extends the decay across \(4\pi\) and proves existence of the limit
+throughout \(0<\beta<6\pi\). At \(\beta=2\pi\) an exact identity expresses
 \(h_{\rm ch}(|x-y|)\) as the product of this expectation and
 \(4e^{-\gamma/2}z^2/|x-y|\). This gives a positive height mass
 and hence a positive vacuum gap by Theorem~\ref{th:main-susceptibility}.
@@ -198,6 +208,10 @@ At \(\beta=2\pi\) there is a constant \(c>0\) such that for every
                       m_{\rm SG}(2\pi,z)\ge c|z|^{2/3}.
 \]
 \end{theorem}
+
+The \hyperlink{proof:main-selfdual}{proof following
+Theorem~\ref*{th:selfdualvacuum}} combines the vacuum-gap identity
+with the height-mass bound of Theorem~\ref{th:selfdualheight}.
 
 The finite-size criteria use the \emph{full periodic trace} on a flat torus
 \(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
@@ -233,6 +247,10 @@ symmetric stationary mixing real lift, with \(m_{\rm SG}(\beta,z)\ge
 at some \(M>0\) also gives such a lift, with \(m_{\rm SG}(\beta,z)\ge
 1/(8M)\).
 \end{theorem}
+
+Corollary~\ref{cor:sixcriterion} proves the three-rectangle criterion.
+The \hyperlink{proof:main-trace-square}{paragraph following its proof}
+applies Theorem~\ref{th:onesquare} to obtain the single-square bound.
 
 For \(0<\beta<4\pi\) the square criterion also has formulations
 in terms of the pressure of the neutral plane gas, a finite-range
@@ -1754,7 +1772,8 @@ Theorem~\ref{th:fixed} now give
 \(\spec(H_{\beta,z}|_{\Omega^\perp})\subset[(\log2)/M,\infty)\).
 \end{proof}
 
-For the square alternative in Theorem~\ref{th:main-trace}, apply
+\hypertarget{proof:main-trace-square}{For the square alternative}
+in Theorem~\ref{th:main-trace}, apply
 Theorem~\ref{th:onesquare}. Its three rectangle bounds allow
 Proposition~\ref{pr:ident} to identify the continuum plane limit.
 The cylinder correlation estimate at rate \(1/(8M)\) passes to
@@ -3641,7 +3660,7 @@ which gives the reverse exponential rate.
 Theorem~\ref{th:selfdualvacuum} proves
 Theorem~\ref{th:main-susceptibility}(ii).
 
-\begin{proof}[Proof of Theorem~\ref{th:main-selfdual}]
+\begin{proof}[\hypertarget{proof:main-selfdual}{Proof of Theorem~\ref{th:main-selfdual}}]
 At \(\beta=2\pi\), Theorems~\ref{th:selfdualvacuum} and
 \ref{th:selfdualheight} give, respectively, the equality and the
 lower bound in
