@@ -201,8 +201,9 @@ limit exists and satisfies
 \]
 The iterated expectation exists in \([0,1]\) for all \(0<\beta<6\pi\).
 \end{theorem}
-Proposition~\ref{pr:vortexpair} proves the decay below \(4\pi\) from
-the winding estimate on an auxiliary lattice. Proposition~\ref{pr:magacross}
+In Section~\ref{sec:magnetic}, Proposition~\ref{pr:vortexpair} proves decay
+below \(4\pi\) from a winding estimate on the auxiliary lattice.
+Proposition~\ref{pr:magacross}
 extends the decay across \(4\pi\) and proves existence of the limit
 throughout \(0<\beta<6\pi\). At \(\beta=2\pi\) an exact identity expresses
 \(h_{\rm ch}(|x-y|)\) as the product of this expectation and
@@ -2793,7 +2794,7 @@ Proposition~\ref{pr:ident} and \eqref{eq:decay} then give the plane
 limit and its clustering bound.
 \end{proof}
 
-\part{Tightness below the free fermion point}
+\part{Tightness and exponential decay of magnetic correlations}
 \label{part:tightness}
 \section{Height susceptibility and the spectral representation}
 \label{sec:stable}
@@ -3552,15 +3553,14 @@ which gives the reverse exponential rate.
 Theorem~\ref{th:selfdualvacuum} proves
 Theorem~\ref{th:main-susceptibility}(ii).
 
-\part{Mass gap at the self-dual point}
-\section{The mass gap at the self-dual radius}
+\section{Magnetic correlations on the plane}
+\label{sec:magnetic}
 
-At \(\beta=2\pi\), Theorem~\ref{th:selfdualvacuum} identifies the
-vacuum gap with the bottom of the height spectrum. We prove that
-this threshold is positive by expressing the signed-charge covariance
-of Proposition~\ref{pr:chargespectrum} in terms of a vortex pair.
-The winding sectors of the auxiliary lattice give the required
-bound on the vortex-pair expectation.
+We estimate the expectation of the vortex-pair observable of
+Theorem~\ref{th:main-magnetic} by comparison with an auxiliary lattice.
+Between the two insertions the spatial winding in the numerator changes
+by one. The transfer estimate for this winding gives exponential decay
+in the separation of the pair.
 
 \subsection{Winding on the auxiliary lattice}
 
@@ -3591,8 +3591,7 @@ bounded by the \(m\)-th power of the displayed sum.
 Rotation and a union bound give the assertion for both windings.
 \end{proof}
 
-\subsection{Vortex pairs and the height two-point function}
-\label{sec:selfdualheight}
+\subsection{Vortex pairs below the first collapse threshold}
 
 For a real angular phase \(A\) and bounded plane interaction support
 \(Q\), let \({\cal R}_Q(A)\) be the ratio of the neutral plane gas
@@ -3806,94 +3805,6 @@ The cofinal support limit exists by Lemma~\ref{lem:phasetwist}.
 Dilation from \(z_b\) to \(|z|\) gives \eqref{eq:vortexpair}.
 \end{proof}
 
-\begin{theorem}[Positive mass in the height two-point function]
-\label{th:selfdualheight}
-At \(\beta=2\pi\) and \(z\ne0\), the spectral measure of
-\eqref{eq:massmix} is supported in
-\([c^2 |z|^{4/3},\infty)\) for some \(c>0\). In particular
-\(m_\varphi(2\pi,z)\ge c |z|^{2/3}\).
-\end{theorem}
-\begin{proof}
-We identify the off-diagonal signed-charge covariance density in a
-finite interaction square. For distinct \(x,y\in Q\), it is
-\begin{equation}
- c^{\rm off}_{Q}(x,y)=
-        -\frac{2 b_* z^2}{|x-y|}\,{\cal R}_Q(A_{xy}) .
-                                                               \label{eq:selfdualpair}
-\end{equation}
-Here is an identity for each coefficient. Order the two marked
-positions first in a list \(u_1=x,u_2=y,u_3,\ldots,u_{2l}\).
-For an up-spin set \(A\) of size \(l\) let
-\(D_A=\prod_{i<j,\ i,j\in A}(u_j-u_i)\), and let
-\(d_A\) be the sign of the permutation listing \(A\) and then
-its complement in increasing order within each. Put
-\(\Psi_A=d_A D_A D_{A^c}\), with the other spin coefficients zero.
-The neutral electric weight at \(d=1/2\), without its factor
-\(b_*^l\), is \(|\Psi_A|^2/|D_{\rm all}|\).
-
-This spin vector is invariant under simultaneous \(SU(2)\) rotation.
-Indeed put \(v_j=(u_i^j)_{i=1}^{2l}\) for \(0\le j<l\) and take
-the exterior product of the pairs
-\((v_j\otimes e_+)\wedge(v_j\otimes e_-)\).
-Each pair is invariant by determinant one. Projection onto the
-subspace with one spin at each site commutes with the rotations.
-In site order its coefficients, up to a common sign, are precisely
-\(\Psi_A\) by the two Vandermonde determinants.
-Consequently the quadratic form of the product of the two diagonal
-Pauli matrices at sites one and two equals that of the two spin-flip
-Pauli matrices there. The former weights the electric sum by
-\(\sigma_1\sigma_2\). In the latter sum only opposite marked
-spins contribute. Exchanging them reverses the shuffle sign.
-For each fixed assignment of the remaining spins the product of
-the two Vandermonde coefficients divided by \(|D_{\rm all}|\)
-then gives the negative of the unmarked neutral weight times
-\[
- \frac{1}{|x-y|}\exp\!\left(i\sum_{j=3}^{2l}
-                        \sigma_j A_{xy}(u_j)\right)
-\]
-or its conjugate, according to the marked ordering. Indeed each
-unmarked up-spin gives the phase of \((u_j-x)/(u_j-y)\),
-and each down-spin gives the inverse. The two orderings sum to
-twice the real part. Restore the factor \(b_*\) for the marked
-pair, its activity \(z^2\), and the unchanged activity factorial
-for the unmarked positions. Integration and summation prove
-\eqref{eq:selfdualpair} as a density identity, first against compact
-tests off the diagonal by the stable absolute moment expansion.
-The signed one-point mean is zero by charge reversal.
-
-Taking \(Q\uparrow\R^2\) in \eqref{eq:selfdualpair} is justified
-locally by the bound \(2b_* z^2/|x-y|\) and by monotonicity of the
-phase ratio. Equation~\eqref{eq:chargemix} identifies the result
-with \(-h_{\rm ch}(x-y)\). Hence \eqref{eq:vortexpair} gives
-\[
- h_{\rm ch}(u)\le \frac{C |z|^2}{|u|}\,
-                         e^{-c|z|^{2/3}|u|}.
-\]
-Any positive \(\sigma\)-mass on a compact interval
-\([s_1,s_2]\subset(0,c^2|z|^{4/3})\) would contribute at least
-a positive multiple of \(K_0(\sqrt{s_2}|u|)\) to
-\(h_{\rm ch}(u)\) by \eqref{eq:chargemix}.
-Its large-distance asymptotic contradicts the displayed bound.
-This proves the support statement.
-\end{proof}
-
-\begin{proof}[\hypertarget{proof:main-selfdual}{Proof of Theorem~\ref{th:main-selfdual}}]
-At \(\beta=2\pi\), Theorems~\ref{th:selfdualvacuum} and
-\ref{th:selfdualheight} give, respectively, the equality and the
-lower bound in
-\begin{equation}
- m_{\rm SG}(2\pi,z)=m_\varphi(2\pi,z)\ge c|z|^{2/3}
- \qquad(z\ne0).                                               \label{eq:selfdualvacuum}
-\end{equation}
-\end{proof}
-
-The marked-pair identity is specific to this frequency. For example,
-take the four ordered positions \(0,1,2,3\), marking the first two.
-The two unmarked phases vanish. With \(t=2d\), the same electric
-sign sum would require
-\((4/3)^t+(3/4)^t-12^{-t}=2\). The left side is strictly increasing
-for \(t>0\) and equals two at \(t=1\).
-
 \subsection{Magnetic decay across the first collapse threshold}
 \label{sec:magacross}
 
@@ -4088,6 +3999,104 @@ The change of scale of \eqref{eq:bw} gives the stated factor
 
 Propositions~\ref{pr:vortexpair} and~\ref{pr:magacross} give the two
 decay ranges and the existence statement of Theorem~\ref{th:main-magnetic}.
+
+\part{Mass gap at the self-dual point}
+\section{The mass gap at the self-dual radius}
+\label{sec:selfdualheight}
+
+At \(\beta=2\pi\), Theorem~\ref{th:selfdualvacuum} identifies the
+vacuum gap with the bottom of the height spectrum. We prove that
+this threshold is positive by expressing the signed-charge covariance
+of Proposition~\ref{pr:chargespectrum} in terms of the vortex-pair
+expectation estimated in Proposition~\ref{pr:vortexpair}.
+
+\begin{theorem}[Positive mass in the height two-point function]
+\label{th:selfdualheight}
+At \(\beta=2\pi\) and \(z\ne0\), the spectral measure of
+\eqref{eq:massmix} is supported in
+\([c^2 |z|^{4/3},\infty)\) for some \(c>0\). In particular
+\(m_\varphi(2\pi,z)\ge c |z|^{2/3}\).
+\end{theorem}
+\begin{proof}
+We identify the off-diagonal signed-charge covariance density in a
+finite interaction square. For distinct \(x,y\in Q\), it is
+\begin{equation}
+ c^{\rm off}_{Q}(x,y)=
+        -\frac{2 b_* z^2}{|x-y|}\,{\cal R}_Q(A_{xy}) .
+                                                               \label{eq:selfdualpair}
+\end{equation}
+Here is an identity for each coefficient. Order the two marked
+positions first in a list \(u_1=x,u_2=y,u_3,\ldots,u_{2l}\).
+For an up-spin set \(A\) of size \(l\) let
+\(D_A=\prod_{i<j,\ i,j\in A}(u_j-u_i)\), and let
+\(d_A\) be the sign of the permutation listing \(A\) and then
+its complement in increasing order within each. Put
+\(\Psi_A=d_A D_A D_{A^c}\), with the other spin coefficients zero.
+The neutral electric weight at \(d=1/2\), without its factor
+\(b_*^l\), is \(|\Psi_A|^2/|D_{\rm all}|\).
+
+This spin vector is invariant under simultaneous \(SU(2)\) rotation.
+Indeed put \(v_j=(u_i^j)_{i=1}^{2l}\) for \(0\le j<l\) and take
+the exterior product of the pairs
+\((v_j\otimes e_+)\wedge(v_j\otimes e_-)\).
+Each pair is invariant by determinant one. Projection onto the
+subspace with one spin at each site commutes with the rotations.
+In site order its coefficients, up to a common sign, are precisely
+\(\Psi_A\) by the two Vandermonde determinants.
+Consequently the quadratic form of the product of the two diagonal
+Pauli matrices at sites one and two equals that of the two spin-flip
+Pauli matrices there. The former weights the electric sum by
+\(\sigma_1\sigma_2\). In the latter sum only opposite marked
+spins contribute. Exchanging them reverses the shuffle sign.
+For each fixed assignment of the remaining spins the product of
+the two Vandermonde coefficients divided by \(|D_{\rm all}|\)
+then gives the negative of the unmarked neutral weight times
+\[
+ \frac{1}{|x-y|}\exp\!\left(i\sum_{j=3}^{2l}
+                        \sigma_j A_{xy}(u_j)\right)
+\]
+or its conjugate, according to the marked ordering. Indeed each
+unmarked up-spin gives the phase of \((u_j-x)/(u_j-y)\),
+and each down-spin gives the inverse. The two orderings sum to
+twice the real part. Restore the factor \(b_*\) for the marked
+pair, its activity \(z^2\), and the unchanged activity factorial
+for the unmarked positions. Integration and summation prove
+\eqref{eq:selfdualpair} as a density identity, first against compact
+tests off the diagonal by the stable absolute moment expansion.
+The signed one-point mean is zero by charge reversal.
+
+Taking \(Q\uparrow\R^2\) in \eqref{eq:selfdualpair} is justified
+locally by the bound \(2b_* z^2/|x-y|\) and by monotonicity of the
+phase ratio. Equation~\eqref{eq:chargemix} identifies the result
+with \(-h_{\rm ch}(x-y)\). Hence \eqref{eq:vortexpair} gives
+\[
+ h_{\rm ch}(u)\le \frac{C |z|^2}{|u|}\,
+                         e^{-c|z|^{2/3}|u|}.
+\]
+Any positive \(\sigma\)-mass on a compact interval
+\([s_1,s_2]\subset(0,c^2|z|^{4/3})\) would contribute at least
+a positive multiple of \(K_0(\sqrt{s_2}|u|)\) to
+\(h_{\rm ch}(u)\) by \eqref{eq:chargemix}.
+Its large-distance asymptotic contradicts the displayed bound.
+This proves the support statement.
+\end{proof}
+
+\begin{proof}[\hypertarget{proof:main-selfdual}{Proof of Theorem~\ref{th:main-selfdual}}]
+At \(\beta=2\pi\), Theorems~\ref{th:selfdualvacuum} and
+\ref{th:selfdualheight} give, respectively, the equality and the
+lower bound in
+\begin{equation}
+ m_{\rm SG}(2\pi,z)=m_\varphi(2\pi,z)\ge c|z|^{2/3}
+ \qquad(z\ne0).                                               \label{eq:selfdualvacuum}
+\end{equation}
+\end{proof}
+
+The marked-pair identity is specific to this frequency. For example,
+take the four ordered positions \(0,1,2,3\), marking the first two.
+The two unmarked phases vanish. With \(t=2d\), the same electric
+sign sum would require
+\((4/3)^t+(3/4)^t-12^{-t}=2\). The left side is strictly increasing
+for \(t>0\) and equals two at \(t=1\).
 
 \part{Further considerations}
 \section{Further estimates for the neutral mass gap}
