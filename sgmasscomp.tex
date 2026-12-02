@@ -162,7 +162,8 @@ at some \(M>0\) also gives such a lift, with \(m_{\rm SG}(\beta,z)\ge
 
 Corollary~\ref{cor:sixcriterion} proves the three-rectangle criterion
 from Theorem~\ref{th:fixed}. Theorem~\ref{th:onesquare} proves the
-single-square criterion.
+single-square criterion. Below \(4\pi\), Proposition~\ref{pr:squarepressure}
+gives an equivalent test using the pressure of the neutral plane gas.
 
 For the full range \(0<\beta<8\pi\) and \(z\in\R\),
 Proposition~\ref{pr:fullplane} in Appendix~\ref{sec:full} constructs
@@ -2867,6 +2868,208 @@ comparison at this frequency is
 \]
 The elongated-rectangle obstruction of Section~\ref{sec:positivecharges}
 is bypassed by Theorem~\ref{th:onesquare}.
+
+\subsection{The square defect and the pressure of the plane gas}
+\label{sec:squarepressure}
+
+Fix \(0<d=\beta/(4\pi)<1\), \(y=2-d\), and \(z\ne0\). Remove just
+the free lattice bulk term of \eqref{eq:free}. In this normalization
+the logarithm of the full square trace is
+\[
+ L(M)=\log G+\log\Xi(|z|M^y),\qquad D(M)=4L(M)-L(2M).
+\]
+For the plane square \(Q_\ell=[0,\ell]^2\), define
+\begin{equation}
+ F(\ell)=\log\!\left[
+  1+\sum_{n\ge1}\frac{(|z|b_*^d)^{2n}}{(n!)^2}
+  \int_{Q_\ell^{2n}}\prod_{i<j}|u_i-u_j|^{2d\sigma_i\sigma_j}
+                    \,d\mathbf u\right],                    \label{eq:cellpressure}
+\end{equation}
+where the first \(n\) signs are positive and the last \(n\) negative.
+Write \(F_N(\ell)\) for the logarithm with the sum stopped at \(n=N\).
+This is the finite-support plane gas with a uniform common phase.
+The planar logarithmic Green function gives the displayed powers,
+and matching an opposite pair to \eqref{eq:pairope} fixes \(b_*\).
+The stable finite-support expansion converges at every finite
+activity, as in the proof of Theorem~\ref{th:stableloc}.
+
+\begin{proposition}[Pressure bounds for the square test]
+\label{pr:squarepressure}
+The pressure in this normalization satisfies
+\begin{equation}
+ p_{\beta,z}=\lim_{M\to\infty}\frac{L(M)}{M^2}
+ =\inf_{M>0}\frac{L(M)}{M^2}
+ =\sup_{\ell>0,\,N\ge0}\frac{F_N(\ell)}{\ell^2}
+ =|z|^{2/y}p_{\beta,1}.                                    \label{eq:stablepressure}
+\end{equation}
+Set \(E(M)=L(M)-p_{\beta,z}M^2\) and \(\delta=\log(5/4)\).
+There exists a square with \(D(M)<\delta\) if and only if there
+exists a square with \(E(M)<\delta/3\). In that event
+\(\inf_{M>0}E(M)=0\).
+In particular, with \(x=|z|M^y\) and the upper sum of
+Proposition~\ref{pr:stablepositive}, a finite sufficient inequality is
+\begin{equation}
+ \log\!\big[G(P_n(x)+R_n(x))\big]
+       -\frac{M^2}{\ell^2}F_N(\ell)<\frac{\log(5/4)}3 .
+                                                               \label{eq:celltest}
+\end{equation}
+Whenever the square test passes, \eqref{eq:celltest} holds for
+some finite \(M,\ell,n,N\).
+\end{proposition}
+\begin{proof}
+For a positive cutoff transfer \(K\), the quantity
+\((\Tr K^r)^{1/r}\) is nonincreasing in the positive integer
+\(r\) by the norm inequality for its eigenvalue sequence. Apply
+this first in time, then in space. It gives decrease of the log
+trace per unit area when both sides increase on the same mesh.
+Subtracting the free bulk density preserves the inequalities.
+Pass to the continuum for commensurable square sizes and then
+use continuity of \(L(M)\) to obtain the assertion for all sizes.
+Since \(\Xi\ge1\), the limit exists, is finite, and is nonnegative.
+Activity scaling follows from the formula for \(L(M)\).
+
+For comparison with the plane, tile part of \(Q_L\) by
+\(\lfloor L/\ell\rfloor^2\) squares of side \(\ell\). Restrict
+the positive expansion to configurations neutral in every tile
+and empty outside the tiles. The factorials split into the two
+particle factorials in each tile. Swap the positive and negative
+labels independently in each tile with probability \(1/2\).
+All intratile factors and integration measures are invariant. The
+logarithm of each intertile factor has mean zero under these
+swaps at fixed distinct positions. Jensen bounds the averaged
+product of intertile factors below by one. Consequently
+\(F(L)\ge\lfloor L/\ell\rfloor^2 F(\ell)\), and
+\(\lim_{L\to\infty}F(L)/L^2=\sup_{\ell>0}F(\ell)/\ell^2\),
+allowing for now an infinite value.
+
+To identify this limit, take a centered square of side
+\(\ell=(1-2\epsilon)L\) inside \(T(L,L)\), with fixed
+\(0<\epsilon<1/8\). In the proof of Lemma~\ref{lem:entropy}
+the two normalized free-reference moments with this interaction
+support both lie between \(e^{-C_\epsilon}Z_D(0)\) and \(Z_D(0)\).
+Their logarithms thus differ by at most \(C_\epsilon\).
+Lemma~\ref{lem:strip} compares the restricted torus moment with
+the full one. Both estimates hold before any use of a strict
+trace inequality. Taking the stable fixed-volume cutoff limits gives
+\[
+ \left|F(\ell)-\frac{\ell^2}{L^2}\big(L(L)-\log G\big)\right|
+       \le C_\epsilon+C\big(L^2-\ell^2+\ell\big),
+\]
+with \(C\) independent of \(\epsilon\) and \(L\ge1\).
+Rational buffers suffice by using common meshes. Divide by
+\(\ell^2\), take \(L\to\infty\), and then let \(\epsilon\downarrow0\).
+This proves equality of the pressures. Monotone convergence
+\(F_N(\ell)\uparrow F(\ell)\) proves \eqref{eq:stablepressure}.
+
+Telescoping the square defects gives the exact identity
+\begin{equation}
+ E(M)=\sum_{j=0}^\infty 4^{-j-1}D(2^jM).                    \label{eq:pressuredefects}
+\end{equation}
+The remainder after \(k\) terms in the telescoping expression
+for \(L(M)\) is \(4^{-k}L(2^k M)\to M^2p_{\beta,z}\).
+The defects are nonnegative and their weights sum to \(1/3\).
+In particular \(\min_{0\le j<k}D(2^jM)\le3E(M)/(1-4^{-k})\).
+Conversely, from any square with \(D(M)<\delta\), the iteration
+in Theorem~\ref{th:onesquare} gives \(D(2^jM)\to0\). Applying
+\eqref{eq:pressuredefects} at these doubled lengths gives
+\(E(2^jM)\to0\). The upper sums for \(L(M)\) converge at fixed
+\(M\), and \eqref{eq:stablepressure} approximates \(p_{\beta,z}\)
+from below by finite plane integrals. These two limits prove both
+claims about \eqref{eq:celltest}.
+\end{proof}
+
+\begin{proposition}[A massive Gaussian lower bound]
+\label{pr:gausspressure}
+For every \(0<\beta<4\pi\) the plane pressure satisfies
+\begin{equation}
+ p_{\beta,z}\ge p_{\rm G}(\beta,z)
+ :=\sup_{\mu>0}\left\{2|z|e^{\gamma d/2}\mu^d
+                             -\frac{\mu^2}{8\pi}\right\}
+ =\frac{y}{8\pi d}
+        \big(8\pi d\,e^{\gamma d/2}|z|\big)^{2/y}.           \label{eq:gausspressure}
+\end{equation}
+For fixed \(z\ne0\), the best excess bound from this trial satisfies
+\begin{equation}
+ \lim_{\beta\uparrow4\pi}
+  \frac{\inf_{M>0}\{L(M)-M^2 p_{\rm G}(\beta,z)\}}{\log G}=1 .
+                                                               \label{eq:gausspressurelimit}
+\end{equation}
+\end{proposition}
+\begin{proof}
+A half-period shift allows \(z>0\). In the free trace on a
+square of area \(V=M^2\) the probability of zero winding in
+both directions is
+\(w_0=(\sum_{k\in\Z^2}e^{-P_\beta^2|k|^2/2})^{-1}\).
+Restrict the positive field integral to this sector. Its free
+probability law is a uniform spatial mean \(u\) modulo \(P_\beta\)
+and an independent mean-zero Gaussian. On the nonconstant modes
+use a Gaussian trial law with mass \(\mu\). At lattice cutoff its
+relative entropy with respect to the free nonconstant modes is
+the sum below with \(|k|^2\) replaced by \(\lambda_a(k)\) and
+frequencies in the lattice zone. Its continuum limit is
+\[
+ H_\perp(M,\mu)=\tfrac12
+ \sum_{0\ne k\in(2\pi/M)\Z^2}
+ \left[\log(1+\mu^2/|k|^2)-\frac{\mu^2}{|k|^2+\mu^2}\right].
+\]
+This follows from the entropy of each real Gaussian coordinate
+and summable \(O_{M,\mu}(|k|^{-4})\) domination at high momentum.
+The mean trial cosine at fixed \(u\), multiplied by the calibrated
+lattice coupling per unit area, tends to
+\(z W_\mu(M)\cos(\sqrt\beta\,u)\), where
+\[
+ W_\mu(M)=e^{\gamma d/2}\mu^d
+ \exp\!\left\{\frac{\beta}{2V\mu^2}
+       -\frac{\beta}{4\pi}\sum_{0\ne j\in\Z^2}K_0(\mu M|j|)\right\}.
+\]
+Indeed, take \(m_*=\mu\) in \eqref{eq:tuning}. The massive
+torus variance is the plane variance plus the nonzero images in
+\eqref{eq:masskernel}, and omitting the constant mode subtracts
+\(1/(V\mu^2)\). The remaining plane factor tends to
+\(\lim_{a\downarrow0}a^{-d}e^{-\beta C_a^{(\mu)}(0,0)/2}
+=e^{\gamma d/2}\mu^d\). The calibration limit is independent of
+the choice of the auxiliary mass.
+
+Apply the entropy inequality to the trial law at fixed \(u\)
+and then integrate the uniform \(u\). This retains the common
+phase exactly and gives the finite-volume bound
+\[
+ L(M)\ge \log(Gw_0)-H_\perp(M,\mu)
+        +\log I_0(2zV W_\mu(M)),\qquad
+ I_0(t)=\frac1{2\pi}\int_0^{2\pi}e^{t\cos v}\,dv .
+\]
+At fixed \(\mu\) the image sum vanishes as \(M\to\infty\), and
+\(t^{-1}\log I_0(t)\to1\). The entropy per area is a Riemann
+sum with an integrable logarithm at zero and a fourth-power tail.
+Using polar coordinates and then integration by parts gives
+\[
+ \lim_{M\to\infty}\frac{H_\perp(M,\mu)}{M^2}
+ =\frac{\mu^2}{8\pi}\int_0^\infty
+        \left[\log(1+1/v)-\frac1{1+v}\right]dv
+ =\frac{\mu^2}{8\pi}.
+\]
+The number of modes in each dyadic annulus is bounded by a
+constant times its area in lattice units down to the first
+nonzero frequency, which justifies this Riemann limit at the
+origin. Optimization at
+\(\mu^{2-d}=8\pi d\,z e^{\gamma d/2}\) proves \eqref{eq:gausspressure}.
+
+To test the resulting bound near \(4\pi\), keep a single pair
+in the unit plane square in \eqref{eq:cellpressure}. For
+\(u_1\in[1/4,3/4]^2\) and \(|u_2-u_1|<1/4\) its relative
+position integral is \(\pi(1/4)^{2-2d}/(1-d)\).
+Consequently \(p_{\beta,z}\ge F_1(1)\to\infty\) as \(d\uparrow1\),
+whereas \(p_{\rm G}\) stays bounded. By positivity and
+\eqref{eq:stablepressure}, \(L(M)\ge\max(\log G,p_{\beta,z}M^2)\).
+Minimizing this last bound minus \(p_{\rm G}M^2\) gives
+\((1-p_{\rm G}/p_{\beta,z})\log G\). Taking \(M\downarrow0\)
+gives the upper bound \(\log G\) for the infimum. This proves
+\eqref{eq:gausspressurelimit}. In particular
+\(\log G\ge-2\log\eta(i)>\pi/6>\log(5/4)/3\) by
+\eqref{eq:free}. Substitution of \(p_{\rm G}\) for the pressure
+therefore misses the strict excess margin throughout a left
+neighborhood of \(4\pi\).
+\end{proof}
 
 \subsection{What the localization bound implies for the spectrum}
 \label{sec:chargespectrum}
