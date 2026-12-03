@@ -33,30 +33,26 @@
 \vspace{-2.5\baselineskip} % Reclaim space reserved for the empty author and date.
 
 \begin{abstract}
-We prove a mass gap for the symmetric mixing continuum sine-Gordon
-field for \(0<\beta\le3\pi/2\), at \(\beta=2\pi\), and in a neighborhood
-of \(4\pi\). Three periodic partition-function
-inequalities at one physical length suffice. As \(\beta\downarrow0\)
-at activity \(1/(2\beta)\) the defects converge to those of a real
-Gaussian field of mass one, and the vacuum gap tends to one.
-At \(\beta=\pi/2\) a Gaussian comparison on one square gives
-\(m_{\rm SG}\ge (|z|/5)^{8/15}/8\).
-For \(\pi\le\beta\le3\pi/2\), one of three rectangles of aspect
-ratio two passes a finite-size test.
-At \(4\pi\) the limiting defects equal those of a parity-projected
-Dirac determinant. The finite-size criterion applies throughout
-\(0<\beta<6\pi\). On the full interval \(0<\beta<8\pi\) we obtain
-the plane law modulo constants in the Bauerschmidt--Webb order of
-limits. For every \(0<\beta<4\pi\) we prove a bounded height
-covariance on \(L^2(\R^2)\) and the quadratic small-momentum
-screening law for the charge gas. On sufficiently wide cylinders
-every sector of nonzero spatial winding has a positive energy cost
-uniform in the width. Throughout this interval the vacuum gap equals
-the mass threshold of the height two-point function. The magnetic
-vortex-pair expectation decays exponentially throughout this interval
-and in a right neighborhood of \(4\pi\). At \(\beta=2\pi\)
-a charge identity and this estimate bound the vacuum gap below by
-\(c|z|^{2/3}\). Positivity at all intervening frequencies remains open.
+For every \(0<\beta<6\pi\) and nonzero activity, the symmetric
+mixing Bauerschmidt--Webb vacuum of the continuum sine-Gordon field
+has a positive mass gap. Up to \(2\pi\) we give explicit bounds by a
+finite-size criterion for periodic partition functions. On
+\([3\pi/2,2\pi]\), reflection positivity and three Gaussian block
+moments give a pressure bound that makes one of two rectangles pass.
+On \([2\pi,4\pi)\) we transfer the gap of the companion torus
+construction by matching signed-charge correlations. A parity-projected
+Dirac determinant gives a gap in a neighborhood of \(4\pi\).
+For \(4\pi\le\beta<6\pi\), finite-size pinning and the difference of
+two replicas give a gap in the centered torus vacuum. A local
+variation of the long Gaussian field matches its height covariance
+with that of the BW vacuum, where this covariance detects the full gap.
+At activity \(1/(2\beta)\) the gap tends to one as \(\beta\downarrow0\).
+The criterion applies for \(0<\beta<6\pi\), and the plane law modulo
+constants exists in the BW order of limits for \(0<\beta<8\pi\).
+Below \(4\pi\) we obtain a bounded height covariance on \(L^2(\R^2)\),
+quadratic charge screening at small momentum, and a positive energy
+cost for nonzero spatial winding uniform on wide cylinders. Magnetic
+vortex-pair correlations decay exponentially below and near \(4\pi\).
 \end{abstract}
 
 \setcounter{tocdepth}{1}
@@ -92,16 +88,17 @@ theory, let \(H_{\beta,z}\) be the Osterwalder--Schrader (OS)
 Hamiltonian, \(\Omega\) its vacuum vector, and
 \(m_{\rm SG}(\beta,z)=\inf\spec(H_{\beta,z}|_{\Omega^\perp})\).
 
-\begin{theorem}[Mass gap for \(0<\beta\le3\pi/2\)]
+\begin{theorem}[Mass gap for \(0<\beta\le2\pi\)]
 \label{th:main-smallgap}
-For every \(0<\beta\le3\pi/2\) and \(z\ne0\), the BW plane law on
+For every \(0<\beta\le2\pi\) and \(z\ne0\), the BW plane law on
 mean-zero tests has a unique symmetric, translation-invariant, mixing
 real lift. Writing \(\gamma\) for Euler's constant, its vacuum gap satisfies
 \[
  m_{\rm SG}(\beta,z)\ge (2\beta e^{\gamma d_\beta/2}|z|)^{1/y_\beta}
  \begin{cases}
   1/144, & 0<\beta\le\pi,\\
-  1/264, & \pi<\beta\le3\pi/2.
+  1/264, & \pi<\beta<3\pi/2,\\
+  1/160, & 3\pi/2\le\beta\le2\pi .
  \end{cases}
 \]
 There is a \(\beta_{\rm s}>0\) such that for \(0<\beta<\beta_{\rm s}\)
@@ -128,6 +125,12 @@ bound on the entire interval \(0<\beta\le\pi\) by comparing the
 unit-square trace with a Gaussian lower bound on the square of side eight.
 Theorem~\ref{th:rectanglerange} proves the bound from \(\pi\) to
 \(3\pi/2\) by applying Corollary~\ref{cor:aspecttwo} to an aspect-ratio-two torus.
+Theorem~\ref{th:halfrange} covers \([3\pi/2,2\pi]\). It treats the
+two unit longitudinal windings separately and uses reflection
+positivity to retain a single-block correction to the pressure.
+At \(\beta=0\) the cosine in \eqref{eq:bw} is constant. Removing
+the bare mass gives the massless Gaussian free field modulo constants, and
+its one-particle energies \(|p|\) approach zero.
 
 \begin{theorem}[Mass gap near the free fermion point]
 \label{th:main-neargap}
@@ -141,9 +144,10 @@ reflection positive, and its vacuum gap satisfies
       \frac{4\pi e^{-\gamma/2}\log 2}{40}\,|z|^{1/y_\beta},
 \]
 where \(\gamma\) is Euler's constant. On the explicit interval
-\(|\beta-4\pi|\le3.6\,10^{-7}\) the same lift exists and satisfies
+\(|\beta-4\pi|\le4.8\,10^{-6}\) the same lift exists and satisfies
 \[
- m_{\rm SG}(\beta,z)\ge\frac{4\pi e^{-\gamma/2}}{320}|z|^{1/y_\beta}.
+ m_{\rm SG}(\beta,z)\ge\frac1{32}
+             \left(\frac{32|z|}{9}\right)^{1/y_\beta}.
 \]
 At \(\beta=4\pi\) the extension
 is the BMW real field \cite[Theorem~1.12]{BMW}.
@@ -153,7 +157,7 @@ The proof of Theorem~\ref{th:neargap} uses the projected Dirac trace
 at mass \(4\pi e^{-\gamma/2}z\) and continuity of the finite-size
 defects in \(\beta\). Proposition~\ref{pr:etaradius} gives the
 explicit choice \(\eta=3.3\,10^{-10}\) for the first bound.
-The single-rectangle estimate \eqref{eq:endpointrectangle} gives the second bound.
+The single-rectangle estimate \eqref{eq:smalleractivityrectangle} gives the second bound.
 
 \begin{theorem}[Height susceptibility and the vacuum gap below \(4\pi\)]
 \label{th:main-susceptibility}
@@ -199,8 +203,8 @@ On periodic cylinders of sufficiently large circumference \(S\),
 every sector of nonzero spatial winding lies at least
 \(c_\beta|z|^{1/y_\beta}\) above the vacuum. The sector of zero
 spatial winding has a positive transfer gap \(\gamma_0(S)\) at
-each fixed \(S\). A sufficient estimate at the intervening
-frequencies is \(\liminf_{S\to\infty}S\gamma_0(S)\ge3+\pi/3\).
+each fixed \(S\). A sufficient estimate for a passing finite-size
+test is \(\liminf_{S\to\infty}S\gamma_0(S)\ge3+\pi/3\).
 
 For distinct \(x,y\in\mathbb C\simeq\R^2\), the phase
 \(A_{xy}(u)=\arg((u-x)/(u-y))\) modulo \(2\pi\) has winding \(+1\)
@@ -249,18 +253,30 @@ raised to the positive power \(\beta/(384\pi)\). For
 \(\pi\le\beta\le3\pi/2\), \eqref{eq:rectanglemagnetic} gives this comparison
 with exponent \(\beta/(768\pi)\).
 
-\begin{theorem}[Mass gap at the self-dual radius]
+\begin{theorem}[Mass gap for \(2\pi\le\beta<6\pi\)]
 \label{th:main-selfdual}
-At \(\beta=2\pi\) there is a constant \(c>0\) such that for every
-\(z\ne0\) the vacuum gap of the centered real BW lift satisfies
+For every \(2\pi\le\beta<6\pi\) there is a \(c_\beta>0\) such
+that for every \(z\ne0\) the centered BW vacuum satisfies
 \[
-                      m_{\rm SG}(2\pi,z)\ge c|z|^{2/3}.
+             m_{\rm SG}(\beta,z)\ge c_\beta |z|^{1/y_\beta}.
 \]
 \end{theorem}
 
-The \hyperlink{proof:main-selfdual}{proof following
-Theorem~\ref*{th:selfdualheight}} combines its height-mass bound
-with the vacuum-gap identity of Theorem~\ref{th:selfdualvacuum}.
+For \(2\pi\le\beta<4\pi\), Proposition~\ref{pr:infraredmatching}
+transfers the gap of the centered torus vacuum in
+\cite[Theorem~1.4]{IRlimits} by matching its signed-charge correlations
+with those of the BW gas. At \(2\pi\) the
+\hyperlink{proof:main-selfdual}{proof following Theorem~\ref*{th:selfdualheight}}
+also gives \(m_{\rm SG}(2\pi,z)\ge c|z|^{2/3}\) directly from the
+magnetic observable. Theorem~\ref{th:main-neargap} includes \(4\pi\).
+For \(4\pi\le\beta<6\pi\), Theorem~\ref{th:torussix} first proves
+the gap on homogeneous tori with the thermodynamic limit taken
+at positive bare mass. Theorem~\ref{th:sixbwtransfer} then matches
+the height covariance in the two orders of limits.
+Proposition~\ref{pr:sixbwheight} identifies its lower mass threshold
+with the full gap in the symmetric mixing BW lift.
+Together with Theorem~\ref{th:main-smallgap} this gives a positive BW
+vacuum gap for every \(0<\beta<6\pi\) and \(z\ne0\).
 
 The finite-size criteria use the \emph{full periodic trace} on a flat torus
 \(T=T(R,S)\), with periods \(R\) in time and \(S\) in space and
@@ -1238,7 +1254,7 @@ at every \(z\ne0\). Rescaling time in its OS semigroup yields
    \label{eq:gapscaling}
 \end{equation}
 
-\part{Mass gap for \texorpdfstring{\(0<\beta\le3\pi/2\)}{0 < beta <= 3 pi/2}}
+\part{Mass gap for \texorpdfstring{\(0<\beta\le2\pi\)}{0 < beta <= 2 pi}}
 \section{The small-frequency Gaussian limit}
 \label{sec:small}
 
@@ -1697,7 +1713,7 @@ multiplies the gap by \((2\beta|z|)^{1/y_\beta}\) at activity \(z\).
 
 This proves the small-frequency assertions of Theorem~\ref{th:main-smallgap}.
 
-\section{Finite-size tests up to \texorpdfstring{\(\beta=3\pi/2\)}{beta = 3 pi/2}}
+\section{Finite-size tests up to \texorpdfstring{\(\beta=2\pi\)}{beta = 2 pi}}
 \label{sec:pihalf}
 \subsection{The unit square at \texorpdfstring{\(\beta=\pi/2\)}{beta = pi/2}}
 
@@ -2223,8 +2239,7 @@ and encloses scalar operations by outward rounding. This proves
 \eqref{eq:quarterexcess}.
 \end{proof}
 
-\subsection{Rectangles between \texorpdfstring{\(\pi\)}{pi} and
-\texorpdfstring{\(3\pi/2\)}{3 pi/2}}
+\subsection{Rectangles of aspect ratio two}
 
 \begin{theorem}[A passing rectangle]
 \label{th:rectanglerange}
@@ -2395,6 +2410,346 @@ their coefficients independently of that selection. Together with
 \eqref{eq:rectanglechord}, it proves \eqref{eq:rectangleexcess}.
 \end{proof}
 
+\subsection{A two-size test up to \texorpdfstring{\(2\pi\)}{2 pi}}
+
+Write \(d=\beta/(4\pi)\), \(3/8\le d\le1/2\), and use
+\[
+ \mu=5,\qquad \lambda=\mu^2/(4\pi),\qquad
+ z_d=\frac{\mu^{2-d}e^{-\gamma d/2}}{8\pi d},\qquad
+ p_{\rm G}=\lambda(1/d-1/2).
+\]
+The two estimates needed for the test concern the trace on \(T(2,1)\)
+and the pressure on large squares. For the trace use the amplitude
+\(A\), error \(B\) and band inequalities of
+Theorem~\ref{th:rectanglerange} with this \(\mu\), \(K=2^{21}\) and
+thresholds \(2^j(1+k/8)\), \(0\le j<21,\ 0\le k<8\), followed by \(K\).
+
+\paragraph{The two unit longitudinal windings.}
+For the windings \((0,\pm1)\), stop the band integration at threshold
+\(4\). Write \(P\) for the certified trigonometric polynomial there.
+In the remaining Gaussian field the only nonconstant modes are the
+two first harmonics in the long direction. In its unit-period
+coordinate \(t\), the background including the winding is
+\[
+       u\pm 2\pi t+X\cos(2\pi t)+Y\sin(2\pi t),
+       \qquad X,Y\ \text{independent }N(0,\nu),\quad
+       \nu=2(2d/\pi)(1-1/4)=3d/\pi .
+\]
+The remaining constant Gaussian is absorbed by the independent
+uniform angle \(u\). For any periodic \(b(t)\), Jensen gives
+\[
+ \exp\!\left(\int_0^1 P(b(t))\,dt\right)
+ \le \int_0^1 \prod_{\ell=0}^3
+          \exp\!\left(\tfrac14 P(b(t+\ell/4))\right)dt .
+\]
+After averaging \(u,X,Y\) the integrand is independent of \(t\).
+Let \(P_0=[P]_0\) and let \(c_j\) be the real Fourier coefficients
+of \(\exp((P-P_0)/4)\). The resulting upper bound is \(e^{P_0}J\),
+where, for either winding,
+\[
+ J=\sum_{i+j+k+h=0}c_i c_j c_k c_h
+       \cos\!\left(\tfrac\pi2(j+2k+3h)\right)
+       e^{-\nu((i-k)^2+(j-h)^2)/2}.
+\]
+Indeed Haar averaging imposes the zero sum, and the two Gaussian
+coefficients of the four sampled angles are \(i-k\) and \(j-h\).
+For all other windings use the final polynomial of
+Theorem~\ref{th:rectanglerange}, denoted by \(Q\). In its normalized
+Haar integral replace the winding term \(W\) by
+\[
+     W-2e^{-\pi/(4d)}
+            \bigl(1-\min\{1,e^{P_0-[Q]_0}J\}\bigr).
+\]
+The accumulated uniform log error for \(Q\) bounds the error up to
+\(P\) as well.
+
+The checker \nolinkurl{scripts/sgmasscomp-rectangle-check.py}
+uses the integer exponential enclosure in the proof of
+Theorem~\ref{th:rectanglerange}. It keeps \(c_j\) for \(|j|\le12\).
+If the computed coefficients are \(\tilde c\), with total discarded
+mass and approximation error at most \(e\) in \(\ell^1\), the error
+in the fourfold sum is at most \(4e(\|\tilde c\|_1+e)^3\).
+This follows by telescoping the four products since all multipliers
+have modulus at most one.
+
+\begin{lemma}[A local correction to the Gaussian pressure]
+\label{lem:blockpressure}
+Let \(p=\lim_{R\to\infty}R^{-2}L_{\beta,z_d}(R)\). For the mass-one
+plane Gaussian field \(h\) with covariance \(K_0(|x-y|)/(2\pi)\),
+write \({:}\cdot{:}_1\) for Wick ordering with respect to that field.
+On the square \(B=[0,L]^2\), \(L=4\), set
+\[
+ W_B=\frac1\beta\int_B\left({:}\cos(\sqrt\beta\,h){:}_1-1
+                         +\frac{\beta}{2}{:}h^2{:}_1\right)dx .
+\]
+Whenever the argument of the logarithm is positive,
+\begin{equation}
+ p\ \ge\ p_{\rm G}+\frac{\mu^2}{L^2}
+     \log\left(1+\tfrac12\E W_B^2+\tfrac16\E W_B^3\right).
+                                                        \label{eq:blockpressure}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a positive transfer \(K\), \((\Tr K^n)^{1/n}\) decreases with
+integer \(n\). Applying this in each direction shows that the square
+log trace per unit area decreases with side on common meshes.
+Free bulk subtraction preserves the inequality. Fixed-torus
+convergence and continuity in the side, from the stable charge
+series and dilation, extend it from commensurable sides to all
+sides. Lemma~\ref{lem:squaregausslower} bounds it below, so its
+limit \(p\) exists and \(L_{\beta,z_d}(R)\ge R^2p\).
+
+Use the nearest-neighbor regulator \eqref{eq:lattice} on the square
+torus of side \(R=2^k L/\mu\) with block boundaries between sites.
+Restrict the positive field integral to zero winding. Its free
+weight tends to the constant \(G w_0\) of
+Lemma~\ref{lem:squaregausslower}. The common height has uniform law
+on one period. The density of a standard normal folded onto this
+period, relative to uniform, is bounded by a constant depending only
+on \(\beta\). Thus replacing the uniform height by a standard normal
+costs at most a constant in the logarithmic lower bound. Call the
+resulting Gaussian \(G_*\), with this independent scalar as its
+spatial mean \(\bar h\). Change measure to the ordinary massive
+periodic Gaussian \(G_\mu\) on all modes. With \(E_\mu\) denoting
+its expectation and integrals denoting mesh-area sums, one has
+\[
+ \log\frac{dG_*}{dG_\mu}=-H(G_\mu\mid G_*)
+   +\frac{\mu^2}{2}\int_T(h^2-E_\mu h^2)
+   -\frac12(\bar h^2-E_\mu\bar h^2).
+\]
+Indeed the two quadratic densities differ by the two displayed
+quadratic forms, and their mean log ratio is the negative relative
+entropy. The mean mode contributes \(O_\mu(1+\log R)\) to the entropy,
+since its massive variance is \(1/(\mu^2R^2)\). The nonconstant
+contribution has continuum limit \(H_\perp(R,\mu)\) from
+Lemma~\ref{lem:squaregausslower}, by the same summable Fourier tail
+using the lattice symbol. Its limiting density is \(\mu^2/(8\pi)\).
+For \(v_a(x)=2g_a a^{-2}\cos(\sqrt\beta h_x)\), the limit of
+\(E_\mu v_a(x)\), first as \(a\downarrow0\) and then as
+\(R\to\infty\), is \(2z_d e^{\gamma d/2}\mu^d=\mu^2/\beta\)
+by \eqref{eq:tuning} and the massive image sum. Subtracting the
+entropy density gives \(p_{\rm G}\).
+
+Tile the torus by \(J=4^k\) squares \(B_i\) of side \(L/\mu\).
+Since \(\bar h^2\le J^{-1}\sum_i\bar h_{B_i}^2\), the remaining
+centered exponent is bounded below by \(\sum_iY_i\), with
+\[
+ Y_i=\int_{B_i}\big[v_a-E_\mu v_a+
+           \tfrac{\mu^2}{2}(h^2-E_\mu h^2)\big]
+                     -\frac{\bar h_{B_i}^2}{2J}.
+\]
+The massive lattice Gaussian is reflection positive through bond
+planes. In fact each crossing Gaussian kernel
+\(e^{-(u-v)^2/2}\) is positive definite and the other factors split
+into reflected halves. For a half-torus function \(f\), positivity
+with \(f-E_\mu f\) gives \(E_\mu[f\,\theta f]\ge(E_\mu f)^2\).
+Starting with \(e^{Y_1}\), reflect successive adjacent copies in
+one coordinate and then in the other until they fill the torus.
+The blocks are reflection symmetric and the support before each
+doubling lies in a half-torus. Hence
+\[
+       \log E_\mu e^{\sum_iY_i}\ \ge\ J\log E_\mu e^{Y_1}.
+\]
+Truncating each block exponential from above and then increasing the
+truncation justifies the inequality for these unbounded functions.
+
+Use \(e^x\ge1+x+x^2/2+x^3/6\) in the single block. At fixed \(R\)
+the first three moments have cutoff limits. After dilation \(u=\mu x\)
+and \(R\to\infty\) they tend to the moments of \(W_B\), with
+\(\E W_B=0\). To see the convergence directly, bound the lattice
+covariance on a fixed block by
+\(C+(2\pi)^{-1}\log_+(1/(|x-y|+a))\). Indeed, replacing the
+massive lattice Fourier multiplier by \((|p|^2+\mu^2)^{-1}\)
+in its frequency zone costs \(O(a^2)\) pointwise in \(p\) and
+\(O(1)\) after integration. Replacing the zone by its inscribed
+disk also costs \(O(1)\). The radial integral gives the stated
+logarithm by splitting at \(1/|x-y|\) and using
+\(|J_0(t)|\le C(1+t)^{-1/2}\) in the tail. The nonzero periodic
+images are uniformly bounded on the block for \(R\ge2L/\mu\),
+by the massive heat kernel. In products of up to three
+normal-ordered cosines or squares, Wick contraction gives at most a
+factor \(\prod_{i<j}(1+|x_i-x_j|^{-2d'})\) after comparison with
+integration over the mesh cells, for any \(1/2<d'<2/3\).
+The slack absorbs the logarithms from square insertions. This bound
+is integrable: a pair collision costs exponent \(2d'<2\); a triple
+collision in four relative dimensions costs \(6d'<4\) (split by the
+shortest distance when it is less than half the longest).
+Block averages have bounded Gaussian moments, and their covariance
+with a point is bounded by the local integral of the logarithm.
+Thus terms carrying \(J^{-1}\) vanish, and the remaining integrals
+converge by the massive image formula off the diagonals. The Wick
+cosine has mean one, the Wick square has mean zero, and the
+coefficient of the cosine after dilation is \(1/\beta\).
+Finally \(J/R^2=\mu^2/L^2\), which gives \eqref{eq:blockpressure}.
+\end{proof}
+
+\paragraph{The block moments.}
+Put \(a(r)=2dK_0(r)\) and, for \(x\ge0\), write
+\[
+ A_x=\cosh x-1,\qquad D_x=\sinh x-x,\qquad
+ H_x=A_x-x^2/2,\qquad k_x=x-1+e^{-x},\qquad I_x=1-e^{-x}.
+\]
+The two-point integrand for \(\beta^2\E W_B^2\) is \(H_{a(r)}\):
+Wick ordering cancels the constant and quadratic terms of the Wick
+cosine. The overlap of \(B\) with its translate by \(v\), divided
+by \(L^2\), is \(\prod_i(1-|v_i|/L)_+\). Its angular average at
+radius \(r\) is at least \((1-4r/(\pi L))_+\). Hence
+\begin{equation}
+ \frac{\E W_B^2}{2L^2}\ \ge\
+ \frac{\pi}{\beta^2}\int_0^{\pi L/4}
+     r\left(1-\frac{4r}{\pi L}\right)H_{2dK_0(r)}\,dr .
+                                                        \label{eq:blockvariance}
+\end{equation}
+The integrand including \(\beta^{-2}\) increases in \(d\), by the
+positive series of \(H\) starting at degree four.
+
+For three points, let \(a,b,c\) denote \(a(r),a(s),a(t)\) on their
+three edges. The integrand of \(\beta^3\E W_B^3\) is
+\begin{align}
+ T(a,b,c)
+  &= A_a A_b A_c-D_aD_bD_c
+       +\sum_{\rm cyc}\big(H_bH_c-aD_bD_c\big) \notag\\
+  &= k_a k_b k_c+
+       \sum_{\rm cyc}\big(H_bH_c+k_bk_cD_a-I_aD_bD_c\big).
+                                                        \label{eq:blockcubic}
+\end{align}
+For the first equality expand the Wick exponential on each edge.
+Every vertex must have even degree at least four. The three edge
+multiplicities are all even or all odd. In the even case they are
+all at least two, or one is zero and the others at least four. In
+the odd case they are all at least three, or one is one and the
+others at least three. Their respective signs are positive and
+negative. For the second equality use \(A_x=D_x+k_x\) and
+\(k_x-x=-I_x\). In particular \(T\ge-\sum_{\rm cyc}D_bD_c\).
+A third expression is important when one edge is very short:
+\begin{align}
+ T={}&\tfrac12e^a H_{b-c}+\tfrac12 e^{-a} H_{b+c}
+       +a(cD_b+bD_c)+b^2c^2/4 \notag\\[-2pt]
+    &\hspace{12mm}-(1+a^2/2)(H_b+H_c)-(c^2 A_b+b^2 A_c)/2 .
+                                                        \label{eq:blockshortedge}
+\end{align}
+Here \(H\) is even. To check the identity apply the functional
+\(\mathcal P f=(f(1)+f(-1))/2-f(0)-f''(0)/2\) in each of
+\(u,v,w\) to \(e^{-auv-buw-cvw}\). Applying it first in \(w\)
+gives \(e^{-auv}H_{bu+cv}\); the other two applications give
+\eqref{eq:blockshortedge}.
+
+Order the side lengths \(r\le s\le t\). They are at most
+\(L\sqrt2<6\), and \(s\le t\le r+s\). Choose the point shared by
+the two shortest sides, integrate it over \(B\), and bound the two
+angular integrals by \((2\pi)^2\) times the supremum of
+\(T^-=\max(0,-T)\) on the permitted \(t\)-interval. The six edge
+orders cancel the Taylor factor \(1/6\). Thus
+\begin{equation}
+ -\frac{\E W_B^3}{6L^2}\ \le\
+ \frac{(2\pi)^2}{\beta^3}\int_0^6 r\,dr\int_r^6 s\,ds\
+ \sup_{s\le t\le \min(6,r+s)}T^-(a(r),a(s),a(t)).
+                                                        \label{eq:blockthirdbound}
+\end{equation}
+For \(r<\epsilon_0=2^{-22}\) the integral without its prefactor
+is at most \(72\epsilon_0\). Indeed \(D_{2dK_0(r)}\le2/r\) for
+\(r\le6\): from the integral representation of \(K_0\),
+\(K_0(r)\le\int_{r/2}^\infty e^{-u}\,du/u\).
+For \(r\le2\) this is at most \(\log(2/r)+e^{-1}\), and
+\(D_x\le e^x/2\). For \(r\ge2\) it is at most \(2e^{-r/2}/r\)
+and \(D_x\le x\) for \(0\le x\le e^{-1}\). Now use
+\(T^-\le3D_{a(r)}D_{a(s)}\) in \eqref{eq:blockthirdbound}.
+
+\begin{theorem}[Two rectangles up to the self-dual point]
+\label{th:halfrange}
+For every \(3\pi/2\le\beta\le2\pi\), at the activity \(z_d\) above,
+at least one of \(T(2,1)\) and \(T(4,2)\) passes
+Corollary~\ref{cor:aspecttwo}. At every \(z\ne0\) the centered BW
+vacuum satisfies
+\begin{equation}
+ m_{\rm SG}(\beta,z)\ \ge\
+       \frac{(2\beta e^{\gamma d/2}|z|)^{1/(2-d)}}{160}.
+                                                        \label{eq:halfrangegap}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put \(F(S)=\log Z_{\beta,z_d}(T(2S,S))\). Doubling the short
+period gives \(2F(S)\ge L_{\beta,z_d}(2S)\ge4S^2p\).
+In particular
+\[
+ \tfrac14D(T(2,1))+\tfrac1{16}D(T(4,2))
+     =F(1)-F(4)/16\le F(1)-2p .
+\]
+For \(I_j=[j,j+1]/256\), \(96\le j<128\), let \(U_j\) be the
+upper bound on \(F(1)-2p_{\rm G}\) at \(d=j/256\) from the band
+and winding estimates above. Let \(q_j\) be the uniform lower
+bound on \(L^{-2}\log(1+\E W_B^2/2+\E W_B^3/6)\) obtained from
+\eqref{eq:blockvariance} and \eqref{eq:blockthirdbound}. If \(e_j\)
+is \eqref{eq:rectanglechord} on \(I_j\), then \eqref{eq:blockpressure}
+gives on this entire closed interval
+\[
+       F(1)-2p \le \max(U_j,U_{j+1})+e_j-2\mu^2q_j .
+\]
+The last column reports the maximum of this expression over
+the individual cells in each row.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Cell indices \(j\)& Both endpoints \(U\) & Lower bound on \(q_j\)
+  & Upper bound on \(F(1)-2p\)\\
+\midrule
+\(96,\ldots,103\)  & \(<0.198252\) & \(0.002081\) & \(0.076020\)\\
+\(104,\ldots,111\) & \(<0.240533\) & \(0.002505\) & \(0.094552\)\\
+\(112,\ldots,119\) & \(<0.290836\) & \(0.002986\) & \(0.117891\)\\
+\(120,\ldots,127\) & \(<0.350383\) & \(0.003534\) & \(0.146775\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are details of the interval calculation. The checker
+\nolinkurl{scripts/sgmasscomp-pressure-check.py} divides
+\([\epsilon_0,6]\) at the dyadic points \(2^i(1+k/m)\),
+\(0\le k<m\), and at \(6\). For \eqref{eq:blockvariance} use
+\(m=128\), the left frequency endpoint, and the decreasing
+factors at the right radial endpoint. Terms outside the indicated
+integration range, including bins crossing its upper end, can be
+omitted. For \eqref{eq:blockthirdbound} use \(m=16\) with the full
+frequency interval. For each pair of radial bins for \(r,s\), keep
+all bins for \(t\) that can meet \([s,r+s]\). Monotonicity of \(K_0\)
+and of \(A,D,H,k,I\) on the positive axis gives endpoint bounds
+for their values. Use the best of the two lower bounds from
+\eqref{eq:blockcubic} and the one from \eqref{eq:blockshortedge}
+obtained by dropping \(e^aH_{b-c}/2\). In the latter evaluate
+\(H_{b+c}=H_b+H_c+A_bA_c+D_bD_c+bD_c+cD_b\). Take the largest
+negative part bound over the permitted \(t\)-bins and multiply by
+the exact bin integrals of \(r\,dr\) and \(s\,ds\).
+
+For reproducibility, the scalar enclosures use the series
+\[
+ K_0(r)=-(\gamma+\log(r/2))\sum_{n\ge0} t_n
+                    +\sum_{n\ge1}\left(\sum_{h=1}^n h^{-1}\right)t_n,
+ \qquad t_n=\frac{(r^2/4)^n}{(n!)^2}.
+\]
+The tails after \(n=40\) are bounded by \(2t_{41}\) and \(84t_{41}\)
+for \(r\le6\), by the term ratios and \(\sum_{h=1}^n h^{-1}\le n\).
+The alternating Euler--Maclaurin bounds for the harmonic number at
+\(64\), through the terms of orders \(64^{-4},64^{-6}\), enclose
+\(\gamma\). Scalar functions are evaluated in outward decimal
+intervals as in Theorem~\ref{th:rectanglerange}. Round the triangle
+table endpoints, including \(e^{-a}\), outwards in units of
+\(1/Q\), \(Q=2^{80}\). Each lower bound for \(T\) then has
+denominator dividing \(4Q^4\). For radial endpoints \(u/v,w/v\),
+the bin integral of \(r\,dr\) is \((w^2-u^2)/(2v^2)\); all bins
+share the integer denominator \(v=16\cdot2^{22}\) for their
+endpoints. Thus the triangle maximum on each pair of radial bins
+and its weighted sum use only exact integer arithmetic, with
+common denominator \(16Q^4v^4\) for the radial integral.
+Running \nolinkurl{scripts/sgmasscomp-rectangle-check.py} verifies
+the four rows including the winding and chord errors.
+
+The largest upper bound \(0.146775\) is strictly below
+\((5/16)\log(1+\sqrt{2/5})>0.153151\). The two weights sum to
+\(5/16\), so at least one rectangle passes. Its shorter side is at
+most two, giving \(m_{\rm SG}(\beta,z_d)\ge1/32\) by
+Corollary~\ref{cor:aspecttwo} and the BW identification of
+Proposition~\ref{pr:planecriterion}. Since
+\(2\beta e^{\gamma d/2}z_d=\mu^{2-d}\), scaling by
+\eqref{eq:gapscaling} gives \eqref{eq:halfrangegap}.
+\end{proof}
 
 \part{Mass gap near the free fermion point \texorpdfstring{\(\lvert\beta-4\pi\rvert<\eta\)}{|beta - 4 pi| < eta}}
 \section{A bosonic calculation across \texorpdfstring{\(4\pi\)}{4 pi}}
@@ -2642,8 +2997,8 @@ subtraction for compactly supported interactions in the plane.
 In this section \(d=d_\beta=\beta/(4\pi)\) ranges over any compact
 interval \(J\subset(0,3/2)\). We use the heat-kernel expansion of
 Bauerschmidt--Bodineau and Bauerschmidt--Hofstetter \cite{BB,BH}.
-Treating the three-charge cumulant explicitly reaches the second
-collapse threshold from below. The estimates below
+Estimating the three-charge cumulant explicitly extends the expansion
+to \(\beta<6\pi\). The estimates below
 include its additive constant, the global windings, and the dependence
 on \(d\). Write \(dx=a^2\sum_x\) at mesh \(a\).
 
@@ -2877,7 +3232,7 @@ of \(D_{\beta,z}(T)\) through \(4\pi\) at \emph{every fixed real}
 the quadratic subtraction, while Proposition~\ref{pr:quadratic}
 matches its quadratic defect. This proves \eqref{eq:regulatortorus}.
 
-\subsection{The continuum criterion below the second collapse threshold}
+\subsection{The continuum criterion for \texorpdfstring{\(\beta<6\pi\)}{beta < 6 pi}}
 
 Fix \(0<\beta<6\pi\) and \(z\ne0\). We verify the three finite-volume
 properties used in Section~\ref{sec:identify} across the first
@@ -3019,7 +3374,7 @@ Proposition~\ref{pr:planecriterion} now identifies the two plane
 laws whenever \eqref{eq:test} holds.
 \end{proof}
 
-\begin{corollary}[Criterion below the second collapse threshold]
+\begin{corollary}[Criterion for \(\beta<6\pi\)]
 \label{cor:sixcriterion}
 For \(0<\beta<6\pi\) and fixed \(z\ne0\), the three limiting defects
 exist and are continuous in the parameters at fixed length. If at some
@@ -3777,9 +4132,53 @@ proof bounds the variation of its defect by
  <\log(1+\sqrt{2/5})\qquad (|\beta-4\pi|\le3.6\,10^{-7}).
  \label{eq:endpointrectangle}
 \end{equation}
-Corollary~\ref{cor:aspecttwo} at \(M=M_*/2\), the plane identification
-in Corollary~\ref{cor:sixcriterion} and \eqref{eq:gapscaling} prove
-the second bound of Theorem~\ref{th:main-neargap}.
+Corollary~\ref{cor:aspecttwo} at \(M=M_*/2\) gives a BW gap on
+this interval. A lower reference activity gives a wider interval.
+
+Take \(T=T(4,2)\), \(z_0=9/32\) and short heat time \(s_0=2^{-17}\).
+At \(\beta=4\pi\) the shorter period in mass units is
+\(x=2Az_0>5.29\). In the proof of Proposition~\ref{pr:margin}
+the two shortest images on this aspect-ratio-two torus have total
+absolute contribution \(4xK_1(x)/\pi\). The other images are
+bounded by the same \(B(x)\) used there. Thus
+\[
+ H_*\le \frac{4x}{\pi}e^{-x}
+       \left(\sqrt{\frac{\pi}{2x}}+\frac1x\right)+B(x).
+\]
+The right side decreases for \(x\ge5.29\) and is less than
+\(0.02871\) on \(T\) and \(0.000165\) on \(2T\).
+Using \(|Z_{\rm pr}-1|\le H_*+e^{H_*}H_*^2\) in
+\eqref{eq:project} gives \(|D_{4\pi,z_0}(T)|<0.121\).
+
+For \(|d-1|\le1/256\), repeat the derivative bound of
+Proposition~\ref{pr:etaradius} on these two tori. All sides lie
+between \(2\) and \(8\). The image bounds there hold up to \(s_0\),
+and \(B(0)<16\) still holds since the long covariance decreases
+with the splitting time. The order \(n\) now carries \(z_0^n\).
+In the rooted tree sum \(256z_0s_0^{15/32}<0.288<e^{-1/2}/2\).
+The bounds per unit area for the order-weighted regular sum and
+the weighted neutral pair are respectively
+\[
+ 2e^{1/2}z_0 s_0^{-17/32}<486,\qquad
+ 128z_0^2 s_0^{-1/16}<21.2 .
+\]
+The expected phase derivative and the Cauchy cost in the preceding
+proof are unchanged. In its increment estimate
+\(\sqrt{4\pi d}+\pi\sqrt{90s_0}<5\). The subtracted trace derivative
+is therefore bounded by \((26\cdot486+106\cdot21.2)V+700\).
+Since \(|T|=8\), the defect is Lipschitz in \(d\) with constant
+less than \(9.57\,10^5\). Consequently
+\begin{equation}
+ D_{\beta,z_0}(T)
+ <0.121+9.57\,10^5\,\frac{4.8\,10^{-6}}{4\pi}
+ <\log(1+\sqrt{2/5})
+ \qquad (|\beta-4\pi|\le4.8\,10^{-6}).
+ \label{eq:smalleractivityrectangle}
+\end{equation}
+Corollaries~\ref{cor:aspecttwo} and~\ref{cor:sixcriterion} at
+\(M=2\) give \(m_{\rm SG}(\beta,z_0)\ge1/32\). Dilation
+\eqref{eq:gapscaling} proves the explicit bound in
+Theorem~\ref{th:main-neargap}.
 
 \part{Tightness and exponential decay of magnetic correlations for \texorpdfstring{\(\beta<4\pi\)}{beta < 4 pi}}
 \label{part:tightness}
@@ -4987,7 +5386,7 @@ The change of scale of \eqref{eq:bw} gives the stated factor
 Propositions~\ref{pr:vortexpair} and~\ref{pr:magacross} give the two
 decay ranges and the existence statement of Theorem~\ref{th:main-magnetic}.
 
-\part{Mass gap at the self-dual point \texorpdfstring{\(\beta=2\pi\)}{beta = 2 pi}}
+\part{Mass gap for \texorpdfstring{\(2\pi\le\beta<6\pi\)}{2 pi <= beta < 6 pi}}
 \section{The mass gap at the self-dual radius \texorpdfstring{\(\beta=2\pi\)}{beta = 2 pi}}
 \label{sec:selfdualheight}
 
@@ -5068,7 +5467,7 @@ Its large-distance asymptotic contradicts the displayed bound.
 This proves the support statement.
 \end{proof}
 
-\begin{proof}[\hypertarget{proof:main-selfdual}{Proof of Theorem~\ref{th:main-selfdual}}]
+\begin{proof}[\hypertarget{proof:main-selfdual}{Direct proof of Theorem~\ref{th:main-selfdual} at \(2\pi\)}]
 At \(\beta=2\pi\), Theorems~\ref{th:selfdualvacuum} and
 \ref{th:selfdualheight} give, respectively, the equality and the
 lower bound in
@@ -5156,6 +5555,1114 @@ square criterion. At \(k=2\), Theorem~\ref{th:pihalf} gives the stronger
 bound from a single prescribed square. For fixed \(z\ne0\),
 \eqref{eq:smallmass} gives
 \(m_{\rm SG}(\beta_k,z)\sim 2\sqrt{\pi|z|}/k\) as \(k\to\infty\).
+
+\section{Matching signed charges in the two infrared limits}
+\label{sec:infraredmatching}
+
+In the centered torus construction of \cite{IRlimits} one removes the
+lattice cutoff at fixed positive bare mass, sends the torus side to
+infinity, and then sends the bare mass to zero. Write \(M_{\rm IR}(b,\zeta)\)
+for its vacuum gap, where \(b\) is the square of the frequency in the
+cosine and \(\zeta\) is the flat lattice fugacity. In \eqref{eq:bw}
+the corresponding parameters are
+\[
+ b=\beta,\qquad d=\frac{\beta}{4\pi},\qquad
+ \zeta=\kappa_\beta |z|,\qquad
+ \kappa_\beta=(4\sqrt2\,e^{\gamma/2})^d .
+\]
+Indeed the lattice cosine coefficient per sign is
+\(\zeta a^{2-d}\) on mesh \(a\), by Section~\ref{sec:regularizations}.
+Below \(4\pi\) the fixed-support charge series and its local insertions
+converge at every larger finite activity. Hence the \(1+o(1)\) in
+the lattice calibration gives the same limits with insertions.
+A half-period shift accounts for the sign of \(z\).
+
+\begin{proposition}[Equality of the two vacuum gaps below \(4\pi\)]
+\label{pr:infraredmatching}
+For \(0<\beta<4\pi\) and \(z\ne0\),
+\[
+                m_{\rm SG}(\beta,z)
+                   = M_{\rm IR}(\beta,\kappa_\beta |z|).
+\]
+\end{proposition}
+\begin{proof}
+Work throughout at the matched flat fugacity \(\zeta>0\). For a unit
+cell \(A\) put \(C_A=a^{2-d}\sum_{x\in A}\cos(\sqrt\beta\,h_x)\)
+and \(S_A=a^{2-d}\sum_{x\in A}\sin(\sqrt\beta\,h_x)\) at the lattice
+cutoff. In the following comparisons the ultraviolet limit is taken
+on each fixed interaction square. We compare the BW finite-support
+law to the homogeneous massless zero-Dirichlet exhaustion, which
+is the common reference for the signed-charge comparison in
+\cite[Appendix~H]{IRlimits}.
+
+First the two pressures agree. Write \(Z_{\rm pl}(Q_R)\) for the
+Gaussian-normalized BW partition function on a square of side \(R\),
+with the common phase integrated, and let \(D\) be the concentric
+Dirichlet square of side \((1+2\delta)R\), \(0<\delta<1/8\).
+Write \(Z_D(Q_R)\) for its moment with interaction only in \(Q_R\).
+The harmonic decomposition in Lemma~\ref{lem:entropy} gives
+\[
+     e^{-C_\delta}Z_D(Q_R)\le Z_{\rm pl}(Q_R)\le Z_D(Q_R).
+\]
+In fact, condition on the exterior harmonic field and the common
+phase. Its offset lowers the zero-offset moment by at most the
+Cameron--Martin cost of cutting the offset off in the buffer, in
+the averaged logarithmic lower bound of that lemma. The positive
+charge expansion gives the upper bound. Restoring the activity in
+\(D\setminus Q_R\) increases \(\log Z_D\) by at most
+\(C_\zeta(|D\setminus Q_R|+R)\). This follows by integrating the
+one-charge expectation in the collar. The uniform interior unit-cell
+bound and the boundary-strip bound \(O_\zeta(R)\) are proved in
+\cite[Appendix~H, fixed-square estimates]{IRlimits}, using \(d<1\).
+Dividing by \(R^2\), taking \(R\to\infty\) and then
+\(\delta\downarrow0\) identifies the BW pressure with the Dirichlet
+pressure \(p_D(\zeta)\). Dilation gives
+\(p_D(\zeta)=p_D(1)\zeta^{2/(2-d)}\).
+
+In the Dirichlet exhaustion the limiting one-cell expectation is
+\(v(\zeta)=p_D'(\zeta)/2\) by \cite[Appendix~H]{IRlimits}.
+The BW one-cell expectation increases with the interaction square
+by the positive-cosine inequality. It is bounded by the value in
+a fixed Dirichlet neighborhood of the cell by the conditional
+offset comparison of \cite[Appendices~C and~H]{IRlimits}.
+Call its limit \(v_{\rm pl}\). The spatial average of the cell
+expectations over \(Q_R\) tends to \(v_{\rm pl}\). Indeed all are
+bounded above by \(v_{\rm pl}\), and cells a distance \(r\) from
+the boundary contain a translated interaction neighborhood of
+radius \(r\) for the lower bound. Take integer \(R\to\infty\)
+and then \(r\to\infty\). Twice the spatial average is the
+\(\zeta\)-derivative of \(R^{-2}\log Z_{\rm pl}(Q_R)\).
+Convexity and differentiability of the common limiting pressure
+give \(v_{\rm pl}=v(\zeta)\).
+
+Fix two separated unit cells \(A,B\). For either law with its
+indicated finite volume, set
+\[
+    F(s)=\frac{\langle C_A e^{sC_B}\rangle}{\langle e^{sC_B}\rangle},
+    \qquad F'(0)=\operatorname{Cov}(C_A,C_B).
+\]
+Let \(K\) be a Dirichlet square containing both cells in its
+interior and \(Q\supset K\) a BW interaction square. For
+\(|s|\le\zeta\) the local coefficient \(2\zeta+s{\bf1}_B\)
+is positive. Conditioning the plane field on the exterior of \(K\)
+and applying the zero-offset comparison with this coefficient gives
+\(F_K^D(s)\ge F_Q^{\rm pl}(s)\) on both sides of zero.
+Both second derivatives are bounded by a common constant for these
+fixed cells. Indeed all even moments of either cosine insertion
+are majorized by those in a fixed Dirichlet neighborhood, by expanding
+products of cosines as positive sums of characters. The fixed-square
+exponential moment bound of \cite[Appendix~H]{IRlimits}, Hölder's
+inequality and Jensen's lower bound for the tilted denominator give
+the asserted bound uniformly in \(K,Q\). Taylor's formula at
+\(\pm h\), \(0<h<\zeta\), now gives
+\[
+ |(F_K^D)'(0)-(F_Q^{\rm pl})'(0)|
+      \le \frac{F_K^D(0)-F_Q^{\rm pl}(0)}{h}+C_{A,B,\zeta}h .
+\]
+Take \(Q\uparrow\R^2\), then \(K\uparrow\R^2\), then
+\(h\downarrow0\). The one-cell matching makes the numerator tend
+to zero. This proves matching for \(C_A C_B\), including its
+disconnected part.
+
+To recover the signed observable, define \(T_\pm\) by integrating
+the character \(\cos(\sqrt\beta(h_x\pm h_y))\) over \(A\times B\)
+with weight \(a^{4-2d}\) in the lattice sum. Each BW value is bounded
+above by its Dirichlet value in \(K\), by the same conditional offset
+comparison. Each has a limit by character monotonicity, increasing
+with the BW support and decreasing with the Dirichlet domain.
+The sums \(T_-+T_+=2\langle C_A C_B\rangle\) have just been matched.
+Thus each term has the same limit, as does
+\(\langle S_A S_B\rangle=(T_--T_+)/2\). Appendix~H of \cite{IRlimits}
+identifies this Dirichlet limit with the centered torus limit at
+every fixed separation.
+
+Take \(B=A+ne_1\) along the time axis, \(n\ge2\). In the BW gas
+two separated signed insertions give
+\[
+      4\zeta^2\langle S_A S_B\rangle_{\rm pl}
+          =\int_{A\times B}h_{\rm ch}(x-y)\,dx\,dy .
+\]
+The factor comes from marking each sign in the positive charge
+series, which inserts \(2i\zeta S_A\) and \(2i\zeta S_B\);
+the off-diagonal charge covariance is \(-h_{\rm ch}\).
+By \eqref{eq:chargemix} the radial function \(h_{\rm ch}\) is
+positive and decreasing. Its values at \(n+\sqrt2\) and \(n-\sqrt2\)
+bound the integral below and above. The Bessel representation gives
+its logarithmic decay rate \(\sqrt{\inf\operatorname{supp}\sigma}\):
+any compact interval of positive spectral weight bounds the rate
+from above, and \(K_0(u+v)\le e^{-v}K_0(u)\) bounds it from below
+by the spectral edge. This also covers edge zero.
+Theorem~\ref{th:selfdualvacuum} identifies this rate with the full
+BW gap. In the centered torus vacuum the rate of precisely the same
+cell correlation is \(M_{\rm IR}\) by \cite[Proposition~9.1]{IRlimits}.
+For the transfer of positivity from the torus to BW, the forward
+inequality already follows from the torus gap: \(S_A\) is a centered
+local \(L^2\) observable by \cite[Lemma~9.2]{IRlimits}, so its
+time-separated covariance decays at least at the torus gap rate.
+\end{proof}
+
+In the reverse direction, Theorem~\ref{th:main-smallgap} and this
+proposition give a gap for the centered torus vacuum throughout
+\(0<\beta\le2\pi\). For example, on the interval
+\(3\pi/2\le\beta\le2\pi\), its lower bound in flat lattice fugacity is
+\[
+     M_{\rm IR}(\beta,\zeta)\ \ge\
+       \frac1{160}\left(\frac{2\beta\zeta}{(4\sqrt2)^d}\right)^{1/(2-d)} .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{th:main-selfdual} for \(2\pi\le\beta\le4\pi\)]
+For \(2\pi\le\beta<4\pi\), apply \cite[Theorem~1.4]{IRlimits} at
+\(\zeta=\kappa_\beta\) and Proposition~\ref{pr:infraredmatching}.
+This gives \(c_\beta=m_{\rm SG}(\beta,1)>0\).
+Activity scaling \eqref{eq:gapscaling} gives the bound at every
+\(z\ne0\). At \(4\pi\) apply Theorem~\ref{th:main-neargap}.
+\end{proof}
+
+The scalar reflection in \cite[Section~6 and Appendix~F]{IRlimits}
+uses the half-period \(p=\pi/\sqrt\beta\) and the Gaussian
+excursion height \(2\lambda=\sqrt{\pi/2}\). The required inequality
+\(p\le2\lambda\) is equivalent to \(\beta\ge2\pi\).
+For \(p>2\lambda\) first passage continues inside a component labelled
+\(+2\lambda\), so a positive excursion hull alone no longer shields
+the observation square. Proposition~\ref{pr:infraredmatching} still
+applies at these lower frequencies.
+
+\section{The mass gap in the torus and BW vacua below \texorpdfstring{\(6\pi\)}{6 pi}}
+\label{sec:torussix}
+
+Here the height on the torus is real and periodic, with zero winding
+and bare mass \(m>0\). Write \(a\) for the lattice spacing, \(L\) for
+the torus side, \(\theta=\sqrt\beta\,\varphi\) and \(P=2\pi/\sqrt\beta\).
+Take the cosine coefficient per sign to be \(\zeta a^{2-d}\), where
+\(d=\beta/(4\pi)\) and \(\zeta=\kappa_\beta |z|\) as in
+Section~\ref{sec:infraredmatching}. We use the ultraviolet limit at
+fixed \(L,m\) from \cite{BH,IRlimits}.
+
+\subsection{Pinning and the gap in the centered torus vacuum}
+
+\begin{lemma}[Pinning tests on a free square]
+\label{lem:sixpin}
+Fix \(0<\beta<6\pi\), \(\zeta>0\), \(0<d_0<\pi/10\) and \(p>0\)
+sufficiently small. On a subsequence of dyadic meshes there are fixed
+positive integers \(N,\ell\) with the following properties. Tile a free
+square by cells of physical side \(N\) and denote their angular means
+by \(h_i\). Put \(D_i=\mathbf1_{\{\operatorname{dist}(\ell h_i,2\pi\Z)
+ \ge d_0\}}\). Then
+\[
+ \Pr(D_i=1\ \forall i\in I)\le p^{|I|},\qquad
+ \E_{\rm pair}\exp\{\tau\ell(h_i-h_j)\}\le e,\qquad
+ \tau=d_0^{-1}\log\big(8e(5/p)^{40}\big).
+\]
+The second expectation is on two adjacent cells with only their internal
+and interface bonds retained. Each free connected component has a Haar
+common angular mode.
+\end{lemma}
+\begin{proof}
+Use \cite[Proposition~8.1]{Marg}, with counting-measure graph Laplacian
+\(A\), stiffness \(k=\beta\) and activity \(y=\zeta a^{2-d}\). On the
+unit square of \(n=1/a\) sites per side, put \(g(x)=x_1/n\) in lattice
+coordinates and write \(u\) for the uniform site probability. Gaussian
+domination gives
+\(\operatorname{Var}(\theta,Ag)\le\beta(g,Ag)=\beta(1-1/n)\).
+Thus one may take \(\delta=8\pi-\beta>0\) in that proposition.
+
+For the fundamental character choose \(0\le\rho\le1\) smooth,
+supported strictly inside the unit square, with positive integral.
+First retain activity \(\lambda\rho a^{2-d}\) per sign, where
+\(0<\lambda\le\zeta\). Split the free field into its area mean
+(Haar angle) and an independent mean-zero Neumann Gaussian before
+tilting. The interior-patch estimate of \cite[Appendix~A, (UV1)
+and the first-harmonic formula]{IRlimits}, including its Neumann
+version, gives the following two Haar coefficients after the same
+scalar subtraction. The zeroth is \(1+O(\lambda^2)+o_a(1)\) and the first is
+\[
+ \lambda\int\rho(x)c_\beta(x)\,dx+O(\lambda^3)+o_a(1),\qquad
+ c_\beta(x)=\lim_{a\downarrow0}a^{-d}
+       e^{-\beta G^{\rm N,\perp}_a(x,x)/2}>0 .
+\]
+The Taylor bounds are uniform on the patch. Choose \(\lambda>0\)
+small and then \(a\) small. Their ratio bounds \(\E\cos(\theta,u)\)
+below by a positive constant. Restoring the activity increases the
+character by the positive-cosine inequality. For the average
+\(\bar\rho\) of the four face probabilities,
+\((\bar\rho-u,A^\dagger(\bar\rho-u))\le1/3\) by the row and
+column flows in \cite[Section~8]{Marg}. The character shift
+inequality (8.3) there gives
+\[
+ \sqrt{-\log\E\cos(\theta,\bar\rho)}
+ \le\sqrt{-\log\E\cos(\theta,u)}+\sqrt{\beta/6}.
+\]
+Both hypotheses of the finite test now hold uniformly as \(n\to\infty\).
+Its proof gives the displayed \(\tau\). Its integers \(N,\ell\)
+belong to a finite set independent of the mesh. Take a dyadic
+subsequence on which both are fixed. Their choice uses only the free
+unit-square input and is independent of \(L,m\).
+\end{proof}
+
+\begin{lemma}[A half-period tail in the centered vacuum]
+\label{lem:sixcontours}
+For \(0<\beta<6\pi\), at the activity above there are \(N,t>0\)
+and \(\kappa<1/2\) such that, for the area mean \(A_B=\bar\varphi_B/P\)
+on a square of side \(NR\), \(R\in\mathbb N\),
+\begin{equation}
+ \limsup_{m\downarrow0}\limsup_{L\to\infty}\limsup_{a\downarrow0}
+                  \E e^{\pm tR A_B}\le e^{tR\kappa}.
+ \label{eq:sixhalftail}
+\end{equation}
+The innermost upper limit is along the subsequence of
+Lemma~\ref{lem:sixpin}.
+\end{lemma}
+\begin{proof}
+In a tiled free square set \(H_i=\ell h_i/(2\pi)=n_i+v_i\), with
+\(n_i\in\Z\), \(-1/2\le v_i<1/2\). Use \(d_0=1/16\) and
+\(p\le e^{-64}\). For every edge \(e=ij\),
+\[
+ |n_i-n_j|\le \ell|h_i-h_j|/\pi+D_i+D_j .
+\]
+Indeed, if both sites are good and the jump is nonzero, its size is
+at most twice \(|H_i-H_j|\). In the other cases use
+\(|n_i-n_j|\le |H_i-H_j|+1\) or the zero jump.
+For distinct edges \(E\) with prescribed positive integer
+multiplicities \(m_e\), put \(s=\sum_E m_e\). We claim
+\begin{equation}
+ \Pr\{|n_i-n_j|\ge m_e,\ e=ij\in E\}\le q^s,\qquad
+ q=2(2e)^{1/8}e^{-8}<1/100 .
+ \label{eq:sixcurve}
+\end{equation}
+Apply exponential Markov with parameter \(8\) to the sum of the
+displayed edge bounds. Cauchy--Schwarz gives two factors after
+\(e^{-8s}\). In the first, four matchings (horizontal and vertical
+edges of either parity) and H\"older reduce
+\(\E\exp\{(16/\pi)\sum_E\ell|h_i-h_j|\}\)
+to the product of fourth roots of the matching moments at \(64/\pi\).
+Bound the exponential of the sum of absolute values by the sum
+over signs. For each sign choice cut out the disjoint pair rectangles.
+The source is neutral on every released component, so cutting
+increases its real Laplace transform by \cite[(8.1) and the
+free-pair comparison in the proof of Proposition~8.1]{Marg}.
+The free pair is even and \(64/\pi\le\tau\), hence its moment is
+at most \(e\). After Cauchy--Schwarz this gives
+\((2e)^{|E|/8}\). The second factor is bounded by
+\[
+ \left[\E e^{64\sum_{i\in V(E)}D_i}\right]^{1/2}
+ \le [1+p(e^{64}-1)]^{|V(E)|/2}\le 2^{|E|}.
+\]
+Here each site occurs in at most four edges and the joint bad-site
+bound applies by expanding the product. Since \(|E|\le s\), this
+proves \eqref{eq:sixcurve}, including coincident level lines.
+
+Draw the oriented level lines of the integer field at half-integer
+heights, pairing contacts as in \cite[Appendix~D]{IRlimits}. A
+prescription of curves of total length \(s\) requires the edge
+multiplicities of \eqref{eq:sixcurve}. A closed curve of length \(2j\)
+encloses at most \((2j)^2/16\) sites, and at most \(j3^{2j-2}\)
+such geometries enclose a fixed site (encode the first upward ray
+crossing and the subsequent nonbacktracking walk). In the difference
+of means on two \(R\)-by-\(R\) squares let \(Y\) be the sum of
+the positive signed area fractions of the closed curves, with
+multiplicity. Each fraction is at most \(2j/(4R)\). For \(u>0\),
+expanding the exponential of each multiplicity into its level
+indicators and using \eqref{eq:sixcurve} gives, when \(qe^{u/4}<1/3\),
+\[
+ \log\E e^{uRY}
+ \le uR\,4\sum_{j\ge2}
+ \frac{j3^{2j-2}(q e^{u/4})^{2j}}{1-(qe^{u/4})^{2j}} .
+\]
+For \(0<u\le2\) the sum including its factor \(4\) is less than
+\(8/25\), by the geometric series with \(qe^{u/4}<0.21\).
+The absolute contribution of the fractional parts is at most
+\(U=2\eta+(\sum_B D_i+\sum_{B'}D_i)/(2R^2)\), where
+\(\eta=d_0/(2\pi)\). The same product expansion for the \(D_i\)
+gives \(\log\E e^{uRU}\le uR(2\eta+p e^2)\).
+An open line separating the two squares must meet a fixed connected
+set containing them and reach the outer boundary. For outer squares
+of side \(O(J)\) with this set at distance at least \(J\) from the
+boundary, the probability of such a line is
+\(O(J^2\sum_{k\ge J}(3q)^k)\). Its contribution to the neutral
+exponential moment vanishes by Cauchy--Schwarz and Gaussian
+domination using a fixed flow between the square probabilities.
+For instance one can spread each coarse flow across the parallel
+rows of its pair rectangle, at bounded energy uniformly in the mesh.
+On the complementary event the signed difference is bounded by
+\(Y+U\). Cauchy--Schwarz now bounds the neutral moment of
+\(\pm uR(\bar H_B-\bar H_{B'})\) for \(0<u\le1\) in the large-square
+upper limit by \(e^{uR\kappa}\), where \(\kappa=8/25+2\eta+p e^2<1/2\).
+The bound is independent of the fixed separation.
+
+Cutting such a free square out of the massive torus increases this
+neutral moment. Take an expanding square in the torus with the two
+source boxes fixed. At fixed \(m>0\), average over \(K\) disjoint
+translates \(B_j\), writing \(G_K=K^{-1}\sum_j\ell A_{B_j}\).
+Jensen bounds the exponential of \(\ell A_B-G_K\) by the average
+of the neutral exponentials. The Gaussian comparison variance of
+\(G_K\) is at most \(\ell^2/[P^2m^2 K(NR)^2]\). Apply
+Cauchy--Schwarz to the two terms in \(\ell A_B=(\ell A_B-G_K)+G_K\),
+with \(2t\le1\). Take the cutoff and volume limits for fixed \(K,m\),
+then \(K\to\infty\) before \(m\downarrow0\).
+This gives the assertion for \(\ell A_B\). Convexity and \(\ell\ge1\)
+give \eqref{eq:sixhalftail} for \(A_B\).
+\end{proof}
+
+\begin{lemma}[Replica density below \(6\pi\)]
+\label{lem:sixreplica}
+For two independent homogeneous torus fields \(X_1,X_2\) of this
+law let \(\nu\) be the law of \((X_1-X_2)/\sqrt2\), and \(\gamma\)
+its free massive Gaussian reference. For \(0<\beta<6\pi\), \(m\le1\),
+\(Lm\ge1\), and sufficiently fine mesh,
+\[
+               \log\int(d\nu/d\gamma)^2\,d\gamma\le C_{\beta,\zeta}L^2 .
+\]
+\end{lemma}
+\begin{proof}
+In the replica identity of \cite[Appendix~E]{IRlimits} the integral is
+\(Z_{\mathcal A}/Z_1^4\). The signed unit vectors are the two signs of
+\[
+ \mathcal A=\{(1,0,1),(1,0,-1),(0,1,1),(0,1,-1)\}/\sqrt2 .
+\]
+The two independent sums of the replicas in the squared density
+are the first two Gaussian coordinates and the common difference
+is the third. The exceptional antipodal pairs have the same scalar
+kernel for every direction. All other pair factors
+\(f_{ij}=\exp[-\beta(q_i\cdot q_j)C_s(x_i-x_j)]-1\) have
+\(L^1\) norm at most \(C\ell_s^2\), with \(\ell_s=(a^2+s)^{1/2}\).
+Their attractive singularity has power at most \(d<2\).
+
+We verify the order-three input for the tree induction at all
+\(d<3/2\). Divide out the three single-vertex factors.
+If there is no antipodal pair, the cumulant is the sum of the three
+two-edge trees in the \(f_{ij}\) and their triangle. Among three
+vectors two have their nonzero transverse coordinate in the same
+position. Their inner product is nonnegative in this case, so
+their edge factor has modulus at most one. Two integrable tree
+edges then bound the rooted integral of each term by \(C\ell_s^4\).
+For a collinear triple use Lemma~\ref{lem:short}. For an antipodal
+pair and a third vector orthogonal to it the cumulant is zero.
+In the remaining case place the negative-inner-product contact with
+the third vector at displacement \(v\) from the origin and the
+antipodal partner at \(r\). Set
+\[
+ A=e^{\beta C_s(r)},\qquad B=e^{\beta C_s(v)/2},\qquad
+ D=e^{-\beta C_s(v-r)/2}.
+\]
+The cumulant is \((A-1)(BD-1)+(B-1)(D-1)\). The last product
+has rooted norm \(O(\ell_s^4)\). When \(|r|<|v|/4\), the gradient
+bound in Lemma~\ref{lem:short} gives
+\(|BD-1|\le C_k |r|(a+|v|)^{-1}(1+|v|/\ell_s)^{-k}\).
+Integration in \(v\) costs \(C\ell_s|r|\), and
+\(\int |r|(A-1)\,dr\le C\ell_s^3\) for \(2d<3\).
+In the complementary region, if \(|r|\le\ell_s\), the two-sided
+logarithmic heat bound gives
+\[
+ BD\le C\left(1+\frac{|r|^d}{(a+|v|)^d}\right).
+\]
+Its integral on \(|v|\le4|r|\) is \(O((a+|r|)^2)\) since \(d<2\).
+For \(|r|>\ell_s\) the same integral bound follows from
+\(D\le1\) and \(\|B-1\|_1\le C\ell_s^2\).
+Finally \(\int(a+|r|)^2(A-1)\,dr\le C\ell_s^4\).
+These bounds include lattice coincidences and complete the triple estimate.
+
+With the one-vertex factors restored the triple norm is
+\(O(\zeta^3\ell_s^{4-3d})\). For \(n\ge4\) the vector heat recursion
+has damping of modulus at most one by positivity of the covariance.
+An antipodal child contributes a first difference of the connecting
+heat kernel, or a mixed second difference when both children are
+antipodal. Thus the weighted pair bound and the tree induction of
+Lemma~\ref{lem:short} apply, with at most \(8^n\) sign and direction
+choices. The scale denominator \(n(1-d/2)-1\) is strictly
+positive for every \(n\ge4\). Choose the splitting time so that
+the rooted bounds including \(\zeta^n/n!\) are summable. There
+are precisely four copies of the scalar antipodal subtraction in
+the numerator. After subtraction the short logarithm is bounded in
+absolute value by \(CL^2+C\sum_k\|\nabla Y_k\|_1\) on the long
+Gaussian fields \(Y_k\), by the first moment of \(A-1\). Each
+gradient norm has mean \(O(L^2)\) and Cameron--Martin Lipschitz
+constant \(O(L)\), since the long covariance satisfies
+\(\|\nabla(C-C_s)\nabla^*\|_{2\to2}\le1\).
+Gaussian concentration and Jensen bound both scalar-subtracted
+logarithms in absolute value by \(CL^2\), as required.
+\end{proof}
+
+\begin{theorem}[Gap in the centered torus vacuum]
+\label{th:torussix}
+For \(4\pi\le\beta<6\pi\) and \(z\ne0\), the centered real vacuum in
+the order \(a\downarrow0,\ L\uparrow\infty,\ m\downarrow0\) exists,
+has simple vacuum, and satisfies
+\[
+          M_{\rm IR}(\beta,\kappa_\beta |z|)\ge c_\beta |z|^{1/(2-d)}
+          \quad\text{for some }c_\beta>0 .
+\]
+\end{theorem}
+\begin{proof}
+Work at positive activity. The real-average bound at \(R=1\)
+in Lemma~\ref{lem:sixcontours} gives tightness of a unit-integral
+smooth smear by subtracting the square probability and using the
+neutral Gaussian variance bound. At each fixed \(L,m\) the continuum
+law of smooth smears is unique, so the chosen mesh subsequence
+suffices. The one-average criterion of \cite[Theorem~1.2]{IRlimits}
+gives the real limit.
+
+For the difference \(\psi=(X_1-X_2)/\sqrt2\), the cosine conditional
+on the sum has frequency \(\sqrt{\beta/2}\). Its reflection level is
+\(p_\psi=P/\sqrt2=\pi\sqrt{2/\beta}\le\sqrt{\pi/2}\).
+For any square \(B\), \(\bar\psi_B\ge p_\psi\) implies
+\(\bar X_{1,B}\ge P/2\) or \(-\bar X_{2,B}\ge P/2\). Hence
+\eqref{eq:sixhalftail} gives an ordered upper probability at most
+\(2e^{-t(1/2-\kappa)R}\). Lemma~\ref{lem:sixreplica} supplies
+contiguity to the Gaussian on each fixed torus before either
+infrared limit. These are precisely the two distributional inputs
+to the buffered first-passage comparison and the replica reflection
+in \cite[Section~6 and Appendix~F]{IRlimits}. Its conditional
+reflection makes a blocked circuit surrounding \(B\) cost at most
+twice the half-period probability. Positive association of the
+difference of the independent replicas and the rectangle crossing
+inequality there give an exponentially small probability
+\(C_{U,V}e^{-g r}\) that one sign cluster meets fixed supports
+\(U,V\) at separation \(r\), with \(g>0\) independent of the supports.
+
+Swapping the replicas on the difference clusters meeting \(U\)
+cancels their contribution to the covariance when no cluster connects
+the two supports. Its absolute value is therefore at most
+\(2\|F\|_\infty\|G\|_\infty C_{U,V}e^{-gr}\) for bounded local
+cylinders \(F,G\). Reflection positivity and the spectral theorem
+applied to centered positive-time cylinders exclude spectrum in
+\([0,g)\) on \(\Omega^\perp\), by density. This proves positivity at
+unit BW activity. Dilation in the matched lattice normalization
+gives the stated power for every activity.
+\end{proof}
+
+\subsection{The height test in the BW vacuum}
+
+\begin{proposition}[A height test in the BW order of limits]
+\label{pr:sixbwheight}
+For \(4\pi\le\beta<6\pi\) and \(z\ne0\) the BW field on mean-zero
+tests has a unique symmetric stationary mixing real lift. Its square
+means satisfy \(\Pr(|\bar\varphi_B|\ge P/2)\le
+2e^{-t(1/2-\kappa)R}\) for the \(N,t,\kappa\) of
+Lemma~\ref{lem:sixcontours} and squares of side \(NR\). Let
+\(\rho\in C_c^\infty(\R^2)\) be nonnegative, even in time, have integral
+one, and be positive in a neighborhood of the origin. In this lift,
+with \(e_0\) the time direction,
+\[
+ m_{\rm SG}(\beta,z)=-\lim_{t\to\infty}\frac1t
+       \log \E[\varphi(\rho)\varphi(\rho(\cdot-te_0))].
+\]
+\end{proposition}
+\begin{proof}
+Use positive activity in the angular coordinate \(X=\sqrt\beta\,\varphi\).
+In the neutral comparison in Lemma~\ref{lem:sixcontours}, one can cut
+the free square out of the plane whenever it is contained in the
+interaction support. The bound is uniform in the exterior and in its
+bare mass, since the source is neutral on the released square.
+Use \eqref{eq:regulatorplane} at each fixed support, then exhaust the
+support before increasing the size of the cut square. Flat fugacity
+bounded below by \(\zeta/2\) for fine meshes suffices for
+Lemma~\ref{lem:sixpin}. Normalized square indicators in a neutral
+difference are admissible by smooth approximation in \(\dot H^{-1}\)
+and \eqref{eq:subg}. Thus for \(b_N\) the uniform probability on a
+square of side \(N\),
+\[
+ \sup_{x\in N\Z^2}\E_{\rm BW}|\varphi(b_N(\cdot-x)-b_N)|^2<\infty .
+\]
+No estimate on the absolute mean at finite BW support is used here.
+
+The multiplier argument for \eqref{eq:q} uses only stationarity and
+Gaussian domination on neutral tests. Average its variance formula
+for these differences over \(x\in N\{-j,\ldots,j\}^2\). The average
+of \(|e^{ipx}-1|^2\) tends to two off the reciprocal lattice. Fatou
+gives \(\int|\widehat b_N(p)|^2q(p)\,dp<\infty\), and hence
+\(q\in L^1_{\rm loc}\), since \(\widehat b_N(0)=1\) and
+\(q(p)\le |p|^{-2}\). For a smooth probability \(v\) and
+\(v_R=R^{-2}v(\cdot/R)\), define \(\varphi(f)\) as the mean-square
+limit of \(\varphi(f-v_R\int f)\). Dominated convergence using
+\(q\) proves existence and independence of the compensating
+probability. The resulting covariance is the multiplier \(q\) on
+all Schwartz tests. It is continuous in the Schwartz topology,
+giving a distribution-valued lift. The construction respects
+height reflection and Euclidean motions. Reflection positivity
+passes using compensating probabilities in the same time slab:
+spread a product of two smooth compact probabilities in space alone.
+Its Fourier transform tends to zero almost everywhere and its
+squared \(L^2(q\,dp)\) norm tends to zero by the same domination.
+Use reflection-symmetric interaction squares at the lattice cutoff.
+
+The neutral exponential estimate in Lemma~\ref{lem:sixcontours}
+passes to any two fixed grid squares in the BW law by the same
+cut and bounded truncation. For fixed \(R\), let \(G_j\) be the
+average of \(A_{B+x}\) over \(x\in NR\{-j,\ldots,j\}^2\).
+In the real lift \(G_j\to0\) in mean square: the Fourier multiplier
+of this translation average tends to zero off the reciprocal lattice
+and \(q|\widehat b_{NR}|^2\) is integrable. Jensen bounds
+\(\E e^{\pm tR(A_B-G_j)}\) by the average of the corresponding
+neutral moments, hence by \(e^{tR\kappa}\). Fatou along a subsequence
+and exponential Markov give the asserted half-period tail. Stationarity
+allows every translate of \(B\).
+
+We check the two inputs \eqref{eq:macrophase} and
+\eqref{eq:replicaoverlap} to the exchange proof of
+Proposition~\ref{pr:replicabound}. Work with the finite-support
+massless lattice field modulo a period as in that proof. For each
+integer \(j\) use the free test with a base square of physical side
+\(j\). The proof of Lemma~\ref{lem:sixpin} applies on this fixed
+square, with a possibly \(j\)-dependent positive fundamental
+character. The fundamental-period enlargement in
+\cite[Section~8.3]{Marg} applies here: the free pair and bad-cell
+tests bound the variance between the base mean and an arbitrarily
+large square mean. Inequality (8.3) there preserves a positive
+first harmonic, so the convolution estimate (8.10) there applies
+with harmonic one. Thus, for tolerance tending to zero with \(j\),
+there is a free square of side \(N_j\ge j\), in a finite family
+at fixed \(j\), with \(\E\cos X(b_{N_j})\ge 1-1/j\).
+Choose a nested dyadic subsequence to fix each of these lengths.
+Cutting the square out of any containing interaction support
+gives the same lower bound for the uncut character. For fixed \(R,j\),
+the difference \(X(v_R-b_{N_j})\) has its BW second-moment limit.
+Its limiting second moment tends to zero as \(R,N_j\to\infty\)
+by the local integrability of \(q\) and \(q(p)\le |p|^{-2}\)
+at high momentum (there use Plancherel for each probability).
+The Lipschitz bound for the cosine proves \eqref{eq:macrophase}
+in ordered lower limit. This suffices for convergence in probability
+of the representative angle to zero.
+
+For the overlap \(T_R\) of two independent copies, the fixed-\(R\)
+Hilbert--Schmidt convergence in the proof of
+Proposition~\ref{pr:replicabound} used only neutral convergence and
+Gaussian domination. In its last estimate decompose the spatial
+covariance as \(C=C_0+C_1\) by cutting its Fourier multiplier at
+\(|p|=1\). Then \(C_0\) is bounded and tends to zero at infinity
+and \(C_1\in L^2(\R^2)\). In
+\(\iint v_R(x)v_R(y)|C(x-y)|^2\,dx\,dy\) the \(C_1\) contribution
+is \(O(R^{-2})\), and that of \(C_0\) vanishes by scaling and dominated
+convergence. This proves \eqref{eq:replicaoverlap}. The subsequent
+bounded exchange weight, conditional Ising signs and limiting
+argument of Proposition~\ref{pr:replicabound} use precisely these
+two inputs. They give \eqref{eq:replicabound} for the present lift.
+Taking constant cylinder functions there gives positivity of the
+height covariance on every pair of nonnegative smears.
+
+For fixed smooth envelopes the smeared covariance tends to zero
+under translations by Fourier integrability. The replica inequality
+therefore gives mixing on neutral Weyl cylinders, which are dense
+by the compensating-probability construction, also in positive
+time. Uniqueness among symmetric stationary mixing lifts follows
+by the spatial-average argument in Corollary~\ref{cor:periodiclift}.
+
+Write \(b(t)=\E[\varphi(\rho)\varphi(\rho(\cdot-te_0))]\).
+If \(s\) exceeds the temporal support radius of \(\rho\), reflection
+positivity gives \(b(2s+t)=(u,e^{-tH}u)\) for \(t\ge0\), where
+\(u=[\varphi(\rho(\cdot-se_0))]\perp\Omega\). Its logarithmic
+rate is the lower edge \(m_\rho\) of this vector's spectral measure.
+A further spatial translation in the second factor has absolute
+value bounded by \(b(2s+t)\) by Cauchy--Schwarz and the unitary
+spatial translations. Every nonnegative smooth compact envelope
+is bounded by a finite sum of positive multiples of translates
+of \(\rho\). Positivity of the height covariance and
+\eqref{eq:replicabound} consequently bound the time covariance of
+any two neutral Weyl cylinders by a fixed finite sum of translates
+of \(b(t)\). On the dense centered positive-time span the spectral
+projection below \(m_\rho\) thus vanishes. Conversely the vector
+\(u\) belongs to that vacuum Hilbert space, giving the asserted
+equality (with the empty spectral edge interpreted as \(+\infty\)).
+\end{proof}
+
+\subsection{Matching the height covariance in the BW order}
+\label{sec:sixbwtransfer}
+
+Fix \(4\pi\le\beta<6\pi\), put \(b=\sqrt\beta\), \(d=\beta/(4\pi)\)
+and use flat fugacity \(\zeta=\kappa_\beta |z|\). The
+opposite-charge integral \(\int_0^1 r^{1-2d}\,dr\) in a single
+cosine insertion diverges. We compare this insertion in the two
+vacua on the same lattice. Its divergent part is independent of
+the long field. Varying that field locally gives a sine insertion
+paired with a smooth height. Gaussian integration by parts then
+recovers the height covariance.
+
+Work on the zero-winding lattice torus \(T_L\) with physical inner
+product \((u,v)_a=a^2\sum_x u_xv_x\), and write \(dx=a^2\sum_x\).
+Put \(A_\mu=-\Delta_a+\mu^2\) with the physical lattice Laplacian.
+The \(+\) law has Gaussian covariance \(A_m^{-1}\), \(0<m\le1\),
+and activity \(\zeta\) everywhere. The \((-,E)\) law has the
+massless periodic Gaussian reference modulo constants, an independent
+Haar height modulo \(P=2\pi/b\), and activity \(\zeta\mathbf1_E\).
+It is the limit \(\mu\downarrow0\) at fixed \(a,L\) for the indicated
+periodic and neutral observations. In either law set
+\[
+ C_x=a^{-d}\cos(b\varphi_x),\qquad S_x=a^{-d}\sin(b\varphi_x),
+ \qquad S(g)=\int g(x)S_x\,dx .
+\]
+The interaction with profile \(\lambda\) is \(2\int\lambda(x)C_x\,dx\).
+For the comparison take \(I=[1,2]\) in flat fugacity. We use dyadic
+meshes and expanding dyadic squares and write
+\[
+ {\cal L}u=\limsup_{R\to\infty}\limsup_{m\downarrow0}
+                 \limsup_{L\to\infty}\limsup_{a\downarrow0}u .
+\]
+Here \(Q_R\) is a centered square of side \(R\) and \(L>4R\).
+All estimates below apply at the mesh before these limits.
+
+\paragraph{Short-field estimates with local insertions.}
+Use the same short Gaussian \(X\) for both bare masses, with covariance
+\[
+ K_s=\int_0^s e^{-u}e^{u\Delta_a}\,du,\qquad \varphi=X+Y.
+\]
+The Gaussian fields \(X,Y\) are independent before the interaction.
+In each nonconstant mode of eigenvalue \(\ell\), the covariance
+of \(Y\) at bare mass \(\mu\in[0,1]\) is
+\begin{equation}
+ \frac{1-\mu^2}{(\ell+\mu^2)(1+\ell)}
+       +\frac{e^{-s(1+\ell)}}{1+\ell}.                  \label{eq:sixlong}
+\end{equation}
+At positive mass the same identity holds for the constant mode.
+It proves positivity of the split and orders the two long covariances.
+Fix \(2d-2<\alpha<1\). For each fixed \(s>0\) the free standard
+deviation of \(Y_x-Y_y\) is at most \(C_{s,\alpha}|x-y|^\alpha\)
+for \(|x-y|\le1\), uniformly in \(a,L,\mu\). Indeed, at small
+nonzero momentum use the increment factor \(O(|p|^2|x-y|^2)\)
+in the variance and \(\ell\asymp |p|^2\) in the Brillouin zone.
+Above unit momentum use \(|e^{ip(x-y)}-1|\le2|p|^\alpha|x-y|^\alpha\)
+and the \(O_s(|p|^{-4})\) bound in \eqref{eq:sixlong}.
+
+Fix \(h\in C_c^\infty(\R^2)\), use site samples \(h_a\), and put
+\[
+                   f_a=-\Delta_a h_a,\qquad F=Y(f_a).
+\]
+The test \(f_a\) is exactly neutral and
+\(\operatorname{Var}_{\rm G}F\le(h_a,-\Delta_a h_a)_a\).
+For a real bump \(v\), also allow all vertices to have height
+\(X_x+Y_{t,x}\), where \(Y_{t,x}=Y_x+t v(x)F\), \(|t|\le1\).
+For any real Gaussian linear functional \(l\) with finite free
+variance and invariant under a common period in the massless case,
+its tilted exponential moment satisfies
+\begin{equation}
+             \langle e^l\rangle_t
+                   \le e^{\operatorname{Var}_{\rm G}(l)/2}. \label{eq:sixjointdom}
+\end{equation}
+Gaussian translation adds deterministic phases to the vertices,
+and their partition function is maximal at zero phases by its
+positive charge expansion. This proof applies to the joint field
+\((X,Y)\) since the changed vertices are still linear functions
+of it. Thus the free increment and \(F\) bounds give their
+corresponding tilted \(L^p\) bounds for every finite \(p\).
+
+Write \(U_\lambda(W)=\log\E_X\exp(2\int\lambda C(X+W))\).
+Its short neutral pair is exactly
+\[
+ \iint\lambda(x)\lambda(y)B_s(x-y)
+                 \cos\big(b(W_x-W_y)\big)\,dxdy,\qquad
+ B_s(r)=a^{-2d}e^{-\beta K_s(0)}(e^{\beta K_s(r)}-1).
+\]
+The kernel \(B_s\) is nonnegative. At fixed small \(s\),
+Lemma~\ref{lem:short} gives a bounded first moment and the bound
+\begin{equation}
+ \int_{|r|\le\delta} B_s(r)|r|^\alpha\,dr
+       \le C_s\delta^{2+\alpha-2d}
+       \qquad (a\le\delta\le1).                          \label{eq:sixweighted}
+\end{equation}
+The diagonal contributes zero. The same proof applies to \(K_s\):
+each joining heat kernel acquires the factor \(e^{-u}\), and the
+change in the short logarithmic covariance and its diagonal is
+bounded. The heat differences obey the bounds of that lemma as well.
+Choose \(s\) small enough that the regular rooted series of that
+lemma is absolutely summable for profiles bounded by \(3\), including
+factors \(n^j\) for any fixed number \(j\) of insertions or derivatives.
+Indeed the series bound is geometric up to powers of \(n\), with
+ratio bounded by \(C s^{1-d/2}\) in the fine-mesh limit.
+
+We need absolute continuity in the position of a second marked
+label. For regular kernels with one label fixed at \(x\),
+the sum of the absolute integrals with a second label within
+\(\delta\) of \(x\) has iterated upper limit tending to zero as
+\(\delta\downarrow0\), after \(a\downarrow0,\ L\to\infty\).
+Here and below the same-sign pair is regular. To see the required
+uniformity in \(L\), first fix the number of labels. In the
+convergence proof of Lemma~\ref{lem:short}, the pair and triple
+estimates are uniform in the period and have integrable tails by
+the periodized heat bounds. For \(n\ge4\), joining times below
+\(\epsilon\) cost \(O_n(\epsilon^{n(1-d/2)-1})\) in limiting
+rooted norm. At larger joining times a neutral child has its
+translation difference. Removing its separations below \(\eta\)
+costs \(O_{s,\epsilon,n}(\eta^{3-2d})\) by the first moment,
+also when both children are neutral pairs. The remaining child
+integrals are tight by induction. With child displacements bounded,
+the relative translation of the children has uniformly integrable
+tails by the heat bounds. On bounded sets the periodized kernels
+converge to the plane kernels as \(L\to\infty\). This gives rooted
+\(L^1\) convergence after removing the restrictions, hence absolute
+continuity at the marked diagonal. Summability passes it to the series.
+
+At \(W=Y_t\) put bars on the conditional expectations given \(Y\)
+under the tilted law and define \(k_\lambda(x)=\int\lambda(y)B_s(x-y)\,dy\).
+For \(0\le\lambda\le2\) and every finite \(p\),
+\begin{equation}
+       \|\overline C_x-k_\lambda(x)\|_p+
+       \|\overline S_x\|_p\le C_{s,p,v,h}.                 \label{eq:sixmarks}
+\end{equation}
+Here the marks are evaluated at \(X+Y_t\). With real cosine and sine
+activities \(\lambda_c,\lambda_s\) the two charge profiles are
+\(\lambda_c-i\sigma\lambda_s\) for \(\sigma=\pm1\). Half the
+functional derivative of the short log in either activity at \(x\),
+evaluated at \((\lambda,0)\), inserts the corresponding mark. In the neutral
+pair this leaves \(\int\lambda B_s\cos(b(W_x-W_y))\,dy\) for
+the cosine and the same expression with a sine for the sine.
+The cosine at zero difference is \(k_\lambda(x)\). The remaining
+phases are bounded in \(L^p\) by \(C_{s,p,v,h}|x-y|^\alpha\)
+at short distances, by \eqref{eq:sixjointdom}. Now apply
+\eqref{eq:sixweighted} and the regular rooted estimates.
+At \(t=0\) the constant is independent of \(v\).
+
+\begin{lemma}[Comparison of the one-point cosine]
+\label{lem:sixpressure}
+Let \(p_\mu(E)\) be the log of the Gaussian-normalized partition
+function on \(T_L\) with bare mass \(\mu\) and activity
+\(\zeta\mathbf1_E\). At fixed \(a,L,m,R\) put
+\[
+ D(\zeta)=\frac{p_m(T_L)}{L^2}-\frac{p_0(Q_R)}{|Q_R|}.
+\]
+Then \({\cal L}|D(\zeta)|=0\) for each \(\zeta\in I\).
+For \(x\) in any fixed compact set and \(R\) sufficiently large,
+\begin{equation}
+ 0\le \langle C_x\rangle_+-\langle C_x\rangle_{-,Q_{3R}}
+                         \le \tfrac12 D'(\zeta).           \label{eq:sixcosbracket}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(B_s(\lambda,\lambda)=\iint\lambda(x)\lambda(y)B_s(x-y)\,dxdy\).
+Removing activity from \(E\setminus E'\), \(E'\subset E\), changes
+\(p_\mu-B_s(\lambda,\lambda)\) by at most \(C_s|E\setminus E'|\).
+Indeed, interpolate the activity linearly. The derivative of the
+subtracted log is \(2\int\dot\lambda(x)(\langle C_x\rangle-k_\lambda(x))\,dx\),
+which is bounded by \eqref{eq:sixmarks}. For a union of squares \(E\),
+\[
+ \left|B_s(\zeta\mathbf1_E,\zeta\mathbf1_E)
+       -\zeta^2 |E|\int_{T_L}B_s(r)\,dr\right|
+                  \le C_s\operatorname{per}(E).
+\]
+The area lost in a lattice translation by \(r\) is at most
+\(\operatorname{per}(E)|r|\), and the first moment of \(B_s\) is
+bounded. This also applies to the whole torus with zero perimeter.
+
+Fix a dyadic tile side \(k\) and a dyadic \(0<\delta<1/8\).
+Tile \(T_L\) and \(Q_R\) by squares of side \(k\), retaining in
+each tile the concentric core of side \((1-2\delta)k\).
+Use half-open squares aligned with the mesh, with the same core
+in every tile. In both log densities the area fraction removed is
+the same. Their divergent area terms therefore cancel with the
+same \(B_s\) on the same ambient torus. By the preceding bounds the
+error in \(D\) on replacing both systems by their cores is at most
+\(C_s(\delta+k^{-1}+R^{-1})\).
+
+For either reference, condition the free Gaussian on the tile
+boundaries and on the exterior of the tiled region. Inside the
+tiles it splits into independent zero-Dirichlet Gaussians and
+offsets \(H_i\) satisfying \(A_\mu H_i=0\) there. Write \(Z^D_{\mu,k}\)
+for the one-core partition function of one such Dirichlet Gaussian.
+At fixed offsets each one-core moment is at most \(Z^D_{\mu,k}\)
+by the positive charge expansion. For the lower bound choose \(n_i\in\Z\)
+nearest to \(H_i(o_i)/P\) at the central site \(o_i\). Take
+\(\chi=1\) on the core, supported a distance \(c\delta k\) inside
+the tile, with \(|\nabla_a\chi|\le C_\delta/k\).
+Gaussian translation by \(u_i=\chi(H_i-Pn_i)\), followed by
+Jensen in the even zero-offset tilted law, bounds the moment
+below by \(Z^D_{\mu,k}\exp[-(u_i,A_\mu u_i)_a/2]\).
+The free mean of this energy is at most \(C_\delta(1+\mu^2k^2)\).
+In fact, the square of a physical first difference of a unit-energy
+\(\mu\)-harmonic function is subharmonic in the interior because
+its first difference \(w\) satisfies \(\Delta_a w=\mu^2w\). The lattice
+mean-value bound used in Lemma~\ref{lem:entropy} gives
+\(|w|^2\le C_\delta/k^2\) there. Taking the supremum over the
+Cameron--Martin unit ball gives this same variance bound on
+\(\nabla_a H_i\). Integrate along interior paths of length \(O(k)\),
+use \(|H_i(o_i)-Pn_i|\le P/2\), and apply the product rule to
+\(u_i\). This proves the energy bound, including the mass term.
+At zero mass one may first pin on a seam and restore the uniform
+phase as in Lemma~\ref{lem:entropy}. Jensen over all offsets now
+bounds the error in the log per tile by \(C_\delta(1+\mu^2k^2)\).
+
+Apply the very same one-tile comparison on a torus of side \(k\)
+with one active core, cutting it at its seam. It remains to compare
+the massive and massless \emph{one-core torus} logs at fixed \(k\).
+Use \(K_s\) on this smaller torus for both, and subtract their
+common \(B_s(\lambda,\lambda)\). The resulting conditional
+exponential is bounded above by \(e^{C_s k^2}\) since the neutral
+remainder is nonpositive and the regular rooted series is bounded.
+Its free expectation is bounded away from zero at fixed \(k\)
+by Jensen, the increment estimate and \eqref{eq:sixweighted}.
+The subtracted conditional log is Lipschitz in \(W\) in the
+\(C^\alpha\) norm, uniformly in the mesh at fixed \(k\).
+For regular terms vary each phase in turn. For the neutral term
+use \(|(W-W')_x-(W-W')_y|\) with \eqref{eq:sixweighted}.
+
+Couple the nonconstant long modes at masses \(m,0\) with the
+same Gaussian Fourier coefficients. The squared difference of
+their standard deviations at eigenvalue \(\ell>0\) is at most
+the covariance difference \(m^2/(\ell(\ell+m^2))\le m^2/\ell^2\).
+At fixed \(k\) the resulting difference tends to zero in mean
+\(C^\alpha\) norm, uniformly in fine meshes. Indeed use any
+\(\alpha'\in(\alpha,1)\) in the Fourier increment bound, then
+Gaussian moments of order \(p\) with \(\alpha'-2/p>\alpha\)
+and the continuity estimate on the linearly interpolated lattice
+fields. The constant mode modulo \(P\) is independent and its
+wrapped Gaussian tends in total variation to Haar, since its
+unwrapped variance is \(k^{-2}(m^{-2}-\int_0^s e^{-u}\,du)\).
+The upper and lower bounds on the subtracted moments therefore give
+convergence of the difference of the one-core logs to zero.
+In this last difference the size-\(k\) scalar cancels exactly.
+We have obtained
+\[
+ {\cal L}|D(\zeta)|\le C_s(\delta+k^{-1})+C_\delta/k^2 .
+\]
+Send \(k\to\infty\) before \(\delta\downarrow0\).
+
+At finite cutoff the positive-cosine comparison increases the
+expectation of any cosine of a linear form when the Gaussian
+covariance decreases or a nonnegative activity increases
+\cite[Eq.~(3.27)]{BW}. For the covariance comparison one can
+condition on the independent extra Gaussian in the larger
+covariance and apply the zero-offset inequality to the interaction
+and to the test, as in \cite[Appendix~C]{IRlimits}. Releasing the
+constant mode gives the same assertion at zero mass. By translation,
+\(D'/2\) is the homogeneous one-point function minus the average
+of the massless one-point functions over \(y\in Q_R\).
+For fixed \(x\), every translate of \(Q_R\) taking such a \(y\)
+to \(x\) is contained in \(Q_{3R}\) for large \(R\). Increasing
+this support, then increasing the activity to the full torus and
+decreasing the covariance to \(A_m^{-1}\), proves
+\eqref{eq:sixcosbracket}.
+\end{proof}
+
+\begin{lemma}[A local variation of the height]
+\label{lem:sixvariation}
+For \(g,h\in C_c^\infty(\R^2)\), their site samples, and
+\(F=Y(-\Delta_a h_a)\) as above, let \(\Delta\langle\cdot\rangle\)
+denote the \(+\) expectation minus the \((-,Q_{3R})\) expectation.
+At every sufficiently small fixed \(s>0\),
+\begin{equation}
+       {\cal L}\int_I |\Delta\langle F S(g_a)\rangle|\,d\zeta=0 .
+                                                               \label{eq:sixsineheight}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(x\) in the support of \(g_a\), translate a smooth bump
+\(0\le v\le1\) to \(x\), with \(v(x)=1\) and support in
+\(B(x,\delta)\). Use \(Y_t=Y+t vF\) in both the observed cosine
+and every interaction vertex. Denote the difference of the resulting
+one-point expectations by \(D_x(t)\). The common linear map
+\((X,Y)\mapsto X+Y+t vY(f_a)\) preserves Gaussian covariance order,
+and the activities are ordered at each site. Thus \(D_x(t)\ge0\)
+for \(-1\le t\le1\), also upon releasing the constant mode since
+\(f_a\) is neutral.
+
+We claim \(\sup_{|t|\le1}|D_x''(t)|\le C_{\delta,s,g,h}\),
+uniformly in the cutoffs, masses and \(\zeta\in I\). In the
+conditional expectation subtract \(k_\lambda(x)\) from the mark,
+a constant independent of \(t\). Its tilted \(L^p\) norm is
+bounded by \eqref{eq:sixmarks}. Each of its first two derivatives
+at fixed \(Y\) is bounded by \(C_{s,v}|F|^j\) for derivative
+order \(j=1,2\). In the regular rooted series each derivative
+costs at most \(bn\|v\|_\infty |F|\). In the neutral pair the
+factor is \(b(v(x)-v(y))F\), integrable by the first moment of \(B_s\).
+The same bounds hold for the two derivatives of \(U_\lambda(Y_t)\)
+without a fixed mark. A differentiated regular vertex anchors its
+integral in \(\operatorname{supp}v\). In the neutral pair one endpoint
+is in this support and \(|v(x)-v(y)|\le C_v(1\wedge|x-y|)\).
+Differentiate the normalized long expectation twice at finite
+mesh. Every resulting term is an expectation or a product of
+expectations involving the subtracted mark, its derivatives,
+and up to two derivatives of the log weight. H\"older and
+\eqref{eq:sixjointdom} give the asserted bound. Taylor at
+\(\pm u\), \(0<u\le1\), and \eqref{eq:sixcosbracket} imply
+\[
+             |D_x'(0)|\le D'(\zeta)/(2u)+C_{\delta,s,g,h}u .
+\]
+At zero variation both activities equal \(\zeta\) on the support
+of \(v\). Differentiating the original finite-dimensional
+expectations gives exactly
+\begin{equation}
+ D_x'(0)=-b\,\Delta\langle F S_x\rangle
+         -2b\zeta\,\Delta\Cov(C_x,F S(v)).                 \label{eq:sixsheartangent}
+\end{equation}
+
+The last covariance disappears as \(\delta\downarrow0\), uniformly
+in \(x,\zeta\) in the ordered upper limits. To see this in either
+law, condition at \(t=0\) on \(Y\). The covariance becomes
+\[
+ \E\big[F\,\Cov(C_x,S(v)\mid Y)\big]
+       +\Cov\big(\overline C_x-k_\lambda(x),F\,\overline{S(v)}\big).
+\]
+The second term is \(O_s((\delta+a)^2)\) by \eqref{eq:sixmarks}
+and H\"older. The first is a mixed cosine and sine derivative of
+the connected short log, multiplied by \(F\) and averaged. Its
+neutral two-label kernel is bounded by
+\(B_s(x-y)|\sin(b(Y_x-Y_y))|\) times an absolute constant.
+Opposite signs give the sine of the difference, which vanishes
+on the lattice diagonal. By \eqref{eq:sixjointdom} and
+\eqref{eq:sixweighted} its integral against \(|v(y)|\), including
+the factor \(F\), is \(O_s(\delta^{2+\alpha-2d})\) for \(a\le\delta\).
+For all regular kernels use \(\E|F|\le C_h\), absolute phases
+and the absolute continuity at the second marked label proved
+above. These bounds use just \(\|v\|_\infty\le1\) and its support.
+Write \(\omega_s(\delta)\to0\) for the resulting upper bound in
+the ordered limits.
+
+Multiply \eqref{eq:sixsheartangent} by \(g_a(x)\), integrate in
+\(x\), and take the absolute value. Integrating the Taylor bound
+over \(I\) costs \((D(2)-D(1))/(2u)\) times \(\|g_a\|_1\).
+Lemma~\ref{lem:sixpressure} sends this term to zero. The remaining
+upper bound is \(C_{\delta,s,g,h}u+C_{s,g,h}\omega_s(\delta)\).
+Send \(u\downarrow0\) first, then \(\delta\downarrow0\).
+\end{proof}
+
+\begin{theorem}[Transfer to the BW vacuum]
+\label{th:sixbwtransfer}
+Let \(4\pi\le\beta<6\pi\) and \(z\ne0\). The symmetric mixing BW
+lift of Proposition~\ref{pr:sixbwheight} and the centered real
+torus vacuum of Theorem~\ref{th:torussix}, at flat fugacity
+\(\zeta=\kappa_\beta|z|\), have the same height covariance on
+all compact smooth tests. Their full vacuum gaps satisfy
+\begin{equation}
+ m_{\rm SG}(\beta,z)=M_{\rm IR}(\beta,\kappa_\beta|z|)
+                  \ge c_\beta |z|^{1/(2-d)},\qquad c_\beta>0 .
+                                                           \label{eq:sixbwtransfer}
+\end{equation}
+\end{theorem}
+\begin{proof}[Proof and conclusion of Theorem~\ref{th:main-selfdual} for \(4\pi\le\beta<6\pi\)]
+First take positive activity and \(g,h\) real. At zero variation,
+Gaussian integration by parts on the joint field \((X,Y)\) gives,
+for either \(\mu=m\) or \(\mu=0\),
+\begin{equation}
+ \langle\varphi(A_\mu g_a) F\rangle
+   =(f_a,(1-K_s A_\mu)g_a)_a-2b\zeta\langle F S(g_a)\rangle .
+                                                            \label{eq:sixward}
+\end{equation}
+Indeed the Gaussian shift generated by \(\varphi(A_\mu g_a)\)
+adds \(g_a\) to \(\varphi\) and \((1-K_s A_\mu)g_a\) to \(Y\).
+Differentiating \(F\) gives the first term, and differentiating the
+interaction gives the second since the activity equals \(\zeta\)
+on \(\operatorname{supp}g_a\). For the massless formula first use
+positive mass and release it at fixed \(a,L\). By
+\eqref{eq:sixjointdom}, \(\mu^2\|\varphi(g_a)\|_2\le\mu\|g_a\|_{2,a}\),
+and \(F\) has bounded second moment. This also discards the \(m^2g_a\)
+term on the \(+\) side in the infrared limit. The two deterministic
+terms in \eqref{eq:sixward} differ by at most
+\(m^2s\|f_a\|_{2,a}\|g_a\|_{2,a}\).
+
+Let \(\Gamma\) denote the height covariance in the unvaried law,
+with subscripts \(+\) and \((-,Q_{3R})\) as before. Both neutral
+heights are centered. By \eqref{eq:sixjointdom},
+\[
+ \|\varphi(f_a)-F\|_2=\|X(f_a)\|_2\le\sqrt{s}\|f_a\|_{2,a},
+ \qquad
+ \|\varphi(-\Delta_a g_a)\|_2^2\le(g_a,-\Delta_a g_a)_a.
+\]
+Replacing \(F\) by \(\varphi(f_a)\) on the left of the difference
+of \eqref{eq:sixward}, and using Lemma~\ref{lem:sixvariation}, gives
+\begin{equation}
+ {\cal L}\int_I
+   \big|\Delta\Gamma(-\Delta_a g_a,-\Delta_a h_a)\big|\,d\zeta
+                                      \le C_{g,h}\sqrt{s}.   \label{eq:sixlapmatch}
+\end{equation}
+The constant on the right is independent of \(s\). The covariance
+on the left is that of the original field for every choice of \(s\).
+
+We identify its limits on each side. The \(+\) laws tend in their
+prescribed order to the centered torus vacuum. For the other laws
+fix \(Q_{3R}\) while \(a\downarrow0\) and \(L\to\infty\).
+The fixed-support proof of Proposition~\ref{pr:ident} applies to
+these periodic massless references. Explicitly, split the massless
+heat kernel at a fixed time. On compact sets the periodized short
+kernels converge in the rooted norms above after the common scalar
+is removed. The long field modulo constants has the multiplier
+\(e^{-s\ell}/\ell\) on nonconstant modes. Its increments from one
+fixed site converge with their first derivatives on compacts to
+the plane increments by Fourier summation, and its phase at that
+site is exactly Haar independent of the increments. The Gaussian
+moment bounds and the short Gaussian translation for the Weyl
+test in Proposition~\ref{pr:ident} thus give \eqref{eq:regulatorplane}
+at the fixed support. The same proof allows the flat activity
+coefficient to tend to \(\zeta\) in the vertex calibration, as
+the scalar cancels in each normalized expectation and the remaining
+series converge locally uniformly in that coefficient. Exhausting
+\(Q_{3R}\) last gives the BW law. In particular this step uses the
+BW prescription of removing the bare mass at fixed support.
+
+The discrete Laplacian samples differ from the cell averages of
+the continuum Laplacians by neutral errors tending to zero in
+\(L^2\) on a fixed square. The discrete Neumann Poincar\'e inequality
+on that square bounds their free \(\dot H^{-1}\) norm by their
+\(L^2\) norm times a fixed constant. By \eqref{eq:sixjointdom}
+the errors vanish in either law. The same domination gives bounded
+fourth moments of both neutral probes at every stage, uniformly
+in \(\zeta\). Hence their covariances converge and bounded convergence
+passes the successive limits through the activity integral.
+Letting \(s\downarrow0\) in \eqref{eq:sixlapmatch} gives
+\[
+ \int_I\!
+ \big|\Gamma_{{\rm IR},\zeta}(-\Delta g,-\Delta h)
+   -\Gamma_{{\rm BW},\zeta/\kappa_\beta}(-\Delta g,-\Delta h)\big|
+                 \,d\zeta=0 .
+\]
+
+Take a countable dense set of \(g,h\) in the compact smooth test
+spaces on an exhausting sequence of squares. At a common
+full-measure set of \(\zeta\in I\) the covariances agree on all
+these Laplacians, hence on every such pair by Gaussian domination.
+Their stationary real covariances have positive tempered Fourier
+measures. Indeed a unit-integral smooth height has finite second
+moment by Lemma~\ref{lem:sixcontours} and neutral domination on
+the torus side, and by Proposition~\ref{pr:sixbwheight} on the BW
+side. Subtracting a multiple of that test bounds the remaining
+variance by its squared free \(\dot H^{-1}\) norm. Applying equality
+on Laplacians with \(h\) tending to a delta mass gives
+\(\Delta^2(\Gamma_{\rm IR}-\Gamma_{\rm BW})=0\) for the stationary
+two-point distributions. In Fourier space their difference is a
+measure annihilated by \(|p|^4\). It can only be an
+atom at zero. The covariance of a unit-integral smooth height with
+a distant time translate tends to zero in each centered vacuum,
+by Theorem~\ref{th:torussix} and Proposition~\ref{pr:sixbwheight}
+(use bounded truncations in \(L^2\)). A zero-momentum atom would
+give a constant difference for these covariances, so it vanishes.
+
+One such \(\zeta\) suffices. In both continuum constructions the
+dilation \(x\mapsto r x\) takes the flat activity \(\zeta\) to
+\(r^{2-d}\zeta\). At the cutoff it rescales the mesh to \(a/r\),
+the lengths to \(L/r\) and the mass to \(rm\). The BW heat cutoff
+and interaction support rescale in the same way, respecting their
+order of removal. Consequently covariance matching holds at
+every positive activity. A half-period translation gives the
+same centered covariance for negative \(z\).
+
+For the bump \(\rho\) of Proposition~\ref{pr:sixbwheight}, equality
+of covariances gives equality of its two logarithmic decay rates.
+The torus gap bounds this rate below, and the BW height test gives
+the lower bound in \eqref{eq:sixbwtransfer}. To see equality of
+the full gaps, use positive association of the real torus
+approximations. The cross terms in the log density are ferromagnetic
+nearest-neighbor terms and the cosine and mass are single-site
+weights, so the FKG lattice condition holds. Association passes to the real limit on increasing
+bounded local cylinders, and by truncation to square-integrable
+ones. For real bounded Lipschitz cylinders \(U,V\), choose smooth
+nonnegative envelopes \(p,q\) with \(\varphi(p)\pm U\) and
+\(\varphi(q)\pm V\) increasing. For instance take \(p\) to dominate
+the sum of the absolute test functions in \(U\) weighted by their
+coordinate Lipschitz constants. Adding pairs of association
+inequalities with opposite signs gives
+\[
+        |\Cov_{\rm IR}(U,V)|
+                  \le\Cov_{\rm IR}(\varphi(p),\varphi(q)).
+\]
+The envelope and positive-time density argument at the end of
+Proposition~\ref{pr:sixbwheight} now identifies the torus gap
+with the decay rate of the same bump. This proves \eqref{eq:sixbwtransfer}.
+\end{proof}
+
+At \(d=3/2\), the local contact bound \eqref{eq:sixweighted} would
+require \(\alpha>1\). There is also a new replica collision. In the displayed
+order of \(\mathcal A\), \(q_1-q_2-q_3+q_4=0\) has no neutral proper
+subset. When all four positions approach at comparable distances
+\(\rho\), its six-dimensional relative volume times its vertex
+factor scales as \(\rho^{6-4d}\) on a dyadic annulus. At \(6\pi\)
+this gives a logarithm in a mixed four-direction coefficient.
+The four independent scalar pair subtractions do not remove this
+collision.
 
 \part{Further slop}
 \section{Further estimates for the neutral mass gap}
@@ -5295,8 +6802,8 @@ at any activity. For \(n\ge1\), one has \(b_n\ge4a_n\). Hence
  \le\max_{0\le n\le3}\frac{8^n a_n}{b_n}\le128 .
 \]
 Proposition~\ref{pr:stablepositive} controls the error at arbitrary
-order. A passing bound on the full ratios at the intervening
-couplings remains to be proved.
+order. This coefficient test gives a separate sufficient condition
+for the finite-size criterion.
 
 \subsection{The square defect and the pressure of the plane gas}
 \label{sec:squarepressure}
@@ -5315,13 +6822,14 @@ exactly. Indeed at \(\tau=i\), modular symmetry gives
 \(\theta_{1/2,0}(0)=\theta_{0,1/2}(0)\). Jacobi's identities
 \(\theta_{00}^4=\theta_{1/2,0}^4+\theta_{0,1/2}^4\) and
 \(2\eta^3=\theta_{00}\theta_{1/2,0}\theta_{0,1/2}\)
-then give \(\theta_{00}(0)^2/\eta(i)^2=2\). The remaining square
-comparison at this frequency is
+then give \(\theta_{00}(0)^2/\eta(i)^2=2\). The square
+comparison at this frequency reads
 \[
                        \Xi(\sqrt8\,x)>\tfrac{32}{5}\Xi(x)^4.
 \]
-The elongated-rectangle obstruction of Section~\ref{sec:positivecharges}
-is bypassed by Theorem~\ref{th:onesquare}.
+It holds for some \(x\) by Theorem~\ref{th:halfrange}:
+Corollary~\ref{cor:aspecttwo} and the dyadic iteration in
+Theorem~\ref{th:onesquare} give a square with the required margin.
 
 Fix \(0<d=\beta/(4\pi)<1\), \(y=2-d\), and \(z\ne0\). Remove just
 the free lattice bulk term of \eqref{eq:free}. In this normalization
@@ -5576,10 +7084,12 @@ The lower mass threshold seen by a single height insertion is
 \]
 with value \(+\infty\) allowed, by the limit of \(L^p(\sigma)\)
 norms of \(s^{-1}\). The fourth-moment sum rule controls the first
-such inverse moment. At \(\beta=2\pi\),
-Theorem~\ref{th:selfdualheight} bounds all of them. A bound on
-their growth throughout \(0<\beta<4\pi\) and the full square
-inequality \eqref{eq:onesquarerat} remain open here.
+such inverse moment. Throughout \(0<\beta<4\pi\),
+Theorems~\ref{th:main-smallgap}, \ref{th:main-susceptibility}
+and~\ref{th:main-selfdual} bound \(\int s^{-(k-1)}\,\sigma(ds)\)
+by \(m_{\rm SG}^{-2(k-1)}\). The square inequality
+\eqref{eq:onesquarerat} has been verified up to \(2\pi\) and
+near \(4\pi\).
 
 \subsection{The energy cost of spatial winding}
 \label{sec:windinggap}
@@ -5741,9 +7251,10 @@ Indeed a passing square has defects tending to zero along its
 dyadic multiples. Conversely a strict margin along a sequence for
 the zero-winding traces absorbs the exponentially small difference.
 At \(\beta=2\pi\), \eqref{eq:free} and Poisson summation give
-\(G_0=|\eta(i)|^{-2}\). The unresolved contribution in
-\eqref{eq:zerowindingtest} already occurs with a periodic real
-Gaussian fluctuation and a single common angle.
+\(G_0=|\eta(i)|^{-2}\). At this frequency
+Theorem~\ref{th:halfrange} implies \eqref{eq:zerowindingtest}.
+The latter involves only a periodic real Gaussian fluctuation and a
+single common angle.
 
 \subsection{The neutral transfer gap at fixed circumference}
 \label{sec:neutralcylinder}
@@ -6364,8 +7875,12 @@ finite-size spectral bounds for conformal field theory
 after averaging the circumference. To deduce \eqref{eq:scaledneutral}
 from a positive gap in the BW plane vacuum, it suffices to show that
 \(S\gamma_0(S)/(1+\log(S/S_0))\) is unbounded as \(S\to\infty\).
-This comparison remains open here even at \(\beta=2\pi\), where
-Theorem~\ref{th:selfdualheight} gives a positive plane mass.
+For \(0<\beta\le2\pi\), Section~\ref{sec:pihalf} supplies a
+passing square, using Corollary~\ref{cor:aspecttwo} and the dyadic
+iteration for the rectangular tests. Thus \(\liminf_{S\to\infty}
+\gamma_0(S)>0\) on this whole interval. For the other frequencies
+in Theorem~\ref{th:main-selfdual}, its plane comparison alone
+does not give a cylinder estimate.
 
 \paragraph{Canonical coefficients on the square.}
 The logarithmic bound also controls the large-particle asymptotics
@@ -7176,8 +8691,9 @@ The form-factor calculation of \v Samaj and Jancovici
 neutral mass \(2M\sin(\pi\beta/(2(8\pi-\beta)))\), with \(M\)
 the soliton mass in that calculation. The ratio to \(M\) equals
 one at \(2\pi\) and tends to zero as \(\beta\downarrow0\).
-A positive lower comparison at the remaining frequencies would
-suffice without identifying this ratio.
+Throughout \(0<\beta<4\pi\) the strict positivity of the vacuum
+gap and the finite upper bound on the magnetic rate give a
+positive lower bound on their ratio at each fixed frequency.
 
 \paragraph{Testing a direct two-point comparison.}
 One can also test the inequality
@@ -7564,8 +9080,8 @@ of the zero-winding trace,
  J(M,M)^2 J(M,2M)=e^{-D^{(0,0)}(M)} .
 \]
 Equation~\eqref{eq:intdefect} now gives the criterion. A lower
-bound meeting the displayed threshold at intervening frequencies would control
-the neutral sector. The winding in \(H_k\) is that of a cycle of
+bound meeting the displayed threshold controls the neutral sector.
+The winding in \(H_k\) is that of a cycle of
 the difference field of two replicas, each with zero field winding.
 \end{proof}
 
@@ -7846,10 +9362,9 @@ path reaches \(\pi\) or higher on more than half its bonds. Those
 contacts need not form a connected path at height at least \(\pi\),
 as required in
 \eqref{eq:highcrossing}. Equation~\eqref{eq:oppositelevels}
-requires two surrounding circuits at distinct heights. An
-exponential bound on the height-weighted connectivity through
-both height ranges, or directly on the neutral plane two-point
-function, remains to be proved.
+requires two surrounding circuits at distinct heights. A direct
+estimate of height-weighted connectivity through both height
+ranges would give a geometric proof of neutral decay.
 
 \appendix
 \section{The full subcritical interval}
@@ -7985,10 +9500,10 @@ where these defects exist. In \(0<\beta<6\pi\) define
 \[
  \mathcal G=\{\beta:\ E(\beta,M)<\delta_0\ \hbox{for some }M>0\}.
 \]
-This set contains \((0,3\pi/2]\) and the closed interval of radius
-\(3.6\,10^{-7}\) about \(4\pi\). Use Theorems~\ref{th:quarterrange}
-and~\ref{th:rectanglerange} for the first interval and
-\eqref{eq:endpointrectangle} for the second. Corollary~\ref{cor:aspecttwo}
+This set contains \((0,2\pi]\) and the closed interval of radius
+\(4.8\,10^{-6}\) about \(4\pi\). Use Theorems~\ref{th:quarterrange},
+\ref{th:rectanglerange} and~\ref{th:halfrange} for the first interval and
+\eqref{eq:smalleractivityrectangle} and activity dilation for the second. Corollary~\ref{cor:aspecttwo}
 and Theorem~\ref{th:onesquare} give the three required defects.
 A bounded reference
 length along a sequence is enough to continue it through the limit.
@@ -8106,9 +9621,9 @@ bound in \(V\setminus I'\) is the harmonic interpolation of
 By \eqref{eq:holprop}, for all sufficiently large fixed \(j\) and
 then all sufficiently small \(a\), this is at most \(-c_K2^j\)
 on \(K\), uniformly in the three shapes. Fix one such \(j\) for
-which \(e^{-c_K2^j}<\delta_0\). Theorem~\ref{th:fixed} and, below
-the second threshold, Proposition~\ref{pr:ident} and the real-lift
-argument give the conclusions.
+which \(e^{-c_K2^j}<\delta_0\). Theorem~\ref{th:fixed} gives the lattice
+bound on \(K\). For \(\beta<6\pi\), Proposition~\ref{pr:ident} and the
+real-lift argument give the continuum mass bound.
 \end{proof}
 
 In the variables \(\theta=\sqrt\beta\,h\) of \eqref{eq:response},
@@ -8525,7 +10040,7 @@ stated coefficient. The pressure and spectral-moment bound following
 Corollary~\ref{cor:pressureintensity} rigorously excludes the
 inequality throughout \(0<\beta<\beta_0\simeq0.01327517\).
 
-\subsection{A boundary divergence at the second threshold}
+\subsection{A boundary divergence at \texorpdfstring{\(\beta=6\pi\)}{beta = 6 pi}}
 
 There is a separate ultraviolet problem with the sharp square in
 Lemma~\ref{lem:strip}. At any cutoff let \(p_v\) be the free torus
@@ -8660,5 +10175,9 @@ across the additional ultraviolet subtractions.
   \emph{Large-distance behavior of particle correlations in the
   two-dimensional two-component plasma},
   \href{https://arxiv.org/abs/cond-mat/0104292}{arXiv:cond-mat/0104292}.
+\bibitem{IRlimits}
+  \emph{Infrared limits, period shifts and the vacuum mass gap in the
+  planar sine-Gordon field}, companion draft, 2 December 2026,
+  \nolinkurl{sine-gordon-infrared-limits.tex}.
 \end{thebibliography}
 \end{document}
