@@ -1,8 +1,8 @@
-"""Certify the aspect-ratio-two trace estimate in Theorem 8.5.
+"""Certify the aspect-ratio-two trace estimates in Section 8.
 
-Run with Python and NumPy. Only the choice of candidate trigonometric
-polynomials uses floating point. Their verification uses integer convolution,
-rational tail bounds and the interval operations of the square certificate.
+Run with Python and NumPy. Integer convolution and interval arithmetic check
+the proposed trigonometric polynomials. The pressure module encloses the
+Gaussian block moments for the two-size test.
 """
 
 from collections import Counter
@@ -19,7 +19,6 @@ square = run_path(str(Path(__file__).with_name("sgmasscomp-frequency-check.py"))
 Box, PI, GAMMA, rational, shell_sum = (
     square[name] for name in ("Box", "PI", "GAMMA", "rational", "shell_sum")
 )
-CUTOFF = 2**17
 MU = Box(33) / 8
 LAMBDA = MU * MU / (4 * PI)
 PHASE_SCALE = 10**11
@@ -38,26 +37,28 @@ def midpoint(interval):
     return float((interval.lo + interval.hi) / 2)
 
 
-def rectangle_bands():
-    half_height = isqrt(CUTOFF)
-    half_width = isqrt((CUTOFF - 1) // 4)
+def rectangle_bands(power, subdivisions, mu=MU):
+    cutoff = 2**power
+    half_height = isqrt(cutoff)
+    half_width = isqrt((cutoff - 1) // 4)
     counts = Counter(
         max(1, 4*j*j + k*k)
         for j in range(-half_width, half_width + 1)
-        for k in range(-half_height, half_height + 1) if 4*j*j + k*k < CUTOFF
+        for k in range(-half_height, half_height + 1) if 4*j*j + k*k < cutoff
     )
     thresholds = [
-        2**j * (1 + Fraction(k, 4)) for j in range(17) for k in range(4)
-    ] + [Fraction(CUTOFF)]
-    full_diagonal = shell_sum(counts, Fraction(1), Fraction(CUTOFF))
-    exponent = (4 * PI * ETA * ETA / MU).log() - GAMMA + (full_diagonal - 1) / PI
+        2**j * (1 + Fraction(k, subdivisions))
+        for j in range(power) for k in range(subdivisions)
+    ] + [Fraction(cutoff)]
+    full_diagonal = shell_sum(counts, Fraction(1), Fraction(cutoff))
+    exponent = (4 * PI * ETA * ETA / mu).log() - GAMMA + (full_diagonal - 1) / PI
     bands = []
     for left, right in zip(thresholds, thresholds[1:]):
         diagonal = shell_sum(counts, left, right)
         rank_bound = diagonal / rational(1/left - 1/right)
         rank = Fraction(floor((rank_bound * 4096).lo), 4096)
         assert rank > 0
-        bands.append((rank, 2 * diagonal / PI))
+        bands.append((left, rank, 2 * diagonal / PI))
     return exponent, bands
 
 
@@ -166,49 +167,113 @@ def theta_upper(q):
     return 1 + 2*q + 2*q4 / (1 - q4*q)
 
 
-def rectangle_node(d, exponent, bands):
-    amplitude = 2 * LAMBDA * (d * exponent).exp() / d
-    shell_correction = 2 * (Box(5) / CUTOFF).sqrt() + Box(5) / (4 * CUTOFF)
-    tail = amplitude * amplitude * d / (PI * CUTOFF * (1 - d)) * (d * shell_correction).exp()
+def four_angle_bound(polynomial, d):
+    """Upper bound for a unit longitudinal winding, relative to exp(mean P)."""
+    coefficients, error = exponential(polynomial, polynomial[DEGREE], Fraction(4))
+    radius = 12
+    kept = {k: int(coefficients[WINDOW + k]) for k in range(-radius, radius + 1)}
+    tail = error + sum(
+        abs(int(c)) for k, c in enumerate(coefficients) if abs(k - WINDOW) > radius
+    )
+    norm = Box(sum(map(abs, kept.values())) + tail) / WORK_SCALE
+    product_error = 4 * (Box(tail) / WORK_SCALE) * norm * norm * norm
+    heat = heat_bounds(3*d/PI)
+    total = 0
+    for i, ci in kept.items():
+        for j, cj in kept.items():
+            for k, ck in kept.items():
+                last = -i-j-k
+                phase = (j + 2*k + 3*last) % 4
+                if last not in kept or phase % 2:
+                    continue
+                product = ci * cj * ck * kept[last] * (1 if phase == 0 else -1)
+                side = 1 if product >= 0 else 0
+                total += product * heat[abs(i-k)][side] * heat[abs(j-last)][side]
+    return Box(total) / WORK_SCALE**6 + product_error
+
+
+def rectangle_node(d, exponent, bands, cutoff, refine_winding=False, lam=LAMBDA):
+    amplitude = 2 * lam * (d * exponent).exp() / d
+    shell_correction = 2 * (Box(5) / cutoff).sqrt() + Box(5) / (4 * cutoff)
+    tail = amplitude * amplitude * d / (PI * cutoff * (1 - d)) * (d * shell_correction).exp()
     first = round(midpoint(amplitude) * PHASE_SCALE / 2)
     coefficients = [0] * (2 * DEGREE + 1)
     coefficients[DEGREE - 1] = coefficients[DEGREE + 1] = first
     initial_difference = amplitude - Box(2 * first) / PHASE_SCALE
     error = Box(max(abs(initial_difference.lo), abs(initial_difference.hi)))
-    for rank, variance_per_d in reversed(bands):
+    low_mode_polynomial = None
+    for left, rank, variance_per_d in reversed(bands):
         variance = d * variance_per_d
         outgoing = propose(coefficients, rank, variance)
         error += check_layer(coefficients, outgoing, rank, variance)
         coefficients = outgoing
+        if refine_winding and left == 4:
+            low_mode_polynomial = coefficients
 
     centered_exp, exp_error = exponential(coefficients, coefficients[DEGREE], Fraction(1))
     winding = theta_upper((-PI/d).exp()) * theta_upper((-PI/(4*d)).exp()) - 1
+    if refine_winding:
+        assert low_mode_polynomial is not None
+        relative_mean = Box(low_mode_polynomial[DEGREE] - coefficients[DEGREE]) / PHASE_SCALE
+        improved = relative_mean.exp() * four_angle_bound(low_mode_polynomial, d)
+        if improved.hi < 1:
+            winding -= 2 * (-PI/(4*d)).exp() * (1 - improved)
     free_weight = 1 / (ETA * ETA * (4 * d).sqrt())
     haar_mean = Box(int(centered_exp[WINDOW]) + exp_error) / WORK_SCALE
     upper = (haar_mean + winding).log() + free_weight.log()
     upper += Box(coefficients[DEGREE]) / PHASE_SCALE + tail + error
-    return (upper - 2*LAMBDA*(1/d - Box(".5"))).hi, error.hi
+    return (upper - 2*lam*(1/d - Box(".5"))).hi, error.hi
+
+
+def check_cells(power, subdivisions, denominator, first, last, scales, refine_winding,
+                mu=MU, pressure_gain=None):
+    lam = mu*mu/(4*PI)
+    exponent, bands = rectangle_bands(power, subdivisions, mu)
+    nodes = {}
+    for j in range(first, last + 1):
+        bound, error = rectangle_node(Box(j) / denominator, exponent, bands, 2**power,
+                                      refine_winding, lam)
+        print(j, "node upper bound", bound, "layer error <=", error, flush=True)
+        nodes[j] = bound
+    worst = Decimal(0)
+    cells = []
+    for j in range(first, last):
+        left, right = Box(j) / denominator, Box(j + 1) / denominator
+        difference = 1/left.sqrt() - 1/right.sqrt()
+        chord_error = 2*lam*difference*difference + (right-left)*(right-left)/(16*left*left)
+        cell = Box(max(nodes[j], nodes[j + 1])) + chord_error
+        if pressure_gain is not None:
+            gain, _, _ = pressure_gain(j, j+1, denominator)
+            cell -= 2*mu*mu*Box(gain.lo)
+            cells.append((max(nodes[j], nodes[j + 1]), gain.lo, cell.hi))
+            print("cell", j, "pressure gain >=", gain.lo, "excess <=", cell.hi, flush=True)
+        worst = max(worst, cell.hi)
+    threshold = (1 + (Box(2)/5).sqrt()).log() * (4**scales-1) / (3*4**scales)
+    print("Maximum rectangle excess", worst)
+    print("Strict passing threshold", threshold.lo)
+    return list(nodes.values()), worst, threshold.lo, cells
 
 
 def main():
-    exponent, bands = rectangle_bands()
-    nodes = {}
-    for j in range(32, 49):
-        bound, error = rectangle_node(Box(j) / 128, exponent, bands)
-        print(j, round(bound, 8), "layer error", round(error, 8), flush=True)
-        nodes[j] = bound
-    assert max(nodes.values()) < Decimal(".153052")
-
-    worst = Decimal(0)
-    for j in range(32, 48):
-        left, right = Box(j) / 128, Box(j + 1) / 128
-        difference = 1/left.sqrt() - 1/right.sqrt()
-        chord_error = 2*LAMBDA*difference*difference + (right-left)*(right-left)/(16*left*left)
-        worst = max(worst, (Box(max(nodes[j], nodes[j + 1])) + chord_error).hi)
-    threshold = (1 + (Box(2)/5).sqrt()).log() * 21 / 64
-    print("Maximum rectangle excess", worst)
-    print("Strict passing threshold", threshold.lo)
-    assert worst < Decimal(".153889") < Decimal(".155") < threshold.lo
+    nodes, worst, threshold, _ = check_cells(17, 4, 128, 32, 48, 3, False)
+    assert max(nodes) < Decimal(".153052")
+    assert worst < Decimal(".153889") < Decimal(".155") < threshold
+    pressure = run_path(str(Path(__file__).with_name("sgmasscomp-pressure-check.py")))
+    _, worst, threshold, cells = check_cells(21, 8, 256, 96, 128, 2, True, Box(5),
+                                            pressure["pressure_gain"])
+    table = [
+        (".198252", ".002081", ".076020"),
+        (".240533", ".002505", ".094552"),
+        (".290836", ".002986", ".117891"),
+        (".350383", ".003534", ".146775"),
+    ]
+    assert len(cells) == 8*len(table)
+    for row, (node_bound, gain_bound, excess_bound) in enumerate(table):
+        endpoints, gains, excesses = zip(*cells[8*row:8*(row+1)])
+        assert max(endpoints) < Decimal(node_bound)
+        assert min(gains) > Decimal(gain_bound)
+        assert max(excesses) < Decimal(excess_bound)
+    assert worst < Decimal(".146775") < Decimal(".153151") < threshold
 
 
 if __name__ == "__main__":
