@@ -131,6 +131,9 @@ Theorem~\ref{th:rectanglerange} proves the bound from \(\pi\) to
 Theorem~\ref{th:halfrange} covers \([3\pi/2,2\pi]\). It treats the
 two unit longitudinal windings separately and uses reflection
 positivity to retain a single-block correction to the pressure.
+The strict inequality at \(2\pi\) and continuity of the fixed-volume
+defects extend the finite-size proof to a right neighborhood of
+\(2\pi\) (Corollary~\ref{cor:aboveselfdual} gives an explicit interval).
 At \(\beta=0\) the cosine in \eqref{eq:bw} is constant. Removing
 the bare mass gives the massless Gaussian free field modulo constants, and
 its one-particle energies \(|p|\) approach zero.
@@ -3969,21 +3972,49 @@ Gaussian domination for \(\psi\) (multiply the two bounds for a
 normalized difference) bounds the total variation cost by
 \(\frac12(e^{2m^2p^2\|\mathbf1_Q\|_{2,a}^2}-1)^{1/2}\).
 The mass term inside \(Q\) is now centered at \(p\). Outside \(Q\)
-represent it by cables of conductance \(m^2a^2\) ending at a common
-cemetery vertex pinned at zero. Explore the wired below-\(p\) set
-from that vertex, stopping a newly explored cable upon first hitting
-\(p\). Exposed endpoints of an unexplored component have value
-\(p\). The Gaussian Markov property, followed by tilting by its
-remaining vertex weights, gives conditional symmetry about \(p\) by \(\cos(\alpha(2p-u))=\cos(\alpha u)\) and holds for
-arbitrary coefficients when the replica sum is conditioned on.
-A blocked dual circuit in \(Q\) enclosing \(B'\) prevents any
-exploration from reaching its sites. They then belong to one
-unexplored component, since the buffered interior paths are
-unexamined. This last event is measurable at the end of the
-exploration. Reflection in that component gives conditional
-probability at least \(1/2\) of \(\overline\psi_{B'}\ge p\).
-Remove the tilt as \(m\downarrow0\) with all squares fixed.
+write it as a bond of conductance \(m^2a^2\) to a common vertex
+pinned at zero. In the tilted law \(\widetilde{\Pr}\), condition on
+the magnitudes \(r_x=|\psi_x-p|\) and, for replicas, on the sum
+field. The cosine is even about \(p\). On a bond of conductance
+\(c_{xy}\) the relative signs have Ising coupling
+\(c_{xy}r_xr_y\). Open the bond when its cable avoids \(p\).
+Brownian reflection gives opening probability
+\(1-e^{-2c_{xy}r_xr_y}\) for equal signs and zero otherwise.
+Use the same rule on the added bonds, where the pinned sign is
+negative and its magnitude is \(p\). Expanding the Ising edge
+weights shows that, given the magnitudes and unsigned open bonds,
+all clusters disconnected from the pinned vertex have independent
+fair signs.
+
+Let \(W_p\) be the event that an open path from the pinned vertex
+reaches a site of \(B'\). On \(W_p^c\), flipping every unpinned
+cluster sends \(\overline\psi_{B'}\) to \(2p-\overline\psi_{B'}\).
+Thus for the positive circuit event \(C\) one has at every mesh
+\begin{equation}
+ \widetilde{\Pr}(C\cap W_p^c)
+ \ \le\ \widetilde{\Pr}(W_p^c)
+ \ \le\ 2\widetilde{\Pr}(\overline\psi_{B'}\ge p).
+ \label{eq:halfperiodbond}
+\end{equation}
+Every wired path stays below \(p\). A dual circuit in \(Q\) of
+edges attaining a value above \(p\) therefore excludes \(W_p\).
+The preceding Gaussian comparison gives such a circuit on \(C\)
+up to vanishing error. The total variation bound removes the tilt
+as \(m\downarrow0\) with all squares fixed.
 \end{proof}
+
+The Gaussian excursion theorem enters in the estimate of
+\(C\cap W_p\). Positive and below-\(p\) paths can cross on a
+fixed square mesh. For example, take the free vertices along a
+circuit and an intersecting wired path near \(p/2\). The bridges
+on the circuit can stay in \((0,p)\) and the other bridges on the
+path can stay below \(p\), jointly with positive probability.
+For exponential decay, \eqref{eq:halfperiodbond} would already
+suffice if, for the annulus at scale \(R\), one could bound
+\(\widetilde{\Pr}(C\cap W_p^c)\) below by
+\(e^{-o(R)}\widetilde{\Pr}(C)\), up to an error vanishing in the
+ordered limits at each fixed \(R\). The exponential block tail
+would absorb this loss.
 
 \subsection{Sign clusters and the spectrum}
 
@@ -10304,14 +10335,70 @@ of the exponential as in \eqref{eq:subg}.
 
 \subsection{Continuation of the trace test}
 
+\begin{corollary}[Three rectangles above the self-dual point]
+\label{cor:aboveselfdual}
+For \(2\pi\le\beta\le33\pi/16\), set \(d=\beta/(4\pi)\), \(\mu=5\)
+and \(z_d=\mu^{2-d}e^{-\gamma d/2}/(8\pi d)\). At activity \(z_d\),
+at least one of \(T(2S,S)\), \(S=1,2,4\), passes
+Corollary~\ref{cor:aspecttwo}.
+For every \(z\ne0\) the centered BW vacuum therefore satisfies
+\[
+ m_{\rm SG}(\beta,z)\ge
+             \frac{(2\beta e^{\gamma d/2}|z|)^{1/(2-d)}}{320}.
+\]
+\end{corollary}
+\begin{proof}
+Write \(F(S)=\log Z_{\beta,z_d}(T(2S,S))\) and let \(p\) be the
+infinite-volume pressure at this activity from Lemma~\ref{lem:blockpressure}.
+Here \(1/2\le d\le33/64\). The high-mode trace bound in the proof
+of Theorem~\ref{th:rectanglerange} uses \(d<1\),
+and the three block moments in Lemma~\ref{lem:blockpressure} converge
+by taking \(d<d'<2/3\) in its proof. We adjust the radial remainder
+in \eqref{eq:blockthirdbound}. Put \(b=33/32\) and
+\(\epsilon_0=2^{-22}\), and write \(D_x=\sinh x-x\). For \(0<r\le6\) one has
+\(D_{2dK_0(r)}\le2r^{-b}\). For \(r\le2\) use
+\(K_0(r)\le\log(2/r)+e^{-1}\) and \(D_x\le e^x/2\).
+For \(2\le r\le6\) use \(K_0(r)\le2e^{-r/2}/r\),
+\(D_x\le x\) for \(0\le x\le1\), and \(b\,6^{b-1}/e<1\).
+Thus \(T^-\le3D_{2dK_0(r)}D_{2dK_0(s)}\) bounds the part of the
+radial integral with \(r<\epsilon_0\) by
+\[
+       \frac{12(6\epsilon_0)^{2-b}}{(2-b)^2}<2^{-15}.
+\]
+
+Use the frequency cells \([j,j+1]/1024\), \(512\le j<528\), with
+the same band and moment tables as in Theorem~\ref{th:halfrange}.
+Call \texttt{check\_cells} in
+\nolinkurl{scripts/sgmasscomp-rectangle-check.py} with arguments
+\((21,8,1024,512,528,3,\mathrm{True},\mathrm{Box}(5),
+\mathrm{pressure\_gain})\), using \texttt{pressure\_gain} from
+\nolinkurl{scripts/sgmasscomp-pressure-check.py}. With its radial remainder \(72\epsilon_0\)
+the smallest computed gain exceeds \(0.004159\) and the largest
+computed excess is less than \(0.15998569\).
+Replacing that remainder by \(2^{-15}\) increases the cubic loss
+by at most \(\delta=(2^{-15}-72\epsilon_0)/(2\pi)\), since the
+prefactor in \eqref{eq:blockthirdbound} is \(4\pi^2/\beta^3\).
+The argument \(u\) of \(u\mapsto\log(1+16u)/16\) stays positive
+after subtracting \(\delta\), so the gain decreases by at most
+\(\delta\). Consequently \(F(1)-2p<0.15998569+50\delta<0.160092\).
+The weighted sum of the three defects is
+\(F(1)-F(8)/64\le F(1)-2p\), whereas their weights sum to
+\(21/64\) and \((21/64)\log(1+\sqrt{2/5})>0.160809\).
+One rectangle passes. Its shorter side is at most four, giving
+\(m_{\rm SG}(\beta,z_d)\ge1/64\) by Corollary~\ref{cor:aspecttwo}
+and Proposition~\ref{pr:planecriterion}. Scale as in
+\eqref{eq:halfrangegap}.
+\end{proof}
+
 At unit activity write \(E(\beta,M)=\max_{u\in\U}D_{\beta,1}(T_u(M))\)
 where these defects exist. In \(0<\beta<6\pi\) define
 \[
  \mathcal G=\{\beta:\ E(\beta,M)<\delta_0\ \hbox{for some }M>0\}.
 \]
-This set contains \((0,2\pi]\) and the closed interval of radius
+This set contains \((0,33\pi/16]\) and the closed interval of radius
 \(4.8\,10^{-6}\) about \(4\pi\). Use Theorems~\ref{th:quarterrange},
-\ref{th:rectanglerange} and~\ref{th:halfrange} for the first interval and
+\ref{th:rectanglerange}, \ref{th:halfrange} and
+Corollary~\ref{cor:aboveselfdual} for the first interval and
 \eqref{eq:smalleractivityrectangle} and activity dilation for the second. Corollary~\ref{cor:aspecttwo}
 and Theorem~\ref{th:onesquare} give the three required defects.
 A bounded reference
