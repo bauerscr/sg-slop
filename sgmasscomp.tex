@@ -44,8 +44,9 @@ moments give a pressure bound that makes one of two rectangles pass.
 Throughout \(2\pi\le\beta<6\pi\) we match the height covariances
 of the BW and centered torus vacua. This transfers the full
 vacuum gap between the two orders of limits. The torus gap comes
-from the companion construction up to \(4\pi\) and from finite-size
-pinning and the difference of two replicas for \(4\pi\le\beta<6\pi\).
+from pinning of free squares and a half-period reflection of the
+scalar field for \(2\pi\le\beta<4\pi\), and of the difference of two
+independent copies for \(4\pi\le\beta<6\pi\).
 A parity-projected Dirac determinant gives an explicit lower bound
 near \(4\pi\), and signed charges give a second comparison below \(4\pi\).
 At activity \(1/(2\beta)\) the gap tends to one as \(\beta\downarrow0\).
@@ -145,9 +146,12 @@ a unique symmetric stationary mixing real lift whose gap satisfies
 \end{theorem}
 
 Part~\ref{part:heighttransfer} gives a single proof of this theorem.
-On the torus, \cite[Theorem~1.4]{IRlimits} supplies the gap for
-\(2\pi\le\beta<4\pi\), and Theorem~\ref{th:torussix} gives the
-replica proof for \(4\pi\le\beta<6\pi\). For the whole interval
+On the torus, Proposition~\ref{pr:realir} constructs the centered
+real limit. Theorem~\ref{th:torusfirst} proves its gap for
+\(2\pi\le\beta\le4\pi\), and Theorem~\ref{th:torussix} extends the
+difference-field proof to \(4\pi<\beta<6\pi\). The common inputs are
+the pinning estimate of Lemma~\ref{lem:sixpin} and the reflection
+at a half-period in Lemma~\ref{lem:cablereflect}. For the whole interval
 Theorem~\ref{th:sixbwtransfer} matches the two height covariances.
 Proposition~\ref{pr:sixbwheight} identifies their common decay rate
 with the full BW vacuum gap. Together with Theorem~\ref{th:main-smallgap}
@@ -3200,83 +3204,413 @@ of the original copies now gives \(2\E[X(p)X(q)]\). Division by
 two proves \eqref{eq:replicabound}.
 \end{proof}
 
-\section{The torus gap and its transfer to the BW vacuum}
-\label{sec:torussix}
+\section{Pinning of free squares and the real torus limit}
+\label{sec:subpin}
 
-Here the height on the torus is real and periodic, with zero winding
-and bare mass \(m>0\). Write \(a\) for the lattice spacing, \(L\) for
-the torus side, \(\theta=\sqrt\beta\,\varphi\) and \(P=2\pi/\sqrt\beta\).
-The cosine coefficient per sign is \(\zeta a^{2-d}\). In the
-notation of \cite{IRlimits} the squared frequency is \(\beta\).
-Section~\ref{sec:regularizations} gives the correspondence
+Put \(d=\beta/(4\pi)\), \(b=\sqrt\beta\), \(P=2\pi/b\), and
+\(\theta=b\varphi\). The flat fugacity in the real, zero-winding
+lattice field is
 \begin{equation}
- d=\frac{\beta}{4\pi},\qquad \zeta=\kappa_\beta|z|,\qquad
+ \zeta=\kappa_\beta |z|,\qquad
  \kappa_\beta=(4\sqrt2\,e^{\gamma/2})^d.                 \label{eq:flatbwmass}
 \end{equation}
-Write \(M_{\rm IR}(\beta,\zeta)\) for the gap of the centered real
-vacuum obtained by taking \(a\downarrow0\) at fixed \(L,m\),
-then \(L\to\infty\), then \(m\downarrow0\). For the ultraviolet
-limit at fixed \(L,m\) we use \cite{BH,IRlimits}.
+This is the calibration of Section~\ref{sec:regularizations}.
+Each sign has weight \(y=\zeta a^{2-d}\) at mesh \(a\). On a free
+rectangle the quadratic energy in angle units is
+\((2\beta)^{-1}\sum_{xy}(\theta_x-\theta_y)^2\), summed over its
+internal bonds. The common angle is integrated with Haar probability
+on \(\R/(2\pi\Z)\). On the centered real torus the energy also contains
+\(m^2a^2\sum_x\theta_x^2/(2\beta)\). Its infrared order is
+\(a\downarrow0,\ L\uparrow\infty,\ m\downarrow0\).
+Write \(M_{\rm IR}(\beta,\zeta)\) for the bottom of the spectrum of
+the OS Hamiltonian on the orthogonal complement of the constant vector
+in this limit. The fixed-torus ultraviolet construction is that of
+Bauerschmidt and Hofstetter \cite{BH}. Dilation of the unit torus
+gives every fixed \(L,m>0\).
 
-\subsection{Pinning and the gap in the centered torus vacuum}
+The free-square response argument originates in \cite{Marg}.
+Here dilation at fixed subcritical fugacity gives a lower bound for
+the first harmonic at every physical scale. We use this to prove
+directly that the limiting neutral response vanishes and that the
+fundamental angle concentrates. The real-field selection and the
+excursion argument below develop the approach of \cite{IRlimits}.
 
-\begin{lemma}[Pinning tests on a free square]
-\label{lem:sixpin}
-Fix \(0<\beta<6\pi\), \(\zeta>0\), \(0<d_0<\pi/10\) and \(p>0\)
-sufficiently small. On a subsequence of dyadic meshes there are fixed
-positive integers \(N,\ell\) with the following properties. Tile a free
-square by cells of physical side \(N\) and denote their angular means
-by \(h_i\). Put \(D_i=\mathbf1_{\{\operatorname{dist}(\ell h_i,2\pi\Z)
- \ge d_0\}}\). Then
+\subsection{Comparison on a cut graph}
+
+\begin{lemma}[Gaussian comparison with bonds removed]\label{lem:cutlap}
+For an even positive-cosine tilt of a Gaussian of precision \(K>0\),
+and \(X=f\cdot\theta\),
 \[
- \Pr(D_i=1\ \forall i\in I)\le p^{|I|},\qquad
- \E_{\rm pair}\exp\{\tau\ell(h_i-h_j)\}\le e,\qquad
- \tau=d_0^{-1}\log\big(8e(5/p)^{40}\big).
+ \tfrac12\operatorname{Var}X\le\log\E e^X
+       \le \tfrac12 f^{\mathsf T}K^{-1}f .
 \]
-The second expectation is on two adjacent cells with only their internal
-and interface bonds retained. Each free connected component has a Haar
-common angular mode.
+Increasing the centered precision decreases the real Laplace
+transform and the variance. Characters increase under this operation
+and under addition of positive cosine activity. A release to zero
+mass is valid for real sources of total zero on each released
+component, and for characters of integer total on each such component.
 \end{lemma}
 \begin{proof}
-Use \cite[Proposition~8.1]{Marg}, with counting-measure graph Laplacian
-\(A\), stiffness \(k=\beta\) and activity \(y=\zeta a^{2-d}\). On the
-unit square of \(n=1/a\) sites per side, put \(g(x)=x_1/n\) in lattice
-coordinates and write \(u\) for the uniform site probability. Gaussian
-domination gives
-\(\operatorname{Var}(\theta,Ag)\le\beta(g,Ag)=\beta(1-1/n)\).
-Thus one may take \(\delta=8\pi-\beta>0\) in that proposition.
+Here is the finite-dimensional calculation, including a comparison
+for noisy phase observations used below. On any lattice \(\mathcal L\)
+write \(F(v)=\sum_{x\in\mathcal L}\exp(-\|x+v\|_K^2/2)\).
+In \(F(v)F(w)\) change summation variables to the half sum and half
+difference. Their common class \(c\) in
+\((\tfrac12\mathcal L)/\mathcal L\) gives a sum of products of two
+Gaussian sums of precision \(2K\), displaced by
+\((v+w)/2,(v-w)/2\) in that class. Cauchy--Schwarz in \(c\) gives
+\[
+ F(v)^2 F(w)^2\le F(0)^2 F(v+w)F(v-w).
+\]
+Twice differentiating at \(w=0\) gives
+\(D^2\log F(v)\succeq D^2\log F(0)\). Since the Hessian is
+\(-K+K\operatorname{Cov}_{v}K\), the covariance on any displaced
+lattice dominates the centered covariance. Consequently
+\(F(v)/F(0)\) decreases under addition of positive precision because
+its logarithmic derivative in direction \(B\succeq0\) is minus half
+the difference of the expectations of \(\|x\|_B^2\) on the displaced
+and centered lattices. The same calculation for a real exponential
+tilt gives monotonicity of its Laplace transform, since completing
+the square displaces the lattice. Integrating the covariance minimum
+along the real tilt gives the stated lower bound. Expansion at zero
+gives variance monotonicity.
 
-For the fundamental character choose \(0\le\rho\le1\) smooth,
-supported strictly inside the unit square, with positive integral.
-First retain activity \(\lambda\rho a^{2-d}\) per sign, where
-\(0<\lambda\le\zeta\). Split the free field into its area mean
-(Haar angle) and an independent mean-zero Neumann Gaussian before
-tilting. The interior-patch estimate of \cite[Appendix~A, (UV1)
-and the first-harmonic formula]{IRlimits}, including its Neumann
-version, gives the following two Haar coefficients after the same
-scalar subtraction. The zeroth is \(1+O(\lambda^2)+o_a(1)\) and the first is
+To pass to a cosine \(e^{2y\cos h}\), attach \(k\) independent integer
+variables \(n\) to \(h\) with quadratic energies
+\((h-2\pi n)^2/(2t)\), \(t=2\log(k/y)\). The normalized Fourier
+series of one summed factor is
+\(\sum_j(y/k)^{j^2}e^{ijh}\). Its \(k\)-th power tends uniformly
+to \(e^{2y\cos h}\). Restrict the real field coordinates to a fine
+lattice and first take its spacing to zero at fixed \(k,K\).
+Gaussian summability justifies both limits with any fixed real source
+or polynomial insertion. The same construction allows further
+integer coordinates with prescribed displacements. The upper Laplace
+bound follows by completing the square and bounding the shifted
+cosine partition function by its value at zero offsets, termwise in
+its positive charge expansion. For the normalized character comparison
+one may also use the zero-offset inequality directly. For fixed
+offsets \(\omega_j\) on the interaction and \(h\) on the test,
+\(\langle\cos(F-h)\rangle_\omega\le\langle\cos F\rangle_0\).
+Indeed, multiply by both normalizers, take independent Gaussian
+copies, and pass to their half sum and difference. The interaction
+is a sum of products of cosines with opposite half-offsets. Expanding
+the exponential and reflecting the difference variable writes the
+numerator of the inequality as a sum of squares of sine integrals
+with nonnegative coefficients. Conditioning on an independent extra
+Gaussian proves covariance order, and the same two-copy expansion
+gives \(\operatorname{Cov}(\cos F,\cos G)\ge0\) for activity order.
+Finally give every component a small proper mass. On each component
+the periodized Gaussian constant tends to Haar independently, and
+the mean-zero Gaussian has finite exponential moments. This gives
+the indicated comparisons after cutting.
+\end{proof}
+
+\begin{lemma}[A first harmonic uniform in the side]\label{lem:patchfirst}
+For \(0<\beta<6\pi\) and fixed \(\zeta>0\) there is a \(c>0\)
+such that the free-square mean \(h_B=|B_a|^{-1}\sum_{x\in B_a}\theta_x\)
+satisfies
 \[
- \lambda\int\rho(x)c_\beta(x)\,dx+O(\lambda^3)+o_a(1),\qquad
- c_\beta(x)=\lim_{a\downarrow0}a^{-d}
-       e^{-\beta G^{\rm N,\perp}_a(x,x)/2}>0 .
+       \liminf_{a\downarrow0}\E_B\cos h_B\ \ge c
 \]
-The Taylor bounds are uniform on the patch. Choose \(\lambda>0\)
-small and then \(a\) small. Their ratio bounds \(\E\cos(\theta,u)\)
-below by a positive constant. Restoring the activity increases the
-character by the positive-cosine inequality. For the average
-\(\bar\rho\) of the four face probabilities,
-\((\bar\rho-u,A^\dagger(\bar\rho-u))\le1/3\) by the row and
-column flows in \cite[Section~8]{Marg}. The character shift
-inequality (8.3) there gives
+for every fixed square of side \(r\ge1\). Here \(|B_a|\) counts sites.
+\end{lemma}
+\begin{proof}
+Dilating to the unit square changes the mesh to \(a/r\) and the
+fugacity to \(r^{2-d}\zeta\). Retain only a small activity
+\(\lambda\rho\), with \(0\le\rho\le1\) smooth, supported on a
+compact interior patch of positive integral, and \(0<\lambda\le\zeta\).
+By Lemma~\ref{lem:cutlap} this suffices for every \(r\).
+Before tilting write the field in height units as its common mode
+plus an independent mean-zero Neumann field with covariance \(G_N\).
+On the patch this last field splits into a massive periodic field
+of some fixed mass \(M\) and an independent Gaussian field uniformly
+bounded in \(C^\alpha\) in Gaussian moments, for any fixed \(\alpha<1\).
+Here are details. Adding wrap bonds gives \(G_N\ge G_P\) on the
+mean-zero subspace, where \(G_P\) is the periodic pseudoinverse.
+The difference between \(G_P\) and the nonconstant massive modes
+has eigenvalues \(M^2/[\ell(\ell+M^2)]\). Choose a smooth mean-zero
+function equal to one on the patch, adjusting its lattice average
+by a bump off the patch. Its squared norm for this difference is
+\(\|\nabla_a u\|_2^2+M^{-2}\|\Delta_a u\|_2^2\). Cauchy--Schwarz
+therefore absorbs the missing constant covariance \(M^{-2}\) on
+the unit square for \(M\) sufficiently large. On the patch
+the interior differences of \(G_N-G_P\) of all fixed orders are bounded.
+Reflecting the free heat kernel on the doubled square cancels its
+identity image against the periodic kernel. The other short-time
+images have positive distance from the patch, and the positive-time
+projected sums converge by the fixed-square spectral gap. The
+remaining multiplier is \(O_M(|p|^{-4})\), with increment variance
+\(O_M(s^2(1+|\log s|))\) at distance \(s\). These estimates give
+the claimed Hölder bounds by Gaussian moments and interpolation.
+
+Write \(H\) for the Haar angle and \(W(H)\) for the patch moment
+at fixed \(H\). Subtract from its short-field log the opposite-charge
+pair at constant phase, with the two factors \(\rho\) retained.
+This scalar cancels in \(\int e^{iH}W/\int W\). The resulting
+weights are analytic and uniformly bounded after Gaussian averaging
+on a fixed disk of complex \(\lambda\). Indeed split the periodic
+mass-\(M\) covariance at a fixed time \(t<M^{-2}\). The factor
+\(e^{-M^2s}\) in its heat kernel preserves the short-time bounds of
+Lemma~\ref{lem:short}, which sum orders three and higher. The
+neutral-pair phase difference costs
+\(C(1+\|Y\|_{C^\alpha})|x-y|^\alpha\), with
+\(\max(0,2d-2)<\alpha<1\), on the remaining field \(Y\).
+Its radial integral is finite. Thus Cauchy's estimates apply
+uniformly in the mesh after Gaussian averaging. With normalized
+Haar measure the zeroth coefficient is \(1+O(\lambda^2)\).
+In the first coefficient a single negative vertex gives
 \[
- \sqrt{-\log\E\cos(\theta,\bar\rho)}
- \le\sqrt{-\log\E\cos(\theta,u)}+\sqrt{\beta/6}.
+ \lambda\int\rho(x)c_\beta(x)\,dx+o_a(\lambda)+O(\lambda^3),
+ \qquad
+ c_\beta(x)=\lim_{a\downarrow0}a^{-d}e^{-\beta G_N(x,x)/2}>0 .
 \]
-Both hypotheses of the finite test now hold uniformly as \(n\to\infty\).
-Its proof gives the displayed \(\tau\). Its integers \(N,\ell\)
-belong to a finite set independent of the mesh. Take a dyadic
-subsequence on which both are fixed. Their choice uses only the free
-unit-square input and is independent of \(L,m\).
+The diagonal limit follows from the same image decomposition and the
+periodic diagonal subtraction. The powers in the remainder follow
+from \(H\mapsto H+\pi,\ \lambda\mapsto-\lambda\).
+Choosing one sufficiently small \(\lambda>0\) proves the assertion.
+\end{proof}
+
+\subsection{Vanishing of the macroscopic neutral response}
+
+\begin{lemma}[Vanishing response on large free rectangles]\label{lem:vanishresponse}
+There is a dyadic mesh subsequence with the following property.
+On a free rectangle of side lengths proportional to \(R=2^j\),
+with fixed dyadic rational shape, the difference of two normalized
+area averages on fixed rescaled subrectangles tends to zero in
+mean square, first along the mesh subsequence and then as
+\(j\to\infty\). One or both averages may be taken over a fixed
+positive-length segment of a face. All fixed real exponential
+moments of these differences tend to one.
+\end{lemma}
+\begin{proof}
+Use counting-measure graph Laplacian \(A\). On the rectangle \(RD\)
+define \(X_D(g)=\sum_{xy}(\theta_x-\theta_y)
+(g(x/R)-g(y/R))\), sampling \(g\) in physical coordinates.
+The free Gaussian bound for its variance is \(\beta\sum_{xy}
+(g(x/R)-g(y/R))^2\). More generally an edge flow \(v\) has variance
+at most \(\beta\sum v_e^2\), by orthogonal projection onto gradients.
+Use diagonal extraction in the dyadic mesh for all fixed dyadic
+rectangles and a countable dense set of tests, together with the
+bounded phase characters needed below. Neutral moments and their
+Laplace transforms are compact by this Gaussian bound. Continuous
+tests in the energy norm follow by approximation.
+
+Let \(v_j\) be the resulting free unit-shape square variance for
+\(g(x)=x_1\) at physical side \(2^j\). Removing the seams of its four
+subsquares increases the variance of the retained observation by
+Lemma~\ref{lem:cutlap}. The squared flow on the seams is
+\(O(a/2^j)\) at fixed \(j\), so their contribution vanishes in
+the first limit. The four independent terms give \(v_j\le v_{j-1}\).
+Write \(v=\lim v_j\in[0,\beta]\). Square symmetry gives the same
+constant in both directions and zero mixed covariance.
+
+For a fixed rectangle \(D\) with dyadic vertices and a smooth \(g\),
+cut into squares of dyadic relative side \(\eta\). This also works
+for any rounding of the walls by a bounded number of lattice rows.
+Tile up to the boundary and discard the remaining narrow strips by
+the flow estimate, at squared cost \(O_g(\eta+a/R)\). On each replace
+the gradient by its value at the center. The error in the whole
+observation has \(L^2\) norm bounded by \(\sqrt\beta\) times the
+discrete \(L^2\) gradient error, also in the cut graph. First remove
+the mesh, then send \(j\) to infinity, then \(\eta\) to zero. This
+gives the upper bound \(v\int_D|\nabla g|^2\) for the limiting
+variance. It applies also to continuous piecewise smooth \(g\) by
+energy approximation. Call a test saturated on \(D\) when the lower
+limit equals this bound. Affine tests are saturated on squares.
+If a saturated test is restricted to the pieces of a finite
+rectangular partition, it saturates each piece in its own free
+law. Indeed the uncut variance is bounded above by the sum of the
+cut variances after the seam error tends to zero, and their upper
+bounds sum to the original energy. A cut can be placed at the actual
+rounded wall, since all the other pieces obey the same upper bound.
+In particular affine tests saturate on every dyadic rectangle with
+any such rounding by restriction from an enclosing square. The saturated
+tests on any one rectangle are a closed vector space in gradient
+norm. To see this, along any further subsequence extract a limiting
+covariance form. Its deficit from \(v\int\nabla g\cdot\nabla h\)
+is positive semidefinite. Intersect the kernels of these deficits.
+
+We detail why all smooth tests saturate. On a reflection-symmetric
+rectangle take a saturated smooth or piecewise smooth \(g\) odd under
+an axis reflection, or under a diagonal reflection of a square.
+Split \(g=g_++g_-\) at its zero trace on the mirror, extending each
+restriction by zero. Given all heights on the mirror the two halves
+are independent and the conditional means of their observations
+are opposite. Thus their covariance is nonpositive. Their upper
+energies add to the saturated variance, forcing both \(g_+\) and
+\(g_-\) to saturate on the original rectangle. Use lattice mirrors
+through vertices, with no bonds crossing over the trace. Translating
+a wall or a mirror by one mesh changes the sampled affine or folded
+test by a gradient error tending to zero. Equivalently use
+vertex-aligned symmetric enclosing rectangles for the folds, then
+restrict by the partition argument to rectangles with the prescribed
+rounding.
+Conditioning on a trace in the quotient can be done by fixing the
+representative at one trace vertex modulo \(2\pi\).
+
+Folding affine functions and restricting from enclosing rectangles
+first gives \((x_i-t)_+\), hence every smooth one-variable function
+by linear interpolation. On an enclosing square symmetric about
+\(x_1=x_2+t\), fold \(F(x_1)-F(x_2+t)\) and restrict. These tests
+span all smooth two-variable functions in gradient norm. Indeed for
+smooth \(g\) on an enclosing neighborhood set
+\(F'_t(s)=-\partial_1\partial_2 g(s,s-t)\), extending \(g\) smoothly
+beyond the rectangle. Integrate
+\((F_t(x_1)-F_t(x_2+t)){\bf1}_{x_1>x_2+t}\) over the possible
+differences \(t\). Its mixed derivative is that of \(g\), since the
+mixed derivative of one integrand is
+\(-F'_t(x_1)\delta(x_1-x_2-t)\). The difference is a sum of
+one-variable functions. Dyadic Riemann sums converge in gradient
+norm. This proves saturation.
+
+For a fixed smooth \(g\) the limiting law of \(X_D(g)\) is Gaussian
+with variance \(v\int_D|\nabla g|^2\). The lower bound for the log
+Laplace transform at \(t\) is half \(t^2\) times the saturated
+variance. For the upper bound cut again into relative \(\eta\)-squares.
+The discarded seam term tends to zero in every fixed exponential
+moment by the flow bound (use Hölder with exponents tending to one
+for the retained term). An individual cut observation has Gaussian
+tail parameter \(O_g(\eta)\). Its log transform is \(t^2/2\) times
+its variance plus \(O_{g,t}(\eta^3)\), by Taylor expansion and parity.
+Summing and then sending \(\eta\downarrow0\) gives the same lower and
+upper limit. Linear combinations give joint Gaussian convergence.
+In particular, for a bounded mean-zero density \(f\) on the rescaled
+rectangle the limiting variance is \(v(f,(-\Delta_N)^\dagger f)\)
+and the law is Gaussian. For finite Neumann cosine sums use their
+discrete cosine eigenfunctions and inverse eigenvalues in \(X_D(g)\).
+For the \(L^2\) approximation error use the rescaled Neumann
+Poincaré inequality and the flow bound. A face average can first be
+spread uniformly across an adjacent strip of width \(\eta\) using
+parallel normal flows of total squared cost \(O_D(\eta)\), also
+for a fixed positive-length face segment.
+
+To determine \(v\), tile the unit square by \(n^2\) cells, \(n\)
+dyadic, with angular means \(H_i\). Hold \(n\) fixed in the two
+limits. In the uncut square \(\liminf\E\cos H_i\ge c\) by releasing
+the cell's boundary and applying Lemma~\ref{lem:patchfirst} on
+its physical side \(R/n\). Hence
+\[
+ c^2\le\liminf_{j\to\infty}\liminf_{a\downarrow0}
+       n^{-4}\sum_{i,k}\E e^{i(H_i-H_k)},\qquad R=2^j,
+\]
+by Cauchy--Schwarz applied to \(n^{-2}\sum_i e^{iH_i}\).
+If \(v>0\) the right side tends to zero as \(n\to\infty\).
+Indeed the terms after the two limits are the Gaussian
+characteristics just computed. For cells a fixed distance
+\(\delta>0\) from the boundary and one another, the Neumann inverse
+energy of their difference is at least \(c_1\log(n\delta)-C\).
+In its variational formula test with a radial truncated logarithm
+constant on the first cell and zero outside its \(\delta/2\)-ball.
+Its oscillation is \(\log(n\delta)+O(1)\) and its Dirichlet energy
+is \(O(\log(n\delta))\). The excluded fraction is \(O(\delta)\)
+after \(n\to\infty\), and we can send \(\delta\downarrow0\). This contradicts
+the lower bound. Thus \(v=0\). The uniform free Gaussian bound
+upgrades convergence in mean square to convergence of every fixed
+Laplace transform on these neutral tests.
+\end{proof}
+
+\subsection{Concentration at the fundamental period}
+
+\begin{lemma}[Pinning tests on a free square]\label{lem:sixpin}
+Fix \(0<\beta<6\pi,\ \zeta>0\). For any
+\(0<d_0<\pi/10,\ 0<p<1\), and \(\tau<\infty\), there are arbitrarily
+large integer sides \(N\) with the following properties along the
+subsequence of Lemma~\ref{lem:vanishresponse}, at sufficiently fine
+mesh. Write \(h_i\) for the angular mean on an \(N\)-cell and
+\(D_i={\bf1}_{\{\operatorname{dist}(h_i,2\pi\Z)\ge d_0\}}\).
+On a tiled free square, for any set \(I\) of its cells,
+\[
+ \Pr(D_i=1\ \forall i\in I)\le p^{|I|},\qquad
+ \E_{\rm pair}\exp\{\pm\tau(h_i-h_j)\}\le e .
+\]
+The second law is that on two adjacent \(N\)-cells with their
+interface bonds retained. The single free cell can at the same time
+be required to satisfy \(\E\cos h_i>1-\epsilon\) for any
+prescribed \(\epsilon>0\).
+\end{lemma}
+\begin{proof}
+Choose a dyadic integer \(n\). Place a square of side \(nR\) and a
+row of \(n\) adjacent squares of side \(R=2^j\) along one of its
+faces, all inside a square of side \(2nR\). Keep the internal energies
+of these \(n+1\) squares. Across each of the \(n\) common faces
+retain only the quadratic energy \((u_i-v_i)^2/2\), where \(u_i,v_i\)
+are the opposing face means. These terms are bounded by the energy
+of the original seam bonds by Jensen, as soon as the number of bonds
+on the seam exceeds \(\beta\). Delete the other bonds. The cosine of
+the mean on the large inner square increases upon restoring the
+original precision by Lemma~\ref{lem:cutlap}.
+
+In the reduced law, sum the relative period translation of each
+small square. Relative to the product of the free quotient laws the
+weight is \(\prod_i K(u_i-v_i)\), with \(K\) the wrapped unit-variance
+Gaussian, normalized to Haar mean one. This follows by an ordinary
+Gaussian pin on the overall mode and then release, or by integrating
+one common phase and summing the \(n\) independent relative integers.
+The reduced expectation is the ratio with this weight, whose
+denominator is bounded below by \((\min K)^n>0\). At fixed \(n\)
+we may replace the face means by their own square means in every
+factor with vanishing error by Lemma~\ref{lem:vanishresponse} and
+the bounded derivative of \(K\).
+Pass, if needed, to further subsequences in \(j\) for the circle
+laws. If \(\sigma\) is the large-square circle law and \(\mu\) the
+small-square law in such a limit, the resulting mean character is
+that under the probability proportional to
+\[
+          (K*\mu)(h)^n\,\sigma(dh).
+\]
+Both laws are even with nonnegative Fourier coefficients by charge
+expansion, and \(\widehat\mu(1)\ge c\) by Lemma~\ref{lem:patchfirst}.
+Writing \(f=K*\mu\) gives
+\(f(0)-f(h)\ge 2e^{-1/2}c(1-\cos h)\), as each of the other Fourier
+terms has the same sign in this difference. Also
+\(\|f'\|_\infty\le\|K'\|_\infty\) and \(f(0)\le\|K\|_\infty\).
+To bound \(\sigma(|h|<s)\) from below uniformly in \(\sigma\),
+integrate the triangular function supported on that interval with
+peak one. It is the normalized convolution of two
+symmetric interval indicators, so its Fourier coefficients are
+nonnegative and its Haar mean is \(s/(2\pi)\).
+For fixed \(\delta>0\), choose \(s\) small enough that the lower
+bound for \(f\) on \(|h|<s\) exceeds its upper bound on
+\(|h|\ge\delta\) by a positive constant. The tilted mass of the
+latter set is at most \((2\pi/s)(1-c_\delta)^n\) for some
+\(c_\delta>0\) independent of the two laws. Thus its first harmonic
+can be made arbitrarily close to one by choosing first \(\delta\)
+and then \(n\). In the uncut outer square the variance of the
+difference of the large inner mean and the outer mean tends to
+zero by Lemma~\ref{lem:vanishresponse}. This proves the claimed
+first-harmonic estimate with a strict margin at \(N=2nR\) for all
+sufficiently large \(j\) after the mesh limit. The same lemma on a
+\(2N\)-by-\(N\) rectangle gives the pair test at these sides.
+
+It remains to pass from the one-cell estimate to any set \(I\).
+Add independent \(N(0,s^2)\) noises to the \(h_i\), reducing the
+results modulo \(2\pi\). Write \(p_T(v)\) for their density in the
+uncut law, with respect to Lebesgue measure on the product circle,
+and \(p_i\) for their one-cell densities after cutting. Then
+\[
+              \frac{p_T(v)}{p_T(0)}
+                   \le\prod_{i\in I}\frac{p_i(v_i)}{p_i(0)} .
+\]
+Indeed, sum one additional integer per noise with energy
+\((v_i+2\pi n_i-h_i)^2/(2s^2)\). The variables \(v_i\) displace
+only these integer coordinates by fixed amounts. The comparison
+of displaced Gaussian sums in Lemma~\ref{lem:cutlap} applies to
+the added bond precision on the original coordinates. Remove the
+discretization and the cosine approximation before releasing the
+mass. In the cut graph the ratios factor. Moreover
+\(p_T(0)\le(C/s)^{|I|}\) for \(s\le1\) by the wrapped-noise bound
+and \(p_i(0)\ge1/(2\pi)\) by its nonnegative Fourier coefficients.
+Conditionally on a bad original phase, its noisy phase stays outside
+the \(d_0/2\) arc with probability at least \(1/2\) for small \(s\).
+In a free cell the probability of this noisy event is at most
+\[
+ \frac{1-\E\cos h_i}{1-\cos(d_0/4)}
+                +2e^{-d_0^2/(32s^2)}.
+\]
+Integrate the density inequality and multiply by \(2^{|I|}\).
+Choose \(s\) so the second summand times \(4\pi C/s\) is below
+\(p/2\), then the free-cell tolerance so the first summand has the
+same bound. The choices are uniform in the number of cells.
 \end{proof}
 
 \begin{lemma}[A half-period tail in the centered vacuum]
@@ -3293,11 +3627,11 @@ The innermost upper limit is along the subsequence of
 Lemma~\ref{lem:sixpin}.
 \end{lemma}
 \begin{proof}
-In a tiled free square set \(H_i=\ell h_i/(2\pi)=n_i+v_i\), with
-\(n_i\in\Z\), \(-1/2\le v_i<1/2\). Use \(d_0=1/16\) and
+In a tiled free square set \(H_i=h_i/(2\pi)=n_i+v_i\), with
+\(n_i\in\Z\), \(-1/2\le v_i<1/2\). Use \(d_0=1/16,\ \tau=64/\pi\) and
 \(p\le e^{-64}\). For every edge \(e=ij\),
 \[
- |n_i-n_j|\le \ell|h_i-h_j|/\pi+D_i+D_j .
+ |n_i-n_j|\le |h_i-h_j|/\pi+D_i+D_j .
 \]
 Indeed, if both sites are good and the jump is nonzero, its size is
 at most twice \(|H_i-H_j|\). In the other cases use
@@ -3313,13 +3647,12 @@ Apply exponential Markov with parameter \(8\) to the sum of the
 displayed edge bounds. Cauchy--Schwarz gives two factors after
 \(e^{-8s}\). In the first, four matchings (horizontal and vertical
 edges of either parity) and H\"older reduce
-\(\E\exp\{(16/\pi)\sum_E\ell|h_i-h_j|\}\)
+\(\E\exp\{(16/\pi)\sum_E|h_i-h_j|\}\)
 to the product of fourth roots of the matching moments at \(64/\pi\).
 Bound the exponential of the sum of absolute values by the sum
 over signs. For each sign choice cut out the disjoint pair rectangles.
 The source is neutral on every released component, so cutting
-increases its real Laplace transform by \cite[(8.1) and the
-free-pair comparison in the proof of Proposition~8.1]{Marg}.
+increases its real Laplace transform by Lemma~\ref{lem:cutlap}.
 The free pair is even and \(64/\pi\le\tau\), hence its moment is
 at most \(e\). After Cauchy--Schwarz this gives
 \((2e)^{|E|/8}\). The second factor is bounded by
@@ -3331,8 +3664,15 @@ Here each site occurs in at most four edges and the joint bad-site
 bound applies by expanding the product. Since \(|E|\le s\), this
 proves \eqref{eq:sixcurve}, including coincident level lines.
 
-Draw the oriented level lines of the integer field at half-integer
-heights, pairing contacts as in \cite[Appendix~D]{IRlimits}. A
+Draw the level lines of the integer field at half-integer heights
+with the higher integer on the left. At a dual
+vertex the four crossed primal neighbors occur in cyclic order.
+Separate touching corners of the superlevel set by disjoint small
+arcs, pairing an incoming strand with the next outgoing strand
+around each high component. This gives simple loops and arcs ending
+at the boundary at each level, with the original number of strands
+across each primal edge. Differences of integer heights count their
+signed crossings, including repeated contours at different levels. A
 prescription of curves of total length \(s\) requires the edge
 multiplicities of \eqref{eq:sixcurve}. A closed curve of length \(2j\)
 encloses at most \((2j)^2/16\) sites, and at most \(j3^{2j-2}\)
@@ -3348,6 +3688,17 @@ indicators and using \eqref{eq:sixcurve} gives, when \(qe^{u/4}<1/3\),
  \le uR\,4\sum_{j\ge2}
  \frac{j3^{2j-2}(q e^{u/4})^{2j}}{1-(qe^{u/4})^{2j}} .
 \]
+Indeed for a geometry of length \(k\) let \(w\) be the absolute
+difference of its enclosed fractions of the two test squares.
+Then \(w\le\min(1,k^2/(16R^2))\le k/(4R)\). For its multiplicity
+\(m\), expand \(e^{uRwm}-1\) as
+\(\sum_{l\ge1}{\bf1}_{m\ge l}(1-e^{-uRw})e^{uRwl}\).
+In a product of such sums the required edge multiplicities add,
+so \eqref{eq:sixcurve} supplies a factor \(q^{kl}\) for each term.
+Use \(1-e^{-uRw}\le uRw\) and sum the resulting geometric series.
+At length \(2j\) the sum of \(w\) over oriented geometries is at
+most \(4j3^{2j-2}\), by averaging the count at one site over each
+test square and allowing both orientations. This proves the bound.
 For \(0<u\le2\) the sum including its factor \(4\) is less than
 \(8/25\), by the geometric series with \(qe^{u/4}<0.21\).
 The absolute contribution of the fractional parts is at most
@@ -3372,16 +3723,328 @@ The bound is independent of the fixed separation.
 Cutting such a free square out of the massive torus increases this
 neutral moment. Take an expanding square in the torus with the two
 source boxes fixed. At fixed \(m>0\), average over \(K\) disjoint
-translates \(B_j\), writing \(G_K=K^{-1}\sum_j\ell A_{B_j}\).
-Jensen bounds the exponential of \(\ell A_B-G_K\) by the average
+translates \(B_j\), writing \(G_K=K^{-1}\sum_j A_{B_j}\).
+Jensen bounds the exponential of \(A_B-G_K\) by the average
 of the neutral exponentials. The Gaussian comparison variance of
-\(G_K\) is at most \(\ell^2/[P^2m^2 K(NR)^2]\). Apply
-Cauchy--Schwarz to the two terms in \(\ell A_B=(\ell A_B-G_K)+G_K\),
+\(G_K\) is at most \(1/[P^2m^2 K(NR)^2]\). Apply
+Cauchy--Schwarz to the two terms in \(A_B=(A_B-G_K)+G_K\),
 with \(2t\le1\). Take the cutoff and volume limits for fixed \(K,m\),
 then \(K\to\infty\) before \(m\downarrow0\).
-This gives the assertion for \(\ell A_B\). Convexity and \(\ell\ge1\)
-give \eqref{eq:sixhalftail} for \(A_B\).
+This proves \eqref{eq:sixhalftail}.
 \end{proof}
+
+\subsection{Taking the two infrared limits on the torus}
+
+\begin{proposition}[The centered real torus vacuum]\label{pr:realir}
+For \(0<\beta<6\pi\) and \(\zeta>0\) the centered real field has a
+translation-invariant, reflection-positive limit on
+\(\mathcal S'(\R^2)\) in the order \(a\downarrow0,\ L\uparrow\infty,\
+m\downarrow0\). Its covariance has no atom at zero momentum.
+\end{proposition}
+\begin{proof}
+First keep \(m>0\). For any coordinatewise increasing bounded
+Lipschitz cylinder \(F\) of nonnegative smooth smears, average its
+translates over a square of side \(r\), writing the result \(A_r\).
+The vertex density is associated by the FKG lattice condition.
+If \(S\) is the linear combination of the smears with the coordinate
+Lipschitz constants as coefficients, both \(F\) and \(S-F\) are
+increasing. Expanding their covariances bounds
+\(\operatorname{Var} A_r\) by the variance of the corresponding
+averaged \(S\). Its test has bounded \(L^1\) norm and supremum norm
+\(O_F(r^{-2})\). Gaussian domination with
+\(\|(-\Delta_a+m^2)^{-1}\|\le m^{-2}\) gives
+\(\operatorname{Var} A_r\le C_F/(mr)^2\), uniformly at fine mesh
+and on tori much larger than \(r\).
+
+Take independent fields on two such tori of different side lengths,
+repeat each periodically, and set \(D=(\varphi_1-\varphi_2)/\sqrt2\).
+On equal-sign endpoints join an edge with probability
+\(1-e^{-2|D_xD_y|}\), using independent uniforms. The positive
+edges form an associated process because their indicators are increasing
+in \(D\) and the negatives of the uniforms, and \(\varphi_1\) and
+\(-\varphi_2\) are independent associated fields. The complementary
+dual edges are associated as well. A positive horizontal crossing
+and a negative vertical crossing of a square are disjoint and
+equiprobable by the square symmetries. Hence a closed dual square
+crossing has probability at least \(1/2\) by trimming the two ends of
+the vertical dual crossing of the primal square. The rectangle-crossing
+theorem for invariant associated bond laws \cite{KST}, followed by
+four intersecting rectangle crossings, gives a closed dual circuit
+around the supports in \(A_r\) with probability at least \(c>0\).
+It lies in a fixed multiple of the \(r\)-square, embedded in both
+tori.
+
+Condition on the exterior in each original torus. Inside the embedded
+square reveal the sum, \(|D|\) and the open bonds of both signs,
+keeping their cluster signs unobserved except at the boundary.
+The two vertex weights have even
+product in \(D\), including the mass. The edge weight for the
+signs is \(e^{Jss'}=e^J[(1-p_J)+p_J{\bf1}_{s=s'}]\),
+\(J=|D_xD_y|,\ p_J=1-e^{-2J}\). Interior cluster signs are
+independent fair signs. Flipping all interior clusters preserves the
+joint law. On the dual circuit event the original first field is
+at most the transformed second field on the tested sites. Indeed,
+clusters reaching the boundary there can only be negative, and all
+other values are exchanged. The flip is performed on every configuration. The variance
+bound for each \(A_r\) and Chebyshev now bound a positive difference
+of the two expectations by \(C_F/(mr\sqrt c)\). Exchange the tori
+for the other sign. First remove the mesh using \cite{BH}, then
+send \(r\) to infinity. Integer sides suffice for an exhaustion.
+For arbitrary two fixed sides one rounds to multiples of the common
+mesh before taking the ultraviolet limit. Dilation back to each fixed
+torus changes its mass, fugacity and smooth smears by \(o(1)\).
+The fixed-volume short-kernel estimates of Lemma~\ref{lem:short}
+give continuity under these changes after scalar subtraction, by
+the same Gaussian domination as in Proposition~\ref{pr:bwcutoffs}.
+Such cylinders determine the joint laws
+(approximate upper orthants and write each signed test as a
+difference of nonnegative tests). At fixed \(m\) Gaussian domination
+bounds variances by \(m^{-2}\|f\|_2^2\) in the plane and gives
+tightness. Thus the fixed-mass limit \(\mu_m\) exists.
+
+For each real Schwartz test \(f\), its characteristic functional
+under \(\mu_m\) is real, nonnegative and nondecreasing in \(m\) by
+the character comparison of Lemma~\ref{lem:cutlap} before either limit. Its limit as \(m\downarrow0\) therefore exists.
+For a neutral test \(g\) Gaussian domination gives
+\(\E_{\mu_m}|\varphi(g)|^2\le\|g\|_{\dot H^{-1}}^2\).
+To obtain a real limit it suffices to have tightness of a single
+unit-integral smooth average \(\varphi(\eta)\). Indeed write
+\(f=(f-\eta\int f)+\eta\int f\). The first term has a uniform
+second-moment bound by a continuous Schwartz seminorm, since the
+Fourier transform of its test vanishes linearly at zero. Tightness
+of the second term makes the limiting characteristic functional
+continuous at zero. The nuclear-space continuity theorem gives
+weak convergence on \(\mathcal S'\). Equivalently a Hilbert--Schmidt
+embedding of two Hermite Sobolev spaces converts the seminorm
+bound on the neutral part into compact containment in a negative
+Sobolev space. The same argument at fixed mass applies to periodized
+Schwartz tests, whose torus \(L^2\) norms are bounded by a common
+Schwartz seminorm for \(L\ge1\). Lemma~\ref{lem:sixcontours} with
+\(R=1\) gives the needed real tightness and bounds every fixed
+moment. A square probability can be approximated by a smooth
+probability with mean-zero error in \(\dot H^{-1}\). At fixed
+\(L,m\) the continuum law is unique, so estimates on the selected
+dyadic subsequence apply to that law. Symmetry and time reflection
+positivity pass to the limits, the latter by conditioning the
+periodic nearest-neighbor law on its two reflection slices.
+
+Finally let \(b_R\) be the uniform probability on a square of side
+\(R\). For a smooth compact probability \(\eta\),
+\(\|\varphi(b_R-b_R*\eta)\|_2\le C_\eta/R\) by neutral domination
+and \(|1-\widehat\eta(p)|\le C_\eta|p|\). The mean ergodic theorem
+therefore gives \(\varphi(b_R)\to T\) in \(L^2\), where \(T\) is
+the translation-invariant projection of \(\varphi(\eta)\).
+Cutting an \(N\)-square out of the massive torus bounds its first
+harmonic below by that of the free square. Lemma~\ref{lem:sixpin}
+with tolerances tending to zero gives \(bT\in2\pi\Z\) almost surely.
+The half-period bound \eqref{eq:sixhalftail}, on its fixed sequence
+of multiples, gives \(|T|\le\kappa P<P/2\). Thus \(T=0\).
+For any other smooth test \(f\) the corresponding invariant
+projection is \(T\int f\) by the same neutral estimate. This
+excludes the zero-momentum atom.
+\end{proof}
+
+\section{The torus gap on the interval from \texorpdfstring{\(2\pi\) to \(4\pi\)}{2 pi to 4 pi}}
+\label{sec:scalarir}
+
+For \(2\pi\le\beta<4\pi\) a reflection of the scalar field at
+\(\pi/\sqrt\beta\) converts the block tail into a bound on positive
+circuits. At \(4\pi\) we apply the same reflection argument to the
+difference of two copies, for which the required local density
+estimate survives the ultraviolet limit.
+
+\subsection{Excursions and reflection at a half-period}
+
+In height units the Gaussian kinetic energy is
+\(\frac12\sum_{xy}(\psi_x-\psi_y)^2\). Complete every edge by an
+independent Brownian bridge of duration one conditional on its
+endpoints. Its variance at edge fraction \(u\) is \(u(1-u)\)
+at every mesh. The cosine and bare mass act only on vertices.
+Write \(\overline{\lim}\) for the ordered upper limit on the torus,
+with mesh on the dyadic subsequence used for \eqref{eq:sixhalftail}.
+
+\begin{lemma}[From a half-period average to a circuit bound]
+\label{lem:cablereflect}
+Let \(\psi\) be the scalar field or the normalized difference of two
+independent copies. Write \(\alpha\) for the frequency in its vertex
+cosine, conditional on the sum in the second case. Suppose that at
+fixed \(m,L\) the law on a compactly contained square is contiguous,
+as \(a\downarrow0\), to the restriction of a zero-Dirichlet cable
+Gaussian free field from a larger square. If
+\(p=\pi/\alpha\le2\lambda\), \(\lambda=\sqrt{\pi/8}\), then a
+positive cable circuit in a fixed square annulus surrounding a
+strictly buffered square \(B'\) satisfies
+\[
+ \overline{\lim}\Pr(\text{circuit})
+           \le 2\,\overline{\lim}\Pr\bigl(\overline\psi_{B'}\ge p\bigr).
+\]
+Contiguity here means that events of vanishing Gaussian probability
+have vanishing probability in the field law at those fixed \(m,L\).
+\end{lemma}
+\begin{proof}
+Choose concentric squares \(B'\Subset B\Subset B^+\) inside the
+circuit, and \(Q_0\Subset Q\Subset D\) outside the annulus. For a
+zero-boundary Gaussian in \(D\) consider the set reached from
+\(\partial D\) along cables at height at most \(p\), including the
+initial pieces of edges. It converges to the upper first-passage
+set \(F_D^p\) by \cite{ALSfps}. The interior of the filled outer
+hull of a positive continuum excursion is disjoint from \(F_D^p\)
+for \(0<p\le2\lambda\). Indeed, construct the two-valued set with
+labels \(\pm2\lambda\) \cite{ASW,ALSsign}. For upper passage to
+\(2\lambda\) the exploration stops in positive-labelled components.
+Inside a negative-labelled loop it continues from \(-2\lambda\)
+to zero, revealing the negative excursion, and restarts in its
+zero-boundary holes. This description uses the identification of the
+excursion inside a labelled loop with the first-passage set of
+its signed zero-boundary field \cite[Section~3]{ALSsign}. Passage
+at successive heights composes by uniqueness of the first-passage
+local set. At each step the stopped field is the prescribed constant
+minus a positive measure, and the added measures have locally
+finite sum since their conditional mean against a test is the
+height increment times its integral over the remaining holes.
+Local finiteness of excursions of a fixed positive diameter gives
+only finitely many ancestors of each such positive excursion.
+Its hull therefore lies inside a stopped positive loop.
+Monotonicity in \(p\) gives the assertion down to \(p>0\).
+At \(p=2\lambda\) only the interior of the hull is used.
+
+On dyadic meshes the macroscopic signed cable excursions and their
+field converge jointly \cite[Theorem~28]{ALSsign}. The first-passage
+limit is measurable in the same field, giving joint convergence
+with it. A subsequential Hausdorff limit of circuits surrounding
+\(B^+\) lies in a positive macroscopic excursion and still separates
+\(B\) from the exterior because a path avoiding its closed trace would
+have a subpath crossing the annulus with positive clearance.
+Consequently the probability of both a positive circuit and a
+wired below-\(p\) hit of \(B\) tends to zero under the reference.
+
+We need a separating circuit of dual edges inside \(Q\), with each
+crossed cable attaining a value above \(p\). To localize the preceding
+statement, take a smooth nonnegative \(g\in H^1_0(D)\), zero on
+\(Q_0\), positive in \(D\setminus Q_0\), and interpolate on the edges.
+For the reference \(Y-Mg\), a wired below-\(p\) circuit surrounding
+\(Q_0\) in \(Q\setminus Q_0\) has probability tending to one,
+first in the mesh limit and then as \(M\to\infty\). Here is the
+wiring argument. With probability arbitrarily close to one the
+unshifted \(F_D^p\) penetrates distance \(3s\) into \(D\) for
+sufficiently small \(s>0\), since it meets \(D\) almost surely for
+\(p>0\) \cite{ALSfps}. Its cable approximation then reaches depth
+\(2s\). In the region of depth \(>s\) draw a thin square ring
+separating the depth-\(2s\) square from the boundary, another ring
+in \(Q\setminus Q_0\), and a corridor joining them. Prescribe
+transversely intersecting crossings of finitely many rectangles
+forming the two rings and their connection, all a positive distance
+from \(Q_0\) and \(\partial D\). On them \(g\ge c_s>0\).
+For any one such rectangle, a crossing of \(Y\le t\) in the desired
+direction has probability at least \(1-e^{-c t^2}\) at fine mesh.
+Indeed the cable first-passage isomorphism \cite{ALSfps} includes
+a Poisson process of wired boundary excursions of intensity
+proportional to \(t^2\). The measure of excursions making the
+specified crossing in a fixed-width tube between two boundary
+arcs is bounded below. The Brownian excursion measure of that open
+tube event is positive, and the boundary-excursion approximation
+gives the lower bound on shortened arcs. Use \(t=p+Mc_s\).
+The original path from the boundary meets the outer ring and remains
+below \(p\) after subtraction. A union bound proves the assertion.
+
+Extend the law of \(\psi|_Q\) to \(Y_0\) on \(D\) by the reference
+conditional distribution. This preserves contiguity. For fixed \(M\)
+the translate \(Y_0-Mg\) is also contiguous since Gaussian translation
+bounds the reference probability of a translated event of probability
+\(u\) by \(e^{\|Mg\|_\nabla^2/2}\sqrt u\). Transfer the buffered
+exclusion to this translate at fixed \(M\). Apply the preceding
+collar estimate to \(Y_0\) using its original
+contiguity modulus, independent of \(M\). Thus a positive circuit
+in \(Q_0\) gives, with vanishing error, a wired below-\(p\) set
+missing \(B\) and containing a circuit outside \(B\) in \(Q\).
+The component of its complementary vertices containing \(B'\),
+using all nearest-neighbor adjacencies, has an exterior dual
+boundary in \(Q\). Every outward edge is blocked, since otherwise
+its inner endpoint would be wired. This dual circuit also consists
+of blocked edges for \(\psi\), because \(Y_0-Mg\le\psi\) on \(Q\).
+The buffers absorb the rounding to lattice squares.
+
+Finally tilt by \(\exp(J)/\E e^J\), \(J=m^2p(\mathbf1_Q,\psi)_a\).
+Gaussian domination for \(\psi\) (multiply the two bounds for a
+normalized difference) bounds the total variation cost by
+\(\frac12(e^{2m^2p^2\|\mathbf1_Q\|_{2,a}^2}-1)^{1/2}\).
+The mass term inside \(Q\) is now centered at \(p\). Outside \(Q\)
+represent it by cables of conductance \(m^2a^2\) ending at a common
+cemetery vertex pinned at zero. Explore the wired below-\(p\) set
+from that vertex, stopping a newly explored cable upon first hitting
+\(p\). Exposed endpoints of an unexplored component have value
+\(p\). The Gaussian Markov property, followed by tilting by its
+remaining vertex weights, gives conditional symmetry about \(p\) by \(\cos(\alpha(2p-u))=\cos(\alpha u)\) and holds for
+arbitrary coefficients when the replica sum is conditioned on.
+A blocked dual circuit in \(Q\) enclosing \(B'\) prevents any
+exploration from reaching its sites. They then belong to one
+unexplored component, since the buffered interior paths are
+unexamined. This last event is measurable at the end of the
+exploration. Reflection in that component gives conditional
+probability at least \(1/2\) of \(\overline\psi_{B'}\ge p\).
+Remove the tilt as \(m\downarrow0\) with all squares fixed.
+\end{proof}
+
+\subsection{Sign clusters and the spectrum}
+
+\begin{lemma}[From circuits to a spectral gap]\label{lem:cablespectrum}
+For either choice of \(\psi\), suppose the preceding circuit
+probabilities are \(O(e^{-cR})\) when the enclosed square has side
+\(NR\) and the annulus is a fixed dilation of it. Then the centered
+torus Hamiltonian has simple vacuum and a strictly positive gap.
+\end{lemma}
+\begin{proof}
+The positive-bond process is associated in both cases by the
+construction in Proposition~\ref{pr:realir}. For endpoints \(u,v>0\)
+the Brownian bridge stays positive with probability \(1-e^{-2uv}\)
+as required by the conditional bond law. Write \(u_s,v_s\) for
+long and short positive crossing probabilities of an \(8s\)-by-\(2s\)
+rectangle, \(s=NR\). The rectangle-crossing theorem gives
+\(u_s\ge c_0 v_s^K\) with absolute finite \(K\)
+\cite[Theorem~1 and Section~5]{KST}. For this fixed aspect ratio its
+proof uses finitely many powers and the functions
+\((1-(1-x)^{1/A})^A\ge(x/A)^A\). Four long crossings of the side
+strips of \([-4s,4s]^2\) intersect to surround \([-2s,2s]^2\).
+Association gives \(\overline{\lim}\,u_s^4\le Ce^{-cR}\).
+An arm from \([-s,s]^2\) to the boundary of \([-3s,3s]^2\)
+crosses one of four such strips the short way. Thus for fixed
+supports \(U,V\) separated by \(r\), the probability they meet a
+common sign cluster is at most \(C_{U,V}e^{-g r}\) in ordered
+upper limit, including both signs by parity. Here \(g>0\) is
+independent of the supports.
+
+For the scalar field, condition on vertex magnitudes and bonds.
+For nonnegative smears \(f,h\) the sign average of their product is
+\(\sum_C m_C(f)m_C(h)\), with \(m_C(f)=\int_{a,C}|\varphi|f\).
+It vanishes in the absence of a connection. Cauchy--Schwarz over
+clusters and Hölder in probability bound its expectation by
+\((\E\varphi(f)^4\,\E\varphi(h)^4)^{1/4}\Pr(U\leftrightarrow V)^{1/2}\)
+because the conditional fourth moments dominate the squares of the
+conditional sign variances. These moments are bounded in ordered upper limit
+by \eqref{eq:sixhalftail} and neutral Gaussian domination. For
+Lipschitz cylinders \(F,G\) choose nonnegative smooth envelopes
+\(f,h\) that dominate the sums of their absolute smears times
+their respective coordinate Lipschitz constants. Since
+\(\varphi(f)\pm F,\varphi(h)\pm G\) are increasing, adding pairs
+of FKG inequalities bounds \(|\Cov(F,G)|\) by the height covariance
+of the envelopes. In the replica case flip the difference clusters
+meeting \(U\), conditional on the sum, magnitudes and bonds.
+When no cluster meets \(V\), this negates
+\(F(\varphi_1)-F(\varphi_2)\) and preserves
+\(G(\varphi_1)-G(\varphi_2)\). The expectation of their product
+is \(2\Cov(F,G)\), giving the bound
+\(2\|F\|_\infty\|G\|_\infty\Pr(U\leftrightarrow V)\).
+
+In either case time-separated bounded Lipschitz cylinders have
+exponentially decaying covariance with a common exponent \(g'>0\).
+The continuum cylinder limits exist by Proposition~\ref{pr:realir}.
+For a centered positive-time cylinder the spectral theorem now gives
+\(\|{\bf1}_{[0,s]}(H)[F]\|^2\le C_F e^{-(g'-s)t}\) for \(0\le s<g'\)
+by applying the covariance bound to its reflected translate.
+Take \(t\to\infty\) and use density in \(\Omega^\perp\).
+\end{proof}
+
+\subsection{The change of field at \texorpdfstring{\(4\pi\)}{4 pi}}
 
 \begin{lemma}[Replica density below \(6\pi\)]
 \label{lem:sixreplica}
@@ -3394,8 +4057,15 @@ its free massive Gaussian reference. For \(0<\beta<6\pi\), \(m\le1\),
 \]
 \end{lemma}
 \begin{proof}
-In the replica identity of \cite[Appendix~E]{IRlimits} the integral is
-\(Z_{\mathcal A}/Z_1^4\). The signed unit vectors are the two signs of
+Let \(Z_1\) be the one-field moment under the free Gaussian
+\(\gamma\). In the orthogonal sum and difference coordinates the
+two free fields are independent copies of \(\gamma\). At a given
+difference \(D\), integrate the product of the two cosine weights
+over the sum coordinate and divide by \(Z_1^2\). Squaring uses a
+second independent sum coordinate with the same \(D\).
+Integrating over \(D\) therefore gives \(Z_{\mathcal A}/Z_1^4\),
+where the vector partition function has one interaction per signed
+unit direction. The unsigned directions are
 \[
  \mathcal A=\{(1,0,1),(1,0,-1),(0,1,1),(0,1,-1)\}/\sqrt2 .
 \]
@@ -3462,59 +4132,86 @@ Gaussian concentration and Jensen bound both scalar-subtracted
 logarithms in absolute value by \(CL^2\), as required.
 \end{proof}
 
-\begin{theorem}[Gap in the centered torus vacuum]
-\label{th:torussix}
-For \(2\pi\le\beta<6\pi\) and \(z\ne0\), the centered real vacuum in
-the order \(a\downarrow0,\ L\uparrow\infty,\ m\downarrow0\) exists,
-has simple vacuum, and satisfies
+\begin{lemma}[Local absolute continuity on the cables]\label{lem:cableac}
+At fixed \(0<m\le1,\ Lm\ge1\) the contiguity assumption of
+Lemma~\ref{lem:cablereflect} holds for the scalar field at
+\(\beta<4\pi\) and for the normalized difference at \(\beta<6\pi\).
+The reference square \(D\) is fixed and embeds in the torus.
+\end{lemma}
+\begin{proof}
+For the scalar tilt the squared density integral relative to its
+Gaussian torus is \(Z(2\zeta)/Z(\zeta)^2\). The denominator is at
+least one by Fourier expansion. At fixed \(L,m\) the numerator is
+uniformly bounded in the mesh when \(d<1\). Split the heat integral
+at a sufficiently short fixed time as in Lemma~\ref{lem:short}.
+The absolute antipodal pair integral is now finite, including the
+lattice diagonal of order \(a^{2-2d}\), and all regular orders
+are summable. For the difference use Lemma~\ref{lem:sixreplica}.
+
+On \(D\) the massive Gaussian torus splits into its massive
+Dirichlet field and the independent harmonic extension of its
+exterior data. The latter, cut off in the interior to equal itself
+on \(Q\Subset D\), has bounded expected Cameron--Martin energy
+uniformly in the mesh at these fixed \(D,m,L\). Indeed its covariance
+is the difference of the periodic and Dirichlet massive kernels.
+The coincident short-time image cancels, including after a first
+difference in each variable. All remaining images stay a positive
+distance from the cutoff support. At long times \(m>0\) gives
+integrability. Discarding energies above \(K^2\) costs \(O(K^{-2})\),
+and Gaussian translation on the rest gives a probability bound
+\(e^{K^2/2}\sqrt u\) for events of reference probability \(u\).
+On \(D\) the massive Dirichlet density itself has bounded second
+moment relative to the massless Dirichlet Gaussian. Its log second
+moment is bounded by \(C m^4\sum_\ell\ell^{-2}\), finite uniformly in the
+mesh by the Dirichlet sine eigenvalues on this fixed square.
+Composing these comparisons proves the assertion. The same
+conditional bridge kernels apply to all vertex laws, so the
+comparisons extend to the cable sigma-algebra.
+\end{proof}
+
+\begin{theorem}[The scalar range and its upper endpoint]\label{th:torusfirst}
+For \(2\pi\le\beta\le4\pi\) and \(\zeta>0\), the real torus vacuum
+of Proposition~\ref{pr:realir} has a simple vacuum vector and
+\(M_{\rm IR}(\beta,\zeta)>0\).
+\end{theorem}
+\begin{proof}
+For \(2\pi\le\beta<4\pi\) use \(\psi=\varphi\). Its reflection
+level \(p=P/2=\pi/\sqrt\beta\) is at most \(\sqrt{\pi/2}=2\lambda\),
+including equality at \(2\pi\). For a square of side \(NR\),
+\eqref{eq:sixhalftail} gives
+\(\overline{\lim}\Pr(\overline\psi\ge p)\le e^{-t(1/2-\kappa)R}\).
+Apply Lemmas~\ref{lem:cableac}, \ref{lem:cablereflect}
+and~\ref{lem:cablespectrum}. At \(\beta=4\pi\) take instead
+\(\psi=(\varphi_1-\varphi_2)/\sqrt2\). Given the sum, the product
+of the site weights has cosine frequency \(\sqrt{\beta/2}\) in
+\(\psi\), so \(p=P/\sqrt2=2\lambda\). If its average is at least
+\(p\), then \(\overline\varphi_1\ge P/2\) or
+\(-\overline\varphi_2\ge P/2\). The same three lemmas apply,
+with a factor two in the tail bound.
+\end{proof}
+
+\section{The torus gap below \texorpdfstring{\(6\pi\)}{6 pi} and its transfer to the BW vacuum}
+\label{sec:torussix}
+
+\begin{theorem}[Gap in the centered torus vacuum]\label{th:torussix}
+For \(2\pi\le\beta<6\pi\) and \(z\ne0\) the centered real torus vacuum
+at \(\zeta=\kappa_\beta|z|\) has simple vacuum and
 \[
-          M_{\rm IR}(\beta,\kappa_\beta |z|)\ge c_\beta |z|^{1/(2-d)}
-          \quad\text{for some }c_\beta>0 .
+       M_{\rm IR}(\beta,\kappa_\beta|z|)
+                  \ge c_\beta |z|^{1/(2-d)},\qquad c_\beta>0 .
 \]
 \end{theorem}
 \begin{proof}
-Work at matched positive activity. For \(2\pi\le\beta<4\pi\),
-\cite[Theorems~1.3 and~1.4]{IRlimits} give this centered real limit,
-simplicity of its vacuum and a positive gap at \(\zeta=\kappa_\beta\).
-Rescaling \(x=r x'\) sends the lattice parameters to
-\((a/r,L/r,rm,r^{2-d}\zeta)\) and preserves the order of limits.
-The time rescaling gives the stated bound at every \(\zeta=\kappa_\beta|z|\).
-
-Now let \(4\pi\le\beta<6\pi\). The real-average bound at \(R=1\)
-in Lemma~\ref{lem:sixcontours} gives tightness of a unit-integral
-smooth smear by subtracting the square probability and using the
-neutral Gaussian variance bound. At each fixed \(L,m\) the continuum
-law of smooth smears is unique, so the chosen mesh subsequence
-suffices. The one-average criterion of \cite[Theorem~1.2]{IRlimits}
-gives the real limit.
-
-For the difference \(\psi=(X_1-X_2)/\sqrt2\), the cosine conditional
-on the sum has frequency \(\sqrt{\beta/2}\). Its reflection level is
-\(p_\psi=P/\sqrt2=\pi\sqrt{2/\beta}\le\sqrt{\pi/2}\).
-For any square \(B\), \(\bar\psi_B\ge p_\psi\) implies
-\(\bar X_{1,B}\ge P/2\) or \(-\bar X_{2,B}\ge P/2\). Hence
-\eqref{eq:sixhalftail} gives an ordered upper probability at most
-\(2e^{-t(1/2-\kappa)R}\). Lemma~\ref{lem:sixreplica} supplies
-contiguity to the Gaussian on each fixed torus before either
-infrared limit. These are precisely the two distributional inputs
-to the buffered first-passage comparison and the replica reflection
-in \cite[Section~6 and Appendix~F]{IRlimits}. Its conditional
-reflection makes a blocked circuit surrounding \(B\) cost at most
-twice the half-period probability. Positive association of the
-difference of the independent replicas and the rectangle crossing
-inequality there give an exponentially small probability
-\(C_{U,V}e^{-g r}\) that one sign cluster meets fixed supports
-\(U,V\) at separation \(r\), with \(g>0\) independent of the supports.
-
-Swapping the replicas on the difference clusters meeting \(U\)
-cancels their contribution to the covariance when no cluster connects
-the two supports. Its absolute value is therefore at most
-\(2\|F\|_\infty\|G\|_\infty C_{U,V}e^{-gr}\) for bounded local
-cylinders \(F,G\). Reflection positivity and the spectral theorem
-applied to centered positive-time cylinders exclude spectrum in
-\([0,g)\) on \(\Omega^\perp\), by density. This proves positivity at
-unit BW activity. Dilation in the matched lattice normalization
-gives the stated power for every activity.
+Theorem~\ref{th:torusfirst} covers \(2\pi\le\beta\le4\pi\). For
+\(4\pi<\beta<6\pi\) the difference field has reflection level
+\(p=\pi\sqrt{2/\beta}<2\lambda\). The same union of two scalar
+half-period events bounds its tail, and Lemma~\ref{lem:cableac}
+gives contiguity throughout this range. Lemmas~\ref{lem:cablereflect}
+and~\ref{lem:cablespectrum} give a positive gap at \(\zeta=\kappa_\beta\).
+In both cases the dilation \(x=r x'\) replaces
+\((a,L,m,\zeta)\) by \((a/r,L/r,rm,r^{2-d}\zeta)\).
+It preserves the order of limits and multiplies time energies by
+\(r\) in the primed coordinates. This gives the stated power law.
 \end{proof}
 
 \subsection{The height test in the BW vacuum}
@@ -3543,9 +4240,10 @@ the free square out of the plane whenever it is contained in the
 interaction support. The bound is uniform in the exterior and in its
 bare mass, since the source is neutral on the released square.
 Use Proposition~\ref{pr:bwcutoffs} at each fixed support, then exhaust the
-support before increasing the size of the cut square. Flat fugacity
-bounded below by \(\zeta/2\) for fine meshes suffices for
-Lemma~\ref{lem:sixpin}. Normalized square indicators in a neutral
+support before increasing the size of the cut square. In both lattice
+laws take the per-sign activity exactly \(\zeta a^{2-d}\), which has
+the same fixed-support cutoff limit by the activity continuity in
+Proposition~\ref{pr:bwcutoffs}. Normalized square indicators in a neutral
 difference are admissible by smooth approximation in \(\dot H^{-1}\)
 and \eqref{eq:subg}. Thus for \(b_N\) the uniform probability on a
 square of side \(N\),
@@ -3587,20 +4285,9 @@ and exponential Markov give the asserted half-period tail. Stationarity
 allows every translate of \(B\).
 
 It remains to check the phase hypothesis \eqref{eq:macrophase} of
-Proposition~\ref{pr:replicaexchange}. Work with the finite-support
-massless lattice field modulo a period. For each
-integer \(j\) use the free test with a base square of physical side
-\(j\). The proof of Lemma~\ref{lem:sixpin} applies on this fixed
-square, with a possibly \(j\)-dependent positive fundamental
-character. The fundamental-period enlargement in
-\cite[Section~8.3]{Marg} applies here: the free pair and bad-cell
-tests bound the variance between the base mean and an arbitrarily
-large square mean. Inequality (8.3) there preserves a positive
-first harmonic, so the convolution estimate (8.10) there applies
-with harmonic one. Thus, for tolerance tending to zero with \(j\),
-there is a free square of side \(N_j\ge j\), in a finite family
-at fixed \(j\), with \(\E\cos\theta(b_{N_j})\ge 1-1/j\).
-Choose a nested dyadic subsequence to fix each of these lengths.
+Proposition~\ref{pr:replicaexchange}. Lemma~\ref{lem:sixpin} gives
+sides \(N_j\ge j\) on the same dyadic mesh subsequence with
+\(\E\cos\theta(b_{N_j})\ge1-1/j\) on the free square at fine mesh.
 Cutting the square out of any containing interaction support
 gives the same lower bound for the uncut character. For fixed \(R,j\),
 the neutral field \(\theta(v_R-b_{N_j})\) has its BW second-moment limit.
@@ -3641,8 +4328,8 @@ equality (with the empty spectral edge interpreted as \(+\infty\)).
 \subsection{Matching the height covariance in the BW order}
 \label{sec:sixbwtransfer}
 
-Fix \(2\pi\le\beta<6\pi\), put \(b=\sqrt\beta\), \(d=\beta/(4\pi)\)
-and use flat fugacity \(\zeta=\kappa_\beta |z|\). The opposite-charge
+The local comparisons in this subsection hold for \(0<\beta<6\pi\).
+Put \(b=\sqrt\beta\), \(d=\beta/(4\pi)\) and use flat fugacity \(\zeta=\kappa_\beta |z|\). The opposite-charge
 integral \(\int_0^1 r^{1-2d}\,dr\) in a single cosine insertion
 is finite below \(4\pi\) and diverges from \(4\pi\) onward.
 Its value at zero phase difference is independent of the long field.
@@ -3894,7 +4581,7 @@ covariance decreases or a nonnegative activity increases
 \cite[Eq.~(3.27)]{BW}. For the covariance comparison one can
 condition on the independent extra Gaussian in the larger
 covariance and apply the zero-offset inequality to the interaction
-and to the test, as in \cite[Appendix~C]{IRlimits}. Releasing the
+and to the test as in Lemma~\ref{lem:cutlap}. Releasing the
 constant mode gives the same assertion at zero mass. By translation,
 \(D'/2\) is the homogeneous one-point function minus the average
 of the massless one-point functions over \(y\in Q_R\).
@@ -6605,119 +7292,160 @@ For \(0<\beta<4\pi\) and \(z\ne0\),
 \]
 \end{proposition}
 \begin{proof}
-Work throughout at the matched flat fugacity \(\zeta>0\). For a unit
-cell \(A\) put \(C_A=a^{2-d}\sum_{x\in A}\cos(\sqrt\beta\,h_x)\)
-and \(S_A=a^{2-d}\sum_{x\in A}\sin(\sqrt\beta\,h_x)\) at the lattice
-cutoff. In the following comparisons the ultraviolet limit is taken
-on each fixed interaction square. We compare the BW finite-support
-law to the homogeneous massless zero-Dirichlet exhaustion, which
-is the common reference for the signed-charge comparison in
-\cite[Appendix~H]{IRlimits}.
+Use the \(+\) torus law and the finite-support \((-,Q_{3R})\) law
+on the same lattice as in Section~\ref{sec:sixbwtransfer}. We give
+the comparison using signed charges, including the contact term when
+two smears overlap. Write \(b=\sqrt\beta,\ d=\beta/(4\pi)<1\),
+\(C(f)=\int f a^{-d}\cos(b\varphi_x)\,dx\), and define \(S(f)\)
+with sine in place of cosine. At mesh \(a\), integration here and
+below is with respect to lattice area.
 
-First the two pressures agree. Write \(Z_{\rm pl}(Q_R)\) for the
-Gaussian-normalized BW partition function on a square of side \(R\),
-with the common phase integrated, and let \(D\) be the concentric
-Dirichlet square of side \((1+2\delta)R\), \(0<\delta<1/8\).
-Write \(Z_D(Q_R)\) for its moment with interaction only in \(Q_R\).
-The harmonic decomposition in Lemma~\ref{lem:entropy} gives
+\emph{Uniform local moments.}
+Fix a buffered square around the probes and put zero Dirichlet
+data on its boundary. In a compact interior set, for \(k\)
+Gaussian vertices let \(r_i\) be the smaller of one and the
+distance to the nearest other vertex. Conditioning outside
+disjoint balls of radii \(c r_i\) gives the bound
+\(C^k\prod_i(a\vee r_i)^{-d}\) on their flat-normalized joint
+character, for either sign of each vertex. Indeed the Dirichlet
+diagonal in a ball of radius \(r\ge2a\) is at least
+\((2\pi)^{-1}\log(r/a)-C\), by the lattice potential kernel on
+an inscribed square. A mass at most one changes this lower bound
+by \(O(1)\), by integrating the killed heat kernel against
+\(1-e^{-m^2t}\). Smaller balls cost at most the bare factor \(a^{-d}\).
+The interior constant also covers the distance to the wall.
+For completeness choose \(d<e<1\). On a fixed square the kernel
+\((a\vee(1\wedge|x-y|))^{-e}\) has uniformly bounded squared
+row integrals. At exponent \(e\) majorize the product of nearest
+neighbor factors by summing over at most \(k^k\) choices of one
+neighbor per vertex. Integrate leaves of each resulting graph by
+the row bound, integrate one site on each cycle by Cauchy--Schwarz,
+then integrate the remaining paths. At exponent \(d\), Jensen thus
+gives \(C^k k^{kd/e}\) for the integral, also at lattice coincidences.
+For fixed \(k\) the stronger exponent gives uniform integrability on
+the product square, identifying site functions with constants on mesh
+cells. The bound divided by \(k!\) is summable at every fixed activity.
+
+Up to a Dirichlet wall use interior Whitney squares of side \(r\)
+whose doubles lie in the domain. After rescaling, the even \(k\)-th
+moment bound for a bounded sine or cosine probe supported on one
+such square gives \(L^k\) norm at most
+\(C r^{2-d} k^{d/e}\). Conditioning on the doubled square's
+exterior changes the Gaussian vertex factors by phases of modulus
+one. At most \(O_D(1/r)\) squares occur in each dyadic boundary
+layer of a fixed square \(D\), and their norms sum since \(d<1\).
+The last mesh layer costs \(O_D(a^{1-d})\). Thus every exponential
+moment needed on \(D\) is bounded at fixed activity, including
+activity up to its wall. The portion within distance \(\delta\) of
+the wall costs \(O_D(k^{d/e}\delta^{1-d})\) in \(L^k\).
+
+For either system condition on the exterior of \(D\). The interior
+is a Dirichlet Gaussian with a harmonic offset and its vertex tilt.
+The offset comparison in Lemma~\ref{lem:cutlap} bounds each
+normalized real character by its zero-offset value. Products of
+cosines are positive sums of these characters. Even moments of a
+cosine with nonnegative test are consequently bounded by those
+in the fixed square at the largest activity under consideration
+and mass one, by covariance comparison. For even moments of sine,
+expand into characters and take absolute coefficients. Optimizing
+the test offset bounds the conditional characteristic modulus by its
+zero-offset value in
+Lemma~\ref{lem:cutlap}. All these bounds are uniform in the ambient
+volume, mesh and \(0\le m\le1\). For probes restricted to shrinking
+strips inside \(D\) their second moments tend to zero in mesh upper
+limit followed by strip width tending to zero. This follows by the
+fixed-order uniform integrability just proved and the summable
+charge expansion, or by Hölder against the fixed-square exponential
+density. This permits smooth approximation of cell indicators.
+
+\emph{Matching the signed insertions.}
+Take smooth compact \(f,g\ge0\), with \(g\le1\). For each sign of
+the infrared prescription put
 \[
-     e^{-C_\delta}Z_D(Q_R)\le Z_{\rm pl}(Q_R)\le Z_D(Q_R).
+ F_\pm(s)=\frac{\langle C(f)e^{sC(g)}\rangle_\pm}
+                 {\langle e^{sC(g)}\rangle_\pm},\qquad |s|\le1 .
 \]
-In fact, condition on the exterior harmonic field and the common
-phase. Its offset lowers the zero-offset moment by at most the
-Cameron--Martin cost of cutting the offset off in the buffer, in
-the averaged logarithmic lower bound of that lemma. The positive
-charge expansion gives the upper bound. Restoring the activity in
-\(D\setminus Q_R\) increases \(\log Z_D\) by at most
-\(C_\zeta(|D\setminus Q_R|+R)\). This follows by integrating the
-one-charge expectation in the collar. The uniform interior unit-cell
-bound and the boundary-strip bound \(O_\zeta(R)\) are proved in
-\cite[Appendix~H, fixed-square estimates]{IRlimits}, using \(d<1\).
-Dividing by \(R^2\), taking \(R\to\infty\) and then
-\(\delta\downarrow0\) identifies the BW pressure with the Dirichlet
-pressure \(p_D(\zeta)\). Dilation gives
-\(p_D(\zeta)=p_D(1)\zeta^{2/(2-d)}\).
-
-In the Dirichlet exhaustion the limiting one-cell expectation is
-\(v(\zeta)=p_D'(\zeta)/2\) by \cite[Appendix~H]{IRlimits}.
-The BW one-cell expectation increases with the interaction square
-by the positive-cosine inequality. It is bounded by the value in
-a fixed Dirichlet neighborhood of the cell by the conditional
-offset comparison of \cite[Appendices~C and~H]{IRlimits}.
-Call its limit \(v_{\rm pl}\). The spatial average of the cell
-expectations over \(Q_R\) tends to \(v_{\rm pl}\). Indeed all are
-bounded above by \(v_{\rm pl}\), and cells a distance \(r\) from
-the boundary contain a translated interaction neighborhood of
-radius \(r\) for the lower bound. Take integer \(R\to\infty\)
-and then \(r\to\infty\). Twice the spatial average is the
-\(\zeta\)-derivative of \(R^{-2}\log Z_{\rm pl}(Q_R)\).
-Convexity and differentiability of the common limiting pressure
-give \(v_{\rm pl}=v(\zeta)\).
-
-Fix two separated unit cells \(A,B\). For either law with its
-indicated finite volume, set
+On \(I=[1,2]\) the varied cosine coefficient on the supports is
+nonnegative. Precision and activity comparison give
+\(F_+(s)\ge F_-(s)\) on both sides of zero.
+The second derivatives are third cumulants in the varied
+positive-activity laws and hence bounded by a common \(C_{f,g}\). Writing \(\Delta\) for the
+difference of the two prescriptions, Taylor expansion at
+\(\pm h,\ 0<h<1\), and \eqref{eq:sixcosbracket} give
 \[
-    F(s)=\frac{\langle C_A e^{sC_B}\rangle}{\langle e^{sC_B}\rangle},
-    \qquad F'(0)=\operatorname{Cov}(C_A,C_B).
+ |\Delta\operatorname{Cov}(C(f),C(g))|
+ \le \frac{F_+(0)-F_-(0)}h+C_{f,g}h
+ \le \frac{\|f\|_{1,a}D'(\zeta)}{2h}+C_{f,g}h .
 \]
-Let \(K\) be a Dirichlet square containing both cells in its
-interior and \(Q\supset K\) a BW interaction square. For
-\(|s|\le\zeta\) the local coefficient \(2\zeta+s{\bf1}_B\)
-is positive. Conditioning the plane field on the exterior of \(K\)
-and applying the zero-offset comparison with this coefficient gives
-\(F_K^D(s)\ge F_Q^{\rm pl}(s)\) on both sides of zero.
-Both second derivatives are bounded by a common constant for these
-fixed cells. Indeed all even moments of either cosine insertion
-are majorized by those in a fixed Dirichlet neighborhood, by expanding
-products of cosines as positive sums of characters. The fixed-square
-exponential moment bound of \cite[Appendix~H]{IRlimits}, Hölder's
-inequality and Jensen's lower bound for the tilted denominator give
-the asserted bound uniformly in \(K,Q\). Taylor's formula at
-\(\pm h\), \(0<h<\zeta\), now gives
-\[
- |(F_K^D)'(0)-(F_Q^{\rm pl})'(0)|
-      \le \frac{F_K^D(0)-F_Q^{\rm pl}(0)}{h}+C_{A,B,\zeta}h .
-\]
-Take \(Q\uparrow\R^2\), then \(K\uparrow\R^2\), then
-\(h\downarrow0\). The one-cell matching makes the numerator tend
-to zero. This proves matching for \(C_A C_B\), including its
-disconnected part.
+The integrated derivative is \(D(2)-D(1)\), which tends to zero
+in the ordered upper limit by Lemma~\ref{lem:sixpressure}.
+That lemma also matches the disconnected term in activity integral,
+since both one-point functions are locally bounded. After
+\(h\downarrow0\) we obtain \({\cal L}\int_I
+|\Delta\langle C(f)C(g)\rangle|\,d\zeta=0\).
+For \(T_\pm\) integrate the characters
+\(a^{-2d}\cos(b(\varphi_x\pm\varphi_y))\) against \(f(x)g(y)\).
+Each difference of prescriptions is nonnegative by comparison.
+Their sum is \(2\Delta\langle C(f)C(g)\rangle\), so their
+difference, divided by two, matches
+\(\langle S(f)S(g)\rangle\) in the same integral. This calculation
+includes coincident lattice sites. Linearity gives all smooth
+signed tests.
 
-To recover the signed observable, define \(T_\pm\) by integrating
-the character \(\cos(\sqrt\beta(h_x\pm h_y))\) over \(A\times B\)
-with weight \(a^{4-2d}\) in the lattice sum. Each BW value is bounded
-above by its Dirichlet value in \(K\), by the same conditional offset
-comparison. Each has a limit by character monotonicity, increasing
-with the BW support and decreasing with the Dirichlet domain.
-The sums \(T_-+T_+=2\langle C_A C_B\rangle\) have just been matched.
-Thus each term has the same limit, as does
-\(\langle S_A S_B\rangle=(T_--T_+)/2\). Appendix~H of \cite{IRlimits}
-identifies this Dirichlet limit with the centered torus limit at
-every fixed separation.
-
-Take \(B=A+ne_1\) along the time axis, \(n\ge2\). In the BW gas
-two separated signed insertions give
+\emph{The two spectral gaps.}
+With \(A_\mu=-\Delta_a+\mu^2\), two Gaussian integrations by parts
+at the lattice cutoff give
 \[
-      4\zeta^2\langle S_A S_B\rangle_{\rm pl}
-          =\int_{A\times B}h_{\rm ch}(x-y)\,dx\,dy .
+ \langle\varphi(A_\mu f)\varphi(A_\mu g)\rangle
+  =(f,A_\mu g)_a-2b^2\zeta\langle C(fg)\rangle
+                       +4b^2\zeta^2\langle S(f)S(g)\rangle .
 \]
-The factor comes from marking each sign in the positive charge
-series, which inserts \(2i\zeta S_A\) and \(2i\zeta S_B\);
-the off-diagonal charge covariance is \(-h_{\rm ch}\).
-By \eqref{eq:chargemix} the radial function \(h_{\rm ch}\) is
-positive and decreasing. Its values at \(n+\sqrt2\) and \(n-\sqrt2\)
-bound the integral below and above. The Bessel representation gives
-its logarithmic decay rate \(\sqrt{\inf\operatorname{supp}\sigma}\):
-any compact interval of positive spectral weight bounds the rate
-from above, and \(K_0(u+v)\le e^{-v}K_0(u)\) bounds it from below
-by the spectral edge. This also covers edge zero.
-Theorem~\ref{th:selfdualvacuum} identifies this rate with the full
-BW gap. In the centered torus vacuum the rate of precisely the same
-cell correlation is \(M_{\rm IR}\) by \cite[Proposition~9.1]{IRlimits}.
-For the transfer of positivity from the torus to BW, the forward
-inequality already follows from the torus gap: \(S_A\) is a centered
-local \(L^2\) observable by \cite[Lemma~9.2]{IRlimits}, so its
-time-separated covariance decays at least at the torus gap rate.
+The supports are inside the region of homogeneous activity in both
+laws. At zero mass take the limit from positive mass on the fixed
+torus using \(\mu^2\|\varphi(f)\|_2\le\mu\|f\|_{2,a}\). The same
+estimate drops the mass terms on the \(+\) side in the infrared
+limit. In particular disjoint tests give the signed two-point
+function directly from the height covariance. For arbitrary tests
+the one-point bracket handles the contact term. We have therefore
+matched the two height covariances on Laplacians in activity
+integral using just the signed and cosine insertions above.
+Propositions~\ref{pr:realir} and~\ref{pr:bwcutoffs} give their
+ordered limits, with neutral fourth moments bounded by Gaussian
+domination. Countable dense tests give equality for almost every
+\(\zeta\in I\). The difference of the two stationary Fourier
+covariance measures is killed by \(|p|^4\), hence is supported
+at zero. Proposition~\ref{pr:realir} excludes such an atom for
+the torus, and Theorem~\ref{th:stableloc} gives an \(L^\infty\)
+covariance multiplier for the BW lift. Dilation in both laws gives
+equality for every \(\zeta>0\).
+
+Let \(g_\rho\) be the logarithmic decay rate of the covariance
+of a nonnegative smooth unit bump with a distant time translate.
+The common scalar covariance gives the same \(g_\rho\) in both laws,
+and Theorem~\ref{th:selfdualvacuum} identifies it with the BW gap.
+On the torus the translated bump is a positive-time vector, so its
+spectral measure gives \(M_{\rm IR}\le g_\rho\). Conversely, the
+envelope inequality in the proof of Lemma~\ref{lem:cablespectrum}
+bounds every Lipschitz cylinder covariance by a height covariance
+of nonnegative envelopes. Cover each envelope by finitely many
+positive multiples of translates of the bump. Positivity of height
+covariances follows from FKG, and spatial translations between two
+bumps are bounded by the unshifted time covariance by reflection
+positivity and Cauchy--Schwarz. Thus for every \(s<g_\rho\) all these
+cylinder covariances are \(O_{F,G,s}(e^{-st})\). The positive-time
+density argument gives \(M_{\rm IR}\ge g_\rho\), also when
+\(g_\rho=0\) by nonnegativity. This establishes the equality
+throughout \(0<\beta<4\pi\).
+
+In particular for a unit cell \(A\), \(B=A+ne_0,\ n\ge2\), the
+separated-test identity and the strip approximation show that the
+ordered two-cell signed correlations in the two laws coincide.
+In BW conventions their common value times \(4\zeta^2\) is
+\(\int_{A\times B}h_{\rm ch}(x-y)\,dx\,dy\) by marking the two
+charges. By \eqref{eq:chargemix} this positive decreasing radial
+density has logarithmic rate \(m_\varphi\). Its values at
+\(n+\sqrt2\) and \(n-\sqrt2\) bound the cell integral, so the
+two-cell rate is the full vacuum gap as well.
 \end{proof}
 
 In the reverse direction, Theorem~\ref{th:main-smallgap} and this
@@ -6729,13 +7457,14 @@ proposition give a gap for the centered torus vacuum throughout
        \frac1{160}\left(\frac{2\beta\zeta}{(4\sqrt2)^d}\right)^{1/(2-d)} .
 \]
 
-On \(2\pi\le\beta<4\pi\) this gives a second proof of
-Theorem~\ref{th:main-selfdual}. Apply \cite[Theorem~1.4]{IRlimits}
-at \(\zeta=\kappa_\beta\) and use Proposition~\ref{pr:infraredmatching}
+This proves Theorem~\ref{th:main-selfdual} a second way on
+\(2\pi\le\beta<4\pi\). Apply
+Theorem~\ref{th:torusfirst} at \(\zeta=\kappa_\beta\) and use
+Proposition~\ref{pr:infraredmatching}
 to obtain \(m_{\rm SG}(\beta,1)>0\). Activity scaling
 \eqref{eq:gapscaling} then gives the bound for every \(z\ne0\).
 
-The scalar reflection in \cite[Section~6 and Appendix~F]{IRlimits}
+The scalar reflection in Lemma~\ref{lem:cablereflect}
 uses the half-period \(p=\pi/\sqrt\beta\) and the Gaussian
 excursion height \(2\lambda=\sqrt{\pi/2}\). The required inequality
 \(p\le2\lambda\) is equivalent to \(\beta\ge2\pi\).
@@ -10259,5 +10988,28 @@ across the additional ultraviolet subtractions.
   \emph{Infrared limits, period shifts and the vacuum mass gap in the
   planar sine-Gordon field}, companion draft, 2 December 2026,
   \nolinkurl{sine-gordon-infrared-limits.tex}.
+\bibitem{ALSfps}
+J. Aru, T. Lupu and A. Sep\'ulveda,
+\emph{First passage sets of the 2D continuum Gaussian free field},
+\href{https://arxiv.org/abs/1706.07737}{arXiv:1706.07737};
+and \emph{The first passage sets of the 2D Gaussian free field:
+convergence and isomorphisms},
+\href{https://arxiv.org/abs/1805.09204}{arXiv:1805.09204}.
+
+\bibitem{ALSsign}
+J. Aru, T. Lupu and A. Sep\'ulveda,
+\emph{Excursion decomposition of the 2D continuum GFF},
+\href{https://arxiv.org/abs/2304.03150}{arXiv:2304.03150}.
+
+\bibitem{ASW}
+J. Aru, A. Sep\'ulveda and W. Werner,
+\emph{On bounded-type thin local sets of the two-dimensional Gaussian
+free field}, \href{https://arxiv.org/abs/1603.03362}{arXiv:1603.03362}.
+
+\bibitem{KST}
+L. K\"ohler-Schindler and V. Tassion, \emph{Crossing probabilities for
+planar percolation}, Duke Math. J. \textbf{172} (2023), 809--838.
+\href{https://doi.org/10.1215/00127094-2022-0015}{doi:10.1215/00127094-2022-0015}.
+
 \end{thebibliography}
 \end{document}
