@@ -1,0 +1,593 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Szero}{\mathcal S_0}
+\newcommand{\BW}{\mathrm{BW}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\,\mathrm d}
+\title{The order of the infrared limits for the plane sine-Gordon field}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For positive activity, removing the Gaussian mass after exhausting the
+plane gives the centered Bauerschmidt--Webb field directly on all real
+Schwartz tests. It also gives the centered real periodic limit. The
+input from the mass-gap manuscript is the equality of the two height
+covariances and a bound on the height susceptibility. We prove that
+the cosine comparison, applied with an additional independent scalar
+Gaussian, turns equality of these covariances into equality in law.
+For negative activity the translated statement holds at a favored
+well. With the Gaussian still centered at zero, we prove that the
+proposed equality fails for \(0<\beta<4\pi\).
+\end{abstract}
+
+\section{The three prescriptions}
+
+Write \(b=\sqrt\beta\), \(d=\beta/(4\pi)\), \(P=2\pi/b\), and
+\(\Szero=\{f\in\mathcal S(\R^2;\R):\int f=0\}\).
+The plane law at cutoffs \((\varepsilon,m,\Lambda)\) is
+\begin{equation}
+ \frac{1}{Z}\exp\left(2z\varepsilon^{-d}
+       \int_\Lambda\cos(b\varphi(x))\dd x\right)
+       \mathcal N(0,C_\varepsilon^{(m)})(\dd\varphi),
+ \qquad
+ C_\varepsilon^{(m)}(x,y)=\int_{\varepsilon^2}^{\infty}
+       \frac{e^{-m^2s-|x-y|^2/(4s)}}{4\pi s}\dd s .
+ \label{eq:plane}
+\end{equation}
+Here \(\Lambda\) restricts the interaction only. Write
+\(\chi_{\varepsilon,m,\Lambda}(f)=\E e^{i\varphi(f)}\).
+In the BW prescription one takes, for \(f\in\Szero\),
+\[
+ \chi_{\BW}(f)=\lim_{\Lambda\uparrow\R^2}\lim_{m\downarrow0}
+                 \lim_{\varepsilon\downarrow0}
+                    \chi_{\varepsilon,m,\Lambda}(f).
+\]
+The centered BW law on all tests is its \(L^2(\R^2)\)-continuous
+extension. We use \(\mu_{\BW}\) for that law. Volumes can be
+exhausted by increasing squares or disks containing every compact set.
+
+On the real square torus of side \(L\) and mesh \(a\), take a centered
+Gaussian with covariance \((-\Delta_a+m^2)^{-1}\) in lattice area
+measure, keep zero winding, and give it weight
+\(\exp(2g_a\sum_x\cos(b\varphi_x))\). Cell integrals of \(f\) pair
+with site values, extended periodically. The per-sign coefficient is
+the one matched to \eqref{eq:plane}. For instance, at reference mass one,
+\begin{equation}
+ g_a=z a^{2-d}\exp\!\left[\tfrac{\beta}{2}
+       \{G^{\rm nn}_{a,1}(0,0)-C_a^{(1)}(0,0)\}\right],
+ \qquad
+ \lim_{a\downarrow0} g_a/a^{2-d}
+       =(4\sqrt{2}\,e^{\gamma/2})^d z .
+ \label{eq:tuning}
+\end{equation}
+Here \(G^{\rm nn}_{a,1}\) is the infinite-lattice Gaussian covariance
+kernel in area measure and \(\gamma\) is Euler's constant.
+Write \(\mu^{\per}_{a,L,m}\) for the normalized measure.
+
+\begin{theorem}[Equivalence in the centered well]\label{th:main}
+Let \(0<\beta<8\pi\) and \(z>0\). Under the cutoff and covariance
+results specified below, the three prescriptions satisfy
+\begin{equation}
+ \boxed{\quad
+ \mu_{\BW}
+ =\lim_{m\downarrow0}\lim_{\Lambda\uparrow\R^2}
+      \lim_{\varepsilon\downarrow0}\nu_{\varepsilon,m,\Lambda}
+ =\lim_{m\downarrow0}\lim_{L\to\infty}
+      \lim_{a\downarrow0}\mu^{\per}_{a,L,m}.\quad}
+ \label{eq:main}
+\end{equation}
+The limits are weak limits on real \(\mathcal S'(\R^2)\).
+In the middle expression \(\nu_{\varepsilon,m,\Lambda}\) denotes
+\eqref{eq:plane}. Each limit there can be taken on the observable
+\(e^{i\varphi(f)}\) itself, for every real \(f\in\mathcal S\).
+In particular no subtraction of a random constant or extension of
+the resulting functional is required.
+\end{theorem}
+
+\paragraph{Inputs and range.}
+Denote the real periodic limit on the right of \eqref{eq:main} by
+\(\mu_T\). The inputs used here are the fixed-support ultraviolet
+comparison at matched activity, existence of \(\mu_T\), and
+\begin{equation}
+ \E_T\varphi(f)^2=\E_{\BW}\varphi(f)^2,\qquad
+ \E_{\BW}\varphi(f)^2\le K\|f\|_2^2,\qquad K=K_{\beta,z}<\infty .
+ \label{eq:input}
+\end{equation}
+For the first identity it suffices to have it on neutral tests
+together with the absence of a constant random height on the torus.
+The cited results give the identity on all tests. For
+\(0<\beta<6\pi\) the inputs are in \cite[Propositions 9.2, 11.6 and
+24.1 (proof), Theorems 1.4 and 13.5]{SG}. The fixed-mass continuum
+construction on general tests in this range is also
+\cite[Theorem 1.7]{BW}. In the gapped range of Theorem 13.5,
+the scalar spectral representation yields \eqref{eq:input} because
+the Gaussian upper bound gives
+total spectral weight at most one and the gap \(M>0\) gives
+\((|p|^2+s)^{-1}\le M^{-2}\) on its support. The extension to
+\(6\pi\le\beta<8\pi\) uses the updated manuscript
+\cite[Propositions 4.1 and 5.5, Theorem 7.3 and Corollary 22.1]{SGU}.
+These are inputs about a two-point function and the construction of
+the two fields. Equality of their characteristic functionals is proved
+below. At \(4\pi\) this answers the order-of-limits question following
+\cite[(1.46)]{BW}. The centered mixing lift in that notation is also
+characterized in \cite[Theorem 1.12]{BMW}.
+
+\paragraph{The compact periodic prescription of Part III.}
+The periodic trace there integrates one common height modulo \(P\)
+and sums the windings. Its plane limit on neutral local Weyl
+functions is the restriction of each law in \eqref{eq:main}.
+Its centered lift is the common real law. This recovers
+\cite[Proposition 6.3]{SG} under its finite-volume hypotheses.
+Proposition~\ref{pr:compact} gives a comparison of the normalized
+observables throughout the range of Theorem~\ref{th:main}.
+Neutrality makes the choice of a local lift immaterial.
+A general real \(e^{i\varphi(f)}\) changes by
+\(e^{iP\int f}\) under a change of lift by \(P\). The zero-winding
+massive torus in \eqref{eq:main} specifies an actual real height
+already at finite volume.
+
+\section{Comparison with a common cosine insertion}
+
+For a sign-symmetric scalar law \(U\) of finite second moment, let
+\(X\) have law \(U\) and let \(Y\) be an independent standard normal.
+Given \(s,t\in\R\) and \(\lambda\ge0\), use the probability law
+\begin{equation}
+  \frac{e^{\lambda\cos(sX+tY)}}{\E e^{\lambda\cos(sX+tY)}}\,
+     (U\otimes\mathcal N(0,1))(\dd X,\dd Y).
+ \label{eq:probe}
+\end{equation}
+It is invariant under \((X,Y)\mapsto(-X,-Y)\).
+
+\begin{lemma}\label{lem:rigidity}
+Suppose \(U_-,U_+\) have the same second moment \(v\). Suppose
+that for every \(s,t,\lambda\) as in \eqref{eq:probe} and every
+\(u,w\in\R\), the expectation of \(\cos(uX+wY)\) under the tilted
+\(U_+\) law is at least its expectation under the tilted \(U_-\)
+law. Then \(U_+=U_-\).
+\end{lemma}
+\begin{proof}
+Put \(H(s)=\E_+\cos(sX)-\E_-\cos(sX)\). Taking \(\lambda=0\)
+gives \(H\ge0\), and \(H(0)=0\). The finite second moments give
+\(H\in C^2\). Apply the assumed inequality to
+\(\cos(r(uX+wY))\) at \(r=0\). For every \(\lambda\ge0\), the
+matrix of second moments under the tilted minus law dominates that
+under the tilted plus law in quadratic form. At \(\lambda=0\)
+both matrices are \(\Sigma=\operatorname{diag}(v,1)\). Their
+difference therefore has positive semidefinite right derivative.
+
+Writing \(D(s,t)=e^{-t^2/2}H(s)\), that derivative is
+\(\nabla^2D(s,t)+\Sigma D(s,t)\). Indeed the derivative of a
+normalized expectation is its covariance with \(\cos(sX+tY)\),
+and the Hessian of a characteristic function inserts minus the
+matrix of second moments. Differentiation uses only the bounded
+tilt and the second moments. Cancelling \(e^{-t^2/2}\) gives
+\[
+ \begin{pmatrix}
+  H''(s)+vH(s)&-tH'(s)\\
+  -tH'(s)&t^2 H(s)
+ \end{pmatrix}\succeq0 .
+\]
+At \(t=1\) the determinant gives
+\((\log H)''\ge-v\) on each component of \(\{H>0\}\).
+Thus \(\log H(s)+vs^2/2\) is convex there. If \(H\) were positive
+somewhere on the positive half-line, the corresponding component
+would have a finite left endpoint at which \(H=0\). The tangent
+line at an interior point gives a finite lower bound on approaching
+that endpoint, whereas \(\log H\to-\infty\). Evenness rules out
+positivity on the negative half-line as well. The symmetric laws
+have the same characteristic function.
+\end{proof}
+
+We recall the finite-cutoff comparison in the form needed here.
+For a centered Gaussian vector with nonnegative cosine activities,
+the expectation of the cosine of any real linear form increases
+when the covariance decreases in quadratic form or when any of
+the activities increases \cite[(3.24)--(3.27)]{BW}. To include
+the additional activity in \eqref{eq:probe}, append \(Y\)
+to the Gaussian vector and include \(sX+tY\) among its linear
+images. Both operations preserve covariance order. Degenerate
+Gaussian images follow by continuity. At fixed heat cutoff one
+can discretize the integral in \eqref{eq:plane} and take Riemann
+limits. The Gaussian cutoff covariance decreases as \(m\) increases.
+The same comparison, expanded at zero source, bounds the second
+moment by its free Gaussian value.
+
+\begin{lemma}[A fixed massive support in an expanding torus]
+\label{lem:buffer}
+Fix \(m>0\) and a bounded square \(K\) containing the interaction
+support and the supports of the observations. With the interaction
+restricted to this support on both sides, the massive real periodic
+lattice and plane lattice laws restricted to \(K\) have total
+variation distance tending to zero as the torus side tends to
+infinity, uniformly in sufficiently fine mesh.
+\end{lemma}
+\begin{proof}
+Use the same zero-boundary massive lattice Gaussian \(X_D\) in
+a concentric square \(D\) of side \(2R\) containing \(K\), on
+tori of side \(L\ge4R\). In either free reference the field on
+\(D\) is \(X_D+h\), where \(h\) is an independent massive harmonic
+field. Choose a smooth compact cutoff \(\eta=1\) on \(K\),
+independent of \(R\), and put \(v=\eta h\). With
+\(\|v\|_A^2=(v,(-\Delta_a+m^2)v)_a\) one has
+\begin{equation}
+ \sup_{L\ge4R,\,a\ {\rm fine}}\E\|v\|_A^2
+       \le C_{K,m}R^{-2}.
+ \label{eq:buffer}
+\end{equation}
+Indeed the variance of a linear evaluation of \(h\) is the squared
+supremum of that evaluation on massive harmonic Cameron--Martin
+functions of energy at most one. For each such \(u\), both \(u^2\)
+and the square of a physical first difference are subharmonic
+inside \(D\), with one mesh step allowed for the difference.
+The lattice interior \(L^2\) mean-value estimate on a box of radius
+comparable to \(R\) bounds their values on the fixed support of
+\(\eta\) by \(C/(m^2R^2)\) and \(C/R^2\), respectively.
+Here the area integrals of \(u^2\) and \(|\nabla_a u|^2\) are
+bounded by the energy with factors \(m^{-2}\) and one.
+The discrete product rule gives \eqref{eq:buffer}. The same
+argument works in the infinite plane \cite[Lemma 6.1]{SG}.
+
+Write \(Z(h)=\E\exp V(X_D+h)\), where \(V\) is the common
+interaction on \(K\). Its nonnegative charge expansion gives
+\(Z(h)\le Z(0)\). Translating by \(v\) and using symmetry and
+Jensen gives \(Z(h)\ge Z(0)e^{-\|v\|_A^2/2}\). Consequently the
+tilted marginal of \(h\) has density at most
+\((\E e^{-\|v\|_A^2/2})^{-1}=1+o(1)\) with respect to its free
+law. Conditional on \(h\), the restriction to \(K\) is also the
+restriction of the zero-exterior tilted \(X_D\) reweighted by
+\(\exp (v,X_D)_A\) and normalized. Under that zero-exterior tilt,
+\(\E_0 e^{r(v,X_D)_A}\le e^{r^2\|v\|_A^2/2}\) by Gaussian
+translation and \(Z(rv)\le Z(0)\), while \(\E_0 e^{(v,X_D)_A}\ge1\).
+Cauchy--Schwarz bounds the conditional total variation distance
+from the zero-exterior law on \(K\) by
+\(\min(1,\tfrac12\sqrt{e^{2\|v\|_A^2}-1})\).
+It tends to zero in tilted mean by \eqref{eq:buffer}. Both
+ambient laws are thus close to the same restricted law.
+\end{proof}
+
+\section{Proof of the equivalence}
+
+Fix a compact smooth neutral \(f\) and put \(X=\varphi(f)\).
+All comparisons in the next paragraph concern the normalized
+expectation of \(\cos(uX+wY)\) with the same insertion
+\eqref{eq:probe}. Write \(B\) for this number under the BW
+neutral law, \(T_m\) for the homogeneous massive periodic
+thermodynamic law at mass \(m\), and \(B_{m,\Lambda}\) for
+the plane law after removal of \(\varepsilon\). Bounded continuous
+reweighting commutes with each existing joint limit since the
+denominator is at least \(e^{-\lambda}\). In particular all these
+numbers are calculated by adjoining the independent \(Y\) to
+the corresponding unperturbed limit and then reweighting.
+
+For any \(m>0\), monotonicity in mass at fixed support and
+monotonicity in the support give the first inequality in
+\begin{equation}
+ B\ \le\ \sup_{\Lambda}B_{m,\Lambda}\ \le\ T_m .
+ \label{eq:sandwich}
+\end{equation}
+For the second, put the interaction on the same fixed \(\Lambda\)
+in a large torus at mass \(m\). Turning on the interaction in the
+rest of the torus increases the probed expectation. Use
+Lemma~\ref{lem:buffer} on the restricted side and the matched
+fixed-support ultraviolet comparison on the plane. The total
+variation error also tends to zero after adjoining \(Y\) and
+applying the bounded tilt. Take \(a\downarrow0\) first,
+\(L\to\infty\) second, and only then exhaust \(\Lambda\).
+This proves \eqref{eq:sandwich} without exchanging a mesh limit
+with a thermodynamic limit.
+
+As \(m\downarrow0\), \(T_m\) tends to the probed expectation
+under \(\mu_T\). Hence the hypotheses of Lemma~\ref{lem:rigidity}
+hold for the marginals of \(\varphi(f)\) under \(\mu_{\BW}\) and
+\(\mu_T\), by their common variance \eqref{eq:input}.
+They have the same law. Apply this to each real linear combination
+of a finite list of neutral tests. Taking \(\lambda=0,w=0,u=1\)
+in \eqref{eq:sandwich} now shows that the free-boundary plane
+prescription with mass removed last has the same characteristic
+functional on those tests.
+
+It remains to take these limits on a real height of nonzero
+integral. At fixed \(m>0\), monotonicity in \(\Lambda\) gives an
+infinite-volume characteristic functional on all compact smooth
+tests, after the fixed-support ultraviolet limit. At both stages
+Gaussian domination gives
+\begin{equation}
+ \E |\varphi(g)|^2\le (g,(-\Delta+m^2)^{-1}g)\le m^{-2}\|g\|_2^2.
+ \label{eq:fixedm}
+\end{equation}
+This gives equicontinuity, allows direct testing on Schwartz
+functions by compact approximation, and gives weak convergence
+on \(\mathcal S'\) by the continuity theorem for characteristic
+functionals on a nuclear space. Call the resulting law \(\nu_m\).
+For compact smooth neutral \(g\), the first inequality of
+\eqref{eq:sandwich} at \(\lambda=0\), applied to every real
+multiple of \(g\), gives by expansion at zero
+\[
+ \E_{\nu_m}|\varphi(g)|^2\le\E_{\BW}|\varphi(g)|^2
+       \le K\|g\|_2^2 .
+\]
+To approximate a compact smooth \(f\) in \(L^2(\R^2)\) by such
+\(g\), subtract \((\int f)\rho_R\), where \(\rho\) is a compact smooth
+probability density and \(\rho_R(x)=R^{-2}\rho(x/R)\).
+Since \(\|\rho_R\|_2=R^{-1}\|\rho\|_2\), \eqref{eq:fixedm}
+identifies that approximation with the actual \(\varphi(f)\)
+at each fixed \(m\). We obtain
+\begin{equation}
+ \sup_{m>0}\E_{\nu_m}|\varphi(f)|^2\le K\|f\|_2^2
+       \qquad(f\in\mathcal S).
+ \label{eq:allm}
+\end{equation}
+In particular the error in replacing \(e^{i\varphi(f)}\)
+by \(e^{i\varphi(f-(\int f)\rho_R)}\) in expectation is at most
+\(\sqrt K\,|\int f|\,\|\rho\|_2/R\), uniformly in \(m\), and
+the same bound holds in the BW lift and in \(\mu_T\).
+For compact \(f\) let \(m\downarrow0\) and then \(R\to\infty\).
+Compact approximation in \eqref{eq:allm} gives pointwise convergence
+on all real Schwartz tests. The same nuclear-space continuity
+theorem gives weak convergence of laws. This proves
+Theorem~\ref{th:main}.
+
+\section{The massless periodic trace with winding}
+
+Fix a compact smooth neutral \(f\). In the trace on a square torus
+write \(F=\varphi(f)\), using a lift on a square containing its
+support. With the origin there, the free field is the sum of an
+independent Haar height, a mean-zero torus Gaussian and
+\(v_k(x)=Pk\cdot x/L\), where \(k\in\mathbb Z^2\) has weights
+proportional to \(e^{-P^2|k|^2/2}\). Write \(c_{a,L}(f)\) for
+the normalized full-torus expectation of \(\cos F\) with the
+activity \eqref{eq:tuning}. The following version also identifies
+the limit if one only has subsequential ultraviolet constructions
+of individual compact tori.
+
+\begin{proposition}\label{pr:compact}
+For \(0<\beta<8\pi\) and \(z>0\), under the same manuscript
+inputs, one has
+\[
+ \limsup_{L\to\infty}\limsup_{a\downarrow0}
+       |c_{a,L}(f)-\chi_{\BW}(f)|=0 .
+\]
+In particular any fixed-torus continuum construction followed by
+the thermodynamic limit, including the dyadic prescription of
+Part III, gives the joint neutral law in \eqref{eq:main}.
+\end{proposition}
+\begin{proof}
+First, adding positive cosine activity increases the expectation
+of \(\cos F\) for the winding-summed reference. To see the point
+about windings, initially replace the Haar constant by an independent
+real Gaussian of large variance. In the two-copy formula for the
+covariance of \(\cos F,\cos G\), take the half-sum and half-difference
+of all coordinates. For the windings these range over two copies
+of the same coset of \(\mathbb Z^2\) in
+\(\tfrac12\mathbb Z^2\). Conditional on this coset, the two halves
+are independent with identical centered Gaussian weights restricted
+to the coset. The continuous Gaussian halves are also independent
+and identically distributed. In the covariance formula the two
+cosine differences give \(2(\sin F\sin G)(S)(\sin F\sin G)(D)\),
+where \(S,D\) are the two halves. The doubled interaction has terms
+\(2\lambda_j\cos\ell_j(S)\cos\ell_j(D)\) with \(\lambda_j\ge0\).
+Expanding its exponential gives a sum of squares with nonnegative
+coefficients in every coset.
+This proves nonnegative covariance. Release the Gaussian constant
+modulo \(P\) and integrate the activity derivative.
+
+For the upper bound, condition on \(k\). The winding adds deterministic
+phases to the vertices and the observation. For a Gaussian with
+positive cosine activities, the cosine expectation with arbitrary
+offsets is bounded above by its zero-offset value
+\cite[Lemma 2.1, proof]{SGU}. Indeed, cross-multiply the two
+normalizers, pair an offset copy with a zero-offset copy, and use
+the same half-sum and half-difference expansion. Reflecting the
+difference variable turns the difference of the two test cosines
+into twice a product of identical sine factors, giving squares
+after integration. The Haar constant again follows by release.
+Thus \(c_{a,L}(f)\) is bounded above by its zero-winding Haar
+counterpart. At fixed \(a,L\) this last expectation is the
+\(m'\downarrow0\) limit of the real Gaussian torus with the same
+activity, since the nonconstant modes converge and the independent
+wrapped constant tends to Haar. Increasing \(m'\) to any \(m>0\)
+increases the expectation. Taking successively the mesh and volume
+upper limits, and finally \(m\downarrow0\), bounds the result by
+\(\E_T\cos\varphi(f)=\chi_{\BW}(f)\).
+
+For the lower bound first restrict the activity to a fixed square
+\(Q\) containing the test. The first comparison bounds
+\(c_{a,L}(f)\) below by this restricted winding-summed expectation.
+At fixed \(Q\), inserting the windings changes its zero-winding
+value by \(o_{L\to\infty}(1)\) uniformly in the mesh. In fact,
+replace \(v_k\) on \(Q\) by a smooth cutoff equal to it there and
+supported on a fixed larger square. Its lattice Dirichlet energy
+is \(O_Q(|k|^2/L^2)\). The translation estimate in the proof of
+Lemma~\ref{lem:buffer}, now in gradient energy with the constant
+absorbed by Haar measure, gives \(o(1)\) for each fixed \(k\).
+The interacting probability of \(k\) is at most \(e^{-P^2|k|^2/2}\)
+because the offset normalizer is at most its zero-offset value by the
+positive charge expansion, and the zero sector alone bounds the
+total normalizer below. This gives summable tails. Fixed-support
+massless cutoff comparison now identifies the mesh and volume
+limits with the BW massless law at support \(Q\)
+\cite[Proposition 9.2]{SG}, \cite[Proposition 4.1]{SGU}.
+Exhaust \(Q\) to obtain the desired lower bound. Height reflection
+kills the sine part, and taking real linear combinations of
+neutral tests proves the joint statement.
+\end{proof}
+
+\section{The sign and the center of the mass}
+
+For \(z<0\), put \(c=P/2\) modulo \(P\). If the Gaussian in
+\eqref{eq:plane} and in the massive torus is centered at \(c\),
+then \(\psi=\varphi-c\) has \emph{exactly} the positive-activity
+zero-centered law at every cutoff. Thus \eqref{eq:main} holds for
+\(\psi\) at activity \(|z|\), and the direct law of \(\varphi\)
+is its translate by \(c\). On neutral tests the BW prescription
+is invariant under \(z\mapsto-z\) even if the original regulator
+was centered at zero \cite[Theorem 1.6]{BW},
+\cite[Proposition 4.2]{SGU}. Its centered real lift is the same
+for both signs. The half-period shift also gives exact sign
+independence on neutral tests of the finite compact trace, whose
+constant is Haar. For the zero-centered real regulator the literal
+sign-independent assertion already fails below \(4\pi\).
+
+\begin{proposition}[Obstruction for a mass centered at zero]
+\label{pr:negative}
+For \(0<\beta<4\pi\) and \(z<0\), the volume-first limit of the
+literal zero-centered law \eqref{eq:plane} cannot be the centered
+BW real lift. This conclusion requires no existence or phase
+decomposition assumption for the negative-activity limit.
+\end{proposition}
+\begin{proof}
+Put \(u=|z|>0\). Suppose both signs had the same real limit
+\(\mu=\mu_{\BW}\). For each sign take a diagonal sequence of the
+ultraviolet-removed finite-support laws, with \(m_j\downarrow0\)
+and \(\Lambda_j\) containing successively larger squares, converging
+to \(\mu\). This is necessary for the asserted iterated limit.
+We pass the local Gaussian integration by parts identity to these
+two sequences.
+
+Here are the details ensuring that the sine insertion in this
+identity is the same observable of the limiting field for either
+sign. Fix a square \(D\) eventually inside every \(\Lambda_j\),
+write \(A_m=-\Delta+m^2\), and let \(g\in C_c^\infty(D;\R)\).
+With a smooth compact probability mollifier \(k_\delta\), set
+\[
+ S_\delta(\varphi;g)=c_\delta\int g(x)
+       \sin\big(b(k_\delta*\varphi)(x)\big)\dd x,\qquad
+ c_\delta=e^{\gamma d/2}
+     \exp\big(\tfrac{\beta}{2}\Var_{G_1}((k_\delta*\varphi)(0))\big).
+\]
+Here \(G_1=(-\Delta+1)^{-1}\). The factor \(e^{\gamma d/2}\)
+is \(\lim_{\varepsilon\downarrow0}
+\varepsilon^{-d}e^{-\beta C_\varepsilon^{(1)}(0,0)/2}\),
+which gives the flat vertex normalization in \eqref{eq:plane}.
+At fixed cutoffs \(m,\Lambda\) after ultraviolet removal, denote
+the imaginary part of the corresponding integrated Wick vertex
+by \(S(\varphi;g)\).
+
+Under the free field, conditional on the exterior of \(D\), the
+interior is \(X+H\), with \(X\) a zero-Dirichlet \(A_m\)-Gaussian
+and \(A_mH=0\) in \(D\). Under the interacting law the conditional
+density relative to this Dirichlet Gaussian is proportional to the
+exponential of the real Wick interaction on \(D\) with offset \(H\).
+This disintegration follows first for vertices supported a positive
+distance inside or outside \(D\), by the Gaussian Markov property,
+and then by exhaustion up to its boundary. Below \(d=1\) the
+needed moment estimates hold for either sign of the activity.
+In particular this normalized conditional density has \(L^2\) norm
+bounded by \(C_{D,u,\beta}\), uniformly in \(0<m\le1\) and in
+the harmonic offset.
+
+For clarity, the local estimate giving these assertions is the
+one in the proof of \cite[Proposition 24.1]{SG}. In a square
+whose double is interior, condition on the exterior of disjoint
+disks with radii a fixed fraction of the nearest-neighbor
+distances. The Dirichlet logarithmic variances bound the modulus
+of each \(n\)-vertex Gaussian expectation by
+\(C^n\prod_i r_i^{-d}\) in unit-square coordinates, where \(r_i\)
+is the nearest-neighbor distance capped at one. Deterministic
+offsets contribute phases of modulus one. For \(d<e<1\) the
+square integral of \((1\wedge|x-y|)^{-e}\) in \(y\) is uniformly
+bounded on the unit square. At exponent \(e\), sum over the at
+most \(n^n\) choices of one neighbor per vertex. Integrate leaves,
+then cycles by Cauchy--Schwarz and the row integrals. Interpolation
+to exponent \(d\) bounds the integrated product by \(C^n n^{nd/e}\).
+The even moment bounds for an integrated vertex on a square of
+side \(r\) therefore give \(L^n\) norm at most
+\(C r^{2-d} n^{d/e}\). A Whitney decomposition has \(O_D(r^{-1})\)
+squares per dyadic boundary layer. Summing their norms costs
+\(\sum_r O_D(r^{1-d})<\infty\), and the omitted boundary layers
+tend to zero. Since \(d/e<1\), the interaction has all fixed
+exponential moments, uniformly in the offset. Jensen bounds its
+normalizer below. This proves the claimed density bound. The same
+integrable Gaussian vertex estimates identify the heat and mollifier
+definitions at fixed \(m,\Lambda\) by their mixed second moments.
+
+Along either sequence, the marginal laws of \(X=\varphi-H\)
+under this conditional tilt are tight in \(\mathcal D'(D)\).
+Indeed the free Dirichlet fields for \(0\le m\le1\) are tight
+there, and Cauchy--Schwarz with the uniform density bound transfers
+tightness. The hypothesized convergence of \(\varphi\) now makes
+the laws of \(H\) tight in \(\mathcal D'(D)\). Interior elliptic
+estimates for \(A_mH=0\), uniform for \(m\in[0,1]\), make them
+tight in \(C^1\) on every smaller compact set. Equivalently, on
+a distributionally bounded set of solutions an interior negative
+Sobolev bound bootstraps to uniform bounds on every interior
+derivative.
+
+On such a compact set of offsets the Dirichlet Gaussian mixed
+second moment calculation gives
+\(S_\delta(X+H;g)\to S(X+H;g)\) in Gaussian \(L^2\), uniformly
+in the offsets and in \(0\le m\le1\). Indeed, away from \(x=y\)
+the mollified Dirichlet Green functions converge uniformly there,
+and \(k_\delta*H\to H\) uniformly. On the support of \(g\), the
+absolute two-vertex integrands for all mixed mollifications are
+bounded by \(C_g(1+|x-y|^{-2d})\), integrable since \(d<1\).
+The same bound gives bounded Gaussian \(L^2\) norms for arbitrary
+offsets. By the conditional density bound and tightness of \(H\),
+for both sequences we have
+\begin{equation}
+ \lim_{\delta\downarrow0}\limsup_j
+       \E_j|S(\varphi;g)-S_\delta(\varphi;g)|=0 .
+ \label{eq:sinlimit}
+\end{equation}
+For fixed \(\delta\), \(S_\delta\) is bounded and continuous on
+distributions. Thus for every bounded continuous cylinder \(F\),
+the limits of \(\E_j[F S(\varphi;g)]\) are the same for both
+signs, by \eqref{eq:sinlimit}.
+
+At finite \(m,\Lambda\) with \(D\subset\Lambda\), translation
+in the smooth direction \(g\) gives
+\[
+ \E[\varphi(A_mg)F]=\E[D_gF]-2zb\,\E[F S(\varphi;g)] .
+\]
+One can differentiate under the conditional Dirichlet integral
+using the exponential moment bound above. Also
+\(\varphi(A_mg)=X(A_mg)\) conditionally, and its conditional
+second moment is uniformly bounded by Cauchy--Schwarz, since the
+free Gaussian variance is \((g,A_mg)\). The left side therefore
+passes to the common limit since \(m_j^2\varphi(g)\to0\) in probability
+by tightness and \(\varphi(A_{m_j}g)\) is uniformly integrable.
+Take \(F=e^{it\varphi(f)}\), for real compact smooth \(f\).
+Adding the two limiting identities cancels the sine terms and
+gives
+\[
+ \E_\mu[\varphi(-\Delta g)e^{it\varphi(f)}]
+       =it(g,f)\E_\mu e^{it\varphi(f)} .
+\]
+Differentiation at \(t=0\) is justified by \eqref{eq:input} and
+would give \(\E_\mu[\varphi(-\Delta g)\varphi(f)]=(g,f)\).
+For nonzero \(h\in C_c^\infty(\R^2;\R)\) take
+\(g=f=h(\cdot/R)\), choosing \(D\) anew for each \(R\).
+The right side grows as \(R^2\|h\|_2^2\), while the absolute value
+of the left side is at most \(K\|\Delta h\|_2\|h\|_2\) for every
+\(R\). This contradiction proves the proposition.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BW} R. Bauerschmidt and C. Webb,
+\emph{The Coleman correspondence at the free fermion point},
+J. Eur. Math. Soc. \textbf{26} (2024), 3137--3241.
+\href{https://arxiv.org/abs/2010.07096}{arXiv:2010.07096}.
+\bibitem{BMW} R. Bauerschmidt, S. Mason and C. Webb,
+\emph{Twisted Dirac operators and fractional correlations of the
+massless sine-Gordon model at the free fermion point}.
+\href{https://arxiv.org/abs/2508.14806}{arXiv:2508.14806}.
+\bibitem{SG} \emph{Mass gaps for the continuum sine-Gordon model},
+local manuscript \texttt{sgmasscomp.tex}.
+\bibitem{SGU} \emph{The mass gap of the subcritical continuum
+sine-Gordon field}, local manuscript \texttt{sgmasscomp-updated.tex}.
+\end{thebibliography}
+\end{document}
