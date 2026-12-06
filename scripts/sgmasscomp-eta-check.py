@@ -30,8 +30,35 @@ def log_gamma_bounds(x):
     return result
 
 
+def verify_aspect_two_interval():
+    """Check the shorter rectangle at BW activity 9/32 by interval arithmetic."""
+    activity = iv.mpf(9) / 32
+    split_time = iv.mpf(2)**-17
+    dimension = iv.mpf(17) / 16
+    mass_length = 2 * activity * 4 * iv.pi * iv.exp(-iv.euler / 2)
+    assert mass_length > iv.mpf("5.29")
+    assert 256 * activity * split_time**(1 - dimension / 2) < iv.exp(-iv.mpf("0.5")) / 2
+    assert 2 * iv.exp(iv.mpf("0.5")) * activity * split_time**(-dimension / 2) < 486
+    assert 128 * activity**2 * split_time**(1 - dimension) < iv.mpf("21.2")
+
+    def log_trace_bound(x):
+        shortest = 4 * x / iv.pi * iv.exp(-x) * (iv.sqrt(iv.pi / (2 * x)) + 1 / x)
+        others = x * iv.exp(-2 * x) / iv.pi * (24 + 64 / (1 - iv.exp(-x)))
+        spin_bound = shortest + others
+        return -iv.ln(1 - spin_bound - iv.exp(spin_bound) * spin_bound**2)
+
+    endpoint = 4 * log_trace_bound(iv.mpf("5.29")) + log_trace_bound(iv.mpf("10.58"))
+    assert endpoint < iv.mpf("0.121")
+    derivative = 64 * (26 * 486 + 106 * iv.mpf("21.2")) + 3500
+    assert derivative < 957000
+    upper = iv.mpf("0.121") + 957000 * iv.mpf("4.8e-6") / (4 * iv.pi)
+    assert upper < iv.ln(1 + iv.sqrt(iv.mpf(2) / 5))
+    print("Aspect-ratio-two defect upper bound on the enlarged interval:", upper)
+
+
 def verify_bounds():
     iv.dps = 35
+    verify_aspect_two_interval()
     pi = iv.pi
     length = 40 / (4 * pi * iv.exp(-iv.euler / 2))
     t = iv.mpf(2)**-21

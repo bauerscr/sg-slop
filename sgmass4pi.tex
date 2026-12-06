@@ -1,0 +1,2066 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\title{A mass gap for the two-dimensional sine--Gordon field below \(4\pi\)}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For squared charge $0<\beta<4\pi$ and nonzero activity we construct
+the plane limit of the periodic two-dimensional sine--Gordon field
+modulo additive constants. Its Osterwalder--Schrader Hamiltonian has
+a simple vacuum and a finite positive mass gap. The limiting field has
+a centered stationary real representative with the same Hamiltonian.
+
+The proof reduces the gap to a comparison of the partition functions
+on squares of sides $R$ and $2R$ at one physical length $R$. To make
+this comparison we glue two independent fields along one side. The
+error is bounded by the probability that a connected region of one
+sign of their difference winds around the torus. We prove that this
+probability vanishes using estimates for the average height in a square
+and for crossings of rectangles by paths of one sign in the Dirichlet
+Gaussian free field.
+\end{abstract}
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+
+\section{The field modulo constants and its mass}
+We use the normalization in which the Gaussian kinetic energy of a
+height field $\phi$ is $\tfrac12\int|\nabla\phi|^2$. The squared
+charge $\beta$, the angular field $\theta$, the height period $P$,
+and the scaling dimension $d$ of each signed exponential are related by
+\begin{equation}
+  0<\beta<4\pi,\qquad
+  \theta=\sqrt\beta\,\phi,\qquad P=\frac{2\pi}{\sqrt\beta},
+  \qquad d=\frac{\beta}{4\pi}.
+\end{equation}
+Write $T(L,S)=\R^2/(L\Z\times S\Z)$, with the first coordinate
+designated as time. At mesh $a$ take $n=L/a$, $w=S/a$ integral.
+Let $T_a$ denote the vertices and $E_a$ the nearest-neighbour bonds,
+oriented in the two positive coordinate directions. A periodic
+height modulo addition of any real constant has a unique representative
+$h$ with $\sum_x h_x=0$. On this hyperplane let $\gamma_{a,T}$ be
+the Gaussian probability with density proportional to
+$\exp[-\tfrac12\sum_{xy\in E_a}(h_y-h_x)^2]$ in Lebesgue measure.
+
+The bare coupling constant per signed vertex is $v_a=z_{\rm lat}a^{2-d}$.
+For a real representative $\phi$, the circle-average normalization
+for the continuum activity $z$ uses the distributional limits of
+$\epsilon^{-d}e^{\pm i\sqrt\beta\,\phi_\epsilon(x)}$, with $\phi_\epsilon(x)$
+the average on the circle of radius $\epsilon$ about $x$. In this
+normalization $z_{\rm lat}=e^{d c_{\rm lat}}z$, where $c_{\rm lat}$
+is the potential-kernel constant defined in~\eqref{eq:lattice-potential}.
+
+Integrating the common phase over one period gives the weight $B_{a,T}$
+and the sine--Gordon probability law $\nu_{a,T}$ modulo additive constants,
+\begin{align}
+ B_{a,T}(h)&=\frac1P\int_0^P
+   \exp\!\left(2v_a\sum_{x\in T_a}\cos(\sqrt\beta(h_x+u))\right)\dd u,
+                                            \label{eq:phase-average}\\
+ \nu_{a,T}(\dd h)&=\frac{B_{a,T}(h)}{\E_{\gamma_{a,T}} B_{a,T}}\,
+                         \gamma_{a,T}(\dd h). \label{eq:quotient-law}
+\end{align}
+The change of variable $u\mapsto u+c$ gives $B_{a,T}(h+c)=B_{a,T}(h)$.
+The shift $u\mapsto u+P/2$ shows that $\nu_{a,T}$ is the same at $z$ and $-z$.
+
+Call a real $f\in C_c^\infty(\R^2)$ \emph{neutral} if $\int f=0$.
+For a representative $\phi$ on a patch containing its support set
+\begin{equation}\label{eq:local-Weyl}
+ \phi_a(f)=\sum_x\phi_x\int_{C_x} f(y)\dd y,\qquad
+ W_a(f)=e^{i\phi_a(f)},\qquad C_x=x+[-a/2,a/2)^2 .
+\end{equation}
+For neutral $f$, $\phi_a(f)$ is independent of the representative.
+Local convergence modulo constants means joint convergence in law of
+these real smears for each finite list of neutral tests. Two plane
+distributions with the same neutral smears differ by a constant.
+We denote the tempered distributions modulo constant distributions by
+$\mathcal S'(\R^2)/\R\mathbf1$.
+Let $H$ denote the Osterwalder--Schrader (OS) Hamiltonian and $\Omega$
+its unit vacuum vector.
+
+\begin{theorem}\label{sine-stable-gap}
+Fix $0<\beta<4\pi$ and $z\ne0$. As $a\downarrow0$ at fixed $R$
+and then $R\to\infty$, the probability laws $\nu_{a,T(R,R)}$ of
+\eqref{eq:quotient-law} converge locally to a Euclidean-invariant,
+reflection-positive law $\nu$ on $\mathcal S'(\R^2)/\R\mathbf1$. Its OS Hamiltonian has
+$\ker H=\mathbb C\Omega$, and
+\begin{equation}\label{sine-stable-gap-scale}
+  0<m(\beta,z):=\inf\operatorname{spec}(H|_{\Omega^\perp})
+     =|z|^{1/(2-\beta/(4\pi))}\,m(\beta,1)<\infty .
+\end{equation}
+The neutral smears extend uniquely to a continuous linear map
+$L^2(\R^2)\to L^2(\nu)$. The resulting centered stationary real
+field $\Phi\in\mathcal S'(\R^2)$ has the same OS space and Hamiltonian.
+\end{theorem}
+
+Here positive-time observables of the field modulo constants are
+measurable with respect to the neutral smears supported in $t>0$.
+For time reflection $\vartheta(t,y)=(-t,y)$, reflection positivity
+means $(F,F)_{\rm OS}\ge0$ for every bounded positive-time $F$, where
+$(F,G)_{\rm OS}=\E[\overline{F(\vartheta\phi)}G(\phi)]$. The OS space
+is their completion in this inner product after quotienting by the
+vectors of zero norm. Time translation by $t\ge0$ acts as $e^{-tH}$,
+and $\Omega$ is represented by the constant observable $1$. Throughout,
+$\E$ denotes expectation in the law under discussion and
+$\|X\|_p=(\E|X|^p)^{1/p}$ for $1\le p<\infty$.
+
+Section~\ref{sec:torus-law} introduces the compact torus law used
+in the proof. Section~\ref{sec:fixed-vol} constructs its continuum limit.
+Section~\ref{sec:reduction} reduces the mass gap to a strict inequality
+for $4\log Z_a(T(R,R))-\log Z_a(T(2R,2R))$ at one fixed $R$.
+Sections~\ref{sec:sine-faces} and~\ref{sec:sg-coarse-pins} control the
+angular means on free squares and then on the torus.
+Section~\ref{sec:sine-winding} uses these estimates to show that the
+sign clusters of the difference of two independent fields have
+vanishing probability of winding. Their gluing in
+Section~\ref{sec:sine-sewing} gives the required partition-function
+inequality. This proof follows the free-square and replica arguments
+of \cite{SGsub,SGfinite}. The free-square estimate is related to the
+pinning tests in \cite[Section~8]{Bhatt}. The restriction $\beta<4\pi$
+ensures local integrability of the opposite-charge kernel $|x-y|^{-2d}$.
+At $\beta=4\pi$ Bauerschmidt and Webb proved exponential decay by the
+free-fermion correspondence \cite{BW}.
+
+\section{The compact torus law and its winding sectors}\label{sec:torus-law}
+
+A compact configuration on $T(L,S)$ has a winding $k=(k_0,k_1)\in\Z^2$
+and a real lift $\phi$ on $a\Z^2$ satisfying
+\begin{equation}
+ \phi(x+(L,0))=\phi(x)+Pk_0,\qquad
+ \phi(x+(0,S))=\phi(x)+Pk_1 .
+\end{equation}
+Two lifts give the same configuration if they differ by a common
+multiple of $P$. Fix a vertex $o$. Let $\mathcal F_k$ consist of the lifts
+with $\phi_o\in[0,P)$ and all other heights in a fundamental rectangle
+unrestricted. For a bond $e=(x,y)$ take $\nabla_e\phi=\phi(y)-\phi(x)$
+on the cover, also across the seams. On the unrestricted heights in
+the rectangle put
+\begin{equation}\label{eq:sector-weight}
+ \dd\lambda_{a,T}^k(\phi)=
+ \exp\!\left[-\frac12\sum_{e\in E_a}(\nabla_e\phi)^2
+             +2v_a\sum_{x\in T_a}\cos\theta_x\right]
+                 \prod_{x\in T_a}\frac{\dd\phi_x}{\sqrt{2\pi}} .
+\end{equation}
+The partition function $Z_a(T)$ and the compact torus law $\mu_{a,T}$
+are given by
+\begin{align}
+ Z_a(T)&=\sum_{k\in\Z^2}\int_{\mathcal F_k}\dd\lambda_{a,T}^k(\phi),
+                                                    \label{eq:lattice}\\
+ \mu_{a,T}(F)&=\frac1{Z_a(T)}
+     \sum_{k\in\Z^2}\int_{\mathcal F_k} F(k,\phi)\dd\lambda_{a,T}^k(\phi)
+                                         \label{eq:compact-torus-law}
+\end{align}
+for bounded measurable $F$ on compact configurations.
+Write $Z_a^{00}(T)$ for the $k=(0,0)$ term in \eqref{eq:lattice}
+and $\pi_{00}(T)=Z_a^{00}(T)/Z_a(T)$ for its probability.
+
+In the sector $k=(0,0)$ write $\phi=h+u$, where $\sum_x h_x=0$.
+For fixed $h$ the condition $\phi_o\in[0,P)$ runs $u$ through one
+period. The gradient energy depends only on $h$, and the Jacobian of
+this linear change of coordinates is constant. Thus, for every bounded
+$F$ invariant under addition of a real constant,
+\begin{equation}\label{eq:zero-sector-projection}
+ \mu_{a,T}\big(F(\phi)\mid k=(0,0)\big)
+       =\int F(h)\,\nu_{a,T}(\dd h).
+\end{equation}
+Adding $P/2$ interchanges the compact laws at activities $z$ and $-z$.
+In the proof we take $z>0$.
+
+In a contractible patch choose one lift for all sites meeting the
+support of a real test $f$. A change of lift by $jP$ multiplies the
+Weyl function in \eqref{eq:local-Weyl} by $e^{ijP\int f}$. Hence
+$W_a(f)$ is a compact observable if and only if $\int f\in\sqrt\beta\,\Z$.
+Local convergence of compact laws means joint convergence for these
+Weyl functions and the real neutral smears. In the plane the compact
+Weyl functions are $e^{i\Phi(f)}$ at positive activity and
+$e^{i(\Phi(f)+(P/2)\int f)}$ at negative activity, as proved in
+Section~\ref{sec:sine-sewing}.
+
+In a single lift the \emph{angular mean} on a nonempty finite set $A$
+and the \emph{face mean} on a side $e$ of a lattice square $Q$ are
+\begin{equation}\label{eq:angular-means}
+ \bar h_A=\frac1{\# A}\sum_{x\in A}h_x,\qquad
+ H_A=\bar\theta_A,\qquad F_{Q,e}=\bar\theta_e .
+\end{equation}
+The face is the outermost row of sites on the specified side. A bar
+without subscript denotes the mean on the whole domain. In lattice
+area integrals each vertex has weight $a^2$. A change of lift adds
+$2\pi j$ to both angular means, so $\cos H_Q$ and $F_{Q,e}-H_Q$
+are well defined. For a periodic lift $h$ in the sector $k=(0,0)$,
+its \emph{principal lift} is the unique translate with mean in
+$[-P/2,P/2)$,
+\begin{equation}\label{eq:principal-lift}
+ \phi^{\rm pr}_x=h_x-P\left\lfloor\frac{\bar h}{P}+\frac12\right\rfloor .
+\end{equation}
+A \emph{free square} uses the bonds with both endpoints in the
+square and integrates one common height modulo $P$. A Dirichlet
+square has prescribed boundary heights.
+
+\section{The fixed-volume continuum measure}\label{sec:fixed-vol}
+
+Let $T=T(L,S)$ have area $A=LS$. We use the nearest-neighbour
+Laplacian $\Delta_a f(x)=a^{-2}\sum_{y\sim x}(f(y)-f(x))$ and
+lattice area measure $a^2\sum_x$. Write $G_{a,T}$ and $G_T$ for
+the kernels of $(-\Delta_a)^{-1}$ and $(-\Delta)^{-1}$ on functions
+of integral zero, extended by zero on the constants. Let $Y_a$ and
+$Y$ be the corresponding mean-zero Gaussian fields. In winding
+sector $k=(k_0,k_1)$ the free height and the energy of its affine
+part are
+\begin{equation}
+ h_0+Y_a(x)+\omega_k(x),\qquad
+ \omega_k(x)=P(k_0x_1/L+k_1x_2/S),\qquad
+ E_T(k)=\frac{P^2}{2}\left(\frac{Sk_0^2}{L}+\frac{Lk_1^2}{S}\right).
+\end{equation}
+Here $h_0$ is uniform on $[0,P)$ and independent of $Y_a$. The cross term
+vanishes because periodic differences sum to zero. For general period
+vectors $v_0,v_1$, use $\omega_k(x)=b_k\cdot x$ with $b_k\cdot v_j=Pk_j$
+and $E_T(k)=A|b_k|^2/2$.
+
+\subsection{The conditional interaction on a small square}
+
+Fr\"ohlich's stability estimate for the continuum Yukawa gas holds for
+$d<1$ \cite[Corollary~3.5]{Frohlich}. Conditioning our lattice field
+on its exterior requires an estimate uniform in the boundary heights.
+
+\begin{lemma}[A local exponential moment]\label{sine-wind-dlr}
+Let $B$ be the interior vertices of a lattice square of side $\ell$.
+Let $Y$ be the Gaussian free field in $B$ with zero values on its
+vertex boundary and density proportional to
+$\exp[-\frac12\sum_{xy}(Y_x-Y_y)^2]$. The sum includes the edges
+from $B$ to its boundary. For deterministic $h$, set
+\begin{equation}
+ V_h=2z_{\rm lat} a^{2-d}\sum_{x\in B}
+                    \cos\{\sqrt\beta(Y_x+h_x)\}.
+\end{equation}
+Write $\E_G$ for expectation under this Gaussian law. If $a/\ell$
+is sufficiently small and $|z_{\rm lat}|\ell^{2-d}\le c_d$, then
+$\E_G e^{V_h},\E_G e^{-V_h}\le2$.
+The same bounds hold for rectangles of bounded aspect ratio, with
+$\ell$ their larger side and $c_d$ depending also on the aspect bound.
+For an event $E$ the probability after weighting by $e^{V_h}$ is at
+least $\mathbb P_G(E)^2/4$. For a pair of independent fields with
+these weights, it is at least $\mathbb P_G(E)^2/16$. The comparisons
+also hold for events involving independent auxiliary random variables.
+\end{lemma}
+
+\begin{proof}
+Rescale the longer side to one, with mesh $\epsilon=a/\ell$ and area measure
+$\mu_\epsilon=\epsilon^2\sum_x\delta_x$. For $n\ge1$ labelled
+insertions $x_i$, set
+$\rho_i=\epsilon\vee(1\wedge\operatorname{dist}(x_i,\partial B)
+\wedge\frac14\min_{j\ne i}|x_i-x_j|)$, with $\min\varnothing=\infty$.
+Write $A_{\rm lat}$ for one quarter of the potential kernel of simple
+random walk $(S_n)$ on $\Z^2$. If $\tau_m$ is its first exit from the
+square of lattice radius $m$ about $0$, the Dirichlet variance at $0$
+is $\E_0 A_{\rm lat}(S_{\tau_m})$ by~\cite[Proposition~4.6.2]{LL}.
+The potential-kernel asymptotic~\cite[Theorem~4.4.4]{LL} gives
+\begin{equation}\label{eq:lattice-potential}
+ c_{\rm lat}:=\lim_{|j|\to\infty}\bigl(2\pi A_{\rm lat}(j)-\log|j|\bigr)\in\R,
+ \qquad 2\pi\E_0 A_{\rm lat}(S_{\tau_m})=\log m+O(1).
+\end{equation}
+For $\rho_i\ge8\epsilon$ take a mesh square of radius
+$\epsilon\lfloor\rho_i/(4\epsilon)\rfloor$ about $x_i$. These squares
+are disjoint and contain no other insertion. Conditional on their
+exterior, their Dirichlet variances add. By \eqref{eq:lattice-potential},
+for $\sigma_i=\pm1$,
+\begin{equation}\label{sine-wind-ons}
+ \epsilon^{-nd}e^{-\beta\Var(\sum_i\sigma_iY(x_i))/2}
+ \le C_\beta^n\prod_i\rho_i^{-d}.
+\end{equation}
+Write $b(x)=(\epsilon+\operatorname{dist}(x,\partial B))^{-d}$ and
+$k(x,y)=(\epsilon+|x-y|)^{-d}$. A boundary-strip sum and dyadic
+annulus sums give $\|b\|_1+\sup_y(\|k(\cdot,y)\|_1+
+\|k(\cdot,y)\|_2)\le C_d$ for $d<1$. Expand the product using
+$\rho_i^{-d}\le C_d[b(x_i)+\sum_{j\ne i}k(x_i,x_j)]$.
+Each index chooses a neighbor or a boundary factor. Integrate leaves
+and boundary roots by $L^1$. On each remaining cycle integrate two
+incident factors by $L^2$ and the remaining path by $L^1$.
+There are at most $n^n\le e^n n!$ terms. Expanding the cosines and
+using $|e^{i\sqrt\beta\sum_i\sigma_i h_{x_i}}|=1$ gives
+\begin{equation}
+ \int\prod_i\rho_i^{-d}\dd\mu_\epsilon^{\otimes n}\le C_d^n n!,
+ \qquad
+ |\E_G e^{tV_h}-1|\le\sum_{n\ge1}
+       (C_\beta|tz_{\rm lat}|\ell^{2-d})^n .
+\end{equation}
+Choose $c_d$ so that the series is at most one for $t=\pm1$.
+The event bounds follow from
+$\mathbb P_G(E)^2\le\E_G[\mathbf1_E e^{V_h}]\E_G e^{-V_h}$
+and multiplication of the moments for independent fields. The same
+Cauchy--Schwarz inequality holds on adjoining independent variables.
+\end{proof}
+
+\begin{samepage}
+\subsection{The continuum limit on a torus}
+
+\begin{lemma}[Convergence on a fixed torus]\label{lem:fixed-vol}
+Let $0<\beta<4\pi$ and $z\in\R$ be finite. After subtracting a
+constant times the number of sites from $\log Z_a(T)$, the partition
+function has a strictly positive finite continuum limit. The limit
+uses activity $z=e^{-dc_{\rm lat}}z_{\rm lat}$ per signed vertex in
+circle-average normalization. The joint laws of finitely many local
+Weyl functions and real neutral smears converge, also conditional on any
+fixed winding. These conclusions hold
+when the rectangular periods tend to fixed positive lengths, and
+on a fixed sheared flat torus with commensurate lattice periods.
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+Compare each lattice torus with the continuum torus of the same periods.
+Write $G_T(x,0)=-(2\pi)^{-1}\log|x|+H_T(x)$ near the pole.
+Off the pole $G_{a,T}\to G_T$ locally uniformly. The low Fourier modes
+converge. On a dyadic annulus of radius $J$, a smooth cutoff in the
+square root of the lattice eigenvalue is periodic on the frequency cell.
+The $m$th differences of the localized reciprocal symbol are $O_m(J^{-2-m})$,
+so summation by parts gives $O_{T,\delta,m}(J^{-m})$ at distance $\delta>0$.
+On the boundary of a small disk, \eqref{eq:lattice-potential} now gives
+$G_{a,T}(x,0)+A_{\rm lat}(x/a)-(\log(1/a)+c_{\rm lat})/(2\pi)\to H_T(x)$.
+After cancellation of the poles the error has discrete Laplacian
+$O_T(a^2)$. A quadratic barrier gives uniform convergence on the disk. Thus
+\begin{equation}\label{eq:diagonal}
+ \begin{aligned}
+ \lim_{a\downarrow0}\left[G_{a,T}(0,0)-\frac1{2\pi}\log(1/a)\right]
+     &=H_T(0)+\frac{c_{\rm lat}}{2\pi},\\
+ G_{a,T}(x,y)&\le C_T+\frac1{2\pi}\log^+\frac1{|x-y|_T\vee a}.
+ \end{aligned}
+\end{equation}
+Here $|x-y|_T$ is torus distance. These estimates hold in a common
+chart for nearby periods and on a fixed sheared torus.
+
+Fr\"ohlich and Park use a two-point calculation for the Wick vertex on a
+massive periodic rectangle \cite[Theorem~A(1) and Section~2.2]{FP}.
+Couple the real Fourier modes of $Y_a,Y$ with the same integer label
+in the dual period basis by common standard normals.
+For $U=Y_a$ or the circle average $U=Y_\epsilon$ of $Y$, let $\mu$
+denote lattice or Lebesgue area, respectively. For bounded piecewise smooth $v$, put
+\begin{equation}
+ J_U(v)=\int v(x)\exp\!\left(i\sqrt\beta U(x)+\tfrac\beta2\Var U(x)\right)\dd\mu(x).
+\end{equation}
+For another cutoff $U'$ with measure $\mu'$ and a finite linear
+combination $Z$ of the Fourier normals, Gaussian integration gives
+\begin{equation}
+ \begin{aligned}
+ \E[J_U(v)e^{iZ}]&=e^{-\Var Z/2}
+       \int v(x)e^{-\sqrt\beta\,\E[U(x)Z]}\dd\mu(x),\\
+ \E[J_U(v)\overline{J_{U'}(v)}]&=
+       \iint v(x)\overline{v(y)}e^{\beta\E[U(x)U'(y)]}\dd\mu(x)\dd\mu'(y).
+ \end{aligned}
+\end{equation}
+The circle average of $-\log|x|$ is $-\log(|x|\vee\epsilon)$.
+For two circle cutoffs the second kernel converges off the diagonal
+and is bounded by $C_T(1+|x-y|_T^{-2d})$, giving an $L^2$ limit.
+For $U=U'=Y_a$ the squared norms have the same limit, since by
+\eqref{eq:diagonal} the contribution from $|x-y|_T<\delta$ is
+$O_{v,T}(\delta^{2-2d})$ for $a\le\delta$. The first line converges
+on each fixed set of modes. The exponentials $e^{iZ}$ span a dense
+subspace of Gaussian $L^2$, so convergence is weak. Convergence of
+norms gives strong convergence. The Gaussian smears also converge in
+this coupling by convergence of modes and variances.
+
+On the diagonal $\Var Y_\epsilon=(2\pi)^{-1}\log(1/\epsilon)+H_T(0)+o(1)$.
+Undoing the Wick factors using \eqref{eq:diagonal} gives
+\begin{equation}
+ a^{-d}\int v e^{i\sqrt\beta Y_a}\dd\mu_a
+   \xrightarrow{L^2} e^{-dc_{\rm lat}}I_T(v),\qquad
+ I_T(v)=L^2\!-\!\lim_{\epsilon\downarrow0}
+       \epsilon^{-d}\int_T v e^{i\sqrt\beta Y_\epsilon}\dd x ,
+\end{equation}
+where $\mu_a=a^2\sum_x\delta_x$.
+
+Under the free law in sector $k$, partition the rectangle into tiles of sides in $[r/2,2r]$.
+Color neighboring tiles differently with $J\le25$ colors, since each
+side meets at most six tiles even across a translated seam. Let $V_j$
+be the interaction on the $N_j$ tiles of color $j$ and $V_T=\sum_jV_j$.
+For each color $j$ choose the common representative at a vertex outside
+that color. Given its exterior, the tiles of color $j$ are independent Dirichlet fields.
+Choose $r$ with $|Jt z_{\rm lat}|(2r)^{2-d}\le c_d$.
+Lemma~\ref{sine-wind-dlr} and H\"older's inequality give
+\begin{equation}
+ \E_G e^{tV_T}\le\prod_{j=1}^J(\E_G e^{JtV_j})^{1/J}
+ \le 2^{(\sum_j N_j)/J}\le C_{t,T},
+\end{equation}
+uniformly in $k$ and in sufficiently fine meshes.
+Uniform integrability gives convergence of the tilted local observables
+and, relative to the free zero-winding integral, of the sector weight to
+\begin{equation}
+ e^{-E_T(k)}
+ \E\exp\!\left(2z\,\Re\big[e^{i\sqrt\beta h_0}
+                          I_T(e^{i\sqrt\beta\omega_k})\big]\right).
+\end{equation}
+The Gaussian bound $C_{1,T}e^{-E_T(k)}$ permits summation in $k$.
+All estimates are uniform near fixed positive rectangular periods,
+where the smooth Fourier approximation is continuous.
+
+It remains to normalize the free zero-winding integral $Z_{a,G}^{00}(T)$.
+Let $N=\#T_a$, $L_a=-a^2\Delta_a$, and let $\widehat T=A^{-1/2}T$ be
+the limiting torus rescaled to area one. The orthonormal constant
+coordinate has period $P\sqrt N$. The discrete torus determinant
+asymptotic \cite[Theorem~1.1]{CJK} therefore gives
+\begin{equation}
+ Z_{a,G}^{00}(T)=\frac{P\sqrt N}{\sqrt{2\pi\det' L_a}},\qquad
+ e^{c_2 N/2}Z_{a,G}^{00}(T)\longrightarrow
+       \frac{P}{\sqrt{2\pi\det'(-\Delta_{\widehat T})}} .
+\end{equation}
+Indeed $\log\det' L_a=c_2N+\log N+\log\det'(-\Delta_{\widehat T})+o(1)$
+for every converging unit-area period matrix, including shears.
+Here $c_2$ depends only on the square lattice, and $\det'$ omits the
+constant mode and uses zeta regularization in the continuum. For
+$\rho=L/S$ the determinant is $\rho|\eta(i\rho)|^4$ \cite[Section~6.3]{CJKrect},
+where $\eta(i\rho)=e^{-\pi\rho/12}\prod_{j\ge1}(1-e^{-2\pi\rho j})$.
+\end{proof}
+
+\section{The transfer criterion}\label{sec:transfer}
+
+A row transfer integrates the Boltzmann weight for one time step
+between two consecutive rows. Positivity of the operator $K$ means
+$\langle F,KF\rangle\ge0$. We also use that its kernel is nonnegative.
+A time slab of width $r$ lattice steps consists of the rows in a time
+interval of length $ra$.
+
+\begin{proposition}[Transfer in the two coordinate directions]\label{prop:coordinate-transfer}
+The partition function $Z_a(T)$ in \eqref{eq:lattice} is the trace of the $n$th
+power of a positive self-adjoint trace-class operator at width $w$.
+Interchanging $n,w$ gives the spatial transfer. Each transfer has
+a simple largest eigenvalue in the sector of zero transverse winding.
+\end{proposition}
+
+\begin{proof}
+Let $Q_w=\R^w/(P\Z\mathbf1)$ with Lebesgue
+measure on a fundamental domain, and $H_t$ the heat operator there
+(kernel of variance $t$). For spatial winding $k$, extend a row $s$
+by $s_w=s_0+kP$ and set
+\begin{equation}
+ \begin{aligned}
+ U_k(s)&=\tfrac12\sum_{j=0}^{w-1}(s_{j+1}-s_j)^2
+                  -2v_a\sum_{j=0}^{w-1}\cos(\sqrt\beta\,s_j),\\
+ K_k(s,s')&=e^{-U_k(s)/2-U_k(s')/2}(2\pi)^{-w/2}
+          \sum_{l\in\Z}\exp[-\|s'-s+lP\mathbf1\|^2/2].
+ \end{aligned}
+\end{equation}
+With $B_k=H_{1/2}M_{e^{-U_k/2}}$, where $M$ denotes multiplication,
+the semigroup property and the shift $s_j\mapsto s_j-jkP/w$ give
+\begin{equation}
+ K_k=B_k^*B_k,\qquad
+ \|B_k\|_{\rm HS}^2=H_1(0,0)\int_{Q_w}e^{-U_k(s)}\dd s
+                   \le C_{w,v_a}e^{-k^2P^2/(2w)}.
+\end{equation}
+Hence $K=\bigoplus_k K_k$ is positive and trace class. In $\Tr K^n$
+the sum of the $n$ row shifts $l$ is the time winding. At fixed sum,
+the intermediate shifts unfold the relative row heights onto $\R$,
+giving $\Tr K^n=Z_a(T)$ with the normalization of \eqref{eq:lattice}.
+
+A common shift by $P/2$ permits $v_a\ge0$. Expand
+$e^{2v_a\cos\theta}=\sum_{q\in\Z}I_q(2v_a)e^{iq\theta}$, with
+$I_q\ge0$. The common height integral imposes $\sum q_{ij}=0$.
+Relative to the free zero-winding integral the terms are
+\begin{equation}\label{eq:coulomb}
+ \begin{gathered}
+ e^{-\frac{P^2}{2}(wk_0^2/n+nk_1^2/w)}
+ e^{2\pi i(k_0\xi_0+k_1\xi_1)}
+ e^{-\frac{\beta}{2}(q,G_{n,w}q)}\prod_{ij}I_{q_{ij}}(2v_a),\\
+ \xi_0=n^{-1}\sum_{ij}i q_{ij},\qquad
+ \xi_1=w^{-1}\sum_{ij}j q_{ij}.
+ \end{gathered}
+\end{equation}
+Here $G_{n,w}$ inverts the unscaled graph Laplacian on zero-sum
+vectors in counting measure. The series converges absolutely.
+Summing $k_0$ gives a positive periodic Gaussian by Poisson summation.
+Taking the modulus of the spatial phase gives the trace bound.
+Taking $n$th roots and letting $n\to\infty$ gives the norm bound.
+\begin{equation}
+ \Tr K_k^n\le e^{-nk^2P^2/(2w)}\Tr K_0^n,\qquad
+ \|K_k\|\le e^{-k^2P^2/(2w)}\|K_0\|.
+\end{equation}
+The top eigenvalue thus belongs only to sector zero. Its kernel is
+strictly positive, so taking the modulus of a real eigenfunction
+that changes sign strictly increases its Rayleigh quotient. Each
+real top eigenfunction has constant sign and, by the eigenvalue
+equation, positive modulus almost everywhere. Orthogonality gives
+simplicity. Exchanging the coordinates gives the spatial transfer.
+\end{proof}
+
+\subsection{A finite-size criterion}\label{sec:reduction}
+
+For $T=T(R,S)$ put $2T=T(2R,2S)$ and
+$D_a(T)=\Delta_{Z_a}(R,S)=4\log Z_a(T)-\log Z_a(2T)$. The area
+subtraction in Section~\ref{sec:fixed-vol} cancels in $D_a$. Set
+\begin{equation}\label{eq:shapes}
+ T_u(M)=T(u_1M,u_2M),\qquad
+ \U=\{(1,1),(1/2,1),(2,1/2)\},\qquad \delta_0=2^{-10}.
+\end{equation}
+Use meshes on which the rectangles and half-periods below have an
+integer number of rows and columns, for instance $M/a\in4\Z$.
+
+\begin{theorem}[A test at fixed physical size]\label{th:fixed}
+Suppose that, for some $M>0$, the meshes under consideration satisfy
+\begin{equation}\label{eq:test}
+                 \max_{u\in\U}D_a(T_u(M))\le\delta_0.
+\end{equation}
+At each such mesh the periodic squares of sides $2^kM$ converge
+on bounded local observables as $k\to\infty$. At each circumference
+$2^kM$, $k\ge0$, the ratio of the second to the largest transfer
+eigenvalue is at most $e^{-a\log(2)/M}$. For bounded local
+observables in time slabs separated by $\tau$ (an integer multiple
+of $a$), the limiting covariance satisfies
+\begin{equation}\label{eq:decay}
+ |\Cov_a(F,G)|\le \|F\|_\infty\|G\|_\infty e^{-\tau\log(2)/M}.
+\end{equation}
+The same holds in the spatial direction. If uniformly bounded local
+lattice representatives converge jointly to observables of a
+reflection-positive continuum state, preserve supports and separated
+products, and their centered positive-time vectors span a dense
+subspace of $\Omega^\perp$, its Osterwalder--Schrader Hamiltonian
+has spectrum in $[(\log 2)/M,\infty)$ on $\Omega^\perp$.
+\end{theorem}
+
+\begin{proof}
+Write $L(n,w)=\log Z_a(T(an,aw))$, $p(n,w)=2L(n,w)-L(2n,w)$,
+$q(n,w)=2L(n,w)-L(n,2w)$ and $\Delta(n,w)=4L(n,w)-L(2n,2w)$.
+The trace formulas give $p,q\ge0$ and
+\begin{equation}
+ \Delta(n,w)=2p(n,w)+q(2n,w)=2q(n,w)+p(n,2w).
+\end{equation}
+At width $w$ set $r_i=\lambda_i/\lambda_1$ in decreasing order and
+$s_n(w)=\sum_{i\ge2}r_i^n$. Since
+$e^{-p(n,w)}=(1+s_{2n})/(1+s_n)^2\le(1+s_n)^{-1}$
+and $s_{2n}\le s_n^2$, for $p=p(n,w)\le1/4$,
+\begin{equation}
+ r_2^n\le s_n\le e^p-1\le2p,\qquad
+ p(2n,w)\le2s_{2n}\le2(e^p-1)^2\le4p^2 .
+\end{equation}
+The same bounds hold in space. If $h=\Delta(n,w)\le\delta_0$, then
+\begin{equation}
+\begin{aligned}
+ p(2n,2w)&\le4p(n,2w)^2\le4h^2,\\
+ q(4n,w)&=2q(2n,w)-2p(2n,w)+p(2n,2w)\le 2h+4h^2\le3h,\\
+ \Delta(2n,2w)&=2p(2n,2w)+q(4n,2w)\le(8+36)h^2\le64h^2 ,
+\end{aligned}
+\end{equation}
+using $3h<1/4$. Iteration yields
+\begin{equation}\label{eq:iteration}
+ \Delta(2^kn,2^kw)\le64^{-1}(64h)^{2^k}\le64^{-1}2^{-2^k}.
+\end{equation}
+On the square $n=w=2^kM/a$, $r_2(w)^n\le2p(n,w)\le\Delta(n,w)$.
+Taking the $n$th root gives $r_2(w)\le e^{-a\log(2)/M}$.
+
+Let $T_w=K/\lambda_1$ and $P_w$ be the top eigenprojection. Inserting
+a bounded slab observable $F$ into the $r$-step kernel defines $A_F$
+after division by $\lambda_1^r$. Kernel domination by
+$\|F\|_\infty T_w^r$ gives $\|A_F\|\le\|F\|_\infty$.
+At $r=0$ use multiplication. For $r\le n/2$, the spectral decomposition
+gives
+\begin{equation}
+ \left|\frac{\Tr(A_F T_w^{\,n-r})}{\Tr T_w^n}-\Tr(A_FP_w)\right|
+ \le\|F\|_\infty(s_{n-r}(w)+s_n(w))\le2\|F\|_\infty s_{n/2}(w).
+\end{equation}
+For $F$ of extent at most $2^{k-1}M$ in both directions, double the
+square $n=w=2^kM/a$ first in time, then in space. Compare each pair
+with its common infinite-cylinder expectation. For $T_k=T(2^kM,2^kM)$,
+\begin{equation}
+ |\mu_{a,T_{k+1}}(F)-\mu_{a,T_k}(F)|
+ \le4\|F\|_\infty\big[(e^{p(n/2,w)}-1)+(e^{q(2n,w/2)}-1)\big]
+ \le C\|F\|_\infty e^{-c2^k}.
+\end{equation}
+The last bound applies \eqref{eq:iteration} to the two nonsquare
+shapes in \eqref{eq:shapes}. Summation gives a consistent plane law
+$\omega_a$ with $|\mu_{a,T_k}(F)-\omega_a(F)|\le C'\|F\|_\infty e^{-c2^k}$,
+in total variation on each fixed patch modulo a common period.
+The same cylinder comparison gives the limit from dyadically
+increasing circumferences. These bounds are uniform in $a$, so the
+fixed-volume continuum limit can also be taken first.
+
+For two slabs at separation $\tau$, subtracting the cylinder means
+inserts $T_w^{\tau/a}-P_w$ between $A_F$ and $A_G$. Its norm is
+$r_2(w)^{\tau/a}$, giving \eqref{eq:decay} in the plane limit.
+After passage to the continuum, reflection and time translation give
+$\langle\psi,e^{-tH}\psi\rangle\le C_\psi e^{-mt}$ at large $t$ for
+each centered positive-time vector in the stated class, with
+$m=(\log2)/M$. For $0<\eta<m$ its spectral measure satisfies
+$\mu_\psi([0,m-\eta])\le C_\psi e^{-\eta t}$. Density excludes the
+spectrum below $m$ on $\Omega^\perp$.
+\end{proof}
+
+\begin{corollary}[A test on a single square]\label{sine-one-square}
+If $\Delta_{Z_a}(R,R)<2^{-10}/9$ on the meshes under consideration,
+the preceding theorem applies with $M=2R$, provided the indicated
+rectangles are admissible.
+\end{corollary}
+\begin{proof}
+Log-convexity of $\Tr K^n$ gives $p(2n,w)\le p(n,w)$. Therefore
+\begin{equation}
+ \Delta(2n,w)=2\Delta(n,w)-4p(n,w)+p(2n,2w)
+ \le2\Delta(n,w)+p(n,2w)\le3\Delta(n,w).
+\end{equation}
+The spatial bound is identical. From $(R,R)$ each shape in
+\eqref{eq:shapes} at $M=2R$ takes at most two doublings.
+\end{proof}
+
+\section{Pinning the mean and the faces of a free square}
+\label{sec:sine-faces}
+On a free square $Q$ of side $R$ and mesh $a$, let $\E_{a,R}$ denote
+sine--Gordon expectation with the internal bonds and one common height
+integrated modulo $P$. Use $H=H_Q$ and $F=F_{Q,e}$ from
+\eqref{eq:angular-means}. Pinning of the angular mean means that $H$
+modulo $2\pi$ concentrates at zero. Its first harmonic is $\E_{a,R}\cos H$,
+the real part of $\E_{a,R}e^{iH}$. The face deviation $F-H$ is real.
+
+\subsection{Comparison of finite-volume measures}
+We record the comparisons used in this and the following section
+\cite{RSD}. Take a centered Gaussian with positive definite inverse
+covariance (precision matrix) $K$ and multiply
+its density by $\exp(\sum_j\lambda_j\cos l_j)$, where $\lambda_j\ge0$
+and the $l_j$ are real linear forms. For $X=f\cdot\theta$,
+\begin{equation}\label{face-lap}
+ \tfrac12\Var X\le \log\E e^X\le \tfrac12 f^{\mathsf T}K^{-1}f .
+\end{equation}
+Increasing $K$ in the order of positive semidefinite matrices
+decreases the variance and real Laplace transform
+and increases $\E\cos X$. Adding a positive cosine activity also
+increases $\E\cos X$. We shall use one further consequence. If $p$
+is the density of $X$ plus independent Gaussian noise, either on the
+line or modulo $2\pi$, increasing $K$ decreases $p(v)/p(0)$.
+
+For a lattice $\mathcal L$, possibly in a subspace, put
+$F_K(u)=\sum_{x\in\mathcal L}e^{-(x+u)^{\mathsf T}K(x+u)/2}$ and
+let $C_u$ be the covariance on $\mathcal L+u$. Taking the half-sum
+and half-difference in the product gives
+\begin{equation}
+ F_K(u)F_K(v)=\sum_{c\in(\frac12\mathcal L)/\mathcal L}
+ F_{2K}\big(c+\tfrac{u+v}{2}\big)
+ F_{2K}\big(c+\tfrac{u-v}{2}\big).
+\end{equation}
+Each class equals its negative. Cauchy--Schwarz and the same formula
+at $0,u\pm v$ give the first inequality below. Its logarithm has
+equality at $v=0$, so two derivatives give the second inequality.
+\begin{equation}
+ \begin{gathered}
+ F_K(u)^2F_K(v)^2\le F_K(0)^2 F_K(u+v)F_K(u-v),\\
+ D^2\log F_K(u)=-K+KC_uK\succeq -K+KC_0K .
+ \end{gathered}
+\end{equation}
+Thus also every real linear tilt has covariance at least $C_0$,
+by completing the square. Integrating the second derivative of the
+log Laplace transform gives the lower bound in \eqref{face-lap}.
+For either a tilt or a displacement, write $m,C$ for the resulting
+mean and covariance. Along $K+\lambda A$, $A\succeq0$, the derivative
+of the log Laplace transform or the log partition ratio
+$\log(F_K(u)/F_K(0))$, respectively, is
+\begin{equation}
+       -\tfrac12\operatorname{tr}\big[A(C-C_0)\big]
+       -\tfrac12 m^{\mathsf T}Am\le0 .
+\end{equation}
+Expansion at real source zero gives the variance comparison.
+
+For each factor $e^{2y\cos l}$, $y>0$, attach $k$ integer variables,
+each with energy $(l-2\pi n)^2/(2t_k)$, $t_k=2\log(k/y)$. With
+angular Haar measure $\dd h/(2\pi)$ the normalized summed factor
+has Fourier coefficients $(y/k)^{j^2}$. Its $k$th power tends
+uniformly to $e^{2y\cos l}$. Apply the inequalities on the joint
+lattice, first sending the spacing of the real coordinates to zero
+by Gaussian summability, then $k\to\infty$. For the noisy density
+append $(X-v-2\pi n)^2/(2\sigma^2)$, with $\sigma^2$ the noise
+variance. Sum over $n$ on the circle and set $n=0$ on the line.
+The displacement $v$ is in the extra coordinate. For the upper
+bound in \eqref{face-lap}, shifting the free Gaussian contributes
+$e^{f^{\mathsf T}K^{-1}f/2}$ and phases of modulus one in the
+positive charge expansion of its partition function.
+
+For two independent replicas let $s=(\theta+\theta')/2$,
+$t=(\theta-\theta')/2$. These are independent and identically
+distributed in the Gaussian reference measure. For any linear $l$,
+\begin{equation}
+ \cos l(\theta)-\cos l(\theta')=-2\sin l(s)\sin l(t),\qquad
+ \cos l(\theta)+\cos l(\theta')=2\cos l(s)\cos l(t).
+\end{equation}
+Expanding the replicated weights by the second identity makes the
+expectation of a product of two differences a sum of squares with
+nonnegative coefficients. Differentiation therefore gives cosine
+activity monotonicity. The limit
+$e^{k(\cos(l/\sqrt k)-1)}\to e^{-l^2/2}$ gives it for precision
+increments as well. Releasing a small mass on a disconnected graph
+makes each free constant Haar modulo $2\pi$. For a real linear form
+the coefficients must sum to zero on each component. For a character
+their sum on each component must be an integer. The free gradient covariance is $\beta$
+times the orthogonal projection onto gradients, so every oriented
+edge flow $w$ satisfies
+\begin{equation}\label{face-flow}
+ \E\exp\{t\textstyle\sum_e w_e\nabla_e\theta\}
+       \le \exp\{\tfrac12\beta t^2\textstyle\sum_e w_e^2\}.
+\end{equation}
+
+\subsection{Concentration of the angular mean}
+
+\begin{lemma}[First harmonic on a free square]\label{sine-stable-harmonic}
+For $0<\beta<4\pi$ there is $c_\beta>0$ such that
+\begin{equation}\label{sine-stable-first}
+ \E_{a,R}\cos H\ge c_\beta
+ \qquad\text{if }z_{\rm lat}R^{2-d}\ge1
+          \text{ and } R/a \text{ is sufficiently large}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Rescale to mesh $\delta=a/R$ on the unit square. By character
+monotonicity keep activity $\delta^{2-d}$ per sign only on a central
+square $B$ of fixed small side $r$. In the free law
+$\theta_x=H+\sqrt\beta Y_x$ with $H$ Haar and $Y$ an independent
+mean-zero Neumann Gaussian of covariance $G_N$. Put
+$V=2\delta^{2-d}\sum_{x\in B}\cos\theta_x$. All terms surviving
+Haar integration in the numerator are nonnegative, so its linear term gives
+\begin{equation}
+ \E_{\rm free}[e^V\cos H]\ge
+ \delta^{2-d}\sum_{x\in B}e^{-\beta G_N(x,x)/2}\ge c(\beta)r^2 .
+\end{equation}
+Even reflection in both coordinates gives four Green function images
+on the doubled torus. By \eqref{eq:diagonal} the identity image is
+$(2\pi)^{-1}\log(1/\delta)+O(1)$ and the others are bounded on $B$.
+Fix the common representative at an exterior vertex and condition
+on the exterior. Lemma~\ref{sine-wind-dlr} bounds $\E_{\rm free}e^V$
+by two for $r^{2-d}\le c_d$ and sufficiently small $\delta/r$.
+\end{proof}
+
+\begin{lemma}[Pinning of area and face means]\label{sine-stable-faces}
+Among the meshes $a=2^{-m}$, $m=1,2,\ldots$, there is a subsequence
+with the following property. Write $\E_B=\E_{a,B}$ for the free-square
+expectation on the mesh in question.
+Given $\varepsilon>0$ and $t\ge0$, there are arbitrarily large dyadic
+sides $B$ such that at every sufficiently fine selected mesh
+\begin{equation}\label{face-pinned-result}
+ \E_B\cos H>1-\varepsilon,\qquad
+ \E_B e^{\pm t(F-H)}<1+\varepsilon .
+\end{equation}
+The second bound holds simultaneously for the four faces and for any
+prescribed finite list of face segments of positive relative length.
+\end{lemma}
+\begin{proof}
+\emph{The limiting covariance.}
+For a rectangle $D$ with dyadic vertices and $R=2^j$, set
+\begin{equation}
+ X_D(g)=\sum_{e=xy\subset RD}(\theta_y-\theta_x)(g(y/R)-g(x/R)),
+ \qquad V_D(g)=\Var X_D(g).
+\end{equation}
+Write $\mathcal E_D(g)=\int_D|\nabla g|^2$. Sample from a grid-vertex origin.
+Continuous, piecewise smooth tests
+with bounded first derivatives on finitely many pieces with piecewise
+smooth boundaries have discrete energy tending to $\mathcal E_D(g)$,
+also with walls rounded by boundedly many rows. By \eqref{face-flow}
+select a common dyadic mesh subsequence on which
+$v_j=\lim_{a\downarrow0}V_{[0,1]^2}(x_1)$ exists for every $j$.
+In all subsequent limits the selected mesh limit precedes $j\to\infty$.
+Write
+\begin{equation}
+ \underline V_D(g)=\liminf_{j\to\infty}\liminf_{a\downarrow0}V_D(g),
+ \qquad
+ \overline V_D(g)=\limsup_{j\to\infty}\limsup_{a\downarrow0}V_D(g).
+\end{equation}
+
+Cut into free rectangles $D_i$ and use a test $g_i$ on each. Let $w_e$ be the
+sampled difference of $g-g_i$ on retained edges and of $g$ on omitted
+edges. By \eqref{face-flow}, precision comparison and independence
+of the cut pieces,
+\begin{equation}\label{sg-pin-cut-variance}
+ \sqrt{V_D(g)}\le
+ \Big(\sum_i V_{D_i}(g_i)\Big)^{1/2}
+          +\Big(\beta\sum_e w_e^2\Big)^{1/2}.
+\end{equation}
+For $g=x_1$ on four equal subsquares, $\sum_{e\ {\rm on\ seams}}w_e^2=O(a/R)$.
+Each locally rescaled variance has coefficient $1/4$. Thus
+$v_j\le v_{j-1}$ and $v_j\downarrow v\in[0,\beta]$.
+Square symmetry gives the same limit for $x_2$ and zero mixed
+covariance. Tile $D$ by dyadic squares of relative side $\eta$,
+using their tangent affine tests. In $\sum_e w_e^2$ the seam contribution
+vanishes at fixed $\eta$, the omitted boundary strips contribute
+$O_g(\eta+a/R)$, and the internal gradient error vanishes as $\eta\downarrow0$,
+including in squares meeting the interfaces. Equation
+\eqref{sg-pin-cut-variance} gives
+\begin{equation}\label{sg-pin-variance-upper}
+                    \overline V_D(g)\le v\mathcal E_D(g).
+\end{equation}
+
+Call $g$ saturated if $\underline V_D(g)=v\mathcal E_D(g)$.
+For a fixed rectangular partition take $g_i=g|_{D_i}$ in
+\eqref{sg-pin-cut-variance}. The upper bounds
+$v\mathcal E_{D_i}(g)$ sum to $v\mathcal E_D(g)$, so every restriction
+of a saturated test is saturated in the free law of its piece.
+This gives saturation of affine tests on dyadic rectangles by
+restriction from a square, including with prescribed rounded walls.
+On each rectangle the saturated tests form a closed linear subspace
+in gradient norm. Indeed every subsequential covariance form $C$,
+extracted on a countable dense set first in the mesh and then in $j$,
+extends by \eqref{face-flow} to $H^1(D)/\R$. By
+\eqref{sg-pin-variance-upper} the subspace is the intersection of
+the kernels of $v\mathcal E_D-C$.
+
+Suppose a saturated $g$ is odd across an axis of a rectangle or a
+diagonal of a square. Let $X_\pm$ be the observations of its two
+restrictions, each extended by zero. Take a mirror through vertices
+with no edge between open halves, fixing the common representative
+at a mirror vertex. Given the mirror heights $\mathcal F$, the two
+observations are independent with opposite conditional means. Thus
+\begin{equation}
+ \Cov(X_+,X_-)=-\Var(\E[X_+\mid\mathcal F])\le0,\qquad
+ V_D(g)\le\Var X_++\Var X_- .
+\end{equation}
+The energies of the halves add, so both saturate on $D$. For dyadic
+offsets one can first enclose $D$ in an exactly symmetric grid
+rectangle including its endpoint rows, then restrict to the actual walls.
+
+Folding $x_i-t$ gives $(x_i-t)_+$, hence all smooth one-variable tests
+by linear interpolation. On a square $(I+t)\times I$ containing $D$
+fold $F_t(x_1)-F_t(x_2+t)$ about $x_1=x_2+t$. For smooth $g$ extended
+past $D$, take $F_t'(s)=-\partial_1\partial_2g(s,s-t)$. Then
+\begin{equation}
+ \partial_1\partial_2\big[(F_t(x_1)-F_t(x_2+t))
+                 \mathbf1_{x_1>x_2+t}\big]
+       =-F'_t(x_1)\delta(x_1-x_2-t).
+\end{equation}
+Integration in $t$ recovers $\partial_1\partial_2g$, leaving a sum
+of one-variable functions. Dyadic Riemann sums converge in gradient
+norm by boundedness and continuity off the moving mirror. Hence all
+smooth tests saturate.
+
+\emph{Identification of $v$.}
+Equation \eqref{face-lap} and saturation bound the limiting log
+Laplace transform below by $t^2v\mathcal E_D(g)/2$. For the upper
+bound cut into $\eta$-squares. The seam and strip errors tend to
+zero also in exponential moments, by \eqref{face-flow} and
+$|e^u-e^w|\le|u-w|(e^u+e^w)$. Each cut observation $X_i$ has
+mean zero and a Gaussian tail of scale $O_g(\eta)$. Thus
+\begin{equation}
+ \log\E e^{tX_i}=\tfrac12t^2\Var X_i+O_{g,t}(\eta^3),
+ \qquad
+ X_D(g)\ \Longrightarrow\ \mathcal N(0,v\mathcal E_D(g)).
+\end{equation}
+Indeed, cutting increases the retained Laplace transform, the
+independent square logs add, and summing $O(\eta^3)$ over
+$O_D(\eta^{-2})$ squares costs $O_{g,t,D}(\eta)$.
+
+For mean-zero $f\in L^2(D)$ let $C_x$ partition $D$ into equal
+rectangles in grid order and $G_{D,N}=(-\Delta_{D,N})^\dagger$ be
+the Neumann inverse on mean-zero functions. Summation by parts gives
+\begin{equation}\label{sg-pin-neumann-limit}
+       \sum_x\theta_x\int_{C_x}f
+         \ \Longrightarrow\ \mathcal N(0,v(f,G_{D,N}f)).
+\end{equation}
+First take finitely many Neumann cosine modes. Their cell averages
+are midpoint samples times factors tending to one. The graph
+eigenvalues in a direction with $n$ sites are
+$4\sin^2(\pi k/(2n))$, so the two-dimensional eigenvalues divided
+by $|C_x|$ tend to the Neumann eigenvalues. For the exact midpoint
+eigenvectors on a rounded rectangle, rescaling changes positions
+and first derivatives of fixed modes by $O(a/R)$, with vanishing
+gradient-energy error. The first nonzero graph eigenvalue is at
+least $c_D|C_x|$, giving variance error at most $C_D\beta\|h\|_2^2$
+for an $L^2$ approximation error $h$ by \eqref{face-lap} and Jensen.
+Spread a face-segment average over an adjacent strip of relative
+width $\eta$. For a fixed positive relative segment length the squared
+flow cost is $O_D((R/a)(\eta R/a)(a/R)^2)=O_D(\eta)$.
+
+Lemma~\ref{sine-stable-harmonic} gives, for all sufficiently large dyadic $s$,
+\begin{equation}\label{face-pos-start}
+                    \liminf_{a\downarrow0}\E_{a,s}\cos H\ge c_\beta.
+\end{equation}
+Divide the unit square into $n^2$ cells $A_i$ with means $H_i$,
+keeping dyadic $n$ fixed in the two limits. Put
+$f_{ik}=n^2(\mathbf1_{A_i}-\mathbf1_{A_k})$. Restoring bonds increases
+$\E\cos H_i$. Cauchy--Schwarz and \eqref{sg-pin-neumann-limit} give
+\begin{equation}
+ c_\beta^2\le\liminf_j\liminf_a\E\Big|n^{-2}\sum_i e^{iH_i}\Big|^2
+       =n^{-4}\sum_{i,k}\exp[-v(f_{ik},G_{D,N}f_{ik})/2].
+\end{equation}
+For cells separated from each other and the boundary by $\delta$,
+$(f_{ik},G_{D,N}f_{ik})\ge c\log(n\delta)-C$. Indeed a truncated
+logarithm constant on the first cell and zero beyond its
+$\delta/2$-disk has difference of averages $\log(n\delta)+O(1)$ and
+energy $O(1+\log(n\delta))$. For $v>0$ the displayed sum is
+$O(\delta+n^{-1})+O_v((n\delta)^{-cv})$, contradicting
+\eqref{face-pos-start} as $n\to\infty$ then $\delta\downarrow0$.
+Thus $v=0$. All fixed differences of face and area averages tend
+to zero in $L^2$ and their fixed real exponential moments tend to
+one by the uniform Gaussian bound.
+
+\emph{Pinning the common angle.}
+Inside a square of side $2nR$ place a square of side $nR$ and $n$
+squares of side $R$ along one face, with $n$ dyadic. Keep their
+internal bonds. Across each shared segment retain only
+$(F_i-F'_i)^2/2$ for the opposing means, dominated by the seam
+energy for at least $\beta$ bonds. Summing the relative period shifts
+weights the free-square product by $\prod_iK(F_i-F'_i)$, where the
+wrapped unit Gaussian has Fourier coefficients $\widehat K(k)=e^{-k^2/2}$
+in Haar measure. At fixed $n$, replace the face means by their
+square means using $L^2$ convergence, bounded $K'$ and the lower
+bound $(\min K)^n$ on the normalizer.
+
+For any limiting laws $\sigma,\nu$ of the large and small angles,
+the reduced large angle has law proportional to $f(h)^n\sigma(\dd h)$,
+where $f=K*\nu$ satisfies $\|f'\|_\infty\le\|K'\|_\infty$.
+Charge expansion gives nonnegative Fourier
+coefficients of both laws. By \eqref{face-pos-start},
+\begin{equation}
+ f(0)-f(h)\ge2e^{-1/2}c_\beta(1-\cos h),\qquad
+ \sigma(|h|<s)\ge s/(2\pi)\quad(0<s<\pi).
+\end{equation}
+For the last bound integrate the triangular function of peak one
+supported on $[-s,s]$, whose Fourier coefficients are nonnegative.
+Given $\delta>0$ choose $s>0$ small using the first inequality and
+the uniform bounds on $f,f'$. Uniformly over the limiting laws,
+\begin{equation}
+ \frac{\int_{|h|\ge\delta}f(h)^n\sigma(\dd h)}
+      {\int f(h)^n\sigma(\dd h)}
+ \le \frac{2\pi}{s}
+ \left(\frac{\max_{|h|\ge\delta}f(h)}{\min_{|h|\le s}f(h)}\right)^n
+ \le \frac{2\pi}{s}(1-c_\delta)^n .
+\end{equation}
+Choose $\delta$ small and then $n$ large. Restoring the original
+precision increases the first harmonic of the large inner mean,
+whose difference from the outer mean tends to zero in $L^2$.
+This gives \eqref{face-pinned-result} with strict margins at
+$B=2nR$ for all large $j$ after the mesh limit.
+\end{proof}
+
+\section{From pinned free squares to the compact torus}
+\label{sec:sg-coarse-pins}
+Fix a free-square side $B$ and use the same fine mesh on each cell
+of a rectangular torus of sides $R,\ell R$, where $R=BN$ and
+$\ell=1,2$. By Lemma~\ref{sine-stable-faces}, given $t<\infty$ and
+$\delta>0$ we can choose $B$ so that
+\begin{equation}\label{sine-coarse-cell}
+ \E(1-\cos H)<\delta,\qquad
+ \max_e\E[\cosh(t(F_e-H))-1]<\delta
+\end{equation}
+on all sufficiently fine selected meshes. Here $H=H_Q$ and
+$F_e=F_{Q,e}$ for a free cell $Q$, and $e$ indexes its four faces.
+In the zero-winding sector choose the common lift with spatial
+mean $u=\overline\theta\in[-\pi,\pi)$. Write $H_i$ for the real mean
+on cell $i$ in this lift, so $u=(\ell N^2)^{-1}\sum_i H_i$.
+
+\begin{lemma}[Winding, mean and neutral fluctuations]\label{lem:sg-coarse-concentration}
+There are choices of $t,\delta,B$ in \eqref{sine-coarse-cell} for which
+the probability of nonzero winding is at most $Ce^{-cN}$. In zero
+winding, $\|Nu\|_p\le C_p$ for every fixed $1\le p<\infty$. If
+$\sum_i c_i=0$, $|c_i|\le1$, and $X(c)=N^{-1}\sum_i c_iH_i$, then
+\begin{equation}
+ \|X(c)\|_p\le C_p,\qquad \E X(c)^2\le C N^{-2}\sum_i c_i^2.
+\end{equation}
+The constants are uniform in $N\ge32$ and in all sufficiently fine
+selected meshes. For any sequence $N\to\infty$, every limit in
+distribution $X$ satisfies
+\begin{equation}\label{sine-coarse-gauss}
+ \E e^{sX}\le\exp\{C s^2\limsup N^{-2}\textstyle\sum_i c_i^2\},
+ \qquad s\in\R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{The comparison field.}
+Write $\E_{\rm phys}$ for the original law and $\E_{\rm aux}$ for
+the law obtained by weakening the energy on each seam of $k=B/a$
+parallel bonds. For $J=100$ and fine mesh,
+\begin{equation}
+ \frac1{2\beta}\sum_{xy\ {\rm on\ seam}}(\theta_y-\theta_x)^2
+ \ge\frac{k}{2\beta}(F_{i',e}-F_{i,e})^2
+ \ge\frac{J}{4\pi^2}(F_{i',e}-F_{i,e})^2 .
+\end{equation}
+Write $H_i=2\pi(n_i+v_i)$ with $n_i\in\Z$, $-\tfrac12\le v_i<\tfrac12$,
+and $\eta_{i,e}=(F_{i,e}-H_i)/(2\pi)$. Relative to independent
+free-cell laws $\nu(\dd v_i,\dd\eta_i)$ the comparison weight is
+\begin{equation}\label{sine-coarse-gradient}
+ \prod_{e=ii'}e^{-J(j_e+\xi_e)^2},\qquad
+ j_e=n_{i'}-n_i,\qquad
+ \xi_e=v_{i'}+\eta_{i',e}-v_i-\eta_{i,e}.
+\end{equation}
+Count integer heights on the cover modulo a common integer and sum
+their windings. The site law $\nu$ is even with continuous phase.
+With $t=640/(2\pi)$, \eqref{sine-coarse-cell} gives concentration
+at $(0,0)$ as $\delta\downarrow0$ and
+$\E_\nu e^{320|\eta_e|}\le[2(1+\delta)]^{1/2}<2$.
+
+\emph{Expansion in integer gradients.}
+The integer fields $j$ have zero circulation around every plaquette.
+Equivalently, on the dual lattice they are divergence-free currents
+of multiplicities $|j_e|$. At $j_e=0$ expand $1+f_e$ with
+$f_e=e^{-J\xi_e^2}-1$, marking the edge if $f_e$ is chosen.
+For the product of two endpoint laws and $\delta$ small,
+\begin{equation}\label{sine-coarse-edges}
+ \|f_e\|_4\le e^{-40},\qquad
+ \|e^{-J(j+\xi_e)^2}\|_4\le e^{-40|j|}\quad(j\ne0).
+\end{equation}
+Indeed $-Js^2\le-80|s|+1600/J$, $|v_i-v_{i'}|\le1$ and the face
+moment bound give $Ce^{-80|j|}$. For the finitely many remaining
+$j$ and for $f_e$ use boundedness and the strict inequalities at
+$\nu=\delta_{(0,0)}$. Successive H\"older inequalities at each site,
+which has at most four incident factors, bound their product integral
+by the product of these fourth norms.
+
+Join marked or current edges when they share a primal or dual
+endpoint. A connected component with its edge labels is a polymer
+$\gamma$, of size $m_\gamma=\#\{\text{marks}\}+\sum_e|j_e|$ and
+endpoint set $S_\gamma$. Disjoint endpoint sets separate the
+divergence constraints and the site integrals. A polymer meets at most
+$4m_\gamma$ endpoints and its activity satisfies $|w_\gamma|\le e^{-40m_\gamma}$.
+For each endpoint $u$,
+\begin{equation}
+ \#\{\gamma:u\in S_\gamma,\ m_\gamma=m\}
+ \le4\sum_{b=1}^m12^{2(b-1)}3^b\binom{m-1}{b-1}\le e^{9m}.
+\end{equation}
+The count chooses a first edge at $u$, a depth-first traversal of
+$b$ distinct edges, and their marks, signs and multiplicities.
+
+For an ordered list $\Gamma$ of $h$ polymers, repetitions allowed,
+put $S=\bigcup S_\gamma$, $m=\sum m_\gamma$ and
+$\Phi(\Gamma)=(h!)^{-1}\sum_F(-1)^{|F|}$, summing over connected
+spanning subgraphs of the intersection graph of the endpoint sets.
+With $\rho_\gamma=e^{-25m_\gamma}\ge e^{15m_\gamma}|w_\gamma|$, the endpoint count gives
+\begin{equation}
+ \begin{aligned}
+ \sup_u\sum_{\eta:\,u\in S_\eta}\rho_\eta e^{m_\eta}
+       &\le\sum_{k\ge1}e^{-15k}<1/100,\\
+ \sum_{\eta:\,S_\eta\cap S_\gamma\ne\varnothing}\rho_\eta e^{m_\eta}
+      &\le |S_\gamma|/100\le m_\gamma .
+ \end{aligned}
+\end{equation}
+The Koteck\'y--Preiss criterion with size function $m_\gamma$ therefore
+gives the absolutely convergent expansion
+$\sum_\Gamma\Phi(\Gamma)\prod_{\gamma\in\Gamma} w_\gamma$ for the
+logarithm of the polymer partition function. Marking one entry meeting
+$u$ and applying the rooted bound in~\cite[Theorem~1, (3)--(4)]{Ueltschi} gives
+\begin{equation}\label{sine-coarse-log}
+ \sup_u\sum_{\Gamma:\,u\in S}|\Phi(\Gamma)|e^{15m}
+                 \prod_{\gamma\in\Gamma}e^{-40m_\gamma}\le 1/100 .
+\end{equation}
+
+\emph{Fluctuations of the comparison field.}
+Let $\mathcal G$ require that every connected component of occupied
+dual edges, ignoring marks, have total multiplicity $<N/8$. This
+is a separate restriction on each polymer. Decompose each component
+into directed simple cycles. They are contractible. The sum of their
+signed interior indicators has the prescribed gradient and is zero
+outside a box of diameter $<N/2$, so it is independent of the
+decomposition. These component potentials add, including for nested
+cycles. Write $\widetilde n^\gamma$ for one polymer's contribution
+and $\widetilde n=\sum_\gamma\widetilde n^\gamma$. A cycle of length
+$k$ encloses at most $Ck^2$ sites, whence
+\begin{equation}
+ \sum_i|\widetilde n_i^\gamma|
+ \le C\sum_{\text{cycles in }\gamma}k^2
+ \le C\min(m_\gamma^2,Nm_\gamma).
+\end{equation}
+In this lift allow all $|c_i|\le1$ and put
+\begin{equation}
+ Y(c)=\frac{2\pi}{N}\sum_i c_i(\widetilde n_i+v_i),\qquad
+ b_i(s)=\E_\nu e^{2\pi s c_iv_i/N}.
+\end{equation}
+The source $e^{sY(c)}$ factors out $\prod_i b_i(s)$, uses normalized
+tilted laws at the endpoints and multiplies each polymer activity by
+$\exp[(2\pi s/N)\sum_i c_i\widetilde n_i^\gamma]$. For complex $s$
+in a fixed small disk the $b_i$ are nonzero and the increase in each
+absolute activity bound is at most $e^{m_\gamma}$.
+
+Let $\kappa_h$ denote the derivatives at zero of the log Laplace
+transform in the law conditional on $\mathcal G$. Then
+\begin{equation}\label{sine-coarse-cumulants}
+       |\kappa_h(Y(c))|\le C_h N^{-h}\sum_i c_i^2,\qquad h\ge2 .
+\end{equation}
+Indeed for a connected list of size $m$ set
+$c_*=\max_{\operatorname{dist}(i,S)\le4m}|c_i|$, including the support
+of all its potentials. If $c_*=0$ its term is constant. Otherwise,
+on $|s|=\epsilon N/(m^2c_*)$ the integer exponent is bounded by
+$C\epsilon$ and every endpoint normalizer differs from one by at
+most $C\epsilon/m^2$. For fixed small $\epsilon$, Cauchy's formula
+bounds the $h$th derivative of the product of activities by
+\begin{equation}
+ C_h N^{-h}m^{2h}c_*^h e^{2m}\prod_{\gamma\in\Gamma}e^{-40m_\gamma},
+ \qquad
+ c_*^h\le\sum_{\operatorname{dist}(i,S)\le4m}c_i^2 .
+\end{equation}
+For fixed $i$ there are $O((1+m)^2)$ possible nearby support vertices.
+Equation \eqref{sine-coarse-log} absorbs both polynomial factors.
+The terms $\log b_i$ give the same bound at radius $\epsilon N/|c_i|$,
+omitting $c_i=0$. Evenness gives $\kappa_1=0$. Thus $Y(c)$ has bounded
+fixed moments. Along any subsequence with convergent variance,
+$\kappa_h=O_h(N^{2-h})$ for $h>2$ and the moment--cumulant formula
+gives convergence to the moment-determinate Gaussian law.
+
+The full and restricted log partition sums differ only on lists
+containing a polymer of size $\ge N/8$. With $D_0=\sum_e|j_e|$,
+\eqref{sine-coarse-log} gives
+\begin{equation}
+ 0\le\log(Z_{\rm all}/Z_{\mathcal G})\le CN^2e^{-15N/8},\qquad
+ \log\E_{\rm aux}e^{D_0}\le CN^2 .
+\end{equation}
+The second insertion costs at most $e^{m_\gamma}$ per polymer.
+Positivity therefore gives $\mathbb P_{\rm aux}(\mathcal G^c)\le Ce^{-cN}$,
+including all nonzero windings. Integrating the tail
+$\min(1,e^{CN^2-s})$ gives $\|D_0\|_p\le C_pN^2$, also conditional
+on zero winding. In that sector the principal lift obeys
+$\max_i|H_i|\le C(1+D_0)$ by following paths between extrema, so the
+exceptional contribution to every fixed moment of $N^{-1}\sum c_iH_i$
+is exponentially small by H\"older. On $\mathcal G$ neutral sums are
+unchanged by the lift and $|Nu|\le|Y(\mathbf1)|/\ell$.
+For the neutral variance normalize $\max_i|c_i|=1$ before absorbing
+the exceptional error into $CN^{-2}\sum c_i^2$, then rescale.
+
+\emph{Transfer to the sine--Gordon measure.}
+Allow real angular period increments $w=(w_1,w_2)$
+and add $K(\cos w_1+\cos w_2)$ to both log weights. The common constant
+is the sole zero mode since vanishing internal gradients and face jumps
+force equality on the cover and $w=0$. Character comparison gives
+$\E_{\rm phys}\cos(q\cdot w)\ge\E_{\rm aux}\cos(q\cdot w)$.
+At fixed mesh the normalized periodic kernel concentrates on
+$2\pi\Z^2$ as $K\to\infty$, with Gaussian tails in the translates.
+For $w=2\pi k$, $k\in\Z^2$, integrate over $q$ to get
+\begin{equation}
+ \int_{[0,1]^2}\cos(2\pi q\cdot k)\dd q=\mathbf1_{k=0},\qquad
+ \mathbb P_{\rm phys}(k\ne0)\le\mathbb P_{\rm aux}(k\ne0)\le Ce^{-cN}.
+\end{equation}
+
+Work now in zero winding. Precision comparison transfers the neutral
+variance bound. For $X=X(c)$ and independent $G\sim\mathcal N(0,1)$,
+let $p_{\rm phys},p_{\rm aux}$ be the densities of $X+G$. By the
+displaced density comparison and $\E_{\rm aux}X^2\le C$,
+\begin{equation}
+ p_{\rm phys}(v)\le
+ \frac{p_{\rm phys}(0)}{p_{\rm aux}(0)}p_{\rm aux}(v)
+ \le C p_{\rm aux}(v),\qquad
+ p_{\rm aux}(0)=(2\pi)^{-1/2}\E_{\rm aux}e^{-X^2/2}\ge c .
+\end{equation}
+Removing $G$ by the triangle inequality transfers all fixed moments.
+Adding $\rho X^2$ to both energies gives, for $\rho>0$,
+\begin{equation}
+ \frac{\E_{\rm phys} e^{sX-\rho X^2}}{\E_{\rm phys} e^{-\rho X^2}}
+       \le
+ \frac{\E_{\rm aux} e^{sX-\rho X^2}}{\E_{\rm aux} e^{-\rho X^2}} .
+\end{equation}
+Along any convergent physical subsequence extract a Gaussian
+auxiliary limit. The integrands are bounded and continuous, so pass
+to the limit and then let $\rho\downarrow0$ for \eqref{sine-coarse-gauss}.
+Finally smooth the common angle by $N^{-1}G$ modulo $2\pi$.
+The physical density at zero is at most $CN$ and the auxiliary
+density is at least $cN$ because $\|Nu\|_2$ is bounded.
+The same density comparison, first pinning and then releasing the
+constant, transfers moments of the circle distance to zero.
+The circle triangle inequality removes $N^{-1}G$ and gives
+$\|Nu\|_p\le C_p$.
+\end{proof}
+
+On $T_R=T(R,\ell R)$ with $\ell\in\{1,2\}$, draw two independent fields
+from $\mu_{a,T_R}$ in \eqref{eq:compact-torus-law} conditional on $k=(0,0)$. For each field
+choose its principal lift~$\phi_j$ by shifting all heights together until
+$\bar\phi_j\in[-P/2,P/2)$, as in~\eqref{eq:principal-lift}.
+For $S=\ell R$ put
+\begin{equation}\label{eq:replica-observations}
+ D=\frac{\phi_1-\phi_2}{\sqrt2}
+   =\frac{\theta_1-\theta_2}{\sqrt{2\beta}},\qquad
+ X_R(f)=\frac1R\int_{T_R} f(x_1/R,x_2/S)\,D(x)\dd x .
+\end{equation}
+Here $f$ is a real test on the unit torus $\mathbb T^2=(\R/\Z)^2$,
+and $D(x)=D_y$ on the lattice cell $C_y$ of \eqref{eq:local-Weyl}.
+
+Let $Q$ be the product of the two field laws and the uniform probability
+measure on $[0,1]^{E_a}$, with edge coordinates $\zeta_e$.
+For fixed vertex heights $h$ put $h_x^\sigma=\max(\sigma h_x,0)$,
+$\sigma=\pm1$. On each edge $e=xy$ declare
+\begin{equation}\label{eq:sign-bond}
+ e\text{ open with sign }\sigma
+       \quad\Longleftrightarrow\quad
+ \zeta_e>\exp(-2h_x^\sigma h_y^\sigma).
+\end{equation}
+Given $h$, the bonds open independently with probabilities
+$\mathbf1_{\{h_xh_y>0\}}(1-e^{-2|h_xh_y|})$.
+For $h=D$ the components of the open graph, including isolated
+vertices, are its \emph{sign clusters}.
+
+\begin{corollary}[The difference of two independent fields]\label{cor:sg-coarse-cable}
+Let $R=BN$ with $B$ and the meshes of Lemma~\ref{lem:sg-coarse-concentration}.
+The constants depend only on $\beta,z,B$ and the indicated exponent,
+uniformly for large $N$ and sufficiently fine selected meshes.
+
+\noindent\textup{(i) Field averages.}
+For $1\le p<\infty$, $\|X_R(1)\|_{L^p(Q)}\le C_{p,B}$.
+For smooth $f$ of mean zero on $\mathbb T^2$, $X_R(f)$ is tight under $Q$
+as $N\to\infty$, and every limit in law $X(f)$ satisfies
+\begin{equation}\label{sine-wind-mac}
+ \E e^{tX(f)}\le \exp\!\left(C_Bt^2\|f\|_{L^2(\mathbb T^2)}^2\right),
+ \qquad t\in\R .
+\end{equation}
+
+\smallskip\noindent\textup{(ii) Independent cluster signs.}
+There is a law $Q^\sharp$ on pairs of real periodic lifts with the same
+independent edge variables. For every $A>0$,
+\begin{equation}\label{eq:replica-tv}
+ \|Q^\sharp-Q\|_{\rm TV}:=\sup_E |Q^\sharp(E)-Q(E)|\le C_A R^{-A}.
+\end{equation}
+Given the magnitudes $|D_x|$ and the unsigned open edges under $Q^\sharp$,
+each cluster independently has sign $+1$ or $-1$ with equal probability.
+The moment bound for $X_R(1)$ also holds under $Q^\sharp$.
+
+\smallskip\noindent\textup{(iii) Increasing observables.}
+For measurable $F,G$ with values in $[0,1]$, increasing in each height
+and edge variable, and for $A>0$,
+\begin{equation}\label{eq:replica-association}
+ \Cov_Q\big(F(\sigma D,\zeta),G(\sigma D,\zeta)\big)
+ \ge -C_A R^{-A},\qquad \sigma=\pm1 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+\emph{(i).} Write $b(x)=f(x_1/R,x_2/S)$, let $c_i$ be its average
+on cell $i$, and put $g=R^{-1}(b-c_i)$ there. For one angular field,
+\begin{equation}
+ \frac1R\int_{T_R} b\theta=B X(c)+\int_{T_R}g\theta,\qquad
+ \frac1{N^2}\sum_i c_i^2\le\ell\|f\|_2^2,\qquad
+ \|g\|_{L^2(T_R)}\le C_f B/R .
+\end{equation}
+Here $X(c)$ is the cell sum of Lemma~\ref{lem:sg-coarse-concentration}.
+For neutral $f$, $\sum_i c_i=0$. Apply \eqref{sine-coarse-gauss} to
+$X(c)$ by homogeneity. Since $g$ integrates to zero on every cell,
+cutting the seams in \eqref{face-lap} and using the free-cell Neumann
+inverse bound $CB^2$ gives $\|\int g\theta\|_p\le C_{p,\beta}B\|g\|_2$.
+Independence gives \eqref{sine-wind-mac}. For $u_j=\bar\theta_j$,
+$X_R(1)=\ell B(Nu_1-Nu_2)/\sqrt{2\beta}$ and $\|Nu_j\|_p\le C_p$.
+
+\emph{(ii).} Swapping the two heights at one vertex can move a principal
+mean out of its interval. Set $T_{12}=\overline{(\theta_1-u_1)(\theta_2-u_2)}$
+and $(L_1,L_2)=(R,S)$. For centered mesh frequencies
+$-L_j/(2a)<n_j\le L_j/(2a)$ define
+\begin{equation}
+ x_n=\frac{a^2}{RS}\sum_{x\in T_a}(\theta_{1,x}-u_1)
+            e^{-2\pi i(n_1x_1/R+n_2x_2/S)} .
+\end{equation}
+For $n\ne0$, the cell decomposition bounds $\|x_n\|_p$ by $C_{p,B}/R$, since
+the cell averages of the Fourier test have modulus at most one and the area-normalized remainder
+has $L^2$ norm at most $2/\sqrt{RS}$. Gaussian domination also gives
+$\|x_n\|_p\le C_p/|n|$, since the free eigenvalue is at least
+$c|n|^2/R^2$. Conditional on the first field, the same domination
+for the second and Parseval's identity give, for $p\ge2$,
+\begin{equation}
+ \|T_{12}\|_p^2\le C_p\sum_{n\ne0}\frac{\|x_n\|_p^2}{|n|^2}
+ \le C_{p,B}\!\left(\frac1{R^2}\sum_{0<|n|\le R}|n|^{-2}
+                     +\sum_{|n|>R}|n|^{-4}\right)
+ \le C_{p,B}\frac{\log(2+R)}{R^2}.
+\end{equation}
+
+Sum over relative shifts $2\pi k$, $k\in\Z$, of the two angles, and
+translate both so that their new means satisfy
+$(\bar\theta'_1+\bar\theta'_2)/2\in[-\pi,\pi)$. Retain the shifts
+satisfying
+\begin{equation}
+ \left|\left(\frac{\bar\theta'_1+\bar\theta'_2}{2}\right)^2
+                  -\overline{\theta'_1\theta'_2}\right|
+ =\left|\frac{(u_1-u_2+2\pi k)^2}{4}-T_{12}\right|\le\frac18 .
+\end{equation}
+Normalizing gives $Q^\sharp$. The two square-root intervals for $k$
+have bounded lengths. On $G=\{\max_j|u_j|<1/8,\ |T_{12}|<1/16\}$
+only $k=0$ qualifies and both fields keep their principal lifts.
+The moment bounds give $Q(G^c)\le C_A R^{-A}$ for every $A$, hence
+\eqref{eq:replica-tv}. On $G^c$ a retained shift gives
+$|X_R(1)|\le C R(1+|T_{12}|)^{1/2}$, so Hölder's inequality transfers
+the moment bound to $Q^\sharp$.
+
+Both restrictions on the shifted pair are invariant under exchanging
+the two fields at each vertex separately. Given their pointwise sums
+and $|D_x|$, the signs $s_x=\operatorname{sgn}D_x$ have Ising weights
+with $J_{xy}=|D_xD_y|$. Expand each edge factor as
+\begin{equation}
+ e^{J_{xy}s_xs_y}=e^{-J_{xy}}
+       \big[1+(e^{2J_{xy}}-1)\mathbf1_{\{s_x=s_y\}}\big].
+\end{equation}
+Selecting the second term opens the bond with the conditional
+probability in \eqref{eq:sign-bond}. Every sign assignment constant
+on each open component has the same weight. This gives (ii), also
+after forgetting the pointwise sums.
+
+\emph{(iii).} For increasing functions $F,G$ of one field write
+$\Delta F=F(\phi_1)-F(\phi_2)$ and define $\Delta G$ likewise.
+Given the sums, magnitudes and open bonds under $Q^\sharp$, both
+differences are increasing odd functions of independent fair signs.
+Product association and \eqref{eq:replica-tv} give
+\begin{equation}
+ 2\Cov_Q\big(F(\phi_1),G(\phi_1)\big)
+   =\E_Q[\Delta F\,\Delta G]
+   \ge \E_{Q^\sharp}[\Delta F\,\Delta G]-2\|Q^\sharp-Q\|_{\rm TV}
+   \ge -2C_A R^{-A}.
+\end{equation}
+Condition successively on the two independent fields to obtain the
+bound for $D$ (on the subtracted field both tests decrease).
+Conditional on $D$, the independent uniforms are associated and
+their conditional mean tests increase in $D$. Total covariance gives
+\eqref{eq:replica-association}, and exchanging the two fields gives
+the other sign.
+\end{proof}
+
+\paragraph{Replicas with an external mass.}
+Fix $z_{\rm lat}>0$. Let $Q_m$ be the law of the independent edge uniforms
+and two independent real periodic fields, each with the extra energy
+$\tfrac12 m^2a^2\sum_x\phi_x^2$. Local replica exchanges preserve the
+domain of integration and the product of the site weights. Given the
+magnitudes and unsigned bonds, the cluster signs are independent and fair
+under $Q_m$ itself. The proof of (iii) gives nonnegative covariances.
+For every smooth real $f$ on $\mathbb T^2$, Gaussian domination with
+$(-\Delta_a+m^2)^{-1}\le m^{-2}I$ gives
+\begin{equation}\label{eq:external-mass-replicas}
+ \E_{Q_m}e^{tX_R(f)}
+ \le \exp\!\left(\frac{\ell t^2}{2m^2}\|f\|_{L^2(\mathbb T^2)}^2\right),
+ \qquad t\in\R,\quad m>0 .
+\end{equation}
+The fixed-size trace test also depends on $m$. On $T=T(R,R)$ write
+$\|\phi\|_a^2=a^2\sum_x\phi_x^2$. The full real partition function is
+$Z_{a,m}^{\rm r}(T)=\int e^{-m^2\|\phi\|_a^2/2}\dd\lambda_{a,T}^0(\phi)$.
+For fixed $R,\beta,z$ and all sufficiently fine meshes,
+\begin{equation}\label{eq:real-trace-defect}
+ 4\log Z_{a,m}^{\rm r}(T)-\log Z_{a,m}^{\rm r}(2T)
+        =3\log\frac1{mR}+O_{R,\beta,z}(1)\qquad(m\downarrow0).
+\end{equation}
+Indeed, write $\phi=h+u+jP$ with $\bar h=0$, $0\le u<P$, $j\in\Z$.
+By Poisson summation the sum of $e^{-m^2R^2(u+jP)^2/2}$ over $j$
+is $\sqrt{2\pi}/(mPR)$ times $1+O(e^{-c/(mR)^2})$, uniformly in $u$.
+Put $X=\|h\|_a^2-R^2G_{a,T}(0,0)$. For the nonzero eigenvalues
+$\lambda$ of $-\Delta_a$, Gaussian integration gives
+\begin{equation}
+ 1\le \E_{\gamma_{a,T}}e^{-sX}
+   =\prod_{\lambda>0}\frac{e^{s/\lambda}}{\sqrt{1+2s/\lambda}}
+   \le e^{s^2\sum_{\lambda>0}\lambda^{-2}},\qquad s\ge0 .
+\end{equation}
+The Fourier eigenvalues give $\sum\lambda^{-2}\le C_R$.
+Taking $s=m^2/2$ and $2s$ gives $\|e^{-sX}-1\|_{L^2(\gamma_{a,T})}=O_R(m^2)$.
+The density in \eqref{eq:quotient-law} is bounded in $L^2(\gamma_{a,T})$
+by the exponential moment in the proof of Lemma~\ref{lem:fixed-vol}
+and $B_{a,T}\ge1$ by Jensen's inequality. Consequently
+\begin{equation}
+ \log\frac{Z_{a,m}^{\rm r}(T)}{Z_a^{00}(T)}
+   =\log\frac{\sqrt{2\pi}}{mPR}-\tfrac12 m^2 R^2G_{a,T}(0,0)
+                                              +O_{R,\beta,z}(m^2).
+\end{equation}
+The diagonal difference $G_{a,T}(0,0)-G_{a,2T}(0,0)$ is bounded
+by \eqref{eq:diagonal}, and the area subtraction for the zero sector
+cancels by Lemma~\ref{lem:fixed-vol}. This gives \eqref{eq:real-trace-defect}.
+
+Let $\nu_{a,R,m}$ be the law of one replica on the square torus of side $R$.
+For the field $\Phi$ of Theorem~\ref{sine-stable-gap}, Proposition~12.1 and
+Theorem~13.1 of \cite{SGsub}, applied with the compact tests~\eqref{eq:test},
+give the local convergence
+\begin{equation}\label{eq:external-mass-order}
+ \lim_{m\downarrow0}\lim_{R\to\infty}\lim_{a\downarrow0}\nu_{a,R,m}
+      =\operatorname{Law}(\Phi).
+\end{equation}
+
+\section{Excluding winding sign clusters}\label{sec:sine-winding}
+
+Use the fields and bonds of Corollary~\ref{cor:sg-coarse-cable} on
+$T=T(R,S)$, $S=R$ or $2R$. Write $\omega$ for the set of unsigned
+open edges and $\E^\sharp$ for expectation under $Q^\sharp$.
+A cluster winds if it contains a closed
+edge walk whose lift to the plane ends at its starting point plus
+$(jR,kS)$ for some $(j,k)\in\Z^2\setminus\{(0,0)\}$.
+
+\begin{lemma}\label{sine-wind-winding}
+Along the selected meshes of Corollary~\ref{cor:sg-coarse-cable},
+as $R\to\infty$ and $a\to0$, the probability that a sign cluster
+winds tends to zero under both $Q$ and $Q^\sharp$.
+\end{lemma}
+
+We use the winding argument of \cite[Section~11]{SGsub}. With positive
+probability, four positive crossings around a small tile are connected
+to a fixed amount of height in the tile. If winding persisted, a path of
+bounded rescaled length could carry a macroscopic sum of squared
+cluster masses. A smooth cutoff around this path, with its spatial
+mean subtracted, contradicts~\eqref{sine-wind-mac} in Section~\ref{sec:wind-paths}.
+
+In this section write $\Psi(x)=(x_1/R,x_2/S)$ and
+$\delta_R$ for a common upper bound on the errors in
+\eqref{eq:replica-tv} and \eqref{eq:replica-association}, chosen so
+that $R^2\delta_R\to0$. Positive open-path events are increasing in
+$(D,\zeta)$ by \eqref{eq:sign-bond}.
+
+\subsection{Four rectangle crossings around a tile}
+
+Fix $r>0$ small enough for Lemma~\ref{sine-wind-dlr} on a square of
+side $18r$. Partition the torus into half-open grid rectangles $A$ with
+side lengths in $[r/2,2r]$. Center coordinates at a vertex nearest
+the center of $A$ and put
+\begin{equation}
+ s=4a\lfloor r/(4a)\rfloor,\quad A\subset[-2s,2s]^2,\quad
+ O=[-4s,4s]^2,\quad U=[-6s,6s]^2,\quad B=[-9s,9s]^2.
+\end{equation}
+For large $R$ these squares lie in one chart. Take the four quarter-turns
+of $[-4s,4s]\times[2s,4s]$. A longitudinal crossing joins the two
+short sides by open bonds in the strip. Let $L_A^+$ be the event that
+there are four positive longitudinal crossings, one per strip, whose
+union is joined by positive paths in $U$ to vertices of $A$ of total
+mass at least $c_0$. Mass in a field $h$ is $a^2\sum_x|h_x|$ over
+the specified vertices. By \eqref{eq:sign-bond} this event increases
+in $(h,\zeta)$. Define $L_A^-$ by replacing $h$ by $-h$.
+
+The four crossings are connected. In each corner their subpaths
+traverse the corner square in transverse directions and must intersect.
+This is the planar rectangle crossing property, obtained by loop
+erasure and separation by a simple arc. On the square grid an
+intersection gives a common vertex. Every path from $A$ to the
+exterior of $O$ hits this union. If it first reaches the top face,
+the part from its last visit to height $2s$ until reaching height $4s$
+crosses the top strip transversely. Rotation covers the other faces.
+
+\begin{lemma}\label{sine-wind-dirichlet}
+There is a choice of $c_0>0$ proportional to $r^2$ with the
+following property. Let $Y$ be the zero-boundary Gaussian field
+on $B$, with edge variables as in \eqref{eq:sign-bond}.
+For each fixed $K\ge0$, the probability that the field $Y-K$ on
+$U$ satisfies $L_A^+$ is at least $p_K>0$, uniformly in the tile
+and in all sufficiently fine meshes.
+\end{lemma}
+
+\begin{proof}
+Measure lengths in units of $s$ and write $\epsilon=a/s$. In a fixed
+Dirichlet rectangle $V$ put $Y(f)=\epsilon^2\sum_x f_xY_x$ with
+$f_x$ the mesh cell averages. For nonnegative nonzero smooth $f,k$
+of compact support in its interior,
+\begin{equation}\label{sine-wind-gaussinput}
+ \E_G Y(f)Y(k)\ge c_{f,k}>0,\qquad
+ \E_G Y(f)^4+\E_G Y(k)^4\le C_{f,k}.
+\end{equation}
+Indeed the low Dirichlet sine modes converge and the inverse multiplier
+on indices of length $>m$ is $O(m^{-2})$. Parseval gives convergence
+to the positive Dirichlet Green pairing. Gaussian fourth moments are
+three times the squared variances.
+
+Write $b_x=|Y_x|$, $J_{xy}=b_xb_y$, and $\omega$ for the unsigned
+open bonds. Given $b$, the signs have Ising weight
+$e^{\sum_{e=xy}J_e\sigma_x\sigma_y}$ with normalizer $Z_{\rm Ising}(J)$.
+Expansion of the edge factors gives
+independent fair signs on the components of $\omega$ and
+\begin{align}
+ \mathbb P_G(\omega\mid b)&\propto
+ 2^{\#\mathrm{components}(\omega)}\prod_{e\in\omega}(e^{2J_e}-1),\\
+ \frac{\mathbb P_G(e\text{ open}\mid b,\omega_{\ne e})}
+      {\mathbb P_G(e\text{ closed}\mid b,\omega_{\ne e})}
+ &=(e^{2J_e}-1)2^{-\mathbf1_{x\not\leftrightarrow y\text{ off }e}} .
+\end{align}
+These odds increase in the other bonds and the couplings. Single-edge
+updates with common uniforms therefore order the bond laws. On a
+finite graph the updates converge for positive couplings, and zero
+couplings follow by continuity. In particular
+$\partial_{J_{xy}}\log Z_{\rm Ising}=\mathbb P_G(x\leftrightarrow y\mid b)$
+is nonnegative and increases in every $J_e$. The magnitude density
+is a product of one-site factors times $Z_{\rm Ising}((b_xb_y)_{xy})$,
+so its mixed log derivatives at distinct sites are nonnegative by
+the chain rule. Such densities are positively associated. Indeed,
+on raising the last coordinate the conditional likelihood ratio
+increases in the remaining coordinates. Association in one fewer
+dimension thus makes conditional means of increasing functions
+increasing, and total covariance proves the induction. In one
+dimension use independent copies in the covariance identity.
+
+For an increasing unsigned bond event $E$ in $V\subset B$, its
+conditional probability increases in $b$. Association and Gaussian
+pinning give the Dirichlet domain comparison
+\begin{equation}
+ \mathbb P_{G,V}(E)=\lim_{v\to\infty}
+ \frac{\E_{G,B}[\mathbf1_E e^{-v\sum_{x\in B\setminus V}b_x^2}]}
+      {\E_{G,B}e^{-v\sum_{x\in B\setminus V}b_x^2}}
+ \le \mathbb P_{G,B}(E).
+\end{equation}
+Pinning sends the exterior values to zero, leaving the Dirichlet
+Gaussian inside. The signed vertices are also associated by the same
+log-derivative criterion, since their mixed log derivatives are the
+edge conductances. The independent uniforms preserve association.
+
+Put $m_C(f)=\epsilon^2\sum_{x\in C}b_x f_x$, $S_f=\sum_Cm_C(f)^2$,
+and condition on $\mathcal B=\sigma(b,\omega)$. For the independent fair signs,
+\begin{align}
+ \E_G[Y(f)Y(k)\mid\mathcal B]&=\sum_C m_C(f)m_C(k),\label{eq:wind-sign-cov}\\
+ \E_G[Y(f)^4\mid\mathcal B]&=3S_f^2-2\sum_Cm_C(f)^4
+                          \in[S_f^2,3S_f^2].\label{eq:wind-sign-fourth}
+\end{align}
+Let $E$ be the event of a connection between the supports of the arrays
+$f_x,k_x$. The first sum vanishes off $E$, so H\"older gives
+\begin{equation}
+ \E_GY(f)Y(k)\le
+ (\E_GY(f)^4\,\E_GY(k)^4)^{1/4}\,\mathbb P_G(E)^{1/2}.
+\end{equation}
+Use $V=[-5,5]\times[9/4,15/4]$ with $f,k$ supported respectively
+in $x_1<-4$ and $x_1>4$. By \eqref{sine-wind-gaussinput} and domain
+comparison, the probability in $B$ of a connection inside $V$ is
+bounded below. A connecting cluster chosen by its unsigned bonds
+is positive with probability $1/2$. This gives a positive top-strip
+crossing, and rotation and association give all four with probability
+bounded below.
+
+Next choose $0\le f,k\le1$, smooth and nonzero, with $f$ supported
+in a fixed central square inside even the smallest tile, and $k$
+supported in $U\setminus O$. For $W=\sum_{C\ {\rm positive}}m_C(f)m_C(k)$,
+\eqref{eq:wind-sign-cov}--\eqref{eq:wind-sign-fourth} give
+\begin{align}
+ \E_G W&=\tfrac12\E_GY(f)Y(k)\ge c,\\
+ \E_G W^2&\le(\E_GY(f)^4\,\E_GY(k)^4)^{1/2},
+ \qquad \E_G\max_C m_C(k)^4\le\E_GY(k)^4 .
+\end{align}
+For $Z\ge0$ with $0<\E Z^2<\infty$, Cauchy--Schwarz on
+$\{Z\ge\tfrac12\E Z\}$ gives the Paley--Zygmund bound
+\begin{equation}\label{eq:sg-second-moment}
+ \mathbb P(Z\ge\tfrac12\E Z)\ge\frac{(\E Z)^2}{4\E Z^2}.
+\end{equation}
+This bound for $W$ and Markov's inequality for $\max_Cm_C(k)$ give positive probability to
+$W\ge c/2$ and $\max_Cm_C(k)\le K_0$ for fixed $K_0$. Then a mass
+$\ge c/(2K_0)$ of positive vertices in $A$ has paths reaching outside
+$O$. This is an increasing event. Intersect it with the four crossings
+by association and stop these paths on first meeting their union.
+The stopped paths lie in $U$. In physical units the mass gains a
+factor $s^2\ge r^2/4$, giving the asserted choice of $c_0$.
+Finally translate $Y$ by a smooth cutoff equal to $-K$ on $U$ and
+zero near $\partial B$. The Gaussian translation density and
+Cauchy--Schwarz give, with the same independent edge uniforms,
+\begin{equation}
+ \mathbb P_G(Y-K\text{ satisfies }L_A^+)
+ \ge e^{-CK^2}\,\mathbb P_G(Y\text{ satisfies }L_A^+)^2,
+\end{equation}
+since the lattice gradient energy of the cutoff is at most $CK^2$.
+\end{proof}
+
+\subsection{Conditioning the replicas on the exterior}
+
+\begin{lemma}\label{sine-wind-local}
+With $c_0$ as in Lemma~\ref{sine-wind-dirichlet}, there is $c_1>0$
+independent of the tile, torus size and sufficiently fine mesh such
+that $Q(L_A^+),Q(L_A^-)\ge c_1$ for all sufficiently large $R$.
+\end{lemma}
+
+\begin{proof}
+In each principal lift let $\bar\phi_I$ denote the mean over $I$ and
+$|I|$ its lattice area. By Lemma~\ref{lem:sg-coarse-concentration},
+$\|\bar\phi_T\|_2=O(R^{-1})$. The free Gaussian variance bound
+\eqref{face-lap} for neutral sources and the torus inverse-Laplacian
+norm $O(R^2)$ give
+\begin{equation}
+ \Var_Q(\bar\phi_B-\bar\phi_T)\le CR^2/|B|,\qquad
+ \bar\phi_{T\setminus B}-\bar\phi_T
+    =\frac{|B|}{|T|-|B|}(\bar\phi_T-\bar\phi_B).
+\end{equation}
+Thus $\|\bar\phi_{T\setminus B}\|_2=O(R^{-1})$ at fixed $r$. The
+representative putting this exterior mean in $[-P/2,P/2)$ agrees
+with the principal one with probability $1-o(1)$ uniformly in $A$.
+Use it to condition on the exterior. Before restoring the two weights
+$e^{V_h}$ of Lemma~\ref{sine-wind-dlr}, the difference field on $B$ is
+$H+Y$, where $H$ agrees with the exterior difference at the boundary,
+$H_x=\frac14\sum_{y\sim x}H_y$ at interior sites, and $Y$ is an
+independent zero-boundary Gaussian as in Lemma~\ref{sine-wind-dlr}.
+
+Let $u$ be discrete harmonic on a square $V$ of side comparable to $r$,
+with $V'\subset V$ a square satisfying $\operatorname{dist}(V',\partial V)\ge cr$.
+For $x\in V'$, average the exit laws of the balls
+$\{y\in a\Z^2:|y-x|<ja\}$ over $n\le j<2n$, choosing $n\asymp r/a$
+so the balls and their outer boundaries lie in $V$.
+Their outer boundaries are disjoint and each exit atom is at most
+$C/n$ by~\cite[Lemma~6.3.7]{LL}. Thus $u(x)$ is an average with weights
+at most $C/n^2$. Cauchy--Schwarz and the interior first-difference
+estimate~\cite[Theorem~6.3.8(a)]{LL} on an intermediate square give
+\begin{equation}\label{eq:wind-mean-value}
+ \sup_{V'}|u|^2+\frac{r^2}{a^2}\max_{e\subset V'}|\nabla_e u|^2
+      \le C\frac{a^2}{r^2}\sum_{x\in V}|u(x)|^2 .
+\end{equation}
+Put $U'=[-7s,7s]^2$. Apply~\eqref{eq:wind-mean-value} to $u-\bar u_B$,
+sum the differences along a coordinate path in $U'$, and use the square
+Neumann Poincar\'e inequality. This gives
+\begin{equation}
+ |u(x)-u(y)|^2\le C\frac{|x-y|^2}{r^2}
+                   \sum_{e\subset B}|\nabla_e u|^2,\qquad x,y\in U'.
+\end{equation}
+Harmonic extension minimizes energy. Consequently each neutral
+increment $H(x)-H(y)$ has squared dual energy norm at most $C$.
+This is its free variance, and \eqref{face-lap} bounds its interacting
+second moment by the same constant (the replicas are independent
+and the increment is invariant under period shifts). With fixed
+$y\in U$, apply \eqref{eq:wind-mean-value} to $H-H(y)$ on $U'$ to get
+\begin{equation}
+ \E_Q\big[(\sup_U H-\inf_U H)^2\big]
+     \le Cr^{-2}a^2\sum_{x\in U'}\E_Q|H(x)-H(y)|^2\le C.
+\end{equation}
+Choose $K$ so the oscillation is at most $K$ with probability $\ge1/2$.
+Choose $\sigma$ as the sign of $H$ at the tile center, taking $+1$
+at zero. Then $\sigma H\ge-K$ on $U$ on this event. Monotonicity,
+Gaussian symmetry and Lemma~\ref{sine-wind-dirichlet} give conditional
+free probability at least $p_K$ for $L_A^\sigma$. Restoring the two
+sine weights gives at least $p_K^2/16$ by Lemma~\ref{sine-wind-dlr}.
+Returning to principal lifts costs $o(1)$. Replica symmetry gives
+each sign at least half the lower bound for their union.
+\end{proof}
+
+\subsection{Winding clusters and tests supported near a path}\label{sec:wind-paths}
+
+\begin{proof}[Proof of Lemma~\ref{sine-wind-winding}]
+Let $N_R$ count tiles containing a vertex of a winding cluster, and put
+\begin{equation}
+ M_C(A)=a^2\sum_{x\in C\cap A}|D_x|,\qquad
+ M_C=\sum_A M_C(A),\qquad W_R=R^{-2}\sum_{C\ {\rm winding}}M_C^2 .
+\end{equation}
+For tiles $A,A'$ at distance greater than twice the diameter of $U$,
+let $E_{AA'}^\sigma$ mean that one winding cluster of sign $\sigma$
+meets both. Apply approximate association under $Q$ twice, using
+$(\sigma D,\zeta)$, then transfer to $Q^\sharp$. Lemma~\ref{sine-wind-local}
+and the crossing property give
+\begin{align}
+ Q^\sharp(E_{AA'}^\sigma\cap L_A^\sigma\cap L_{A'}^\sigma)
+       &\ge c_1^2 Q^\sharp(E_{AA'}^\sigma)-C\delta_R,\\
+ c_0^2\sum_{\sigma=\pm1}
+   \mathbf1_{E_{AA'}^\sigma\cap L_A^\sigma\cap L_{A'}^\sigma}
+       &\le\sum_{C\ {\rm winding}} M_C(A)M_C(A').
+\end{align}
+Indeed the winding cluster reaches outside each outer square and
+must meet both connected crossing sets. For each occupied $A$,
+one of its clusters projects onto an entire coordinate circle,
+giving at least $cR$ distant partners. Sum over the $O(R^4)$ ordered
+pairs. Conditional fair signs and \eqref{eq:wind-sign-fourth} then give
+\begin{equation}
+ \E^\sharp W_R\ge c R^{-1}\E^\sharp N_R-C R^2\delta_R,\qquad
+ \E^\sharp W_R^2\le\E^\sharp\big[(R^{-1}\!\int D)^4\big]\le C .
+\end{equation}
+Thus $\E^\sharp N_R=O(R)$. If the winding probability stays bounded
+away from zero along a subsequence, $N_R\ge cR$ on winding gives
+$\liminf\E^\sharp W_R>0$ along it. By
+Paley--Zygmund and Markov there are fixed $\gamma>0$, $K<\infty$ with
+\begin{equation}
+ E_R=\{W_R\ge\gamma,\ N_R\le KR\},\qquad Q^\sharp(E_R)\ge\gamma .
+\end{equation}
+
+On $E_R$ traverse a spanning tree twice in each component of
+side-adjacent occupied tiles. Each component contains at least $cR$
+tiles, so at most $K/c$ traversals suffice. Join the images under $\Psi$
+of successive tile centers and connect the traversals by shortest torus
+segments. Neighboring images are $O(R^{-1})$ apart and
+there are $\le KR$ in all. This gives a path of speed $\le L$ on
+$[0,1]$ for fixed $L$, within $O(R^{-1})$ of every winding vertex
+and its integration cell. Use deterministic choices from the unsigned
+bonds. Lift the path to $\R^2$ starting in the closed unit square.
+By Arzelà--Ascoli its conditional laws given $E_R$ have a weakly
+convergent subsequence with limit $\pi$ in the uniform metric.
+
+For every $\eta>0$ and all small $w>0$ there is a family
+$\mathcal P_w$ of these bounded-speed paths such that
+\begin{equation}\label{eq:wind-path-cover}
+ |\mathcal P_w|\le e^{\eta/w},\qquad
+ \pi\Big(\bigcup_{p\in\mathcal P_w} B_\infty(p,w)\Big)>1/2 .
+\end{equation}
+Indeed the derivative is a Borel map into separable
+$L^1([0,1];\R^2)$ by difference quotients. Finitely many balls of
+radius $v$ centered at derivatives of paths cover probability $>3/4$.
+Subtract each corresponding center path, so the residual has variation $\le v$ and speed
+$\le2L$. Sample it at $n=\lceil100(1+L)/w\rceil$ equal steps.
+Round the initial point to the $w/100$ grid. Whenever a sampled
+point is at distance $\ge w/10$ from the stored value, reset to its
+nearest grid point. A reset consumes variation $\ge w/20$ and has
+at most $C_0$ possible displacements. Between samples the path moves
+by at most $2L/n$. Paths with the same code in a ball are therefore
+at uniform distance $<w$. The number of codes per ball satisfies
+\begin{equation}
+ N(w,v)\le Cw^{-2}\sum_{j\le20v/w}\binom nj C_0^j,\qquad
+ \limsup_{w\downarrow0} w\log N(w,v)\le C_L v\log(1/v)
+\end{equation}
+for small $v$, by the binomial bound. Choose $v$ small and take one
+path per nonempty code. This proves \eqref{eq:wind-path-cover}.
+At fixed $w$ the open cover has conditional probability $\ge1/3$
+eventually on the subsequence.
+
+For each center $p$, its projected $4w$-neighborhood has area
+$O_L(w)$ by a cover of $O(1+L/w)$ disks. Smooth the indicator of its
+$3w$-neighborhood at radius $w$ and subtract its mean to obtain $f$.
+Then $\|f\|_2^2\le C_L w$. If the random path is in $B_\infty(p,w)$
+on $E_R$, every winding integration cell is within $2w$ of the center
+path, hence $f\ge1/2$ there for small $w$ and large $R$.
+Let $\mathcal B=\sigma(|D|,\omega)$. The event and path are known
+given $\mathcal B$, and the winding clusters' squared coefficients
+in $X_R(f)$ give $\Var^\sharp(X_R(f)\mid\mathcal B)\ge W_R/4\ge\gamma/4$
+on this event. Apply \eqref{eq:wind-sign-fourth} and conditional
+Paley--Zygmund to $X_R(f)^2$. Tightness, the closed-set inequality
+and the Gaussian tail from \eqref{sine-wind-mac} give
+\begin{align}
+ Q^\sharp(E_R,\ \mathrm{path}\in B_\infty(p,w))
+       &\le 12Q^\sharp\{|X_R(f)|\ge\sqrt{\gamma/8}\},\\
+ \limsup_{R\to\infty}12Q^\sharp\{|X_R(f)|\ge\sqrt{\gamma/8}\}
+       &\le 24e^{-c\gamma/w}.
+\end{align}
+Here $c=(32C_B C_L)^{-1}$ by \eqref{sine-wind-mac} and the limiting
+estimate transfers from $Q$ by total variation.
+Sum over the finite cover at fixed $w$. Thus
+$\gamma/3\le24\exp[(\eta-c\gamma)/w]$, impossible as $w\downarrow0$
+for $\eta<c\gamma$. The result under $Q$ follows by total variation.
+\end{proof}
+
+\section{Replica gluing and the mass gap}\label{sec:sine-sewing}
+
+\subsection{Doubling one period}
+
+On $T(R,S)$ let $Q_{R,S}$ be the law of the two independent principal lifts and
+their sign bonds from Section~\ref{sec:sine-winding}.
+
+\begin{lemma}[Gluing two replicas]\label{lem:replica-gluing}
+Let $\mathcal N$ be the event that no open sign cluster contains a
+cycle with nonzero winding in either coordinate. Then
+\begin{equation}\label{sine-sewing-bound}
+ \pi_{00}(T(R,S))^2 Q_{R,S}(\mathcal N)
+ \ \le\ \frac{Z_a(T(2R,S))}{Z_a(T(R,S))^2}\ \le\ 1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Positivity of the transfer gives $\Tr K^{2n}\le(\Tr K^n)^2$.
+Cut a periodic height on $T'=T(2R,S)$ into two copies $\phi_1,\phi_2$
+of $T=T(R,S)$, exchanged across the time seam. Choosing the principal
+lift on $T'$ restricts the pair to
+\begin{equation}
+ \mathcal D=\{(\phi_1,\phi_2):(\bar\phi_1+\bar\phi_2)/2\in I\},
+ \qquad I=[-P/2,P/2).
+\end{equation}
+Fix the pointwise sums $\phi_{1,x}+\phi_{2,x}$ and the magnitudes
+$|D_x|$ from \eqref{eq:replica-observations}. The domain $\mathcal D$
+and the product of the vertex weights are independent of the signs
+$s_x=\operatorname{sgn}D_x$. For $\tau_e=-1$ on the exchanged seam
+and $+1$ elsewhere, the sign-dependent edge factors are, with $J_e=|D_xD_y|$,
+\begin{equation}
+ e^{\tau_e J_e s_xs_y}=e^{-J_e}
+ \big[1+(e^{2J_e}-1)\mathbf1_{\{s_xs_y=\tau_e\}}\big].
+\end{equation}
+For an open edge set $\omega$ with $k(\omega)$ components, choose
+one sign per component and propagate it along open paths. This gives
+\begin{equation}
+ \sum_s\prod_{e=xy\in\omega}\mathbf1_{\{s_xs_y=\tau_e\}}
+   =2^{k(\omega)}
+    \mathbf1_{\{\prod_{e\in c}\tau_e=1\ \text{for every cycle }c\subset\omega\}} .
+\end{equation}
+Thus the twisted sign sum equals the untwisted one restricted to
+the event $\mathcal E$ that every open cycle has even time winding.
+Write $p(\phi_1,\phi_2)$ for the conditional probability of $\mathcal E$
+under the bonds \eqref{eq:sign-bond}. The expansion has nonnegative
+terms. Retaining $\bar\phi_1,\bar\phi_2\in I$ and
+$\mathcal N\subset\mathcal E$ gives
+\begin{equation}
+ Z_a^{00}(T')=\int_{\mathcal D} p(\phi_1,\phi_2)
+        \dd\lambda_{a,T}^0(\phi_1)\dd\lambda_{a,T}^0(\phi_2)
+     \ge Z_a^{00}(T)^2 Q_{R,S}(\mathcal N).
+\end{equation}
+Now $Z_a(T')\ge Z_a^{00}(T')$, giving \eqref{sine-sewing-bound}.
+\end{proof}
+
+\subsection{The plane limit}
+
+\begin{proposition}\label{prop:compact-limit}
+Fix $0<\beta<4\pi$ and $z>0$. After $a\downarrow0$, the compact laws
+$\mu_{a,T}$ have a common local plane limit as the shorter side tends
+to infinity and the aspect ratios stay bounded above and below.
+This limit is invariant under Euclidean motions and reflection
+positive. Its bounded local covariances satisfy \eqref{eq:decay} at
+some rate $m_0>0$ in either coordinate. The laws $\nu_{a,T}$
+converge to its restriction to neutral smears.
+\end{proposition}
+\begin{proof}
+Write $p_a(R,S)=2\log Z_a(T(R,S))-\log Z_a(T(2R,S))$.
+For $R=BN$, $S/R=1,2$, take the meshes of Lemma~\ref{lem:sg-coarse-concentration}.
+By \eqref{sine-sewing-bound} and Lemma~\ref{sine-wind-winding},
+\begin{equation}
+ 0\le p_a(R,S)\le -2\log\pi_{00}(T(R,S))-\log Q_{R,S}(\mathcal N)
+       \longrightarrow0 \qquad (N\to\infty,\ a\downarrow0).
+\end{equation}
+At fixed $N$ the continuum defect is independent of the mesh
+sequence by Lemma~\ref{lem:fixed-vol}. A diagonal choice of selected
+meshes and a quarter-turn therefore give
+\begin{equation}\label{sine-stable-square-limit}
+ D_a(T(R,R))=2p_a(R,R)+p_a(R,2R),\qquad
+ \lim_{N\to\infty}\limsup_{a\downarrow0}D_a(T(BN,BN))=0 .
+\end{equation}
+Fix $N$ with limiting defect $<2^{-10}/9$ and put $M=2BN$,
+$M_a=4a\lfloor M/(4a)\rfloor$. Lemma~\ref{lem:fixed-vol} preserves
+the strict test at side $M_a/2$ for all small $a$.
+Corollary~\ref{sine-one-square} and Theorem~\ref{th:fixed} give
+$m_0=(\log2)/M$ and a summable error
+$O(\|F\|_\infty e^{-c2^j})$ beyond side $2^jM_a$.
+Thus the continuum limit may be taken before $j\to\infty$.
+
+In lattice units let $b_w=\log\lambda_1(w)$,
+$E_n(w)=\log(1+s_n(w))$ as in Section~\ref{sec:reduction}, and
+$k_w=2b_w-b_{2w}$. By the two transfer traces,
+\begin{equation}
+ L(n,w)=nb_w+E_n(w),\qquad
+ q(n,w)=n k_w+2E_n(w)-E_n(2w)\ge E_w(n)\ge0 .
+\end{equation}
+Hence $k_w=\lim_{n\to\infty}q(n,w)/n\ge0$. For dyadic $w=2^j M_a/a$,
+\eqref{eq:iteration} gives
+\begin{equation}
+ 0\le 2w k_w\le q(2w,w)+E_{2w}(2w)\le C e^{-c2^j},
+ \qquad E_w(w)\le C e^{-c2^j}.
+\end{equation}
+For comparable large $t,n$ choose the dyadic width $w$ with
+$w\le\min(t,n)<2w$. Then
+$E_t(n)\le E_w(n)\le n k_w+2E_w(w)$, since $E_n(w)$ decreases in $n$.
+Consequently
+\begin{equation}\label{eq:all-trace-tails}
+ s_t(n)=e^{E_t(n)}-1\le C e^{-c a\min(t,n)} .
+\end{equation}
+The constants depend on $M$ and the aspect-ratio bound. Change first
+the time period and then the spatial period to reach a dyadic square
+of comparable side. At each change, either torus is within
+$2\|F\|_\infty s_{\lfloor t/2\rfloor}(n)$ of the common cylinder
+expectation for its own periods $t,n$, by Section~\ref{sec:reduction}.
+This gives the common compact limit.
+
+On $T=T(an,aw)$ all transfer eigenvectors of nonzero transverse winding
+are orthogonal to the top eigenvector by Proposition~\ref{prop:coordinate-transfer}.
+Taking their trace in each direction and using \eqref{eq:all-trace-tails} gives
+\begin{equation}\label{eq:plane-zero-sector}
+ \mu_{a,T}(k\ne(0,0))
+ \le \frac{s_n(w)}{1+s_n(w)}+\frac{s_w(n)}{1+s_w(n)}
+ \le C e^{-ca\min(n,w)} .
+\end{equation}
+If $F$ is a bounded function of neutral smears in one patch, conditioning
+on $k=(0,0)$ in \eqref{eq:zero-sector-projection} gives
+\begin{equation}
+ |\nu_{a,T}(F)-\mu_{a,T}(F)|
+       \le 2\|F\|_\infty\,\mu_{a,T}(k\ne(0,0)).
+\end{equation}
+Lemma~\ref{lem:fixed-vol} gives convergence in the zero sector at fixed
+periods. The last two bounds identify its neutral plane limit.
+
+For coprime $k,l$, put $d_0=k^2+l^2$. By Bézout's identity the periods
+$A(k,l),A(-l,k)$ also have generators $(A,\sigma A),(0,d_0A)$ for
+some $\sigma\in\Z$. On meshes dividing $A$, let $n=A/a$, $w=d_0n$,
+and let $U$ translate a row by $\sigma n$ sites. The normalized
+trace on this rotated square is $\Tr(T_w^nU)$, with $T_w=K/\lambda_1(w)$.
+The translation commutes with $T_w$ and fixes its unique positive
+unit top eigenfunction. For a fixed local insertion $A_F$ occupying
+$r$ rows, take $A$ large enough that $r\le n/2$ and $s_n(w)<1$,
+by \eqref{eq:all-trace-tails}. The top eigenprojection $P_w$ gives
+\begin{equation}
+ \left|\frac{\Tr(A_F T_w^{n-r}U)}{\Tr(T_w^nU)}-\Tr(A_FP_w)\right|
+ \le\|F\|_\infty\frac{s_{n-r}(w)+s_n(w)}{1-s_n(w)}
+ \longrightarrow0
+\end{equation}
+by \eqref{eq:all-trace-tails} as $A\to\infty$. At fixed $A$ rotation
+carries the continuum Gaussian field, circle averages and winding
+sum to those on the ordinary square. This proves invariance under
+the dense set of angles $\arg(k+il)$. Continuity in the tests follows
+from the uniform approximation by a fixed torus and Lemma~\ref{lem:fixed-vol}.
+It gives all rotations and translations. Coordinate reflections
+preserve the lattice laws, and transfer positivity passes to their local limits.
+\end{proof}
+
+\subsection{The centered real field}
+
+\begin{lemma}[Variance of a neutral smear]\label{lem:neutral-variance}
+For real $f\in C_c^\infty(\R^2)$ with $\int f=0$, the plane field
+is centered and satisfies
+\begin{equation}\label{eq:neutral-L2}
+ \E|\phi(f)|^2\le C_{\beta,z}\|f\|_{L^2(\R^2)}^2,\qquad
+ \E e^{t\phi(f)}\le
+ \exp\left\{\frac{t^2}{2}\int_{\R^2}
+ \frac{|\widehat f(p)|^2}{|p|^2}\,\frac{d^2p}{(2\pi)^2}\right\},
+ \quad t\in\R .
+\end{equation}
+Here $\widehat f(p)=\int e^{-ip\cdot x}f(x)\dd x$.
+\end{lemma}
+\begin{proof}
+Use $\nu_{a,T}$ on the squares $T=T(BN,BN)$ and meshes of
+Lemma~\ref{lem:sg-coarse-concentration}. By Proposition~\ref{prop:compact-limit}
+their neutral smears have the required plane limit.
+Put $b_x=a^{-2}\int_{C_x} f$, $b_Q=(\#Q)^{-1}\sum_{x\in Q}b_x$ on each cell $Q$ of
+side $B$, and $b^\circ_x=b_x-b_Q$ for $x\in Q$. In lattice area
+measure $(g,h)_a=a^2\sum_x g_x h_x$, we have
+\begin{equation}
+ \phi_a(f)=\beta^{-1/2}\sum_Q c_Q H_Q+(b^\circ,\phi)_a,\qquad
+ c_Q=B^2 b_Q,\qquad \sum_Q c_Q=0 .
+\end{equation}
+The cell sum is invariant under constant shifts. By \eqref{eq:zero-sector-projection}
+and Lemma~\ref{lem:sg-coarse-concentration}, rescaling the coefficients gives
+\begin{equation}
+ \Big\|\sum_Q c_QH_Q\Big\|_2^2\le C\sum_Q c_Q^2\le C B^2\|f\|_2^2 .
+\end{equation}
+Shifting the Gaussian in \eqref{eq:coulomb} multiplies each positive
+charge weight by a phase. Thus, for any neutral lattice source $g$,
+\begin{equation}
+ \E e^{t(g,\phi)_a}\le e^{t^2(g,G_{a,T}g)_a/2},\qquad
+ \|(g,\phi)_a\|_2^2\le(g,G_{a,T}g)_a .
+\end{equation}
+Cutting the cell seams in the variational formula for the inverse gives
+\begin{equation}
+ \begin{aligned}
+ (b^\circ,G_{a,T}b^\circ)_a
+ &\le\sum_Q(b^\circ,(-\Delta_{a,Q}^{\rm N})^\dagger b^\circ)_{a,Q}
+ \le C B^2\|f\|_2^2 ,\\
+ \lambda_{\min}(-\Delta_{a,Q}^{\rm N}|_{\mathbf1^\perp})
+ &=4a^{-2}\sin^2(\pi a/(2B))\ge c/B^2 .
+ \end{aligned}
+\end{equation}
+Here $\dagger$ denotes the inverse on mean-zero functions, and
+$\|b^\circ\|_{L^2(T)}\le\|f\|_2$ by averaging. The triangle inequality
+and truncation in the limit give the variance bound in \eqref{eq:neutral-L2}.
+
+For both windings put $m_f=\int x f(x)\dd x$ in a single chart
+containing the support, with $m_f=a^2\sum_x x b_x$ on the lattice.
+The affine part of the smear is $P(k_0m_{f,1}/L+k_1m_{f,2}/S)$.
+Complete the square in the two winding sums of \eqref{eq:coulomb}.
+Shifting the Gaussian centers multiplies the positive Poisson-summed
+coefficients by phases, giving in the fixed-volume limit
+\begin{equation}\label{sg-plane-wind-mgf}
+ \E_T e^{t\phi(f)}\le
+ \exp\!\left\{\frac{t^2}{2}\left[(f,G_T f)+\frac{|m_f|^2}{|T|}\right]\right\}.
+\end{equation}
+As the square grows the Fourier sum converges to the integral in
+\eqref{eq:neutral-L2}, since $\widehat f(p)=O(|p|)$ at zero and
+decays rapidly at infinity. Height reflection gives centering.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sine-stable-gap}]
+By Proposition~\ref{prop:compact-limit} the neutral limit of
+$\nu_{a,T}$ inherits Euclidean invariance, reflection positivity and
+\eqref{eq:decay}. Its neutral positive-time Weyl functions span a dense
+subspace of $L^2$ of its positive-time observables, by Fourier uniqueness
+on finite lists of smears and finite-coordinate approximation. Since
+$\|F\|_{\rm OS}\le\|F\|_2$ they are dense in the OS space as well.
+Time translations are strongly continuous by continuity on tests.
+For a centered vector $\psi$ in this span, let $\rho_\psi$ be its
+spectral measure for $H$. Reflection and \eqref{eq:decay} give, for
+$0\le s<m_0$ and all large $t$,
+\begin{equation}
+ \rho_\psi([0,s])\le e^{st}\langle\psi,e^{-tH}\psi\rangle
+ \le C_\psi e^{-(m_0-s)t}\longrightarrow0 .
+\end{equation}
+By density, $\ker H=\mathbb C\Omega$ and $m(\beta,z)\ge m_0$.
+
+For a real test $f$, write $I_f=\int f$. Choose smooth compactly
+supported $v_j$ with $\int v_j=1$, $\|v_j\|_2\to0$, and set
+\begin{equation}\label{eq:real-lift}
+ \Phi(f)=L^2\!-\!\lim_{j\to\infty}\phi(f-I_f v_j).
+\end{equation}
+Indeed, Lemma~\ref{lem:neutral-variance} gives
+\begin{equation}
+ \|\phi(f-I_fv_j)-\phi(f-I_fv_k)\|_2
+ \le C|I_f|\,\|v_j-v_k\|_2,\qquad \|\Phi(f)\|_2\le C\|f\|_2 .
+\end{equation}
+Thus the limit is independent of the approximants and extends to
+$L^2(\R^2)$. In the real Hermite basis $(h_\nu)_{\nu\in\mathbb N_0^2}$,
+with $|\nu|=\nu_1+\nu_2$, we have
+\begin{equation}
+ \E\sum_\nu(1+|\nu|)^{-4}|\Phi(h_\nu)|^2
+       \le C^2\sum_{n\ge0}(n+1)^{-3}<\infty .
+\end{equation}
+Almost surely the Hermite series therefore acts continuously on
+Schwartz tests, whose Hermite coefficients decrease rapidly. Its
+pairing agrees with \eqref{eq:real-lift} by mean-square continuity.
+The construction commutes with Euclidean motions and height
+reflection. Any centered stationary mixing lift with the same neutral
+field differs at unit integral by a translation-invariant variable,
+which is constant by mixing and zero by centering.
+
+For $\int h=1$ the phase $\xi=W(\sqrt\beta h)e^{-i\sqrt\beta\Phi(h)}$
+is independent of $h$ by neutrality of differences. It is translation
+invariant, hence deterministic by mixing (extend \eqref{eq:decay}
+by $L^2$ approximation). Height reflection gives $\xi=\bar\xi$.
+To see that $\E W(\sqrt\beta h)\ge0$, use \eqref{eq:coulomb}.
+The common-height integral selects total charge $-1$, the combined
+neutral Gaussian characteristic is positive, and each winding sum
+is positive by Poisson summation. For $h_r(x)=r^{-2}h(x/r)$,
+\begin{equation}
+ \|\Phi(h_r)\|_2\le Cr^{-1}\|h\|_2,\qquad
+ 0\le\E W(\sqrt\beta h_r)=\xi\,\E e^{i\sqrt\beta\Phi(h_r)}
+       \longrightarrow \xi \qquad(r\to\infty).
+\end{equation}
+Thus $\xi=1$. For any allowed $f$, put $n=(\int f)/\sqrt\beta\in\Z$.
+Then $f-n\sqrt\beta h$ is neutral and
+$W(f)=W(f-n\sqrt\beta h)W(\sqrt\beta h)^n=e^{i\Phi(f)}$.
+For any real positive-time $f$ choose
+$v_j(t,y)=h(t)j^{-1}k(y/j)$ in \eqref{eq:real-lift}, with $h,k$
+smooth compactly supported probability densities and $h$ supported
+at positive times. The neutral functions $W(f-I_fv_j)$ converge to
+$e^{i\Phi(f)}$ in $L^2$ and in OS norm. Thus the neutral observables
+are dense in the OS spaces of both the compact field and $\Phi$.
+Their inner products and time translations agree on this common
+subspace, so the three OS Hamiltonians coincide.
+
+To prove $m(\beta,z)<\infty$, choose a nonzero smooth neutral $f$
+supported inside a square of Lemma~\ref{sine-wind-dlr}. Given its
+exterior and the winding, fix a lift at an exterior site. The
+conditional free smear has law $\mathcal N(h,\sigma_a^2)$ for some $h$,
+where $\sigma_a^2$ tends to
+$v=(f,(-\Delta_{\rm D})^{-1}f)>0$ for the Dirichlet
+Laplacian on the square. For small $a$, $\sigma_a^2\ge v/2$. Symmetry and
+unimodality of the normal density and Lemma~\ref{sine-wind-dlr} give
+\begin{equation}
+ \mathbb P\big(|\phi_a(f)|\ge\eta\mid\text{exterior, winding}\big)
+ \ge \tfrac14\inf_{h\in\R}\mathbb P\big(|\mathcal N(h,\sigma_a^2)|\ge\eta\big)^2
+ \ge \tfrac14\mathbb P\big(|\mathcal N(0,v/2)|\ge\eta\big)^2>0
+\end{equation}
+for fixed $\eta>0$. Passage to the limit on this closed event gives
+$\E|\Phi(f)|^2>0$.
+
+If $\Omega^\perp=\{0\}$, reflection and translation make the
+covariance vanish between disjoint time slabs. Its translation-invariant
+kernel is supported on $t=0$ and, by quarter-turn invariance, at the
+origin. Its Fourier transform is then polynomial, bounded by the
+$L^2$ estimate for $\Phi$, hence constant $c\ge0$. For
+$f_r(x)=r^{-2}f(x/r)$, \eqref{eq:neutral-L2} gives
+\begin{equation}
+ c r^{-2}\|f\|_2^2=\E|\Phi(f_r)|^2
+ \le \int_{\R^2}\frac{|\widehat f(p)|^2}{|p|^2}\frac{d^2p}{(2\pi)^2}.
+\end{equation}
+Taking $r\downarrow0$ forces $c=0$, contradicting the positive
+variance. A nonzero vector in $\Omega^\perp$ has positive spectral
+mass on some bounded energy interval.
+
+Finally $x=rx'$ preserves the gradient energy, and
+\begin{equation}
+ z_{\rm lat}a^{2-d}=(r^{2-d}z_{\rm lat})(a/r)^{2-d},\qquad
+ m(\beta,r^{2-d}z)=r\,m(\beta,z).
+\end{equation}
+The symmetry of \eqref{eq:phase-average} under $z\mapsto-z$ extends
+\eqref{sine-stable-gap-scale} to both signs of $z$.
+For $z<0$ the compact Weyl functions are those of $\Phi+P/2$.
+\end{proof}
+
+\begin{thebibliography}{10}
+\bibitem{Bhatt} D.~Bhattacharya, \emph{The marginal sine-Gordon
+field theory}, \href{https://arxiv.org/abs/2611.29024}{arXiv:2611.29024}.
+\bibitem{BW} R.~Bauerschmidt and C.~Webb, \emph{The Coleman correspondence
+at the free fermion point}, J.~Eur. Math. Soc. \textbf{26} (2024),
+3137--3241. \href{https://doi.org/10.4171/JEMS/1329}{doi:10.4171/JEMS/1329}.
+\bibitem{CJK} G.~Chinta, J.~Jorgenson and A.~Karlsson, \emph{Complexity
+and heights of tori}, Contemp. Math. \textbf{567} (2012), 89--98.
+\href{https://doi.org/10.1090/conm/567/11235}{doi:10.1090/conm/567/11235}.
+\bibitem{CJKrect} G.~Chinta, J.~Jorgenson and A.~Karlsson, \emph{Zeta
+functions, heat kernels, and spectral asymptotics on degenerating families
+of discrete tori}, Nagoya Math. J. \textbf{198} (2010), 121--172.
+\href{https://doi.org/10.1215/00277630-2009-009}{doi:10.1215/00277630-2009-009}.
+\bibitem{Frohlich} J.~Fr\"ohlich, \emph{Classical and quantum statistical
+mechanics in one and two dimensions: Two-component Yukawa- and Coulomb systems},
+Comm. Math. Phys. \textbf{47} (1976), 233--268.
+\href{https://doi.org/10.1007/BF01609843}{doi:10.1007/BF01609843}.
+\bibitem{FP} J.~Fr\"ohlich and Y.~M.~Park, \emph{Remarks on exponential interactions
+and the quantum sine-Gordon equation in two space-time dimensions},
+Helv. Phys. Acta \textbf{50} (1977), 315--329.
+\href{https://doi.org/10.5169/seals-114859}{doi:10.5169/seals-114859}.
+\bibitem{LL} G.~F.~Lawler and V.~Limic, \emph{Random Walk: A Modern
+Introduction}, Cambridge University Press, 2010,
+\href{https://math.uchicago.edu/~lawler/srwbook10.pdf}{Sections~4.4, 4.6 and~6.3}.
+\bibitem{RSD} O.~Regev and N.~Stephens-Davidowitz, \emph{An inequality
+for Gaussians on lattices}, SIAM J.~Discrete Math. \textbf{31} (2017),
+749--757. \href{https://doi.org/10.1137/15M1052226}{doi:10.1137/15M1052226}.
+\bibitem{SGsub} \emph{The vacuum mass gap of the subcritical
+sine--Gordon field}, working manuscript, Sections~7--13,
+\nolinkurl{../sg-slop/mg-subcritical.tex}.
+\bibitem{SGfinite} \emph{The mass gap of the subcritical continuum sine--Gordon field},
+working manuscript, positive-transfer and replica sections,
+\nolinkurl{../sg-slop/sgmasscomp-updated.tex}.
+\bibitem{Ueltschi} D.~Ueltschi, \emph{Cluster expansions and correlation functions},
+Mosc. Math. J. \textbf{4} (2004), 511--522.
+\href{https://arxiv.org/pdf/math-ph/0304003\#page=2}{Theorem~1}.
+\end{thebibliography}
+\end{document}
